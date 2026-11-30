@@ -127,7 +127,7 @@ relatedVideos = relatedVideos.slice(0, 8);
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       
       {/* Main Content Column */}
-      <div class="lg:col-span-2 space-y-6">
+      <div class="lg:col-span-2 space-y-6 min-w-0">
         
         {/* Video Player */}
         {videoCategory && (
@@ -268,7 +268,7 @@ relatedVideos = relatedVideos.slice(0, 8);
           {video.description && (
             <div class="bg-neutral-900/50 p-6 rounded-xl border border-neutral-800">
               <h3 class="font-semibold mb-2">Description</h3>
-              <p class="text-neutral-300 leading-relaxed whitespace-pre-line">
+              <p class="video-description text-neutral-300 leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]">
                 {video.description}
               </p>
               {video.tags && video.tags.length > 0 && (
