@@ -1607,6 +1607,31 @@
       "totalSessions": 1,
       "avgVolume": 2488.0,
       "totalVolume": 2488.0
+    },
+    "Back to 30:Chest/Tricep Mass": {
+      "name": "Back to 30:Chest/Tricep Mass",
+      "code": "",
+      "sessions": [
+        {
+          "date": "2026-11-29",
+          "totalCapacity": 11410.0,
+          "durationMinute": 46,
+          "calorie": 579,
+          "actionNum": 0
+        }
+      ],
+      "exercises": [],
+      "muscles": [],
+      "bestSession": {
+        "date": "2026-11-29",
+        "totalCapacity": 11410.0,
+        "durationMinute": 46,
+        "calorie": 579,
+        "actionNum": 0
+      },
+      "totalSessions": 1,
+      "avgVolume": 11410.0,
+      "totalVolume": 11410.0
     }
   },
   "exercisePRs": {
@@ -1923,11 +1948,11 @@
       "workout": "Warrior 3 (bar)"
     }
   },
-  "totalWorkouts": 132,
-  "totalVolumeLbs": 1137021.2,
+  "totalWorkouts": 133,
+  "totalVolumeLbs": 1148431.2,
   "dateRange": {
     "start": "2025-11-01",
-    "end": "2026-11-06"
+    "end": "2026-11-29"
   },
   "allSessions": [
     {
@@ -2985,6 +3010,14 @@
       "durationMinute": 46,
       "calorie": 17,
       "actionNum": 20
+    },
+    {
+      "date": "2026-11-29",
+      "title": "Back to 30:Chest/Tricep Mass",
+      "totalCapacity": 11410.0,
+      "durationMinute": 46,
+      "calorie": 579,
+      "actionNum": 0
     }
   ]
 }
