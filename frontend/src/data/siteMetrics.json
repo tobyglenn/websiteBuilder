@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-11-30T00:50:53.046Z",
+  "generatedAt": "2026-11-30T13:45:49.052Z",
   "definitions": {
     "running": "Garmin running and treadmill_running activities only",
     "lifting": "Lifetime recorded volume across smart cable machines",
     "whoop": "30 calendar days ending on the most recent recovery day; duplicate measurements and naps excluded; sparse groups withheld"
   },
   "sourceDates": {
-    "fitness": "2026-11-30T00:50:52.849Z",
+    "fitness": "2026-11-30T13:45:48.826Z",
     "running": "2026-10-12",
     "whoop": null,
     "weight": "2026-07-05"
   },
   "lifetimeStats": {
-    "totalLbsLifted": 9981141,
+    "totalLbsLifted": 9992551,
     "totalMilesRun": 3814.3,
-    "totalWorkouts": 2785,
+    "totalWorkouts": 2786,
     "sourceBreakdown": {
       "strengthSessions": 1002,
       "garminRuns": 1389,
-      "currentYearLiftingSessions": 96,
+      "currentYearLiftingSessions": 97,
       "allTimeBjjSessions": 298
     }
   },
@@ -71,31 +71,31 @@
   },
   "whoop": {
     "available": true,
-    "windowStart": "2026-10-31",
-    "windowEnd": "2026-11-29",
-    "sampleCount": 15,
-    "recoveryAvg": 40.2,
-    "hrvAvg": 42.8,
-    "rhrAvg": 60.4,
-    "asleepHoursAvg": 7,
-    "remHoursAvg": 1.9,
+    "windowStart": "2026-11-01",
+    "windowEnd": "2026-11-30",
+    "sampleCount": 16,
+    "recoveryAvg": 39.4,
+    "hrvAvg": 41.8,
+    "rhrAvg": 60.1,
+    "asleepHoursAvg": 7.2,
+    "remHoursAvg": 2,
     "deepHoursAvg": 1.7,
-    "sleepPerfAvg": 73.3,
+    "sleepPerfAvg": 74.3,
     "respiratoryAvg": 17,
-    "strainAvg": 11.6,
-    "totalRecords": 1751,
+    "strainAvg": 10.9,
+    "totalRecords": 1752,
     "allTimeRecoveryAvg": 55.3,
-    "allTimeGreenPct": 30.9,
-    "allTimeYellowPct": 53.1,
+    "allTimeGreenPct": 30.8,
+    "allTimeYellowPct": 53,
     "allTimeRedPct": 16.1,
     "lastSynced": null
   },
   "strength": {
-    "totalVolumeLbs": 1137021.2,
-    "totalWorkouts": 132,
+    "totalVolumeLbs": 1148431.2,
+    "totalWorkouts": 133,
     "dateRange": {
       "start": "2025-11-01",
-      "end": "2026-11-06"
+      "end": "2026-11-29"
     }
   },
   "eightSleep": {
