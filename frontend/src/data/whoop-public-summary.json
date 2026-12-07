@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "metrics": {
     "available": true,
-    "windowStart": "2026-11-07",
-    "windowEnd": "2026-12-06",
-    "sampleCount": 21,
-    "recoveryAvg": 42.9,
-    "hrvAvg": 39.7,
-    "rhrAvg": 57.7,
-    "asleepHoursAvg": 7.6,
+    "windowStart": "2026-11-08",
+    "windowEnd": "2026-12-07",
+    "sampleCount": 22,
+    "recoveryAvg": 42.8,
+    "hrvAvg": 39.3,
+    "rhrAvg": 57.5,
+    "asleepHoursAvg": 7.5,
     "remHoursAvg": 2.1,
     "deepHoursAvg": 1.7,
-    "sleepPerfAvg": 81.9,
+    "sleepPerfAvg": 81.5,
     "respiratoryAvg": 17.3,
-    "strainAvg": 8.4,
-    "totalRecords": 1758,
+    "strainAvg": 7.7,
+    "totalRecords": 1759,
     "allTimeRecoveryAvg": 55.3,
     "allTimeGreenPct": 30.8,
     "allTimeYellowPct": 53,
@@ -25,17 +25,12 @@
     "avgRecovery": 55.3,
     "avgHrv": 33.5,
     "avgRhr": 68.7,
-    "avgSleepPerformance": 81.9,
-    "totalDays": 1381,
+    "avgSleepPerformance": 81.5,
+    "totalDays": 1382,
     "green": 425,
-    "yellow": 732,
+    "yellow": 733,
     "red": 224,
     "weekly": [
-      {
-        "period": "2026-10-05",
-        "recovery": 81.1,
-        "hrv": 43.1
-      },
       {
         "period": "2026-10-12",
         "recovery": 52.6,
@@ -60,6 +55,11 @@
         "period": "2026-11-23",
         "recovery": 33.6,
         "hrv": 31.4
+      },
+      {
+        "period": "2026-11-30",
+        "recovery": 46.3,
+        "hrv": 35.8
       }
     ]
   },

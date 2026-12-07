@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-07T00:51:28.186Z",
+  "generatedAt": "2026-12-07T13:46:25.152Z",
   "source": {
     "hubBaseUrl": "http://127.0.0.1:8082/fitness",
-    "hubTodayLabel": "Dec 6, 2026",
-    "hubTodayKey": "2026-12-06",
-    "analysisDateKey": "2026-12-06",
+    "hubTodayLabel": "Dec 7, 2026",
+    "hubTodayKey": "2026-12-07",
+    "analysisDateKey": "2026-12-07",
     "strengthDashboard": "http://127.0.0.1:8082/fitness/strength/index.html"
   },
   "lifetimeStats": {
@@ -23,17 +23,17 @@
     "runCount": 0,
     "workoutCount": 0,
     "bjjCount": 0,
-    "windowStart": "2026-11-30",
-    "windowEnd": "2026-12-06"
+    "windowStart": "2026-12-01",
+    "windowEnd": "2026-12-07"
   },
   "weeklyProgress": {
     "mode": "rolling_7_days",
-    "anchorDate": "2026-12-06",
+    "anchorDate": "2026-12-07",
     "dateRange": {
-      "thisWeekStart": "2026-11-30",
-      "thisWeekEnd": "2026-12-06",
-      "lastWeekStart": "2026-11-23",
-      "lastWeekEnd": "2026-11-29"
+      "thisWeekStart": "2026-12-01",
+      "thisWeekEnd": "2026-12-07",
+      "lastWeekStart": "2026-11-24",
+      "lastWeekEnd": "2026-11-30"
     },
     "workouts": {
       "thisWeek": 0,
@@ -87,8 +87,8 @@
     "totalActive": 1818,
     "currentStreak": 0,
     "longestStreak": 60,
-    "rangeStart": "2025-12-08",
-    "rangeEnd": "2026-12-06",
+    "rangeStart": "2025-12-09",
+    "rangeEnd": "2026-12-07",
     "days": [
       {
         "date": "2025-12-09",
@@ -1012,7 +1012,7 @@
     "thisMonthMiles": 0
   },
   "labels": {
-    "thisWeek": "November 30, 2026 - December 6, 2026",
-    "lastWeek": "November 23, 2026 - November 29, 2026"
+    "thisWeek": "December 1, 2026 - December 7, 2026",
+    "lastWeek": "November 24, 2026 - November 30, 2026"
   }
 }
