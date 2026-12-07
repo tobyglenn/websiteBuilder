@@ -3,6 +3,7 @@
 // language of the current page. Article and video pages carry
 // data-pagefind-filter="type:…" plus title/image/date/duration metadata.
 import { captureEvent, cleanAnalyticsText } from '../lib/analytics.js';
+import { searchDestinations } from '../lib/searchDestinations.mjs';
 
 const RESULTS_PER_TYPE = 5;
 const SETTLE_MS = 300;
@@ -55,6 +56,10 @@ function renderPost(page, index) {
   </a>`;
 }
 
+function renderDestination(page, index) {
+  return `<a href="${escapeHtml(page.url)}" data-result-type="page" data-result-slug="${escapeHtml(page.slug)}" data-result-position="${index + 1}" class="block p-3 rounded-md text-sm font-medium text-blue-400 hover:bg-neutral-800">${escapeHtml(page.title)}</a>`;
+}
+
 function renderVideo(page, index, offset) {
   const meta = page.meta || {};
   const thumb = meta.image
@@ -92,7 +97,7 @@ export function openSearchModal({ onClose }) {
       <div class="p-4 border-b border-neutral-800">
         <div class="relative">
           <span class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500">${ICONS.search}</span>
-          <input type="text" data-query autocomplete="off" aria-label="Search blog posts and videos" placeholder="Search blog posts and videos..." class="w-full bg-neutral-800 border border-neutral-700 rounded-md py-3 pl-10 pr-10 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" />
+          <input type="text" data-query autocomplete="off" aria-label="Search pages, blog posts and videos" placeholder="Search pages, blog posts and videos..." class="w-full bg-neutral-800 border border-neutral-700 rounded-md py-3 pl-10 pr-10 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" />
           <button type="button" data-clear hidden class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white" aria-label="Clear search">${ICONS.close}</button>
         </div>
       </div>
@@ -109,7 +114,7 @@ export function openSearchModal({ onClose }) {
   let resultClicked = false;
 
   const showIdle = () => {
-    resultsEl.innerHTML = `<div class="p-8 text-center text-neutral-500"><span class="inline-block mb-3 opacity-50">${ICONS.search.replace(/18/g, '32')}</span><p>Start typing to search...</p><p class="text-sm mt-2">Search through blog posts and videos</p></div>`;
+    resultsEl.innerHTML = `<div class="p-8 text-center text-neutral-500"><span class="inline-block mb-3 opacity-50">${ICONS.search.replace(/18/g, '32')}</span><p>Start typing to search...</p><p class="text-sm mt-2">Pages, blog posts and videos</p></div>`;
   };
 
   async function runSearch() {
@@ -124,6 +129,7 @@ export function openSearchModal({ onClose }) {
       return;
     }
     resultsEl.innerHTML = '<div class="p-8 text-center text-neutral-500"><div class="animate-pulse">Searching...</div></div>';
+    const destinations = searchDestinations(query, document.documentElement.lang);
     try {
       const pagefind = await loadPagefind();
       const [blog, videos] = await Promise.all([
@@ -131,7 +137,7 @@ export function openSearchModal({ onClose }) {
         searchType(pagefind, query, 'video'),
       ]);
       if (current !== token) return;
-      const resultCount = blog.pages.length + videos.pages.length;
+      const resultCount = destinations.length + blog.pages.length + videos.pages.length;
       lastResultCount = resultCount;
       const searchKey = `${query}:${resultCount}`;
       if (searchKey !== lastSearchKey) {
@@ -140,6 +146,7 @@ export function openSearchModal({ onClose }) {
         captureEvent('search_performed', {
           ...base,
           result_count: resultCount,
+          page_result_count: destinations.length,
           blog_result_count: blog.pages.length,
           video_result_count: videos.pages.length,
           blog_total_count: blog.total,
@@ -154,8 +161,9 @@ export function openSearchModal({ onClose }) {
       }
       const allLink = `<a href="${searchPage}?q=${encodeURIComponent(query)}" class="block px-3 py-3 text-sm font-medium text-blue-400 hover:text-blue-300">See all results →</a>`;
       resultsEl.innerHTML = `<div class="p-2">
-        ${blog.pages.length ? `<div class="mb-4"><div class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">${ICONS.file} Blog Posts</div><div class="space-y-1">${blog.pages.map(renderPost).join('')}</div></div>` : ''}
-        ${videos.pages.length ? `<div><div class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">${ICONS.video} Videos</div><div class="space-y-1">${videos.pages.map((page, index) => renderVideo(page, index, blog.pages.length)).join('')}</div></div>` : ''}
+        ${destinations.map(renderDestination).join('')}
+        ${blog.pages.length ? `<div class="mb-4"><div class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">${ICONS.file} Blog Posts</div><div class="space-y-1">${blog.pages.map((page, index) => renderPost(page, index + destinations.length)).join('')}</div></div>` : ''}
+        ${videos.pages.length ? `<div><div class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">${ICONS.video} Videos</div><div class="space-y-1">${videos.pages.map((page, index) => renderVideo(page, index, destinations.length + blog.pages.length)).join('')}</div></div>` : ''}
         ${allLink}
       </div>`;
     } catch {
