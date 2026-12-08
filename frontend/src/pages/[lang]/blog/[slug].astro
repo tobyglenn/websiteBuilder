@@ -250,9 +250,9 @@ const blogSchema = {
         </a>
 
         <div class="mb-4 flex flex-wrap items-center gap-3 text-xs font-bold uppercase text-blue-400">
-          <span class="rounded-full border border-blue-500/30 bg-blue-900/30 px-3 py-1">{post.category}</span>
+          <a href={`/${lang}/blog/?category=${encodeURIComponent(post.categoryKey)}`} class="rounded-full border border-blue-500/30 bg-blue-900/30 px-3 py-1 transition-colors hover:bg-blue-900/50 hover:text-blue-300">{post.category}</a>
           <span class="text-neutral-600" aria-hidden="true">/</span>
-          <span>{readingMinutes} {ui.minute}</span>
+          <span class="text-neutral-500">{readingMinutes} {ui.minute}</span>
         </div>
 
         <h1 data-page-title class="mb-6 max-w-4xl text-3xl font-bold leading-tight text-white md:text-5xl">{post.title}</h1>
@@ -325,7 +325,7 @@ const blogSchema = {
         <div class="mt-12 flex flex-wrap items-center gap-2 border-t border-neutral-800 pt-8">
           <Tag size={16} class="mr-2 text-neutral-500" aria-hidden="true" />
           {post.tags.map((tag) => (
-            <span class="rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 text-sm text-neutral-400">#{tag}</span>
+            <a href={`/${lang}/blog/?q=${encodeURIComponent(tag)}`} class="rounded-full border border-neutral-800 bg-neutral-900 px-3 py-1 text-sm text-neutral-400 transition-colors hover:border-neutral-600 hover:text-white">#{tag}</a>
           ))}
         </div>
       )}

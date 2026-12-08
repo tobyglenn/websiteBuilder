@@ -216,6 +216,7 @@ const description = "Independent reviews, training data and buying advice.";
           data-post-card
           data-title={featuredPost.title.toLowerCase()}
           data-excerpt={featuredPost.excerpt?.toLowerCase() || ''}
+          data-tags={(featuredPost.tags || []).join(' ').toLowerCase()}
         >
           <a href={`/blog/${featuredPost.slug}/`} style={featuredPost.reviewedArtwork ? "aspect-ratio: 16 / 9" : usesGeminiDownloadsImage(featuredPost) || usesPokemonStarterImage(featuredPost) || usesBjjHomeTrainingImage(featuredPost) || usesRetirementReviewImage(featuredPost) ? "aspect-ratio: 16 / 9" : usesWildRacingAiReviewImage(featuredPost) || usesWildRacingReviewImage(featuredPost) ? "aspect-ratio: 16 / 9" : usesPokemonFeatureImage(featuredPost) ? "aspect-ratio: 4 / 5; max-height: 560px" : featuredPost.slug === "what-changed-my-mind-about-muse" && featuredPost.image === "/images/blog/what-changed-my-mind-about-muse-aria-review.jpg" ? "aspect-ratio: 16 / 9" : undefined} class="block overflow-hidden aspect-[16/8] relative flex-shrink-0">
             <div class="absolute inset-0 z-0 bg-neutral-800" />
@@ -301,6 +302,7 @@ const description = "Independent reviews, training data and buying advice.";
                 data-post-card
                 data-title={post.title.toLowerCase()}
                 data-excerpt={post.excerpt?.toLowerCase() || ''}
+                data-tags={(post.tags || []).join(' ').toLowerCase()}
               >
                 <a href={`/blog/${post.slug}/`} style={usesGeminiDownloadsImage(post) || usesPokemonStarterImage(post) || usesBjjHomeTrainingImage(post) || usesRetirementReviewImage(post) ? "height: auto; aspect-ratio: 16 / 9; align-self: flex-start" : usesWildRacingAiReviewImage(post) || usesWildRacingReviewImage(post) ? "height: auto; aspect-ratio: 16 / 9; align-self: flex-start" : undefined} class="flex-shrink-0 w-20 h-16 rounded-lg overflow-hidden relative bg-neutral-800">
                   {post.image && (
@@ -372,6 +374,7 @@ const description = "Independent reviews, training data and buying advice.";
               data-post-card
               data-title={post.title.toLowerCase()}
               data-excerpt={post.excerpt?.toLowerCase() || ''}
+              data-tags={(post.tags || []).join(' ').toLowerCase()}
             >
               <a href={`/blog/${post.slug}/`} style={usesGeminiDownloadsImage(post) || usesPokemonStarterImage(post) || usesBjjHomeTrainingImage(post) || usesRetirementReviewImage(post) ? "aspect-ratio: 16 / 9" : usesPokemonFeatureImage(post) ? "aspect-ratio: 4 / 5; max-height: 420px" : undefined} class="block aspect-[16/9] overflow-hidden relative flex-shrink-0">
                 <div class="absolute inset-0 z-0 bg-neutral-800" />
@@ -473,7 +476,8 @@ const description = "Independent reviews, training data and buying advice.";
           const categoryMatch = activeCategory === 'All' || card.getAttribute('data-category') === activeCategory;
           const title = card.getAttribute('data-title') || '';
           const excerpt = card.getAttribute('data-excerpt') || '';
-          const searchMatch = !searchTerm || title.includes(searchTerm) || excerpt.includes(searchTerm);
+          const tags = card.getAttribute('data-tags') || '';
+          const searchMatch = !searchTerm || title.includes(searchTerm) || excerpt.includes(searchTerm) || tags.includes(searchTerm);
 
           if (categoryMatch && searchMatch) {
             card.style.display = '';
@@ -525,6 +529,12 @@ const description = "Independent reviews, training data and buying advice.";
     const selectedCategory = hashCategory || legacyCategory;
     const initialCategory = selectedCategory && selectedCategory !== 'All' ? normalizeBlogCategory(selectedCategory) : 'All';
     let activeCategory = categories.includes(initialCategory) ? initialCategory : 'All';
+
+    const queryParam = initialUrl.searchParams.get('q');
+    if (queryParam) {
+      const searchInput = document.getElementById('blog-search');
+      if (searchInput) searchInput.value = queryParam;
+    }
 
     if (legacyCategory) {
       updateCategoryUrl(activeCategory);

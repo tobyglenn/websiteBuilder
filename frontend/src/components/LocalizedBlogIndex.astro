@@ -202,7 +202,7 @@ const schema = {
               style={usesFullWidthArtwork(featuredPost) ? "display: flex; flex-direction: column" : undefined}
               data-post-card
               data-category={featuredPost.categoryKey}
-              data-search={`${featuredPost.title} ${featuredPost.excerpt}`.toLocaleLowerCase(locale)}
+              data-search={`${featuredPost.title} ${featuredPost.excerpt} ${(featuredPost.tags || []).join(' ')}`.toLocaleLowerCase(locale)}
             >
               <a href={articleUrl(featuredPost.slug)} aria-label={usesIndexArtwork(featuredPost) ? featuredPost.title : undefined} style={usesFullWidthArtwork(featuredPost) ? "min-height: 0; aspect-ratio: 16 / 9" : undefined} class="block min-h-56 bg-neutral-800">
                 {featuredPost.image
@@ -231,7 +231,7 @@ const schema = {
                     class="py-4"
                     data-post-card
                     data-category={post.categoryKey}
-                    data-search={`${post.title} ${post.excerpt}`.toLocaleLowerCase(locale)}
+                    data-search={`${post.title} ${post.excerpt} ${(post.tags || []).join(' ')}`.toLocaleLowerCase(locale)}
                   >
                     {usesIndexArtwork(post) && (
                       <a href={articleUrl(post.slug)} aria-label={post.title} class="mb-3 block overflow-hidden rounded-lg bg-neutral-950" data-reviewed-muse-index-art={post.reviewedArtwork ? undefined : true}>
@@ -256,7 +256,7 @@ const schema = {
                     class="group flex flex-col rounded-lg border border-neutral-800 bg-neutral-900 p-6"
                     data-post-card
                     data-category={post.categoryKey}
-                    data-search={`${post.title} ${post.excerpt}`.toLocaleLowerCase(locale)}
+                    data-search={`${post.title} ${post.excerpt} ${(post.tags || []).join(' ')}`.toLocaleLowerCase(locale)}
                   >
                     {usesIndexArtwork(post) && (
                       <a href={articleUrl(post.slug)} aria-label={post.title} class="mb-3 block overflow-hidden rounded-lg bg-neutral-950" data-reviewed-muse-index-art={post.reviewedArtwork ? undefined : true}>
@@ -326,6 +326,24 @@ const schema = {
         applyFilters();
       });
     }
+    const params = new URLSearchParams(window.location.search);
+    const queryParam = params.get('q');
+    if (queryParam) search.value = queryParam;
+    const categoryParam = params.get('category');
+    if (categoryParam) {
+      activeCategory = categoryParam;
+      for (const button of filters) {
+        const selected = button instanceof HTMLButtonElement && button.dataset.category === categoryParam;
+        button.classList.toggle('bg-blue-600', selected);
+        button.classList.toggle('text-white', selected);
+        button.classList.toggle('border', !selected);
+        button.classList.toggle('border-neutral-700', !selected);
+        button.classList.toggle('bg-neutral-900', !selected);
+        button.classList.toggle('text-neutral-300', !selected);
+      }
+    }
+    if (queryParam || categoryParam) applyFilters();
+
     search.addEventListener('input', applyFilters);
   };
 

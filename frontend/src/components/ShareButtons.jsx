@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { captureEvent } from '../lib/analytics.js';
 
 export default function ShareButtons({ url, title }) {
+  const [copied, setCopied] = useState(false);
   const encodedUrl = encodeURIComponent(url);
   const encodedTitle = encodeURIComponent(title);
   const trackShare = (platform) => captureEvent('share_click', {
@@ -41,14 +43,21 @@ export default function ShareButtons({ url, title }) {
         in
       </a>
       <button
-        onClick={() => {
-          navigator.clipboard.writeText(url);
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+            window.setTimeout(() => setCopied(false), 2000);
+          } catch {
+            // Clipboard unavailable; leave the button state unchanged.
+          }
           trackShare('copy_link');
         }}
         class="p-2 rounded bg-neutral-800 hover:bg-neutral-700 text-white transition-colors"
-        aria-label="Copy link"
+        aria-label={copied ? 'Link copied' : 'Copy link'}
+        aria-live="polite"
       >
-        🔗
+        {copied ? '✓ Copied' : '🔗'}
       </button>
     </div>
   );
