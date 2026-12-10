@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-09T00:51:27.302Z",
+  "generatedAt": "2026-12-10T13:46:24.318Z",
   "source": {
     "hubBaseUrl": "http://127.0.0.1:8082/fitness",
-    "hubTodayLabel": "Dec 8, 2026",
-    "hubTodayKey": "2026-12-08",
-    "analysisDateKey": "2026-12-08",
+    "hubTodayLabel": "Dec 10, 2026",
+    "hubTodayKey": "2026-12-10",
+    "analysisDateKey": "2026-12-10",
     "strengthDashboard": "http://127.0.0.1:8082/fitness/strength/index.html"
   },
   "lifetimeStats": {
@@ -23,17 +23,17 @@
     "runCount": 0,
     "workoutCount": 0,
     "bjjCount": 0,
-    "windowStart": "2026-12-02",
-    "windowEnd": "2026-12-08"
+    "windowStart": "2026-12-04",
+    "windowEnd": "2026-12-10"
   },
   "weeklyProgress": {
     "mode": "rolling_7_days",
-    "anchorDate": "2026-12-08",
+    "anchorDate": "2026-12-10",
     "dateRange": {
-      "thisWeekStart": "2026-12-02",
-      "thisWeekEnd": "2026-12-08",
-      "lastWeekStart": "2026-11-25",
-      "lastWeekEnd": "2026-12-01"
+      "thisWeekStart": "2026-12-04",
+      "thisWeekEnd": "2026-12-10",
+      "lastWeekStart": "2026-11-27",
+      "lastWeekEnd": "2026-12-03"
     },
     "workouts": {
       "thisWeek": 0,
@@ -87,23 +87,9 @@
     "totalActive": 1818,
     "currentStreak": 0,
     "longestStreak": 60,
-    "rangeStart": "2025-12-10",
-    "rangeEnd": "2026-12-08",
+    "rangeStart": "2025-12-12",
+    "rangeEnd": "2026-12-10",
     "days": [
-      {
-        "date": "2025-12-10",
-        "count": 1,
-        "runs": 0,
-        "lifting": 1,
-        "bjj": 0
-      },
-      {
-        "date": "2025-12-11",
-        "count": 1,
-        "runs": 0,
-        "lifting": 1,
-        "bjj": 0
-      },
       {
         "date": "2025-12-12",
         "count": 1,
@@ -1005,7 +991,7 @@
     "thisMonthMiles": 0
   },
   "labels": {
-    "thisWeek": "December 2, 2026 - December 8, 2026",
-    "lastWeek": "November 25, 2026 - December 1, 2026"
+    "thisWeek": "December 4, 2026 - December 10, 2026",
+    "lastWeek": "November 27, 2026 - December 3, 2026"
   }
 }
