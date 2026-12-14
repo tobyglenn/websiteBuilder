@@ -115,10 +115,14 @@ function formatViews(count) {
     return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}K views`;
   }
 
-  return `${num.toLocaleString()} views`;
+  return `${num.toLocaleString('en-US')} views`;
 }
 
 export default function VideoGrid({ limit = null, showFilters = true, videos = [], hideShortsByDefault = false, pageSize = 48, videosJsonUrl = null }) {
+  const [hydrated, setHydrated] = useState(false);
+  // Browser translators must not mutate React's SSR markup before hydration.
+  // Release the hold after React commits, rather than at Astro's hydrate event.
+  useEffect(() => setHydrated(true), []);
   // Paginated mode (used by /videos/): only the first page of videos is passed
   // as a prop so the initial HTML stays small; the rest loads from videosJsonUrl.
   const isPaginated = !limit && Boolean(videosJsonUrl);
@@ -391,7 +395,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
   }, [debouncedSearchQuery, searchQuery, filteredVideos.length]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" data-video-grid translate={hydrated ? undefined : 'no'}>
       {showFilters && (
         <div className="flex flex-col gap-6 pb-6 border-b border-neutral-800">
           {/* Top Row: Categories */}
