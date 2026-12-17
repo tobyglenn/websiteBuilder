@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T00:51:37.105Z",
+  "generatedAt": "2026-12-17T13:46:39.997Z",
   "definitions": {
     "running": "Garmin running and treadmill_running activities only",
     "lifting": "Lifetime recorded volume across smart cable machines",
     "whoop": "30 calendar days ending on the most recent recovery day; duplicate measurements and naps excluded; sparse groups withheld"
   },
   "sourceDates": {
-    "fitness": "2026-12-17T00:51:36.877Z",
+    "fitness": "2026-12-17T13:46:39.386Z",
     "running": "2026-10-12",
     "whoop": null,
     "weight": "2026-07-05"
@@ -71,22 +71,22 @@
   },
   "whoop": {
     "available": true,
-    "windowStart": "2026-11-17",
-    "windowEnd": "2026-12-16",
-    "sampleCount": 28,
-    "recoveryAvg": 36.3,
-    "hrvAvg": 33.2,
-    "rhrAvg": 55.1,
+    "windowStart": "2026-11-18",
+    "windowEnd": "2026-12-17",
+    "sampleCount": 29,
+    "recoveryAvg": 36.4,
+    "hrvAvg": 32.9,
+    "rhrAvg": 55.2,
     "asleepHoursAvg": 7,
     "remHoursAvg": 1.9,
     "deepHoursAvg": 1.6,
     "sleepPerfAvg": 78.3,
     "respiratoryAvg": 17.4,
-    "strainAvg": 2.8,
-    "totalRecords": 1768,
+    "strainAvg": 2.7,
+    "totalRecords": 1769,
     "allTimeRecoveryAvg": 55.1,
-    "allTimeGreenPct": 30.6,
-    "allTimeYellowPct": 52.8,
+    "allTimeGreenPct": 30.5,
+    "allTimeYellowPct": 52.9,
     "allTimeRedPct": 16.6,
     "lastSynced": null
   },
