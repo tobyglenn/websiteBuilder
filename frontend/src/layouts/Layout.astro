@@ -12,7 +12,7 @@ import { SEO } from 'astro-seo';
 import { ClientRouter } from 'astro:transitions';
 import LangDetect from '../components/LangDetect.astro';
 import PostHogAnalytics from '../components/PostHogAnalytics.astro';
-import TrainingDataNotice from '../components/TrainingDataNotice.astro';
+
 import MicrosoftClarity from '../components/MicrosoftClarity.astro';
 
 interface Props {
@@ -548,8 +548,7 @@ const allSchemas: object[] = [personSchema, websiteSchema, organizationSchema, .
     <div data-pagefind-ignore data-release-skip>
       <Header />
     </div>
-    <main class="site-content flex-grow pt-16" data-pagefind-body>
-      {/^\/(de|es|hi|pt)\/?$/.test(Astro.url.pathname) && <TrainingDataNotice lang={lang} />}
+    <main class:list={["site-content flex-grow", isHomepage ? "home-content" : "pt-16"]} data-pagefind-body>
       <slot />
     </main>
     <div data-pagefind-ignore>

@@ -12,10 +12,10 @@ const copy = {
 export default function Hero({lang='en', feature}) {
   const t=copy[lang] || copy.en;
   const prefix=lang==='en'?'':`/${lang}`;
-  return <section className="home-intro" data-page-intro data-homepage-section="hero" data-homepage-title="Compact introduction and weekly pick" data-homepage-purpose="orientation" data-homepage-layout-version="compact-2026-10-13">
+  return <section className="home-intro" data-page-intro data-homepage-section="weekly-pick" data-homepage-title="Compact introduction and weekly pick" data-homepage-purpose="orientation" data-homepage-layout-version="interactive-2026-12-21">
     <div className="home-intro-grid">
       <div className="home-intro-copy">
-        <h1 data-page-title>{t.title}</h1>
+        <h2 className="text-2xl font-bold">{t.title}</h2>
         <p>{t.intro}</p>
         <nav className="home-intro-links" aria-label={t.title}>
           <a className="home-compare-link" href={`${prefix}/compare/`} data-analytics-event="content_card_click" data-analytics-content-type="comparison" data-analytics-content-slug="gym" data-analytics-position="homepage_intro">{t.gyms} <ArrowRight size={16} aria-hidden="true" /></a>
@@ -23,7 +23,7 @@ export default function Hero({lang='en', feature}) {
         </nav>
       </div>
       <a href={feature.href} className="weekly-pick-card" aria-label={`${t.pick}: ${feature.title}`} data-analytics-event="content_card_click" data-analytics-content-type="blog" data-analytics-position="homepage_weekly_pick" data-analytics-content-slug={feature.slug} data-analytics-content-title={feature.title} data-analytics-item-position="1">
-        <img src={feature.image} srcSet={feature.responsiveImage?.srcset} sizes={feature.responsiveImage?.sizes} alt={feature.imageAlt} width="160" height="120" loading="eager" decoding="async" />
+        <img src={feature.image} srcSet={feature.responsiveImage?.srcset} sizes={feature.responsiveImage?.sizes} alt={feature.imageAlt} width="160" height="120" loading="lazy" decoding="async" />
         <article data-weekly-pick={feature.week}>
           <p className="weekly-pick-label">{t.pick}</p>
           <h2>{feature.title}</h2>

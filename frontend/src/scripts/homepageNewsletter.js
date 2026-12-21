@@ -42,7 +42,7 @@ document.addEventListener('submit', async (event) => {
     captureEvent('newsletter_signup', properties);
     captureEvent('cta_conversion', { cta_name: 'newsletter_signup', ...properties });
   } catch (failure) {
-    error.textContent = 'We could not confirm your subscription. Please try again.';
+    error.textContent = error.dataset?.message || 'We could not confirm your subscription. Please try again.';
     error.hidden = false;
     captureEvent('newsletter_signup_error', {
       ...properties,

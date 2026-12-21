@@ -57,8 +57,10 @@ test('homepage covers use reviewed photos and English topic metadata across loca
       assert.ok(!photo.src.includes('/images/blog/'));
     }
   }
+  const shared = readFileSync(new URL('../../src/components/home/Homepage.astro',import.meta.url),'utf8');
+  assert.match(shared, /<HomeBlogCover post=\{post\}/);
   for (const locale of ['', 'de/','es/','pt/','hi/']) {
     const html=readFileSync(new URL(`../../src/pages/${locale}index.astro`,import.meta.url),'utf8');
-    assert.match(html, /<HomeBlogCover post=\{post\}/);
+    assert.ok(html.includes(`<Homepage lang="${locale.replace('/','') || 'en'}"`));
   }
 });

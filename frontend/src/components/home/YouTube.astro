@@ -1,0 +1,90 @@
+---
+import { VIDEOS } from '../../data/mock.js';
+import '../../styles/home-youtube.css';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const copy={
+ en:['Featured video','I renamed Wild Rebellion to Wild Racing. See the ad results, the metric I tracked and a time trial in the new build.','Watch on YouTube','Video library','All','Full videos','Shorts','Search titles or topics','Show more','No matches. Try another title or topic.','Clear filters','Format','results', 'Browse all videos', 'Couldn’t load the full library. Try again or browse all videos.', 'Try again', 'Loading videos…', 'Full video', 'result'],
+ es:['Vídeo destacado','Cambié el nombre de Wild Rebellion a Wild Racing. Te enseño los resultados de los anuncios, la métrica que seguí y una contrarreloj en la nueva versión.','Ver en YouTube','Videoteca','Todo','Vídeos completos','Shorts','Buscar títulos o temas','Mostrar más','No hay coincidencias. Prueba con otro título o tema.','Quitar filtros','Formato','resultados', 'Ver todos los vídeos', 'No se ha podido cargar la videoteca. Inténtalo de nuevo o abre todos los vídeos.', 'Volver a intentar', 'Cargando vídeos…', 'Vídeo completo', 'resultado'],
+ pt:['Vídeo em destaque','Mudei o nome de Wild Rebellion para Wild Racing. Veja os resultados dos anúncios, a métrica que acompanhei e uma corrida contra o relógio na nova versão.','Ver no YouTube','Biblioteca de vídeos','Todos','Vídeos completos','Shorts','Pesquisar títulos ou temas','Mostrar mais','Nenhum resultado. Tente outro título ou tema.','Limpar filtros','Formato','resultados', 'Ver todos os vídeos', 'Não foi possível carregar a videoteca. Tente novamente ou abra todos os vídeos.', 'Tentar novamente', 'A carregar vídeos…', 'Vídeo completo', 'resultado'],
+ de:['Im Fokus','Aus Wild Rebellion wurde Wild Racing. Ich zeige die Ergebnisse meiner Werbung, die wichtigste Kennzahl und ein Zeitrennen in der neuen Version.','Auf YouTube ansehen','Videothek','Alle','Ganze Videos','Shorts','Titel oder Thema suchen','Mehr anzeigen','Keine Treffer. Versuche einen anderen Titel oder ein anderes Thema.','Filter löschen','Format','Treffer', 'Alle Videos ansehen', 'Die Videothek konnte nicht geladen werden. Versuche es erneut oder öffne alle Videos.', 'Erneut versuchen', 'Videos werden geladen…', 'Ganzes Video', 'Treffer'],
+ hi:['खास वीडियो','मैंने Wild Rebellion का नाम बदलकर Wild Racing रखा। देखिए विज्ञापनों के नतीजे, जिस आँकड़े पर मैंने नज़र रखी और नए वर्ज़न की टाइम ट्रायल रेस।','YouTube पर देखें','वीडियो लाइब्रेरी','सभी','पूरे वीडियो','Shorts','शीर्षक या विषय खोजें','और दिखाएँ','कोई नतीजा नहीं मिला। कोई और शीर्षक या विषय आज़माएँ।','फ़िल्टर हटाएँ','फ़ॉर्मैट','नतीजे', 'सभी वीडियो देखें', 'वीडियो लाइब्रेरी लोड नहीं हुई। फिर कोशिश करें या सभी वीडियो देखें।', 'फिर कोशिश करें', 'वीडियो लोड हो रहे हैं…', 'पूरा वीडियो', 'नतीजा']
+ };
+const [featured, description, watch, library, all, full, shorts, search, more, empty, clear,
+  format, plural, browse, error, retry, loading, fullLabel, singular] = copy[lang as keyof typeof copy] ?? copy.en;
+const videos = [...VIDEOS].sort((a, b) => b.published_at.localeCompare(a.published_at));
+// The localized introduction describes this particular episode.
+const selected = videos.find(video => video.id === '_2CE47cyRMw');
+const feature = selected ?? videos.find(video => !video.is_short) ?? videos[0];
+const date = new Intl.DateTimeFormat(lang, { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
+const linkProps = (video: typeof videos[number]) => ({
+  href: `https://www.youtube.com/watch?v=${video.id}`,
+  target: '_blank',
+  rel: 'noopener noreferrer',
+  'data-analytics-event': 'content_card_click',
+  'data-analytics-content-type': 'video',
+  'data-analytics-content-slug': video.id,
+  'data-analytics-content-title': video.title,
+});
+---
+<section id="youtube" data-home-panel="youtube" lang={lang}
+  data-homepage-section="video-hub" data-homepage-title="YouTube" data-homepage-purpose="video-discovery"
+  data-full={fullLabel} data-short={shorts} data-loading={loading}
+  data-plural={plural} data-singular={singular}>
+  <div class="wrap">
+    <div class="yt-feature" data-video-location="homepage_featured">
+      <div class="yt-copy">
+        <div class="yt-kicker">
+          <span><svg viewBox="0 0 20 20" width="13" height="19" fill="currentColor" aria-hidden="true"><path d="M5 2 18 10 5 18Z"/></svg></span>
+          {featured}
+        </div>
+        <h1 lang="en">{feature.title}</h1>
+        <p>{selected ? description : date.format(new Date(feature.published_at))}</p>
+        <a class="yt-cta" {...linkProps(feature)}>
+          <svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M5 2 18 10 5 18Z"/></svg>
+          {watch}
+        </a>
+      </div>
+      <a class="yt-cover" aria-label={watch} {...linkProps(feature)}>
+        <img src={selected ? `https://i.ytimg.com/vi/${feature.id}/maxresdefault.jpg` : feature.thumbnail} alt="" width="1280" height="720" fetchpriority="high" />
+        <span class="yt-time">{feature.duration_formatted}</span>
+      </a>
+    </div>
+    <div class="yt-tools">
+      <h2>{library}</h2>
+      <div class="yt-formats" role="group" aria-label={format} hidden>
+        {[all,full,shorts].map((label,index) => (
+          <button type="button" data-filter={['all','full','short'][index]}
+            aria-controls="home-video-results" aria-pressed={index===0 ? 'true' : 'false'}>{label}</button>
+        ))}
+      </div>
+      <label class="yt-find" hidden>
+        <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15 22 22"/></svg>
+        <input type="search" placeholder={search} aria-label={search} aria-controls="home-video-results" maxlength="120" />
+      </label>
+    </div>
+    <div class="yt-summary">
+      <span class="yt-count" role="status">{videos.length.toLocaleString(lang)} {plural}</span>
+      <a href={lang==='en'?'/videos/':`/${lang}/videos/`}>{browse} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div id="home-video-results" class="yt-grid">
+      {videos.slice(0, 12).map(video => (
+        <a {...linkProps(video)}>
+          <div class="yt-still">
+            <img width="480" height="270" alt="" loading="lazy" src={video.thumbnail} />
+            <span class="yt-time">{video.duration_formatted}</span>
+          </div>
+          <h3 lang="en">{video.title}</h3>
+          <div class="yt-meta">{video.is_short ? shorts : fullLabel} • {date.format(new Date(video.published_at))}</div>
+        </a>
+      ))}
+    </div>
+    <div class="yt-empty" hidden><p>{empty}</p><button type="button">{clear}</button></div>
+    <div class="yt-error" hidden><p role="alert">{error}</p><button type="button">{retry}</button></div>
+    <button class="yt-more" type="button" aria-controls="home-video-results" hidden>{more} <span aria-hidden="true">＋</span></button>
+  </div>
+</section>
+<script>
+  import '../../scripts/homeYouTube.js';
+</script>

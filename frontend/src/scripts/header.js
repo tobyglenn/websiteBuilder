@@ -27,7 +27,16 @@ function currentTheme() {
 }
 
 function syncThemeButtons() {
-  const label = currentTheme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const translations = {
+    en: ['Switch to light mode', 'Switch to dark mode'],
+    de: ['Hellen Modus wählen', 'Dunklen Modus wählen'],
+    es: ['Cambiar al modo claro', 'Cambiar al modo oscuro'],
+    pt: ['Ativar modo claro', 'Ativar modo escuro'],
+    hi: ['लाइट मोड चालू करें', 'डार्क मोड चालू करें'],
+  };
+  const light = currentTheme() === 'light';
+  const label = (translations[document.documentElement.lang] || translations.en)[Number(light)];
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f8fafc' : '#0a0a0a');
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.setAttribute('aria-label', label);
     button.setAttribute('title', label);
@@ -64,7 +73,13 @@ function chooseLanguage(code) {
   // Keep translated showcase routes; other guides return to the translated index.
   const translatedProject = /^\/projects\/(?:wild-rebellion|monstrum-world|ironvane-chronicle|lilly)\/?$/.test(basePath);
   const localePath = /^\/projects\/[^/]+\/?$/.test(basePath) && !translatedProject ? '/projects/' : basePath || '/';
-  window.location.href = code === 'en' ? basePath || '/' : `/${code}${localePath}`;
+  const destination = code === 'en' ? basePath || '/' : `/${code}${localePath}`;
+  if (basePath === '/') {
+    document.dispatchEvent(new CustomEvent('home:language', { detail: { code } }));
+    window.location.href = destination + location.search + location.hash;
+    return;
+  }
+  window.location.href = destination;
 }
 
 // ---- Disclosure helpers ------------------------------------------------------
@@ -280,6 +295,7 @@ let scrolled = null;
 function syncScrolled() {
   const el = header();
   if (!el) return;
+  if (el.hasAttribute('data-home-header')) return;
   const next = window.scrollY > 20;
   if (next === scrolled && el.dataset.scrollState) return;
   scrolled = next;
@@ -299,6 +315,7 @@ function setupHeader() {
   if (!el || el.dataset.headerReady) return;
   scrolled = null;
   syncScrolled();
+  el.querySelector('[data-home-language]')?.addEventListener('change', event => chooseLanguage(event.target.value));
   syncThemeButtons();
   document.body.style.overflow = '';
 
@@ -321,14 +338,14 @@ function setupHeader() {
     storedLocale = localStorage.getItem(LOCALE_STORAGE_KEY) || localStorage.getItem(LEGACY_LOCALE_STORAGE_KEY);
   } catch {}
   if (window.location.pathname === '/' && storedLocale && storedLocale !== 'en' && SUPPORTED_LOCALES.includes(storedLocale)) {
-    window.location.replace(`/${storedLocale}/`);
+    window.location.replace(`/${storedLocale}/${location.search}${location.hash}`);
     return;
   }
 
   captureEvent('navigation_header_viewed', {
     navigation_surface: window.matchMedia('(min-width: 1280px)').matches ? 'desktop' : 'mobile',
     navigation_schema_version: versionOf(el),
-    navigation_top_level_items: 7,
+    navigation_top_level_items: el.hasAttribute('data-home-header') ? 4 : 7,
     navigation_menu_groups: 3,
     navigation_language: locale,
     navigation_test_id: el.dataset.navigationTestId || '',
@@ -339,3 +356,12 @@ function setupHeader() {
 
 setupHeader();
 document.addEventListener('astro:page-load', setupHeader);
+
+// Keep the active palette through ClientRouter swaps, before the incoming page paints.
+document.addEventListener('astro:before-swap', (event) => {
+  const root = event.newDocument.documentElement;
+  const theme = currentTheme();
+  root.dataset.theme = theme;
+  root.classList.toggle('dark', theme === 'dark');
+  root.classList.toggle('light', theme === 'light');
+});

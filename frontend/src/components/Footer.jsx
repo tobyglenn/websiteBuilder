@@ -49,9 +49,9 @@ export default function Footer({ showNewsletter = true }) {
   return (
     <footer className="bg-neutral-950 border-t border-neutral-900 pt-16 pb-8">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8 xl:gap-12 mb-12 [overflow-wrap:anywhere]">
           {/* Brand */}
-          <div className="col-span-1 md:col-span-2">
+          <div className="col-span-1 md:col-span-3 lg:col-span-2">
             <h3 className="text-xl font-bold text-white mb-4">TobyOnFitnessTech</h3>
             <p className="text-neutral-400 text-sm leading-relaxed max-w-sm mb-6">
               Dedicated to cutting through the marketing hype and delivering data-driven 
@@ -191,7 +191,7 @@ export default function Footer({ showNewsletter = true }) {
           )}
         </div>}
 
-        <div className="border-t border-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-600">
+        <div className="border-t border-neutral-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-400">
           <p>&copy; {new Date().getFullYear()} Toby on Fitness Tech. All rights reserved.</p>
           <p>Built with Astro and React</p>
         </div>

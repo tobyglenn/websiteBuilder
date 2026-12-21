@@ -1,0 +1,345 @@
+#youtube {
+  padding-bottom: 58px;
+  color: var(--ink);
+  background: var(--paper);
+}
+#youtube .yt-feature {
+  display: grid;
+  grid-template-columns: 41fr 55fr;
+  align-items: center;
+  gap: 5%;
+  padding: clamp(34px, 4.5vw, 68px) 0;
+  border-bottom: 1px solid var(--rule);
+}
+#youtube .yt-kicker,
+#youtube .yt-cta,
+#youtube .yt-formats,
+#youtube .yt-tools,
+#youtube .yt-find {
+  display: flex;
+  align-items: center;
+}
+#youtube .yt-kicker {
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--accent);
+}
+#youtube .yt-kicker span {
+  display: grid;
+  place-items: center;
+  background: #b31727;
+  color: white;
+  border-radius: 6px;
+  width: 31px;
+  height: 21px;
+}
+#youtube .yt-kicker svg {
+  width: 13px;
+}
+#youtube h1 {
+  font:
+    700 clamp(44px, 4.7vw, 74px)/0.98 Barlow,
+    Instrument,
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 18px 0;
+  text-wrap: balance;
+}
+#youtube .yt-copy p {
+  font:
+    500 clamp(16px, 1.2vw, 19px)/1.48 Instrument,
+    Arial,
+    sans-serif;
+  color: var(--muted);
+  max-width: 45ch;
+  letter-spacing: -0.012em;
+}
+#youtube .yt-cta {
+  display: inline-flex;
+  background: #b31727;
+  color: white;
+  gap: 10px;
+  border-radius: 6px;
+  padding: 14px 22px;
+  margin-top: 25px;
+  font-weight: 650;
+}
+#youtube .yt-cta:hover {
+  background: #90101e;
+  text-decoration: none;
+}
+#youtube .yt-cover,
+#youtube .yt-still {
+  display: block;
+  position: relative;
+  aspect-ratio: 16/9;
+  width: 100%;
+  background: #3d2321;
+  border-radius: 7px;
+  overflow: hidden;
+}
+#youtube .yt-cover {
+  box-shadow: 8px 8px 0 var(--accent);
+}
+#youtube img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+#youtube a:hover img {
+  transform: scale(1.025);
+}
+#youtube .yt-time {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 6px;
+  background: #130c0bdd;
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+#youtube .yt-cover .yt-time {
+  font-size: 15px;
+  right: 14px;
+  bottom: 14px;
+}
+#youtube .yt-tools {
+  gap: clamp(15px, 2.6vw, 42px);
+  margin: 30px 0 12px;
+  flex-wrap: wrap;
+}
+#youtube h2 {
+  font-weight: 700;
+  font-size: clamp(27px, 2.7vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+#youtube .yt-formats {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#youtube .yt-formats button {
+  border: 1px solid var(--muted);
+  padding: 10px 16px;
+  min-height: 42px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#youtube [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+#youtube .yt-find {
+  margin-left: auto;
+  gap: 9px;
+  background: var(--paper);
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 0 14px;
+  width: min(30%, 340px);
+  min-width: 230px;
+}
+#youtube input {
+  font: inherit;
+  font-size: 16px;
+  background: transparent;
+  border: none;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+  color: inherit;
+  height: 44px;
+}
+#youtube input::placeholder {
+  color: var(--muted);
+}
+#youtube .yt-count,
+#youtube .yt-meta {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+#youtube .yt-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+#youtube .yt-summary a {
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#youtube .yt-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+#youtube .yt-grid a {
+  display: block;
+  border-radius: 7px;
+  text-decoration: none;
+}
+#youtube h3 {
+  font-size: clamp(17px, 1.32vw, 21px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 13px 0 7px;
+  overflow-wrap: anywhere;
+}
+#youtube .yt-grid a:hover h3 {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#youtube .yt-more,
+#youtube :is(.yt-empty, .yt-error) button {
+  display: block;
+  padding: 13px 24px;
+  border: 1px solid var(--accent);
+  margin: 32px auto 0;
+  border-radius: 6px;
+  color: var(--accent);
+  font-weight: 650;
+}
+#youtube :is(.yt-empty, .yt-error) {
+  padding: 34px 0;
+  text-align: center;
+}
+#youtube:lang(hi) :is(h2, .yt-formats button, .yt-cta, .yt-kicker) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+@media (max-width: 1070px) {
+  #youtube .yt-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #youtube .yt-feature {
+    grid-template-columns: 46fr 54fr;
+  }
+  #youtube .yt-tools {
+    gap: 14px;
+  }
+  #youtube .yt-formats button {
+    padding: 9px 12px;
+  }
+}
+@media (max-width: 790px) {
+  #youtube .yt-feature {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 26px 0 32px;
+  }
+  #youtube h1 {
+    font-size: clamp(39px, 7.4vw, 56px);
+    margin: 13px 0;
+  }
+  #youtube .yt-cover {
+    box-shadow: 5px 5px var(--accent);
+  }
+  #youtube .yt-copy p {
+    max-width: 60ch;
+  }
+  #youtube .yt-cta {
+    margin-top: 16px;
+    padding: 12px 18px;
+  }
+  #youtube .yt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 13px;
+  }
+  #youtube .yt-tools {
+    margin-top: 22px;
+    justify-content: space-between;
+  }
+  #youtube .yt-find {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+  #youtube .yt-formats {
+    gap: 5px;
+  }
+  #youtube .yt-formats button {
+    font-size: 14px;
+  }
+  #youtube .yt-meta {
+    font-size: 12px;
+  }
+  #youtube h3 {
+    font-size: 16px;
+    margin-top: 9px;
+  }
+  #youtube .yt-time {
+    bottom: 5px;
+    right: 5px;
+    font-size: 11px;
+    padding: 2px 4px;
+  }
+}
+@media (max-width: 355px) {
+  #youtube .yt-grid {
+    grid-template-columns: 1fr;
+  }
+  #youtube .yt-formats button {
+    padding: 9px 10px;
+  }
+}
+
+#youtube[hidden],
+#youtube [hidden] {
+  display: none !important;
+}
+#youtube .yt-feature,
+#youtube .yt-tools {
+  line-height: 1.25;
+}
+#youtube a,
+#youtube button {
+  cursor: pointer;
+}
+#youtube :is(a, button):focus-visible,
+#youtube .yt-find:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+#youtube .yt-find input:focus {
+  outline: none;
+  box-shadow: none;
+}
+#youtube button:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+#youtube .yt-still:has(img[hidden]) {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 24px;
+}
+#youtube .yt-still:has(img[hidden])::before {
+  content: '▶';
+}
+@media (prefers-reduced-motion: reduce) {
+  #youtube img {
+    transition: none;
+  }
+  #youtube a:hover img {
+    transform: none;
+  }
+}

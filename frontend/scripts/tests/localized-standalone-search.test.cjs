@@ -53,7 +53,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         assert.deepEqual(errors, []);
       } finally { await browser.close(); }
     });
-    test(`${name} ${width}: homepage initial and visible-island hydration`, { skip: !base }, async () => {
+    test(`${name} ${width}: homepage sections, theme persistence and newsletter`, { skip: !base }, async () => {
       const browser = await engine.launch();
       try {
         const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -63,8 +63,22 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
         await page.goto(base);
         await page.locator('header[data-header-ready]').waitFor({ state: 'attached' });
-        await page.locator('input[type="email"]').scrollIntoViewIfNeeded();
-        await page.locator('astro-island[component-url*="NewsletterSignup"]:not([ssr])').waitFor();
+        await page.locator('.home-lab[data-ready]').waitFor();
+        const sections = page.locator('[data-home-link]');
+        assert.deepEqual(await sections.allTextContents().then(labels => labels.map(s => s.trim())),
+          ['YouTube', 'Games', 'Running', 'Strength']);
+        const theme = page.locator('.home-actions [data-theme-toggle]');
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+        await theme.click();
+        await sections.last().click();
+        await page.reload();
+        await page.locator('.home-lab[data-mode="lifting"]').waitFor();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+        await theme.click();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+        const email = page.locator('form[data-homepage-newsletter] input[type="email"]');
+        await email.scrollIntoViewIfNeeded();
+        assert.equal(await email.isEditable(), true);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         assert.deepEqual(errors, []);
       } finally { await browser.close(); }

@@ -1,0 +1,123 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import YouTube from './YouTube.astro';
+import Games from './Games.astro';
+import Training from './Training.astro';
+import Hero from '../Hero.jsx';
+import HomeReviewHeading from '../HomeReviewHeading.astro';
+import HomeBlogCover from '../HomeBlogCover.astro';
+import HomepageNewsletter from '../HomepageNewsletter.astro';
+import { getHomepageFeature } from '../../lib/homepageFeature';
+import { CANONICAL_BLOG_POSTS } from '../../lib/blogPosts';
+import { selectDiverseBlogPosts } from '../../lib/blogEditorial.mjs';
+import { getLocalizedBlogPosts } from '../../lib/localizedBlogPosts';
+import '../../styles/home.css';
+
+interface Props {
+  lang: 'en' | 'es' | 'pt' | 'de' | 'hi';
+}
+const { lang } = Astro.props;
+const prefix = lang === 'en' ? '' : '/' + lang;
+const [title, description] = {
+  en: [
+    'Toby on Fitness Tech | Videos, Games and Training',
+    'Watch Toby’s latest videos, explore Wild Rebellion, and see the Garmin runs and Speediance workouts behind his fitness tech reviews.',
+  ],
+  es: [
+    'Toby on Fitness Tech | Videos, juegos y entrenamiento',
+    'Mira los videos de Toby, descubre Wild Rebellion y explora los datos de Garmin y Speediance que respaldan sus análisis.',
+  ],
+  de: [
+    'Toby on Fitness Tech | Videos, Spiele und Training',
+    'Entdecke Tobys Videos, Wild Rebellion und die Lauf- und Trainingsdaten von Garmin und Speediance hinter seinen Tests.',
+  ],
+  pt: [
+    'Toby on Fitness Tech | Vídeos, jogos e treinos',
+    'Assista aos vídeos do Toby, explore Wild Rebellion e veja as corridas com Garmin e os treinos com Speediance por trás das análises.',
+  ],
+  hi: [
+    'Toby on Fitness Tech | वीडियो, गेम्स और ट्रेनिंग',
+    'टोबी के वीडियो देखें, Wild Rebellion खेलें और उनकी समीक्षाओं के पीछे Garmin की दौड़ और Speediance की ट्रेनिंग के आँकड़े जानें।',
+  ],
+}[lang];
+const url = 'https://tobyonfitnesstech.com' + prefix + '/';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': url + '#webpage-home',
+  name: title,
+  description,
+  url,
+  inLanguage: lang,
+  primaryImageOfPage: {
+    '@type': 'ImageObject',
+    url: 'https://tobyonfitnesstech.com/og-default.jpg',
+  },
+  isPartOf: { '@id': 'https://tobyonfitnesstech.com/#website' },
+  author: { '@id': 'https://tobyonfitnesstech.com/#toby' },
+};
+const translations =
+  lang === 'en' ? null : new Map(getLocalizedBlogPosts(lang).map((post) => [post.slug, post]));
+const recentPosts = selectDiverseBlogPosts(
+  CANONICAL_BLOG_POSTS.filter((post) => !translations || translations.has(post.slug))
+).map((post) => {
+  const local = translations?.get(post.slug);
+  return local ? { ...local, sourceTitle: post.title, categoryKey: post.category } : post;
+});
+---
+
+<Layout title={title} description={description} lang={lang} jsonLd={jsonLd}>
+  <div
+    class="home-lab"
+    data-mode="youtube"
+    data-homepage-layout-version="interactive-2026-12-21"
+    data-homepage-test-id="interactive-home"
+    data-homepage-test-variant="four-sections"
+  >
+    <YouTube lang={lang} />
+    <Games lang={lang} />
+    <Training lang={lang} />
+  </div>
+  <Hero lang={lang} {...getHomepageFeature(lang)} />
+  <section
+    id="blog"
+    data-homepage-section="latest-articles"
+    data-homepage-title="Latest articles"
+    data-homepage-purpose="content-discovery"
+    class="home-recent-reviews border-y border-neutral-800 bg-neutral-950"
+  >
+    <div class="container mx-auto px-4">
+      <HomeReviewHeading />
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {recentPosts.map((post, index) => (
+          <a
+            href={`${prefix}/blog/${post.slug}/`}
+            class="group overflow-hidden rounded-lg border border-neutral-800 bg-neutral-900 hover:border-blue-500"
+            data-analytics-event="content_card_click"
+            data-analytics-content-type="blog"
+            data-analytics-content-slug={post.slug}
+            data-analytics-content-title={post.title}
+            data-analytics-item-position={index + 1}
+          >
+            <HomeBlogCover post={post} />
+            <div class="p-5">
+              <span class="text-xs font-semibold uppercase tracking-wide text-blue-400">
+                {post.category}
+              </span>
+              <h3 class="mt-2 text-lg font-bold text-white">{post.title}</h3>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <div
+    id="newsletter"
+    data-homepage-section="newsletter"
+    data-homepage-title="Newsletter signup"
+    data-homepage-purpose="conversion"
+  >
+    <HomepageNewsletter lang={lang} />
+  </div>
+  <script src="../../scripts/interactiveHome.js"></script>
+</Layout>

@@ -48,23 +48,28 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
           assert.deepEqual(errors, []);
           assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
         }
-        // The homepage is the currently published YouTube preview placement.
+        // The homepage links directly to YouTube without loading an embedded player.
         {
           const response = await page.goto(`${base}/`);
+          assert.equal(response.status(), 200);
           const html = await response.text();
-          const serverFrames = await page.evaluate((html) => new DOMParser().parseFromString(html, 'text/html')
-            .querySelectorAll('[data-youtube-player] iframe').length, html);
-          assert.equal(serverFrames, 0, 'previews must keep YouTube unloaded before interaction');
-          const player = page.locator('[data-youtube-player][data-youtube-ready]').first();
-          await player.waitFor({ state: 'attached' });
-          const videoId = await player.getAttribute('data-video-id');
-          await player.locator('[data-youtube-facade]').click();
-          const iframe = player.locator('iframe');
-          const src = new URL(await iframe.getAttribute('src'));
-          assert.equal(src.pathname, `/embed/${videoId}`);
-          assert.equal(src.searchParams.get('autoplay'), '1');
-          assert.equal(await iframe.getAttribute('data-analytics-embed-mode'), 'click_to_play');
-          assert.equal(await player.locator('[data-youtube-facade]').count(), 0);
+          const preview = await page.evaluate((html) => {
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            return {
+              frames: doc.querySelectorAll('#youtube iframe').length,
+              cards: doc.querySelectorAll('#home-video-results a').length,
+              link: doc.querySelector('.yt-cta').href,
+            };
+          }, html);
+          assert.equal(preview.frames, 0);
+          assert.equal(preview.cards, 12);
+          await page.locator('.home-lab[data-ready]').waitFor();
+          const cover = page.locator('.yt-cover');
+          assert.equal(await cover.getAttribute('href'), preview.link);
+          assert.equal(await cover.getAttribute('target'), '_blank');
+          assert.equal(new URL(preview.link).origin, 'https://www.youtube.com');
+          assert.equal(new URL(preview.link).searchParams.get('v'), await cover.getAttribute('data-analytics-content-slug'));
+          assert.equal(await page.locator('#youtube iframe').count(), 0);
         }
         assert.deepEqual(errors, []);
       } finally { await browser.close(); }

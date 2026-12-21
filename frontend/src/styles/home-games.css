@@ -1,0 +1,280 @@
+#games[data-home-panel] {
+  --glow: #463567;
+  background: radial-gradient(ellipse at 25% 34%, var(--glow), transparent 55%), var(--paper);
+  color: var(--ink);
+  padding-top: 44px;
+  scroll-margin-top: 112px;
+}
+html[data-theme='light'] #games[data-home-panel] {
+  --glow: #e0d2f6;
+}
+#games[data-home-panel] :is(button, a) {
+  color: inherit;
+}
+#games[data-home-panel] button {
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+#games[data-home-panel] a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#games .games-byline,
+#games #platform {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font: 600 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+#games .games-byline:before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+#games .games-cinema {
+  margin: 23px 0 42px;
+  display: grid;
+  grid-template-columns: 65% minmax(0, 1fr);
+  gap: 4%;
+  align-items: center;
+}
+#games .games-screen {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+#games video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #080712;
+  object-fit: contain;
+}
+#games #start {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 82px;
+  height: 82px;
+  font-size: 30px;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 50%;
+  padding-left: 5px;
+}
+#games h2 {
+  font-size: clamp(27px, 3.3vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin: 0;
+}
+#games #filmName {
+  font:
+    700 clamp(44px, 5.7vw, 85px)/0.93 Barlow,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 16px 0 22px;
+  overflow-wrap: anywhere;
+}
+#games #synopsis {
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+#games #platform,
+#games #gameLink {
+  color: var(--accent);
+}
+#games #nextFilm {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+  font: 14px var(--mono);
+}
+#games #nextFilm button {
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+}
+#games #nextFilm button:hover {
+  border-color: currentColor;
+}
+#games #queue {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin-top: 22px;
+  gap: 14px;
+}
+#games #queue button {
+  text-align: left;
+  align-self: start;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#games #queue button[aria-pressed='true'] {
+  color: var(--accent);
+}
+#games #queue button[aria-pressed='true'] img {
+  outline: 2px solid;
+  outline-offset: 3px;
+}
+#games #queue img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  margin-bottom: 11px;
+}
+#games #queue small {
+  display: block;
+  font: 12px var(--mono);
+  margin-top: 6px;
+  color: var(--muted);
+}
+#games .games-editorial {
+  background: var(--ink);
+  color: var(--paper);
+  margin-top: 56px;
+  padding: 48px 0 65px;
+}
+#games .games-editorial :focus-visible {
+  outline-color: currentColor;
+}
+#games .games-story-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+  gap: 20px;
+}
+#games .games-story-heading a {
+  font-size: 14px;
+  white-space: nowrap;
+}
+#games .games-stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+#games .games-stories img {
+  aspect-ratio: 16/9;
+  height: auto;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+#games .games-stories figure {
+  overflow: hidden;
+  margin: 0;
+}
+#games .games-stories a:hover {
+  text-decoration: none;
+}
+#games .games-stories small {
+  display: block;
+  margin: 17px 0 10px;
+  text-transform: uppercase;
+  font: 12px var(--mono);
+  letter-spacing: 1px;
+}
+#games .games-stories h3 {
+  font-size: clamp(20px, 1.85vw, 29px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+#games:lang(hi) :is(h2, h3, small, .games-byline) {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #games .games-stories img {
+    transition: transform 0.4s;
+  }
+  #games .games-stories a:hover img {
+    transform: scale(1.045);
+  }
+}
+@media (max-width: 970px) {
+  #games .games-cinema {
+    grid-template-columns: 58% minmax(0, 1fr);
+  }
+  #games #queue {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+}
+@media (max-width: 740px) {
+  #games[data-home-panel] {
+    padding-top: 26px;
+  }
+  #games .games-byline,
+  #games #platform {
+    font-size: 10px;
+    letter-spacing: 1px;
+    gap: 7px;
+  }
+  #games .games-byline:before {
+    width: 7px;
+    height: 7px;
+  }
+  #games .games-cinema {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    margin: 18px 0 30px;
+  }
+  #games #filmName {
+    margin: 10px 0 14px;
+  }
+  #games #synopsis {
+    font-size: 15px;
+    margin: 0 0 12px;
+  }
+  #games #nextFilm {
+    margin: 18px 0 0;
+  }
+  #games #queue {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  #games #start {
+    width: 58px;
+    height: 58px;
+    font-size: 20px;
+  }
+  #games .games-editorial {
+    padding: 30px 0;
+    margin-top: 26px;
+  }
+  #games .games-story-heading {
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  #games .games-story-heading a {
+    font-size: 12px;
+  }
+  #games .games-stories {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  #games .games-stories small {
+    margin-top: 13px;
+  }
+}

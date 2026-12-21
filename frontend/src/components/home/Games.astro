@@ -1,0 +1,118 @@
+---
+import { art, trailers, duration } from '../../data/games/cinema.mjs';
+import { imageVariants } from '../../lib/imageVariants.mjs';
+import '../../styles/home-games.css';
+
+interface Props { lang: string }
+const { lang } = Astro.props;
+const locale = ['en','es','de','pt','hi'].indexOf(lang.split('-')[0]);
+const prefix = locale > 0 ? '/' + lang.split('-')[0] : '';
+const gamesUrl = prefix + '/games/';
+const t = (labels: string[]) => labels[locale] || labels[0];
+const copy = {
+  development: t(["Game development","Desarrollo de juegos","Spieleentwicklung","Criação de jogos","गेम डेवलपमेंट"]),
+  explore: t(["Explore the games","Explorar los juegos","Spiele entdecken","Explorar os jogos","गेम्स देखें"]),
+  play: t(["Play trailer","Reproducir tráiler","Trailer abspielen","Reproduzir trailer","ट्रेलर चलाएँ"]),
+  next: t(["Next film","Siguiente video","Nächstes Video","Próximo vídeo","अगला वीडियो"]),
+  prev: t(["Previous film","Video anterior","Vorheriges Video","Vídeo anterior","पिछला वीडियो"]),
+  queue: t(["Watch next","Ver a continuación","Als Nächstes","Assista a seguir","आगे देखें"]),
+  inside: t(["Inside the builds","Cómo creamos los juegos","So entstehen unsere Spiele","Como criamos os jogos","हम गेम कैसे बनाते हैं"]),
+  all: t(["All games","Todos los juegos","Alle Spiele","Todos os jogos","सभी गेम"]),
+  fly: t(["Fly through Wild Rebellion","Sobrevuela el mundo de Wild Rebellion","Fliege durch die Welt von Wild Rebellion","Sobrevoe o mundo de Wild Rebellion","Wild Rebellion की दुनिया में उड़ान भरें"]),
+  tracks: t(["Designing the Wild Racing tracks","Cómo diseñamos los circuitos de Wild Racing","Wie wir die Strecken für Wild Racing entwerfen","Como criamos as pistas de Wild Racing","हमने Wild Racing के ट्रैक कैसे बनाए"]),
+  journal: t(["Game journal","Diario de desarrollo","Entwicklungstagebuch","Diário de desenvolvimento","गेम डेवलपमेंट डायरी"]),
+  grow: t(["Follow the games as they grow","Sigue la evolución de nuestros juegos","Verfolge, wie sich die Spiele entwickeln","Acompanhe a evolução dos jogos","देखें कि हमारे गेम कैसे बदल रहे हैं"]),
+  unity: t(["Unity gameplay","Partida en Unity","Spielszenen aus der Unity-Version","Jogabilidade no Unity","Unity का गेमप्ले"]),
+  original: t(["Original Roblox game","Juego original de Roblox","Originalspiel auf Roblox","Jogo original no Roblox","Roblox का मूल गेम"]),
+  trailer: t(["Original trailer","Tráiler original","Originaltrailer","Trailer original","मूल ट्रेलर"]),
+  demo: t(["Emulator demo","Demo en emulador","Demo im Emulator","Demonstração no emulador","एम्युलेटर में डेमो"]),
+  lilly: t(["Lilly drew an axolotl named Axi. See how her drawings turned into a world you can fly through.","Lilly dibujó un ajolote llamado Axi. Descubre cómo sus dibujos se convirtieron en un mundo que puedes recorrer volando.","Lilly zeichnete einen Axolotl namens Axi. Schau dir an, wie aus ihren Zeichnungen eine Welt entstand, durch die du fliegen kannst.","Lilly desenhou um axolote chamado Axi. Veja como os desenhos dela viraram um mundo que você pode explorar voando.","Lilly ने Axi नाम के एक ऐक्सोलॉटल का चित्र बनाया। देखिए कैसे उसके चित्रों से एक ऐसी दुनिया बनी जिसमें आप उड़ सकते हैं।"]),
+  meet: t(["Meet Axi and explore the world that grew out of Lilly’s drawings.","Conoce a Axi y explora el mundo que nació de los dibujos de Lilly.","Lerne Axi kennen und erkunde die Welt, die aus Lillys Zeichnungen entstanden ist.","Conheça Axi e explore o mundo que nasceu dos desenhos de Lilly.","Axi से मिलें और Lilly के चित्रों से बनी दुनिया की सैर करें।"]),
+  battle: t(["A quick look at the creatures and battles in Battle Academy.","Un vistazo a las criaturas y los combates de Battle Academy.","Ein kurzer Blick auf die Kreaturen und Kämpfe in Battle Academy.","Uma prévia das criaturas e batalhas de Battle Academy.","Battle Academy के जीवों और लड़ाइयों की एक झलक।"]),
+  karts: t(["Switch from karts to boats and see how the tracks change on the water.","Cambia los karts por barcos y descubre cómo se transforman los circuitos en el agua.","Steig vom Kart ins Boot und schau, wie sich die Strecken auf dem Wasser verändern.","Troque os karts por barcos e veja como as pistas mudam na água.","कार्ट से नाव पर जाएँ और देखें कि पानी में रेस के ट्रैक कैसे बदलते हैं।"]),
+  history: t(["Go back to the original Roblox adventure and compare it with the Unity version.","Vuelve a la aventura original de Roblox y compárala con la versión de Unity.","Kehre zum ursprünglichen Abenteuer auf Roblox zurück und vergleiche es mit der Unity-Version.","Volte à aventura original no Roblox e compare com a versão em Unity.","Roblox पर पहला एडवेंचर गेम फिर से खेलें और उसकी तुलना Unity संस्करण से करें।"]),
+  intro: t(["Watch the original introduction to Monstrum World on Roblox.","Mira la primera presentación de Monstrum World en Roblox.","Sieh dir an, wie Monstrum World auf Roblox erstmals vorgestellt wurde.","Veja a primeira apresentação de Monstrum World no Roblox.","Roblox पर Monstrum World की पहली झलक देखें।"]),
+  pico: t(["Hatch Bluey, cast a line at Sparkle Pond and explore Wild Rebellion in the PICO emulator.","Ayuda a Bluey a salir del huevo, pesca en Sparkle Pond y explora Wild Rebellion en el emulador de PICO.","Lass Bluey schlüpfen, wirf am Sparkle Pond die Angel aus und erkunde Wild Rebellion im PICO-Emulator.","Ajude Bluey a sair do ovo, pesque em Sparkle Pond e explore Wild Rebellion no emulador do PICO.","Bluey को अंडे से बाहर आने में मदद करें, Sparkle Pond में मछली पकड़ें और PICO एम्युलेटर में Wild Rebellion की सैर करें।"]),
+};
+const details: Record<string, [string, string]> = {
+  'wild-rebellion': [copy.unity, copy.lilly],
+  'wild-adventure': ['Roblox', copy.meet],
+  'monstrum-highlights': ['Battle Academy', copy.battle],
+  'wild-racing': ['Roblox', copy.karts],
+  'wild-original': [copy.original, copy.history],
+  'monstrum-official-trailer': [copy.trailer, copy.intro],
+  'pico-space': [copy.demo, copy.pico],
+};
+const films = trailers.map(film => {
+  const [platform, synopsis] = details[film.id];
+  return { ...film, name: film.id === 'pico-space' ? 'PICO Space Edition' : film.title,
+    time: duration(film.seconds), platform, synopsis };
+});
+const first = films[0];
+const stories = [
+  [art + 'unity-30.webp', 'Unity', copy.fly, gamesUrl + '#unity', 'project'],
+  [art + 'activity-2.webp', 'Roblox', copy.tracks, prefix + '/blog/wild-racing-track-redesign-and-wild-skies-beta/', 'article'],
+  [art + 'axi.webp', copy.journal, copy.grow, gamesUrl + 'journal/', 'game_journal'],
+];
+---
+<section id="games" data-home-panel="games" hidden data-homepage-section="projects"
+  data-homepage-title="Games and Lilly Plays" data-homepage-purpose="project-discovery">
+  <div class="wrap">
+    <div class="games-byline">Toby &amp; Lilly <span aria-hidden="true">/</span> {copy.development}</div>
+    <div class="games-cinema">
+      <div class="games-screen">
+        <video id="film" playsinline controls preload="none" aria-labelledby="filmName"></video>
+        <button id="start" type="button" data-play={copy.play} aria-label={copy.play + ' · ' + first.name}
+          data-analytics-event="project_video_click" data-analytics-content-slug={first.game}
+          data-analytics-content-title={first.name}>▶</button>
+      </div>
+      <div class="games-program">
+        <div aria-live="polite" aria-atomic="true">
+          <span id="platform">{first.platform} / {first.time}</span>
+          <h2 id="filmName">{first.name}</h2>
+          <p id="synopsis">{first.synopsis}</p>
+        </div>
+        <a id="gameLink" href={gamesUrl} data-analytics-event="project_card_click"
+          data-analytics-content-type="project" data-analytics-content-slug="/games/">{copy.explore} ↗</a>
+        <div id="nextFilm">
+          <button type="button" id="prev" aria-label={copy.prev}>←</button>
+          <output id="position">1 / {films.length}</output>
+          <button type="button" id="next" aria-label={copy.next}>→</button>
+        </div>
+      </div>
+    </div>
+    <h2>{copy.queue}</h2>
+    <div id="queue">
+      {films.map((film, index) => (
+        <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-film={film.id}
+          data-src={film.src} data-captions={film.captions ? film.src.replace('.mp4','.vtt') : undefined}
+          data-synopsis={film.synopsis} data-platform={film.platform} data-time={film.time}
+          data-analytics-event="project_card_click" data-analytics-content-type="project"
+          data-analytics-content-slug={film.game} data-analytics-content-title={film.name}
+          data-analytics-item-position={index+1}>
+          <img {...{ src:film.poster, ...imageVariants(film.poster, '(max-width:740px) 44vw, (max-width:970px) 22vw, 180px') }} width="320" height="200" loading="lazy" alt="" />
+          {film.name}<small>{film.time} · {film.platform}</small>
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="games-editorial">
+    <div class="wrap">
+      <div class="games-story-heading">
+        <h2>{copy.inside}</h2>
+        <a href={gamesUrl} data-analytics-event="project_card_click" data-analytics-content-slug="/games/">{copy.all} ↗</a>
+      </div>
+      <div class="games-stories">
+        {stories.map(([src,kind,title,href,type],index)=>(
+          <a href={href} data-analytics-event="content_card_click" data-analytics-content-type={type}
+            data-analytics-content-title={title} data-analytics-content-slug={href} data-analytics-item-position={index+1}>
+            <figure><img {...{src, ...imageVariants(src,'(max-width:740px) 90vw, (max-width:1480px) 30vw, 424px')}} width="640" height="360" alt="" loading="lazy" /></figure>
+            <small>{kind}</small>
+            <h3>{title} ↗</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../../scripts/homeGames.js"></script>

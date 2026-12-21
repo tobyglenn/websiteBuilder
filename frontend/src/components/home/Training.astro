@@ -1,0 +1,169 @@
+---
+import { homeTraining } from '../../lib/homeTraining.mjs';
+import { VIDEOS } from '../../data/mock.js';
+import { imageVariants } from '../../lib/imageVariants.mjs';
+import copy from './trainingCopy.json';
+import '../../styles/home-training.css';
+interface Props {
+  lang: keyof typeof copy;
+}
+const { lang } = Astro.props;
+const { labels, cards } = copy[lang];
+const topics = {
+  running: /\b(running|treadmill|garmin|sprints?|5k|runner|running shoes)\b/i,
+  lifting: /\b(speediance|speedience|gym monster)\b/i,
+};
+const archive = Object.fromEntries(
+  Object.entries(topics).map(([mode, match]) => [
+    mode,
+    VIDEOS.filter(
+      (v) =>
+        match.test(v.title) &&
+        (mode !== 'running' || !/roblox|agent run|sleep marathon|secretly running/i.test(v.title))
+    ).map((v) => ({ title: v.title, id: v.id, date: v.published_at })),
+  ])
+);
+---
+
+<section
+  id="training"
+  data-home-panel="training"
+  data-homepage-section="training-proof"
+  data-homepage-title="Training log"
+  data-homepage-purpose="proof"
+  hidden
+>
+  <div class="wrap">
+    <div class="stage">
+      <div class="measure">
+        <div class="over">
+          <i></i>
+          <span id="byline"></span>
+        </div>
+        <h2 id="title"></h2>
+        <div class="number">
+          <b id="volume"></b>
+          <button id="units" title={labels['Switch units']}></button>
+        </div>
+        <p id="interval"></p>
+        <div class="breakdown">
+          <div>
+            <strong id="sessions"></strong>
+            <span id="countLabel"></span>
+          </div>
+          <div>
+            <strong id="average"></strong>
+            <span id="avgLabel"></span>
+          </div>
+          <div>
+            <button id="peak">
+              <strong></strong>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="art">
+        <div class="dial">
+          <svg viewBox="0 0 500 500" aria-hidden="true" id="scale"></svg>
+          <img alt="" width="600" height="600" id="device" />
+        </div>
+        <a
+          id="gear"
+          data-analytics-event="content_card_click"
+          data-analytics-content-type="gear"
+        ></a>
+      </div>
+    </div>
+    <section class="history" aria-label={labels['Training timeline']}>
+      <div class="controls">
+        <button id="play"></button>
+        <label class="period">
+          <span>{labels.Range}</span> <select id="range" aria-label={labels.Range}></select>
+        </label>
+        <div class="switch">
+          <button id="month">{labels.Monthly}</button>
+          <button id="sum">{labels.Cumulative}</button>
+        </div>
+      </div>
+      <div class="graph">
+        <svg id="plot" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div id="axis"></div>
+        <div id="cursor" hidden>
+          <div id="pin"></div>
+          <div id="value"></div>
+        </div>
+        <input
+          id="scrub"
+          type="range"
+          min="0"
+          value="0"
+          aria-label={labels['Explore training months']}
+        />
+      </div>
+      <div class="footnote">
+        <span id="hint">{labels['Select a month to explore the log']}</span>
+        <button id="reset" hidden>
+          {labels['Show full range']} ↺
+        </button>
+        <a id="source"></a>
+      </div>
+      <div id="context">
+        <div>
+          <small>{labels['In the log']}</small>
+          <p id="note"></p>
+        </div>
+        <a
+          id="related"
+          data-analytics-event="content_card_click"
+          data-analytics-content-type="video"
+        >
+          <small id="when"></small>
+          <span lang="en" id="videoTitle"></span>
+        </a>
+      </div>
+    </section>
+  </div>
+  {Object.entries(cards).map(([mode, [heading, more, url, items]]) => (
+    <section class="editorial" data-cards={mode} hidden>
+      <div class="wrap">
+        <div class="sectionTitle">
+          <h2>{heading}</h2>
+          <a href={String(url)}>{more} ↗</a>
+        </div>
+        <div class="reading">
+          {(items as string[][]).map(([src, kind, title, href]) => (
+            <a
+              href={href}
+              data-analytics-event="content_card_click"
+              data-analytics-content-type="blog"
+              data-analytics-content-slug={href}
+              data-analytics-content-title={title}
+            >
+              <figure>
+                <img
+                  {...{ src, ...imageVariants(src, '(max-width:740px) 90vw, 30vw') }}
+                  width="640"
+                  height="360"
+                  alt=""
+                  loading="lazy"
+                />
+              </figure>
+              <small>{kind}</small>
+              <h3>{title} ↗</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <script
+    is:inline
+    type="application/json"
+    data-training-series
+    set:html={JSON.stringify({ training: homeTraining, archive, labels }).replaceAll(
+      '<',
+      '\\u003c'
+    )}
+  ></script>
+</section>

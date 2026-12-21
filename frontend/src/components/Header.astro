@@ -15,6 +15,16 @@ import {
 
 const pathname = Astro.url.pathname;
 const { locale, t, reviewItems, trainingItems, projectItems, primaryItems } = navigationFor(pathname);
+const home = /^\/(?:es\/|pt\/|hi\/|de\/)?$/.test(pathname);
+const labels = {
+  en: ['Games','Running','Strength','Language','Sections','Menu'],
+  es: ['Juegos','Carrera','Fuerza','Idioma','Secciones','Menú'],
+  de: ['Spiele','Laufen','Kraft','Sprache','Bereiche','Menü'],
+  pt: ['Jogos','Corrida','Força','Idioma','Seções','Menu'],
+  hi: ['गेम्स','दौड़','शक्ति','भाषा','अनुभाग','मेन्यू'],
+}[locale];
+const modes = ['youtube','games','running','lifting'];
+const destinations = ['videos','games','running','speediance'];
 const menus = [
   { name: 'reviews', label: t.reviews, items: reviewItems },
   { name: 'training', label: t.training, items: trainingItems },
@@ -38,17 +48,36 @@ const iconButtonClass = 'inline-flex h-9 w-9 items-center justify-center rounded
 
 <header
   data-site-header
+  data-home-header={home || undefined}
+  data-mode={home ? "youtube" : undefined}
   data-locale={locale}
   data-navigation-version={NAVIGATION_SCHEMA_VERSION}
-  data-navigation-test-id={NAVIGATION_TEST_ID}
-  data-navigation-test-variant={NAVIGATION_TEST_VARIANT}
+  data-navigation-test-id={home ? 'interactive-home' : NAVIGATION_TEST_ID}
+  data-navigation-test-variant={home ? 'four-sections' : NAVIGATION_TEST_VARIANT}
   data-primary-count={primaryItems.length}
   class="fixed inset-x-0 top-0 z-50 border-b transition-colors border-transparent bg-neutral-950/75 backdrop-blur-sm"
 >
   <div class="container mx-auto flex h-16 items-center justify-between px-4">
     <a href={localizedHref(locale, '/')} class="shrink-0 text-lg font-bold text-white transition-colors hover:text-blue-400" data-navigation-surface="global" {...brandAttrs}>
+      {home && <svg viewBox="0 0 54 36" width="46" aria-hidden="true"><path fill="currentColor" d="M0 31 16 5h10L10 31Zm16 0L32 5h10L26 31Zm16 0L48 5h6v7L42 31Z"/></svg>}
       TobyOnFitnessTech
     </a>
+    {home && (
+      <nav class="home-sections" aria-label={labels[4]}>
+        {modes.map((mode,i) => (
+          <a data-home-link={mode} href={localizedHref(locale,'/'+destinations[i]+'/')}
+            aria-current={i===0 ? 'page' : undefined}
+            data-analytics-event="navigation_click" data-analytics-content-type="navigation"
+            data-analytics-content-slug={mode} data-analytics-content-title={mode}
+            data-navigation-group="homepage" data-navigation-position={i+1}
+            data-navigation-item="true" data-navigation-surface="global"
+            data-navigation-label={i===0?'YouTube':labels[i-1]}
+            data-navigation-version={NAVIGATION_SCHEMA_VERSION} data-navigation-current={i===0?'true':'false'}>
+            {i===0?'YouTube':labels[i-1]}
+          </a>
+        ))}
+      </nav>
+    )}
 
     <nav class="mx-4 hidden min-w-0 items-center gap-1 xl:flex" aria-label="Primary navigation">
       {[menus[0], menus[1]].map((menu) => (
@@ -108,19 +137,25 @@ const iconButtonClass = 'inline-flex h-9 w-9 items-center justify-center rounded
       </button>
     </div>
 
-    <div class="flex items-center gap-1 xl:hidden">
+    <div class:list={["flex items-center gap-1", home ? "home-actions" : "xl:hidden"]}>
+      {home && <label class="home-language">
+        <Globe size={17} aria-hidden="true" />{locale.toUpperCase()}<ChevronDown size={12} aria-hidden="true" />
+        <select aria-label={labels[3]} data-home-language>
+          {SUPPORTED_LOCALES.map(code => <option value={code} lang={code} selected={locale===code}>{LOCALE_LABELS[code]}</option>)}
+        </select>
+      </label>}
       <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-md p-2 text-neutral-300 hover:bg-neutral-900 hover:text-white" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
         <span class="theme-icon-sun"><Sun size={17} /></span>
         <span class="theme-icon-moon"><Moon size={17} /></span>
       </button>
-      <button type="button" class="rounded-md p-2 text-neutral-300 hover:bg-neutral-900 hover:text-white" aria-label="Open navigation" aria-expanded="false" data-mobile-menu-open>
+      <button type="button" class="rounded-md p-2 text-neutral-300 hover:bg-neutral-900 hover:text-white" aria-label={home?labels[5]:"Open navigation"} aria-expanded="false" data-mobile-menu-open>
         <Menu size={24} />
       </button>
     </div>
   </div>
 </header>
 
-<div class="fixed inset-0 z-[100] overflow-y-auto bg-neutral-950 xl:hidden" data-mobile-menu hidden>
+<div class:list={["fixed inset-0 z-[100] overflow-y-auto bg-neutral-950",!home && "xl:hidden"]} data-mobile-menu hidden>
   <div class="mx-auto flex min-h-full max-w-3xl flex-col px-5 pb-8 pt-5">
     <div class="mb-6 flex items-center justify-between">
       <a href={localizedHref(locale, '/')} class="text-lg font-bold text-white" data-navigation-surface="mobile" data-nav-close {...brandAttrs}>
