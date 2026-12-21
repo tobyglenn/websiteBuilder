@@ -102,12 +102,24 @@ function setup() {
   modal.addEventListener('click', (event) => {
     if (event.target === modal) modal.close();
   });
-  modal.addEventListener('close', () => screen.replaceChildren());
+  // Removing a video alone lets Chrome continue buffering the closed trailer.
+  function releasePlayer() {
+    const player = screen.querySelector('video');
+    if (player) {
+      player.pause();
+      player.removeAttribute('src');
+      player.load();
+    }
+    screen.replaceChildren();
+  }
+  modal.addEventListener('close', () => {
+    if (!modal.open) releasePlayer();
+  });
   document.addEventListener(
     'astro:before-swap',
     () => {
       modal.close();
-      screen.replaceChildren();
+      releasePlayer();
     },
     { once: true }
   );
