@@ -91,7 +91,7 @@ const webPageSchema = {
   "inLanguage": "de",
   "primaryImageOfPage": {
     "@type": "ImageObject",
-    "url": "https://tobyonfitnesstech.com/images/og-home.jpg"
+    "url": "https://tobyonfitnesstech.com/og-default.jpg"
   },
   "isPartOf": {
     "@id": "https://tobyonfitnesstech.com/#website"
@@ -117,9 +117,9 @@ const webPageSchema = {
 			<HomeReviewHeading />
 
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-				{recentPosts.map((post) => (
+				{recentPosts.map((post, index) => (
 					<a href={`/de/blog/${post.slug}/`} class="group block bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden hover:border-blue-500/50 transition-all">
-						<HomeBlogCover post={post} />
+						<HomeBlogCover post={post} index={index} />
 						<div class="p-5">
 							<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wide bg-blue-500/10 text-blue-400 border border-blue-500/20">
 								{post.category}

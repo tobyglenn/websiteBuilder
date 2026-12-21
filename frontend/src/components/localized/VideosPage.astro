@@ -1,6 +1,8 @@
 ---
 // Shared /videos/ page for every locale. Page files under src/pages only pick the language.
 import Layout from '../../layouts/Layout.astro';
+import { isLikelyShortVideo } from '../../lib/videoMeta.js';
+import { newestFirst } from '../../lib/watchVideo.js';
 import VideoGrid from '../VideoGrid.jsx';
 import { VIDEOS, toGridVideo } from '../../data/mock.js';
 
@@ -17,7 +19,8 @@ const COPY = {
     "schemaDescription": "All {count} videos covering Speediance reviews, BJJ commentary, fitness tech deep-dives, and real transformation data. No scripts, no sponsors.",
     "aboutTech": "Fitness Technology",
     "aboutHomeGym": "Home Gym Equipment",
-    "listName": "Top Videos by Toby on Fitness Tech",
+    "archive": "Browse all {count} videos and Shorts by topic",
+    "listName": "Latest videos",
     "home": "Home",
     "eyebrow": "VIDEO LIBRARY",
     "headline": "Everything on Camera.",
@@ -32,7 +35,8 @@ const COPY = {
     "schemaDescription": "Alle {count} Videos mit Speediance-Reviews, BJJ-Kommentaren, Fitness-Tech-Tiefenanalyse und echten Transformationsdaten. Keine Skripte, keine Sponsoren.",
     "aboutTech": "Fitnesstechnologie",
     "aboutHomeGym": "Heimtrainingsgeräte",
-    "listName": "Top-Videos von Toby on Fitness Tech",
+    "archive": "Alle {count} Videos und Shorts nach Thema (Englisch)",
+    "listName": "Neueste Videos",
     "home": "Startseite",
     "eyebrow": "VIDEOBIBLIOTHEK",
     "headline": "Alles vor der Kamera.",
@@ -47,7 +51,8 @@ const COPY = {
     "schemaDescription": "Los {count} videos sobre reseñas de Speediance, comentarios de BJJ, análisis profundos de tecnología fitness y datos reales de transformación. Sin guiones, sin patrocinadores.",
     "aboutTech": "Tecnología fitness",
     "aboutHomeGym": "Equipo de gimnasio en casa",
-    "listName": "Videos destacados de Toby on Fitness Tech",
+    "archive": "Ver los {count} videos y Shorts por tema (en inglés)",
+    "listName": "Últimos videos",
     "home": "Inicio",
     "eyebrow": "BIBLIOTECA DE VIDEOS",
     "headline": "Todo en cámara.",
@@ -62,7 +67,8 @@ const COPY = {
     "schemaDescription": "Todos os {count} vídeos com análises de Speediance, comentários de BJJ, mergulhos profundos em tecnologia fitness e dados reais de transformação. Sem roteiros, sem patrocinadores.",
     "aboutTech": "Tecnologia fitness",
     "aboutHomeGym": "Equipamentos de academia em casa",
-    "listName": "Principais vídeos de Toby on Fitness Tech",
+    "archive": "Ver os {count} vídeos e Shorts por tema (em inglês)",
+    "listName": "Vídeos mais recentes",
     "home": "Início",
     "eyebrow": "BIBLIOTECA DE VÍDEOS",
     "headline": "Tudo na câmera.",
@@ -77,7 +83,8 @@ const COPY = {
     "schemaDescription": "Speediance रिव्यू, BJJ कमेंट्री, फिटनेस टेक की गहराई वाली पड़ताल और वास्तविक ट्रांसफॉर्मेशन डेटा वाले सभी {count} वीडियो। बिना स्क्रिप्ट, बिना स्पॉन्सर।",
     "aboutTech": "फिटनेस टेक्नोलॉजी",
     "aboutHomeGym": "होम जिम उपकरण",
-    "listName": "Toby on Fitness Tech के शीर्ष वीडियो",
+    "archive": "विषय के अनुसार सभी {count} वीडियो और शॉर्ट्स देखें (अंग्रेज़ी में)",
+    "listName": "नवीनतम वीडियो",
     "home": "होम",
     "eyebrow": "वीडियो लाइब्रेरी",
     "headline": "कैमरे पर सब कुछ।",
@@ -93,14 +100,10 @@ const withCount = (text: string) => text.replaceAll('{count}', String(VIDEOS.len
 const prefix = lang === 'en' ? '' : `/${lang}`;
 const siteUrl = "https://tobyonfitnesstech.com";
 
-// Initial server-rendered page size for the video grid. The remaining videos
-// load client-side from /videos/all.json via the grid's "Load more" button.
+// Apply the grid's default filter and ordering before truncating the HTML.
 const INITIAL_VIDEO_COUNT = 48;
-
-// CollectionPage + ItemList schema for the top 20 videos by views.
-const topVideos = [...VIDEOS]
-  .sort((a: { view_count?: number }, b: { view_count?: number }) => (b.view_count || 0) - (a.view_count || 0))
-  .slice(0, 20);
+const firstPage = VIDEOS.filter(video => !isLikelyShortVideo(video))
+  .sort(newestFirst).slice(0, INITIAL_VIDEO_COUNT).map(toGridVideo);
 
 const videosCollectionSchema = {
   "@context": "https://schema.org",
@@ -122,33 +125,12 @@ const videosCollectionSchema = {
   "mainEntity": {
     "@type": "ItemList",
     "name": t.listName,
-    "numberOfItems": VIDEOS.length,
-    "itemListElement": topVideos.map((video: any, index: number) => ({
+    "numberOfItems": firstPage.length,
+    "itemListElement": firstPage.map((video: any, index: number) => ({
       "@type": "ListItem",
       "position": index + 1,
       "url": `${siteUrl}/video/${video.id}/`,
-      "name": video.title,
-      "item": {
-        "@type": "VideoObject",
-        "@id": `${siteUrl}/video/${video.id}/#video`,
-        "name": video.title,
-        "description": video.description,
-        "thumbnailUrl": video.thumbnail || `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
-        "uploadDate": video.upload_date || video.published_at,
-        "url": `${siteUrl}/video/${video.id}/`,
-        "embedUrl": `https://www.youtube.com/embed/${video.id}`,
-        "contentUrl": `https://www.youtube.com/watch?v=${video.id}`,
-        "author": { "@id": `${siteUrl}/#toby` },
-        "publisher": { "@id": `${siteUrl}/#organization` },
-        ...(video.duration_iso && video.duration_iso !== "P0D" && video.duration_iso !== "LIVE" ? { "duration": video.duration_iso } : {}),
-        ...(video.view_count && video.view_count > 0 ? {
-          "interactionStatistic": {
-            "@type": "InteractionCounter",
-            "interactionType": { "@type": "WatchAction" },
-            "userInteractionCount": video.view_count
-          }
-        } : {})
-      }
+      "name": video.title
     }))
   }
 };
@@ -166,11 +148,14 @@ const videosCollectionSchema = {
       <p class="text-neutral-400 text-base leading-relaxed max-w-2xl mx-auto">
         {withCount(t.intro)}
       </p>
+      <a class="inline-block mt-4 font-semibold text-blue-400 underline underline-offset-4 hover:text-blue-300" href="/videos/archive/">
+        {withCount(t.archive)} →
+      </a>
     </div>
   </section>
 
   <!-- Grid -->
   <div class="container mx-auto px-4 py-10">
-    <VideoGrid client:load showFilters={true} videos={VIDEOS.slice(0, INITIAL_VIDEO_COUNT).map(toGridVideo)} pageSize={INITIAL_VIDEO_COUNT} videosJsonUrl="/videos/all.json" hideShortsByDefault={true} />
+    <VideoGrid client:load showFilters={true} videos={firstPage} pageSize={INITIAL_VIDEO_COUNT} videosJsonUrl="/videos/all.json" hideShortsByDefault={true} />
   </div>
 </Layout>

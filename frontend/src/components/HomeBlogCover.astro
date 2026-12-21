@@ -2,17 +2,17 @@
 import { imageVariants } from '../lib/imageVariants.mjs';
 import { usesPokemonFeatureImage } from '../lib/pokemonBlogPresentation.mjs';
 import { homeBlogCover } from '../lib/homeBlogCovers.mjs';
-const { post } = Astro.props;
+const { post, index } = Astro.props;
 const photos = homeBlogCover(post);
 // Each card splits its width between its photos.
 const sizes = photos.length > 1
-  ? '(max-width: 767px) 50px, (max-width: 1023px) 25vw, 200px'
-  : '(max-width: 767px) 100px, (max-width: 1023px) 50vw, 400px';
+  ? '(max-width: 767px) 50vw, (max-width: 1023px) 25vw, 200px'
+  : '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px';
 ---
 <div class:list={["home-blog-cover", { "reviewed-pokemon-cover": usesPokemonFeatureImage(post) }]} aria-hidden="true">
   {photos.map(photo => (
     <div style={{ background: photo.background || '#171717' }}>
-      <img {...{ src: photo.src, ...imageVariants(photo.src, sizes) }} alt="" loading="lazy" decoding="async" style={{ objectFit: photo.fit, objectPosition: photo.position }} />
+      <img {...{ src: photo.src, ...imageVariants(photo.src, sizes) }} alt="" loading={index < 2 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} decoding="async" style={{ objectFit: photo.fit, objectPosition: photo.position }} />
     </div>
   ))}
 </div>

@@ -1,0 +1,77 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { VIDEOS } from '../../data/mock.js';
+import { isLikelyShortVideo } from '../../lib/videoMeta.js';
+import { newestFirst } from '../../lib/watchVideo.js';
+
+const subjects: Record<string, string> = {
+  speediance: 'Speediance',
+  training: 'Training & everyday life',
+  bjj: 'Brazilian jiu-jitsu',
+  wearables: 'Wearables & recovery',
+  transformation: 'My transformation',
+  coding: 'Coding & technology',
+  games: 'Game development',
+  finance: 'Personal finance',
+  all: 'Other videos',
+};
+const byTopic = Map.groupBy([...VIDEOS].sort(newestFirst), video => video.category);
+const topics = [...byTopic].sort(([, a], [, b]) => b.length - a.length).map(([id, videos]) => ({ id, label: subjects[id] || id, videos }));
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Videos', url: '/videos/' },
+  { name: 'Archive', url: '/videos/archive/' },
+];
+---
+<Layout title="Video archive by topic | Toby on Fitness Tech"
+  description="Find every video and Short by subject and date, from Speediance workouts and wearable reviews to jiu-jitsu, running, and coding projects."
+  breadcrumbs={breadcrumbs}>
+  <div class="max-w-5xl mx-auto px-5 pb-16">
+    <header id="topics" class="pt-10 pb-6 scroll-mt-24">
+      <a href="/videos/" class="text-blue-400 font-semibold hover:underline">← Search and filter videos</a>
+      <h1 class="mt-5 text-4xl md:text-5xl font-black text-white">Video archive</h1>
+      <p class="text-neutral-400 mt-3">{VIDEOS.length} videos and Shorts, newest first in each topic.</p>
+      <nav class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-6" aria-label="Video topics">
+        {topics.map(({id, label, videos}) => (
+          <a href={`#${id}`} class="flex justify-between items-center gap-2 rounded-lg border border-neutral-700 px-4 py-3 bg-neutral-900 text-white font-semibold hover:border-blue-400">
+            {label}<span class="text-sm tabular-nums text-blue-400">{videos.length}</span>
+          </a>
+        ))}
+      </nav>
+    </header>
+    {topics.map(({id, label, videos}) => (
+      <section id={id} class="scroll-mt-24 pt-6">
+        <div class="flex justify-between items-center gap-3 mb-3">
+          <h2 class="text-2xl font-bold text-white">{label}</h2>
+          <a class="text-blue-400 text-sm whitespace-nowrap hover:underline" href="#topics">Topics ↑</a>
+        </div>
+        {id === 'games' && <a href="/games/" class="inline-block mb-4 text-blue-400 font-semibold hover:underline">Explore the games and watch the trailers →</a>}
+        <ul class="video-archive">
+          {videos.map(video => (
+            <li><a href={`/video/${video.id}/`}><time datetime={video.published_at}>{video.published_at}</time>
+              <span>{video.title}</span><small>{isLikelyShortVideo(video) ? 'Short' : video.duration_formatted}</small>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Layout>
+<style is:global>
+  .video-archive li a {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: .9rem 0;
+    border-top: 1px solid var(--color-neutral-800);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .video-archive li a:is(:focus-visible,:hover) span { text-decoration: underline; color: var(--color-blue-400); }
+  .video-archive :is(time,small) { font-size: .875rem; color: var(--color-neutral-400); font-weight: 400; font-variant-numeric: tabular-nums; }
+  @media(max-width: 640px) {
+    .video-archive li a { grid-template-columns: 1fr auto; gap: .25rem; }
+    .video-archive li span { grid-row: 2; grid-column: 1 / -1; }
+  }
+</style>

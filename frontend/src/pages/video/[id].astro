@@ -9,7 +9,7 @@ import { getVideoTranscript, videoTranscriptLocales } from '../../lib/videoTrans
 import TopicNextSteps from '../../components/TopicNextSteps.astro';
 import { VIDEOS } from '../../data/mock.js';
 import { Share2, ThumbsUp, Calendar, Eye, MessageSquare, CheckCircle2 } from 'lucide-react';
-import { parseVideoChapters } from '../../lib/videoChapters';
+import { relatedRecordings, watchChapters, watchVideoSchema } from '../../lib/watchVideo.js';
 
 export function getStaticPaths() {
   return VIDEOS.map(video => ({
@@ -19,8 +19,7 @@ export function getStaticPaths() {
 }
 
 const { video } = Astro.props;
-const parsedChapters = parseVideoChapters(video.full_description || video.description || '');
-const chapters = (video.chapters && video.chapters.length > 0) ? video.chapters : parsedChapters;
+const chapters = watchChapters(video);
 const takeaways = (video.key_takeaways && video.key_takeaways.length > 0) ? video.key_takeaways : [];
 
 const transcript = getVideoTranscript(video);
@@ -29,29 +28,17 @@ const transcriptContent = transcript?.segments.map(segment => segment.text).join
 const siteUrl = "https://tobyonfitnesstech.com";
 const videoUrl = `${siteUrl}/video/${video.id}/`;
 
-// VideoObject JSON-LD structured data — enhanced with duration, view count, transcript, and speakable
-// duration_iso (ISO 8601, e.g. "PT16M13S") is required for Google Video Rich Results
 const videoJsonLd: Record<string, unknown> = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  "@id": `${videoUrl}#video`,
-  "name": video.title,
-  "description": (video.full_description || video.description || video.title).slice(0, 5000),
-  "thumbnailUrl": [
-    `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
-    `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
-    video.thumbnail,
-  ].filter(Boolean),
-  "uploadDate": video.upload_date || video.published_at,
-  "url": videoUrl,
-  "embedUrl": `https://www.youtube.com/embed/${video.id}`,
-  "contentUrl": `https://www.youtube.com/watch?v=${video.id}`,
+  ...watchVideoSchema(video, videoUrl, video.title, video.full_description || video.description),
   "isFamilyFriendly": true,
-  "inLanguage": "en",
   ...(transcriptContent ? { "transcript": transcriptContent.slice(0, 10000) } : {}),
   "speakable": {
     "@type": "SpeakableSpecification",
-    "cssSelector": [".video-title", ".video-takeaways", ".video-transcript"]
+    "cssSelector": [
+      ".video-title",
+      ...(takeaways.length ? [".video-takeaways"] : []),
+      ...(transcriptContent ? [".video-transcript"] : []),
+    ]
   },
   "author": {
     "@type": "Person",
@@ -66,11 +53,6 @@ const videoJsonLd: Record<string, unknown> = {
     "url": siteUrl
   }
 };
-
-// Add ISO 8601 duration if available (required for video rich result duration display)
-if (video.duration_iso && video.duration_iso !== "P0D" && video.duration_iso !== "LIVE") {
-  videoJsonLd["duration"] = video.duration_iso;
-}
 
 // Add view count interaction statistic if available
 if (video.view_count && video.view_count > 0) {
@@ -96,17 +78,7 @@ const videoCategory = typeof video.category === 'string' && video.category !== '
   : (Array.isArray(video.tags) && video.tags.length > 0 ? String(video.tags[0]) : null);
 const topicContext = [video.title, video.description, ...(video.tags || [])].join(' ');
 
-// Calculate "related" videos - filter by category if available, excluding current
-let relatedVideos = VIDEOS.filter(v => v.id !== video.id);
-if (videoCategory) {
-  // First: videos with matching category
-  const categoryMatches = relatedVideos.filter(v => v.category === videoCategory || (Array.isArray(v.tags) && v.tags.some(t => String(t) === videoCategory)));
-  if (categoryMatches.length >= 4) {
-    relatedVideos = categoryMatches;
-  }
-}
-// Take up to 8 related videos
-relatedVideos = relatedVideos.slice(0, 8);
+const relatedVideos = relatedRecordings(video, VIDEOS);
 ---
 
 <Layout 
@@ -198,28 +170,6 @@ relatedVideos = relatedVideos.slice(0, 8);
           </div>
         )}
 
-        {chapters.length > 0 && (
-          <section class="bg-neutral-950 border border-neutral-800 rounded-xl p-4 md:p-5">
-            <h2 class="text-base md:text-lg font-semibold text-white mb-3">Chapters</h2>
-            <ul class="space-y-1.5">
-              {chapters.map((chapter) => (
-                <li>
-                  <a
-                    href={`#t=${chapter.seconds}s`}
-                    class="chapter-link flex items-center gap-3 rounded-lg px-3 py-2 bg-neutral-900 text-white hover:bg-neutral-800 transition-colors"
-                    data-seconds={chapter.seconds}
-                    data-video-seek
-                    aria-label={`Jump to ${chapter.time} - ${chapter.title}`}
-                  >
-                    <span class="text-sm font-mono text-blue-400 min-w-14">{chapter.time}</span>
-                    <span class="text-sm text-neutral-300 group-hover:text-white">{chapter.title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
         {/* Video Title & Meta */}
         <div data-page-intro>
           <PagefindMeta type="video" image={video.thumbnail} duration={video.duration_formatted} kind={isLikelyShortVideo(video) ? 'Short' : 'Video'} />
@@ -245,6 +195,28 @@ relatedVideos = relatedVideos.slice(0, 8);
             data-analytics-event="transcript_open" data-analytics-content-type="video" data-analytics-content-slug={video.id}>
             Read transcript{videoTranscriptLocales(video).length > 1 ? ` · ${videoTranscriptLocales(video).length} languages` : ''} ↓
           </a>}
+
+          {chapters.length > 0 && (
+            <section class="bg-neutral-950 border border-neutral-800 rounded-xl p-4 md:p-5 mb-6">
+              <h2 class="text-base md:text-lg font-semibold text-white mb-3">Chapters</h2>
+              <ul class="space-y-1.5">
+                {chapters.map((chapter) => (
+                  <li>
+                    <a
+                      href={`#t=${chapter.seconds}s`}
+                      class="chapter-link flex items-center gap-3 rounded-lg px-3 py-2 bg-neutral-900 text-white hover:bg-neutral-800 transition-colors"
+                      data-seconds={chapter.seconds}
+                      data-video-seek
+                      aria-label={`Jump to ${chapter.time} - ${chapter.title}`}
+                    >
+                      <span class="text-sm font-mono text-blue-400 min-w-14">{chapter.time}</span>
+                      <span class="text-sm text-neutral-300 group-hover:text-white">{chapter.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Key Takeaways */}
           {takeaways.length > 0 && (
@@ -312,8 +284,8 @@ relatedVideos = relatedVideos.slice(0, 8);
                 ))}
               </div>
               {relatedVideos.length > 4 && (
-                <a href={`/videos/#${encodeURIComponent(String(videoCategory || 'all').toLowerCase())}`} class="inline-block mt-4 text-sm text-blue-400 hover:text-blue-300 font-medium">
-                  View all {relatedVideos.length} videos →
+                <a href={`/videos/archive/#${video.category}`} class="inline-block mt-4 text-sm text-blue-400 hover:text-blue-300 font-medium">
+                  Browse the full topic →
                 </a>
               )}
             </div>
@@ -398,7 +370,7 @@ relatedVideos = relatedVideos.slice(0, 8);
         <div class="sticky top-24">
             <h3 class="text-lg font-bold mb-4 text-neutral-200">Related Videos</h3>
             <div class="flex flex-col gap-4">
-                 {relatedVideos.slice(0, 5).map(v => (
+                 {relatedVideos.slice(4).map(v => (
                      <a href={`/video/${v.id}/`} class="flex gap-3 group">
                         <div class="relative w-40 flex-shrink-0 aspect-video rounded-lg overflow-hidden">
                              <img src={v.thumbnail} class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt={v.title} loading="lazy" />

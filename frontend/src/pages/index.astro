@@ -155,7 +155,7 @@ const webPageSchema = {
   inLanguage: 'en',
   primaryImageOfPage: {
     '@type': 'ImageObject',
-    url: 'https://tobyonfitnesstech.com/images/og-home.jpg',
+    url: 'https://tobyonfitnesstech.com/og-default.jpg',
   },
   isPartOf: { '@id': 'https://tobyonfitnesstech.com/#website' },
   about: { '@id': 'https://tobyonfitnesstech.com/#organization' },
@@ -198,7 +198,7 @@ const webPageSchema = {
             data-analytics-content-title={post.title}
             data-analytics-item-position={index + 1}
           >
-            <HomeBlogCover post={post} />
+            <HomeBlogCover post={post} index={index} />
             <div class="p-5">
               <span class="text-xs font-semibold uppercase tracking-wide text-blue-400">{post.category}</span>
               <h3 class="mt-3 line-clamp-2 text-lg font-bold leading-snug text-white transition-colors group-hover:text-blue-400">{post.title}</h3>

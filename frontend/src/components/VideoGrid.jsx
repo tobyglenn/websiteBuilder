@@ -12,6 +12,8 @@ const CATEGORIES = [
   { id: 'transformation', name: 'Transformation' },
   { id: 'training', name: 'Training' },
   { id: 'coding', name: 'Coding' },
+  { id: 'games', name: 'Games' },
+  { id: 'finance', name: 'Personal finance' },
   { id: 'shorts', name: 'Shorts' },
 ];
 
@@ -22,6 +24,8 @@ const CATEGORY_BADGE_STYLES = {
   transformation: 'bg-green-600 text-white',
   training: 'bg-orange-600 text-white',
   coding: 'bg-indigo-600 text-white',
+  games: 'bg-purple-700 text-white',
+  finance: 'bg-teal-700 text-white',
   shorts: 'bg-sky-600 text-white',
   all: 'bg-neutral-800 text-neutral-300',
 };

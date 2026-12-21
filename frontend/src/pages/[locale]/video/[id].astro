@@ -1,6 +1,7 @@
 ---
 import PagefindMeta from '../../../components/PagefindMeta.astro';
 import { isLikelyShortVideo } from '../../../lib/videoMeta.js';
+import { watchVideoSchema } from '../../../lib/watchVideo.js';
 import Layout from '../../../layouts/Layout.astro';
 import VideoPlayer from '../../../components/VideoPlayer.astro';
 import VideoTranscript from '../../../components/VideoTranscript.astro';
@@ -19,17 +20,10 @@ const copy = {
 }[locale];
 const path = videoTranscriptPath(video.id, locale);
 const original = videoTranscriptPath(video.id);
-const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'VideoObject',
-  '@id': `https://tobyonfitnesstech.com${original}#video`,
-  name: video.title, description: video.description || video.title,
-  thumbnailUrl: video.thumbnail, uploadDate: video.upload_date || video.published_at,
-  ...(video.duration_iso && video.duration_iso !== 'P0D' && video.duration_iso !== 'LIVE' ? { duration: video.duration_iso } : {}),
-  inLanguage: 'en', url: `https://tobyonfitnesstech.com${original}`,
-  embedUrl: `https://www.youtube.com/embed/${video.id}`,
-};
+const description = `${copy.heading}: ${transcript.segments[0].text}`.slice(0, 160);
+const jsonLd = watchVideoSchema(video, `https://tobyonfitnesstech.com${path}`, transcript.title, description);
 ---
-<Layout title={`${transcript.title} | ${copy.heading}`} description={`${copy.heading}: ${transcript.segments[0].text}`.slice(0, 160)} image={video.thumbnail}
+<Layout title={`${transcript.title} | ${copy.heading}`} description={description} ogType="video.other" image={video.thumbnail}
   lang={locale} translationBase={original} translationLocales={videoTranscriptLocales(video)} jsonLd={jsonLd}
   breadcrumbs={[{ name: copy.videos, url: `/${locale}/videos/` }, { name: transcript.title, url: path }]}>
   <article data-page-intro class="container mx-auto max-w-4xl px-4 py-8">

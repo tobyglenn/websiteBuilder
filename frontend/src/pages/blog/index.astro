@@ -134,7 +134,8 @@ const reviewedArtworkStyle = "object-fit: contain; object-position: center; tran
 
 const featuredPost = filteredPosts[0];
 const sidebarPosts = filteredPosts.slice(1, 5);
-const gridPosts = filteredPosts.slice(5);
+const leadCount = 1 + sidebarPosts.length;
+const gridPosts = filteredPosts.slice(leadCount);
 
 const title = "The Analysis Log — Toby on Fitness Tech";
 const description = "Independent reviews, training data and buying advice.";
@@ -368,9 +369,12 @@ const description = "Independent reviews, training data and buying advice.";
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPosts.map(post => (
+          {/* Keep lead stories available for filtered results without loading a second cover by default. */}
+          {filteredPosts.map((post, index) => (
             <article class="flex flex-col bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden hover:border-neutral-700 hover:shadow-xl hover:shadow-black/30 transition-all duration-300 group"
               data-category={post.category}
+              data-lead-copy={index < leadCount || undefined}
+              hidden={index < leadCount}
               data-post-card
               data-title={post.title.toLowerCase()}
               data-excerpt={post.excerpt?.toLowerCase() || ''}
@@ -446,6 +450,7 @@ const description = "Independent reviews, training data and buying advice.";
   </div>
 
   <script>
+    import '../../scripts/blogArchiveImages.js';
     import { BLOG_CATEGORIES, normalizeBlogCategory } from '../../lib/blogEditorial.mjs';
     function updateCategoryUrl(category) {
       const nextCategory = categories.includes(category) ? category : 'All';
@@ -462,7 +467,11 @@ const description = "Independent reviews, training data and buying advice.";
       const allGridSection = document.getElementById('all-grid-section');
       const noResultsMsg = document.getElementById('no-results-message');
 
-      if (activeCategory === 'All' && !searchTerm) {
+      const showLead = activeCategory === 'All' && !searchTerm;
+      allGridSection?.querySelectorAll('[data-lead-copy]').forEach(card => {
+        card.toggleAttribute('hidden', showLead);
+      });
+      if (showLead) {
         if (leadSection) leadSection.style.display = '';
         if (allGridSection) allGridSection.style.display = '';
         if (noResultsMsg) noResultsMsg.style.display = 'none';

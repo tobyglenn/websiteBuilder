@@ -59,6 +59,9 @@ const warnings = [];
 const brokenLinks = new Map();
 let structuredDataScripts = 0;
 let productSchemas = 0;
+const archiveLinks = new Set();
+const archiveRoute = '/videos/archive/';
+let archiveLinked = false;
 
 const inspectStructuredData = (value, route) => {
   if (Array.isArray(value)) {
@@ -68,6 +71,12 @@ const inspectStructuredData = (value, route) => {
   if (!value || typeof value !== 'object') return;
 
   const schemaTypes = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
+  if (value.primaryImageOfPage?.url) {
+    const image = new URL(value.primaryImageOfPage.url, SITE_ORIGIN);
+    if (image.origin === SITE_ORIGIN && !routeExists(image.pathname)) {
+      failures.push(`${route} declares a missing primary image: ${image.pathname}`);
+    }
+  }
   if (schemaTypes.includes('Product')) {
     if (/^\/(?:de\/|es\/|hi\/|pt\/)?sleep\/$/.test(route)) {
       failures.push(`${route} is a personal sleep-data dashboard, not a Product listing; remove sales and aggregate-rating markup.`);
@@ -172,8 +181,19 @@ for (const file of htmlFiles) {
     }
 
     if (target.origin !== SITE_ORIGIN) continue;
+    if (sourceRoute === '/videos/' && target.pathname === archiveRoute) archiveLinked = true;
+    if (sourceRoute === archiveRoute) archiveLinks.add(target.pathname);
     if (!routeExists(target.pathname)) brokenLinks.set(`${sourceRoute} -> ${href}`, target.pathname);
   }
+}
+
+if (!archiveLinked || !sitemapUrls.has(SITE_ORIGIN + archiveRoute)) {
+  failures.push('The video archive must be linked from /videos/ and included in the sitemap.');
+}
+for (const route of routeSet) {
+  if (!/^\/video\/[^/]+\/$/.test(route)) continue;
+  if (!archiveLinks.has(route)) failures.push(`Watch page missing from the video archive: ${route}`);
+  if (!sitemapUrls.has(SITE_ORIGIN + route)) failures.push(`Watch page missing from the sitemap: ${route}`);
 }
 
 for (const [link] of brokenLinks) failures.push(`Broken internal link: ${link}`);

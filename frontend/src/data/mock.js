@@ -1,4 +1,5 @@
 import videosData from './videos.json';
+import { videoTopic } from '../lib/watchVideo.js';
 
 function extractTags(description = '') {
   if (!description) return [];
@@ -21,7 +22,7 @@ export const VIDEOS = (videosData.videos || []).map(v => ({
   upload_date: v.publishedAt || '2025-01-01T00:00:00Z',
   views: String(v.viewCount || v.views || 0),
   view_count: Number(v.viewCount ?? v.views ?? 0),
-  category: v.category || 'all',
+  category: videoTopic(v),
   tags: Array.isArray(v.tags) && v.tags.length > 0 ? v.tags : extractTags(v.description),
   key_takeaways: v.key_takeaways || [],
   chapters: v.chapters || [],
