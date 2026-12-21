@@ -1,0 +1,84 @@
+---
+import screenings from '../../data/games/screenings.json';
+import { trailers, channels, duration } from '../../data/games/cinema.mjs';
+---
+
+<section id="videos" data-cinema>
+  <h2>Video library</h2>
+  <p>
+    Watch the family playtests, see how the games took shape or follow the animated stories behind
+    them.
+  </p>
+  <div class="filters">
+    <input type="search" placeholder="Search videos" aria-label="Search videos" />
+    <select aria-label="Filter videos">
+      <option value="">All videos</option>
+      <option value="trailers">Trailers & gameplay</option>
+      <option value="play">Family playtests</option>
+      <option value="dev">Development</option>
+      <option value="stories">Wild Rebellion stories</option>
+      <option value="iron">Ironvane series</option>
+      <option value="shorts">Shorts</option>
+    </select>
+    <select aria-label="Filter by channel" data-channel>
+      <option value="">All channels</option>
+      {Object.entries(channels).map(([id, name]) => (
+        <option value={id}>{name}</option>
+      ))}
+    </select>
+  </div>
+  <p class="tally" aria-live="polite">
+    <output>{screenings.length + trailers.length}</output> <span>videos</span>
+  </p>
+  <div class="catalog" data-pagefind-ignore>
+    {screenings.slice(0, 6).map((video) => (
+      <a
+        href={'https://www.youtube.com/watch?v=' + video.id}
+        data-youtube={video.id}
+        class="ticket"
+        data-analytics-event="project_video_click"
+      >
+        <span class="still">
+          <img
+            src={'https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg'}
+            alt=""
+            loading="lazy"
+            width="480"
+            height="360"
+          />
+          <i class="playmark"></i>
+          <time>{duration(video.durationSeconds)}</time>
+        </span>
+        <strong lang="en" data-release-skip>
+          {video.title}
+        </strong>
+        <span class="label">{channels[video.channelId]}</span>
+      </a>
+    ))}
+  </div>
+  <div class="paging" hidden>
+    <button type="button" class="cta">
+      Previous
+    </button>
+    <span></span>
+    <button type="button" class="cta">
+      Next
+    </button>
+  </div>
+  <p class="empty" hidden>
+    No matches. Try a different title or clear the filters.
+  </p>
+  <dialog aria-labelledby="film-title">
+    <div class="player-head">
+      <h3 id="film-title"></h3>
+      <button type="button" aria-label="Close video" autofocus>
+        ×
+      </button>
+    </div>
+    <div class="screen"></div>
+    <a class="under" target="_blank" rel="noopener noreferrer">
+      Watch on YouTube ↗
+    </a>
+  </dialog>
+</section>
+<script src="../../scripts/gameCinema.ts"></script>

@@ -36,3 +36,39 @@ test('new verified update automatically becomes the latest release without a dup
   assert.equal(result.filter(e=>e.game===game.slug && e.version===49).length,1);
   assert.equal(Math.max(...result.filter(e=>e.game===game.slug&&e.kind==='release').map(e=>e.version)),49);
 });
+
+import { channels, trailers, duration } from '../../src/data/games/cinema.mjs';
+import screenings from '../../src/data/games/screenings.json' with { type: 'json' };
+
+test('games library has distinct public destinations and explicit embed decisions', () => {
+  const ids = new Set();
+  for (const video of screenings) {
+    assert.match(video.id, /^[\w-]{11}$/);
+    assert.ok(!ids.has(video.id), video.id);
+    ids.add(video.id);
+    assert.ok(Object.hasOwn(channels, video.channelId));
+    assert.equal(typeof video.embeddable, 'boolean');
+    assert.ok(video.title.trim() && video.kind.trim());
+    assert.ok(video.durationSeconds === null || video.durationSeconds > 0);
+  }
+  assert.ok(screenings.find(video => video.id === 'UkcXWnEO6jc')?.embeddable);
+  for (const video of gameMedia.filter(item => item.provider !== 'local')) {
+    assert.ok(ids.has(video.id), video.title);
+  }
+  assert.equal(duration(null), '');
+  assert.equal(duration(94), '1:34');
+});
+
+test('games trailers have local files, artwork and declared captions', () => {
+  assert.equal(new Set(trailers.map(film => film.id)).size, trailers.length);
+  assert.equal(new Set(trailers.map(film => film.src)).size, trailers.length);
+  for (const film of trailers) {
+    assert.match(film.src, /^\/media\/games\/[a-z0-9-]+\.mp4$/);
+    assert.ok(film.seconds > 0 && film.title.trim() && film.label.trim());
+    const paths = [film.src, film.poster];
+    if (film.captions) paths.push(film.src.replace('.mp4', '.vtt'));
+    for (const path of paths) {
+      assert.ok(existsSync(new URL('../../public' + path, import.meta.url)), path);
+    }
+  }
+});
