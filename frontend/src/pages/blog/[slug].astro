@@ -13,7 +13,7 @@ import Layout from '../../layouts/Layout.astro';
 import { marked } from 'marked';
 import { CANONICAL_BLOG_POSTS as BLOG_POSTS, BLOG_REDIRECTS, DYNAMIC_BLOG_POSTS } from '../../lib/blogPosts';
 import { hasCompleteBlogTranslation } from '../../lib/localizedBlogPosts';
-import ShareButtons from '../../components/ShareButtons.jsx';
+import ShareButtons from '../../components/ShareButtons.astro';
 import PriorityEntryPath from '../../components/PriorityEntryPath.astro';
 import TopicNextSteps from '../../components/TopicNextSteps.astro';
 import { ArrowLeft, User, Calendar, Tag } from 'lucide-react';
@@ -256,7 +256,7 @@ const articleJsonLd = {
             </div>
         </div>
 
-        <ShareButtons url={Astro.url.href} title={post.title} client:load />
+        <ShareButtons url={Astro.url.href} title={post.title} />
       </div>
     </div>
 

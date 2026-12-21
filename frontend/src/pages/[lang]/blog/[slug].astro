@@ -10,7 +10,7 @@ import { usesWildRacingAiReviewImage } from '../../../lib/wildRacingAiBlogPresen
 import { usesWildRacingReviewImage } from '../../../lib/wildRacingBlogPresentation.mjs';
 import { usesPokemonFeatureImage } from '../../../lib/pokemonBlogPresentation.mjs';
 import Layout from '../../../layouts/Layout.astro';
-import ShareButtons from '../../../components/ShareButtons.jsx';
+import ShareButtons from '../../../components/ShareButtons.astro';
 import { marked } from 'marked';
 import { ArrowLeft, ArrowRight, Calendar, Tag, User } from 'lucide-react';
 import {
@@ -262,7 +262,7 @@ const blogSchema = {
           <span class="inline-flex items-center gap-2 text-white"><User size={16} aria-hidden="true" /> Toby</span>
           <span class="inline-flex items-center gap-2"><Calendar size={16} aria-hidden="true" /> {publishedLabel}</span>
         </div>
-        <ShareButtons url={postUrl} title={post.title} client:load />
+        <ShareButtons url={postUrl} title={post.title} />
       </div>
     </header>
 

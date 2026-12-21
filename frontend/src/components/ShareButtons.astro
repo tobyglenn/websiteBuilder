@@ -1,0 +1,53 @@
+---
+interface Props {
+  url: string;
+  title: string;
+}
+const { url, title } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const links = [
+  ['twitter', 'Share on Twitter', '𝕏', `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodeURIComponent(title)}`],
+  ['facebook', 'Share on Facebook', 'f', `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`],
+  ['linkedin', 'Share on LinkedIn', 'in', `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`],
+];
+const styles = 'p-2 rounded bg-neutral-800 hover:bg-neutral-700 text-white transition-colors';
+---
+
+<div class="flex gap-3 mt-4" data-share-url={url}>
+  {links.map(([platform, label, icon, href]) => (
+    <a href={href} target="_blank" rel="noopener noreferrer" class={styles}
+      aria-label={label} data-share-platform={platform}>{icon}</a>
+  ))}
+  <button type="button" class={styles} data-share-platform="copy_link"
+    aria-label="Copy link" aria-live="polite">🔗</button>
+</div>
+
+<script>
+  import { captureEvent } from '../lib/analytics.js';
+
+  // One delegated handler also covers articles opened through Astro navigation.
+  const resets = new WeakMap<HTMLButtonElement, number>();
+  document.addEventListener('click', async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const control = event.target.closest<HTMLElement>('[data-share-platform]');
+    const url = control?.closest<HTMLElement>('[data-share-url]')?.dataset.shareUrl;
+    if (!url || !control) return;
+    const platform = control.dataset.sharePlatform;
+    captureEvent('share_click', { platform, shared_url: url });
+    if (!(control instanceof HTMLButtonElement) || platform !== 'copy_link') return;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      return;
+    }
+    if (!control.isConnected) return;
+    window.clearTimeout(resets.get(control));
+    control.textContent = '✓ Copied';
+    control.setAttribute('aria-label', 'Link copied');
+    resets.set(control, window.setTimeout(() => {
+      control.textContent = '🔗';
+      control.setAttribute('aria-label', 'Copy link');
+      resets.delete(control);
+    }, 2000));
+  });
+</script>

@@ -3,7 +3,7 @@ import PagefindMeta from '../components/PagefindMeta.astro';
 import Layout from './Layout.astro';
 import { firstPersonExcerpt } from '../lib/blogVoice.mjs';
 import { normalizeBlogCategory } from '../lib/blogEditorial.mjs';
-import ShareButtons from '../components/ShareButtons.jsx';
+import ShareButtons from '../components/ShareButtons.astro';
 import PriorityEntryPath from '../components/PriorityEntryPath.astro';
 import TopicNextSteps from '../components/TopicNextSteps.astro';
 import { hasCompleteBlogTranslation } from '../lib/localizedBlogPosts';
@@ -96,7 +96,7 @@ function formatPostDate(value = '') {
           </div>
         </div>
 
-        <ShareButtons url={Astro.url.href} title={post.title} client:load />
+        <ShareButtons url={Astro.url.href} title={post.title} />
       </div>
     </div>
 
