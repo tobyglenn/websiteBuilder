@@ -172,7 +172,7 @@ try {
               />
               <div class="pa-title-wrap">
                 <span class="pa-badge bg-blue-400/10 text-blue-400">
-                  {ep.isBonus ? 'SHORT · BONUS' : `EP ${ep.episodeNum}`}
+                  {ep.isBonus ? (ep.slug.startsWith('agent-stack-daily-') ? 'DAILY' : 'SHORT · BONUS') : `EP ${ep.episodeNum}`}
                 </span>
                 <h2 class="pa-title text-white">
                   {ep.title}

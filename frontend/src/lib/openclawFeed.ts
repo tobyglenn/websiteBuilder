@@ -136,7 +136,7 @@ export function parseEpisodeNumber(itemXml: string): number {
 export function podcastItemIdentity(itemXml: string): { slug: string; number: number | null; isBonus: boolean } {
   const guid = extractTag(itemXml, 'guid');
   const isBonus = extractTag(itemXml, 'itunes:episodeType').toLowerCase() === 'bonus'
-    && guid.startsWith('agent-stack-shorts-');
+    && (guid.startsWith('agent-stack-shorts-') || guid.startsWith('agent-stack-daily-'));
   if (!isBonus) {
     const number = parseEpisodeNumber(itemXml);
     return { slug: `episode-${number}`, number, isBonus: false };

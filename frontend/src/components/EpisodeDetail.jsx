@@ -64,7 +64,7 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
           {/* Meta + title */}
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-neutral-500 font-mono">
-              <span className="text-blue-400 font-bold tracking-widest uppercase">{episode.isBonus ? 'Agent Stack Shorts · Bonus' : `Episode ${episode.number}`}</span>
+              <span className="text-blue-400 font-bold tracking-widest uppercase">{episode.isBonus ? (episode.slug.startsWith('agent-stack-daily-') ? 'Agent Stack Daily' : 'Agent Stack Shorts · Bonus') : `Episode ${episode.number}`}</span>
               <span>·</span>
               <span>{episode.date}</span>
               <span>·</span>
