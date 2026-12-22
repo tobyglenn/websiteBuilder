@@ -100,13 +100,13 @@ export default function Footer({ showNewsletter = true }) {
             <h4 className="font-semibold text-white mb-4">Training Data</h4>
             <ul className="space-y-2 text-sm text-neutral-400">
               <li><a href="/running/" className="hover:text-blue-400 transition-colors">Running Log</a></li>
-              <li><a href="/speediance/" className="hover:text-blue-400 transition-colors">Lifting Stats</a></li>
+              <li><a href="/training-log/" className="hover:text-blue-400 transition-colors">Training Log</a></li>
               <li><a href="/sleep/" className="hover:text-blue-400 transition-colors">Sleep Data</a></li>
-              <li><a href="/training/" className="hover:text-blue-400 transition-colors">Training Trends</a></li>
+              <li><a href="/training/" className="hover:text-blue-400 transition-colors">Weekly Training Split</a></li>
               <li><a href="/bjj/" className="hover:text-blue-400 transition-colors">BJJ Journey</a></li>
               <li><a href="/transformation/" className="hover:text-blue-400 transition-colors">Weight Journey</a></li>
               <li><a href="/prs/" className="hover:text-blue-400 transition-colors">PR Board</a></li>
-              <li><a href="/whoop/" className="hover:text-blue-400 transition-colors">Recovery</a></li>
+              <li><a href="/whoop/" className="hover:text-blue-400 transition-colors">WHOOP Recovery</a></li>
               <li><a href="/fitness-age/" className="hover:text-blue-400 transition-colors">Fitness Age</a></li>
             </ul>
           </div>

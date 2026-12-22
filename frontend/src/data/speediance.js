@@ -5,6 +5,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import rawData from './speediance_dashboard_data.json';
+import { cleanWorkoutTitle } from '../lib/fitnessMetrics.mjs';
+
+// Sessions under this volume are failed or aborted recordings (for example
+// 0 lbs and 17 kcal). They still count in totals but are not listed.
+const MIN_LISTED_SESSION_LBS = 100;
 
 const MONTH_NAMES = {
   '01': 'Jan', '02': 'Feb', '03': 'Mar', '04': 'Apr',
@@ -15,7 +20,7 @@ const MONTH_NAMES = {
 export function getSpeedianceData() {
   const raw = rawData;
 
-  const sessions = raw.allSessions || [];
+  const sessions = (raw.allSessions || []).map(s => ({ ...s, title: cleanWorkoutTitle(s.title) }));
   const prs = raw.exercisePRs || {};
   const dateRange = raw.dateRange || {};
 
@@ -60,14 +65,21 @@ export function getSpeedianceData() {
     typeVolMap[s.title].count += 1;
   }
 
-  const workoutTypeBreakdown = Object.entries(typeVolMap)
-    .sort(([, a], [, b]) => b.volume - a.volume)
-    .slice(0, 8)
-    .map(([name, data]) => ({
+  const sortedTypes = Object.entries(typeVolMap).sort(([, a], [, b]) => b.volume - a.volume);
+  const topTypes = sortedTypes.slice(0, 7);
+  const otherTypes = sortedTypes.slice(7);
+  if (otherTypes.length) {
+    topTypes.push(['Other', otherTypes.reduce((acc, [, data]) => ({
+      volume: acc.volume + data.volume, count: acc.count + data.count,
+    }), { volume: 0, count: 0 })]);
+  }
+  // Shares are of the listed sessions' volume, so the slices add up to 100%.
+  const listedVolume = sortedTypes.reduce((sum, [, data]) => sum + data.volume, 0) || 1;
+  const workoutTypeBreakdown = topTypes.map(([name, data]) => ({
       name,
       volume: Math.round(data.volume),
       count: data.count,
-      pct: Math.round((data.volume / totalVolumeLbs) * 100),
+      pct: Math.round((data.volume / listedVolume) * 100),
     }));
 
   // ── Exercise PRs ───────────────────────────────────────────────────────
@@ -83,6 +95,7 @@ export function getSpeedianceData() {
 
   // ── Recent sessions (most recent 20) ──────────────────────────────────
   const recentSessions = [...sessions]
+    .filter(s => (s.totalCapacity || 0) >= MIN_LISTED_SESSION_LBS)
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, 20)
     .map(s => ({

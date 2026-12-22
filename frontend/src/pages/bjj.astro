@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
 import { bjjStats } from '../data/bjj.js';
+import { bjjFacts } from '../data/personalFacts.js';
 
 const beltcheckerUrl = "https://www.beltchecker.com/profile.php?id=11297";
 
@@ -44,12 +45,12 @@ const totalBjjPosts = CANONICAL_BLOG_POSTS.filter(post => {
 
 // BJJ Stats
 const stats = {
-  rank: "Brown Belt",
-  startedYear: 2017,
-  startedDate: "Apr 4, 2017",
-  brownBeltDate: "Apr 9, 2024",
+  rank: bjjFacts.currentBelt,
+  startedYear: bjjFacts.startedYear,
+  startedDate: bjjFacts.startedDate,
+  brownBeltDate: bjjFacts.brownBeltDate,
   competitions: 3,
-  bjjDaysPerWeek: "2-3"
+  bjjDaysPerWeek: "1+"
 };
 
 // Journey timeline data from /about page
@@ -81,13 +82,19 @@ const journeyTimeline = [
   {
     year: "Apr 9, 2024",
     title: "Promoted to Brown Belt",
-    description: "Promoted at The Factory Dillsburg by Ademir Oliveira and Jeff Galino. Current rank: brown belt.",
+    description: "Promoted at The Factory Dillsburg by Ademir Oliveira and Jeff Galino.",
+    highlight: false
+  },
+  {
+    year: bjjFacts.currentBeltSince,
+    title: "Promoted to Black Belt",
+    description: "Tested for and received my black belt in New Jersey, then left my gym shortly afterward.",
     highlight: true
   },
   {
-    year: "Present",
-    title: "Brown Belt - Current",
-    description: "Training 2-3x per week at a dedicated BJJ gym. Focus on guard retention, submissions, and maintaining conditioning while building strength.",
+    year: "Now",
+    title: "Black Belt - Current",
+    description: `${bjjFacts.trainingNow}. Focus on guard retention, submissions, and maintaining conditioning while building strength.`,
     highlight: true
   }
 ];
@@ -118,12 +125,13 @@ const philosophy = [
 
 // Notable moments
 const notableMoments = [
-  { year: "2017", event: "Started BJJ at Harrisburg BJJ and Judo" },
+  { year: "2017", event: "Started BJJ at Harrisburg Brazilian Jiu-Jitsu and Judo" },
   { year: "2019", event: "Blue belt promotion" },
   { year: "2020", event: "Purple belt promotion" },
   { year: "2023", event: "54 lb transformation complete - 188 lbs" },
   { year: "2024", event: "Brown belt promotion" },
-  { year: "2024", event: "3rd place regional tournament - reverse triangle" }
+  { year: "2024", event: "3rd place regional tournament - reverse triangle" },
+  { year: "2026", event: "Black belt promotion" }
 ];
 
 // JSON-LD Schema
@@ -131,7 +139,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Brazilian Jiu-Jitsu - Toby on Fitness Tech",
-  "description": "Follow Toby's BJJ journey: started in 2017, brown belt since April 2024, competed at regional tournaments, training 2-3x per week. Training philosophy, lessons learned, and progression.",
+  "description": "Follow Toby's BJJ journey: started in 2017, black belt since summer 2026, competed at regional tournaments, now training at home. Training philosophy, lessons learned, and progression.",
   "url": "https://tobyonfitnesstech.com/bjj",
   "inLanguage": "en",
   "isPartOf": {
@@ -140,15 +148,15 @@ const webPageSchema = {
   "about": {
     "@type": "Person",
     "name": "Toby Peters",
-    "description": "Brown belt in Brazilian Jiu-Jitsu, training since 2017"
+    "description": "Black belt in Brazilian Jiu-Jitsu, training since 2017"
   },
-  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, brown belt, grappling, martial arts, training, competition"
+  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, black belt, grappling, martial arts, training, competition"
 };
 ---
 
 <Layout
-  title="Brazilian Jiu-Jitsu - Brown Belt Journey | Toby on Fitness Tech"
-  description="Follow Toby's BJJ journey: started in 2017, brown belt since April 2024, competed at regional tournaments, training 2-3x per week. Training philosophy, lessons learned, and progression."
+  title="Brazilian Jiu-Jitsu - Black Belt Journey | Toby on Fitness Tech"
+  description="Follow Toby's BJJ journey: started in 2017, black belt since summer 2026, competed at regional tournaments, now training at home. Training philosophy, lessons learned, and progression."
   jsonLd={webPageSchema}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
@@ -165,7 +173,7 @@ const webPageSchema = {
             <span class="text-blue-500">Jiu-Jitsu</span>
           </h1>
           <p class="text-xl text-neutral-400 mb-10 leading-relaxed max-w-2xl">
-            Started in 2017. Brown belt since April 2024. Competed at regional tournaments.
+            Started in 2017. Black belt since summer 2026 (<a href={bjjFacts.blackBeltPostUrl} class="text-blue-400 hover:text-blue-300 underline">the story</a>). Competed at regional tournaments.
             The technical journey of leveraging technique over raw strength, with a focus on safety and longevity.
           </p>
 
@@ -191,7 +199,7 @@ const webPageSchema = {
               <span class="text-sm font-semibold text-white">{stats.competitions} Competitions</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek}x / week</span>
+              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek} sessions / week</span>
             </div>
             <a
               href={beltcheckerUrl}
@@ -235,7 +243,7 @@ const webPageSchema = {
           <div class="flex flex-wrap gap-4">
             {notableMoments.map(moment => (
               <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-                <span class="text-xs font-bold text-blue-400">{moment.year}</span>
+                <span class="text-xs font-bold text-blue-400">{moment.year}</span>{' '}
                 <span class="text-sm text-neutral-300">{moment.event}</span>
               </div>
             ))}
@@ -292,15 +300,15 @@ const webPageSchema = {
           <p class="text-xs font-bold tracking-widest text-blue-500 uppercase mb-2">Training</p>
           <h2 class="text-3xl md:text-4xl font-bold mb-4">BJJ Training Schedule</h2>
           <p class="text-neutral-400 mb-8 leading-relaxed max-w-2xl">
-            I train BJJ 2-3 times per week at a dedicated BJJ gym. Each session includes technique work, positional drilling, and live sparring (rolling).
+            After my black belt I left my gym, and I now train at home with a longtime partner at least once a week. Each session includes technique work, positional drilling, and live sparring (rolling).
             My training is prioritized third in my fitness hierarchy: <span class="text-blue-400 font-semibold">Running &gt; Lifting &gt; BJJ</span>
           </p>
 
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div class="text-2xl font-bold text-blue-400">2-3x</div>
-                <div class="text-sm text-neutral-400">per week</div>
+                <div class="text-2xl font-bold text-blue-400">1x+</div>
+                <div class="text-sm text-neutral-400">per week at home</div>
               </div>
               <div>
                 <div class="text-2xl font-bold text-blue-400">Gi & No-Gi</div>
@@ -312,7 +320,7 @@ const webPageSchema = {
               </div>
               <div>
                 <div class="text-2xl font-bold text-blue-400">{bjjStats.trainingSessionsLogged}</div>
-                <div class="text-sm text-neutral-400">sessions logged</div>
+                <div class="text-sm text-neutral-400">sessions logged on WHOOP through Feb 2026</div>
               </div>
             </div>
           </div>

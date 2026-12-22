@@ -303,8 +303,8 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
         tags: ['BJJ', 'React Native', 'Expo', 'Training log', 'Grappling'],
         heroImage: {
           src: '/images/projects/bjj-buddy/hero.png',
-          alt: 'BJJ Buddy training dashboard showing White Belt progress and training streaks',
-          caption: 'Live grappling companion dashboard tracking belt progress, streak consistency, and roll histories.',
+          alt: 'BJJ Buddy training dashboard with a demo White Belt profile showing belt progress and training streaks',
+          caption: 'Demo profile: the grappling companion dashboard tracking belt progress, streak consistency, and roll histories.',
           aspect: 'wide',
         },
         overview: [

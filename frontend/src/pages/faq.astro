@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HealthNote from '../components/HealthNote.astro';
 import trainingPlan from '../data/trainingPlan.json';
 
 const faqSchema = {
@@ -240,6 +241,7 @@ const faqSchema = {
         {/* Weight & Nutrition */}
         <div>
           <h2 class="text-2xl font-bold text-white mb-4 pb-3 border-b border-neutral-800">📊 Weight & Nutrition</h2>
+          <HealthNote class="mb-4" />
           <div class="space-y-3">
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">

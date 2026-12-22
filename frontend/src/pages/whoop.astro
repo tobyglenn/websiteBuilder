@@ -54,7 +54,7 @@ const redDash = (redPct / 100) * circumference;
 
 <Layout 
   title="WHOOP Recovery Data, Sleep Trends and Reviews"
-  description="Live WHOOP recovery, HRV, sleep and strain data, plus hands-on WHOOP 5 comparisons with Garmin and Oura. Updated daily."
+  description="My WHOOP recovery, HRV, sleep and strain data with the date it covers, plus hands-on WHOOP 5 comparisons with Garmin and Oura."
   breadcrumbs={[{ name: "Home", url: "/" }, { name: "WHOOP Data", url: "/whoop" }]}
 >
   <div class="bg-neutral-950 min-h-screen pb-20">
@@ -123,21 +123,21 @@ const redDash = (redPct / 100) * circumference;
           <div class="bg-neutral-900 rounded-xl p-5 border border-neutral-800">
             <div class="flex items-center gap-2 text-neutral-400 text-sm mb-2">
               <TrendingUp class="w-4 h-4" />
-              Avg RHR
+              <abbr title="Resting heart rate" class="no-underline">Avg RHR</abbr>
             </div>
             <div class="text-3xl font-bold text-white">{AVG_RHR}<span class="text-lg text-neutral-500">bpm</span></div>
           </div>
           <div class="bg-neutral-900 rounded-xl p-5 border border-neutral-800">
             <div class="flex items-center gap-2 text-neutral-400 text-sm mb-2">
               <Moon class="w-4 h-4" />
-              Sleep Perf
+              <abbr title="Sleep performance: sleep you got as a share of the sleep WHOOP says you needed" class="no-underline">Sleep Perf</abbr>
             </div>
             <div class="text-3xl font-bold text-white">{AVG_SLEEP_PERF}<span class="text-lg text-neutral-500">%</span></div>
           </div>
           <div class="bg-neutral-900 rounded-xl p-5 border border-neutral-800">
             <div class="flex items-center gap-2 text-neutral-400 text-sm mb-2">
               <Zap class="w-4 h-4" />
-              Green Days
+              <abbr title="Days with a green recovery score (67% or higher)" class="no-underline">Green Days</abbr>
             </div>
             <div class="text-3xl font-bold text-green-400">{RECOVERY_BREAKDOWN.green}</div>
           </div>
@@ -305,7 +305,7 @@ const redDash = (redPct / 100) * circumference;
                   {recentWeeks.map((row) => (
                     <tr class="border-b border-neutral-800/50">
                       <td class="py-2 px-2 text-white text-sm">
-                        {new Date(row.period + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}
+                        {new Date(row.period + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
                       </td>
                       <td class="py-2 px-2">
                         <span class={`px-2 py-0.5 rounded text-sm font-medium ${row.recovery == null ? 'text-neutral-400' : getRecoveryColor(row.recovery)}`}>
@@ -352,7 +352,7 @@ const redDash = (redPct / 100) * circumference;
       <div class="max-w-6xl mx-auto">
         <div class="flex items-center gap-2 text-neutral-500 text-sm">
           <Clock class="w-4 h-4" />
-          <span>Last synced: {LAST_SYNC_DAY ? new Date(LAST_SYNC_DAY + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC' }) : 'N/A'}</span>
+          <span>Data through: {LAST_SYNC_DAY ? new Date(LAST_SYNC_DAY + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC' }) : 'N/A'}</span>
         </div>
       </div>
     </section>

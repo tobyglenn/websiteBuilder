@@ -1,0 +1,15 @@
+---
+// Short note shown beside pages that talk about medication, supplements or
+// weight loss. Keep it to one or two sentences; /terms/ has the full text.
+const { class: className = '' } = Astro.props;
+---
+<aside
+  role="note"
+  aria-label="Medical note"
+  class={`rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-neutral-300 ${className}`}
+>
+  <strong class="text-amber-300">Personal experience, not medical advice.</strong>{' '}
+  I describe medications (such as GLP-1 drugs, TRT and Anavar) because they were part of my story, not as
+  recommendations. Talk to your doctor before starting, stopping or changing any medication or supplement.
+  <a href="/terms/#medical" class="text-amber-300 underline hover:text-amber-200">Full disclaimer</a>.
+</aside>

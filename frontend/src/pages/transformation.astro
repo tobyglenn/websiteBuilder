@@ -1,17 +1,23 @@
 ---
 // Transformation page data
 import Layout from '../layouts/Layout.astro';
+import HealthNote from '../components/HealthNote.astro';
+import { bjjFacts, liftingFacts, runningFacts, weightFacts } from '../data/personalFacts.js';
+
+const currentWeightRounded = Math.round(weightFacts.current);
+const regained = Math.round(weightFacts.current - weightFacts.lowest);
+const speedianceCompact = `${(Math.floor(liftingFacts.speedianceLbs / 10000) / 100).toFixed(2)}M`;
 
 const transformationData = {
   startWeight: 242,
   lowestWeight: 188,
-  currentWeight: 218,
+  currentWeight: currentWeightRounded,
   startDate: "July 2023",
   lowestDate: "January 2024",
-  currentDate: "February 2026",
+  currentDate: weightFacts.currentDate,
   durationMonths: 6,
   weightLost: 54,
-  muscleGained: 30,
+  weightRegained: regained,
   // Key milestones
   milestones: [
     {
@@ -35,17 +41,17 @@ const transformationData = {
       event: "Started muscle building phase"
     },
     {
-      date: "February 2026",
-      weight: 218,
-      event: "Current weight (muscle + strength)"
+      date: weightFacts.currentDate,
+      weight: currentWeightRounded,
+      event: "Latest weigh-in (muscle + strength)"
     }
   ],
   // Stats from real data
+  // Generated numbers; see src/data/personalFacts.js
   stats: {
-    speedianceVolume: 1296447, // lbs lifted
-    totalRuns: 111,
-    totalMiles: 265.1,
-    bjjMonths: 10
+    speedianceVolume: liftingFacts.speedianceLbs,
+    totalRuns: runningFacts.sinceTransformationRuns,
+    totalMiles: runningFacts.sinceTransformationMilesLabel,
   }
 };
 
@@ -109,7 +115,7 @@ const howToSchema = {
       "@type": "HowToStep",
       "position": 5,
       "name": "Add Brazilian Jiu-Jitsu for Sustainable Fitness",
-      "text": "BJJ 3x per week burns 400-600 calories per session, builds functional muscle endurance, and provides community accountability. After 10+ months of training, Toby achieved brown belt and went from 188 to 218 lbs of muscle.",
+      "text": `BJJ 3x per week burns 400-600 calories per session, builds functional muscle endurance, and provides community accountability. Toby has trained BJJ since 2017, earned a brown belt in 2024 and a black belt in summer 2026, and went from 188 back up to about ${currentWeightRounded} lbs while lifting.`,
       "url": `${siteUrl}/bjj`
     },
     {
@@ -138,14 +144,14 @@ const insights = [
   },
   {
     title: "Muscle Building Without Getting Fat",
-    content: "The key was progressive overload with Speediance. I went from 188 to 218 lbs while staying lean. The data doesn't lie."
+    content: `The key was progressive overload with Speediance. I went from 188 back up to about ${currentWeightRounded} lbs while staying lean. The data doesn't lie.`
   }
 ];
 ---
 
 <Layout 
-  title="242 → 218: My Transformation Journey | TobyOnFitnessTech"
-  description="From 242 lbs to 188 lbs and back to 218 lbs of muscle. No shortcuts. No sponsors. Just the data behind my transformation."
+  title={`242 → ${currentWeightRounded}: My Transformation Journey | TobyOnFitnessTech`}
+  description={`From 242 lbs to 188 lbs and back to ${currentWeightRounded} lbs while lifting. No sponsors. The data behind my transformation, including the medication I used.`}
   breadcrumbs={[{ name: "Home", url: "/" }, { name: "Transformation", url: "/transformation" }]}
   jsonLd={howToSchema}
 >
@@ -158,40 +164,44 @@ const insights = [
           {/* Label */}
           <div class="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/20 rounded-full px-4 py-1.5 mb-6">
             <span class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></span>
-            <span class="text-blue-400 text-sm font-medium">The Data Don't Lie</span>
+            <span class="text-blue-400 text-sm font-medium">The Data Doesn't Lie</span>
           </div>
           
           {/* Headline */}
           <h1 data-page-title class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            242 → 188 → <span class="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">218</span>
+            242 → 188 → <span class="bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">{currentWeightRounded}</span>
           </h1>
           
           <p class="text-xl text-neutral-400 mb-8 leading-relaxed max-w-2xl mx-auto">
-            From overweight to under 190, then back up to 218 — but this time with muscle. Here's exactly how I did it.
+            From overweight to under 190, then back up to {currentWeightRounded} (latest weigh-in, {weightFacts.currentDate}) while lifting. Here's exactly how I did it.
           </p>
           
           {/* Stats Pills */}
           <div class="flex flex-wrap justify-center gap-3">
             <div class="bg-neutral-900 border border-neutral-800 rounded-full px-5 py-2.5">
-              <span class="text-blue-400 font-bold">−54 lbs</span>
-              <span class="text-neutral-500 text-sm ml-2">lost</span>
+              <span class="text-blue-400 font-bold">−{weightFacts.lostToLowest} lbs</span>
+              <span class="text-neutral-500 text-sm ml-2">lost (242 → 188)</span>
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-full px-5 py-2.5">
-              <span class="text-purple-400 font-bold">+30 lbs</span>
-              <span class="text-neutral-500 text-sm ml-2">muscle gained</span>
+              <span class="text-purple-400 font-bold">+{regained} lbs</span>
+              <span class="text-neutral-500 text-sm ml-2">regained while lifting</span>
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-full px-5 py-2.5">
-              <span class="text-green-400 font-bold">1.29M</span>
-              <span class="text-neutral-500 text-sm ml-2">lbs lifted</span>
+              <span class="text-green-400 font-bold">{speedianceCompact}</span>
+              <span class="text-neutral-500 text-sm ml-2">lbs on Speediance ({liftingFacts.speedianceWindow})</span>
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-full px-5 py-2.5">
-              <span class="text-orange-400 font-bold">265</span>
-              <span class="text-neutral-500 text-sm ml-2">miles run</span>
+              <span class="text-orange-400 font-bold">{runningFacts.sinceTransformationMilesLabel}</span>
+              <span class="text-neutral-500 text-sm ml-2">miles run ({runningFacts.sinceTransformationRange})</span>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="container mx-auto px-4">
+      <HealthNote class="max-w-3xl mx-auto mb-8" />
+    </div>
 
     {/* Weight Timeline Chart */}
     <section class="py-16 border-t border-neutral-900">
@@ -271,7 +281,7 @@ const insights = [
               <text x="100" y="45" text-anchor="middle">242 lbs</text>
               <text x="230" y="100" text-anchor="middle">~210 lbs</text>
               <text x="490" y="230" text-anchor="middle">188 lbs</text>
-              <text x="720" y="80" text-anchor="middle">218 lbs</text>
+              <text x="720" y="80" text-anchor="middle">{currentWeightRounded} lbs</text>
             </g>
           </svg>
         </div>
@@ -292,9 +302,9 @@ const insights = [
           </div>
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
             <div class="text-green-400 text-sm font-medium mb-1">Phase 2</div>
-            <div class="text-xl font-bold mb-1">205 → 218</div>
-            <div class="text-neutral-500 text-sm">Aug '24 – Feb '26</div>
-            <div class="mt-3 text-neutral-400 text-sm">Muscle gain phase. 1.29M lbs lifted. BJJ brown belt achieved.</div>
+            <div class="text-xl font-bold mb-1">205 → {currentWeightRounded}</div>
+            <div class="text-neutral-500 text-sm">Aug '24 – {weightFacts.currentDate}</div>
+            <div class="mt-3 text-neutral-400 text-sm">Muscle gain phase. BJJ brown belt in 2024, black belt in summer 2026.</div>
           </div>
         </div>
       </div>
@@ -311,7 +321,7 @@ const insights = [
             <div class="w-48 md:w-56 rounded-2xl overflow-hidden border border-neutral-800 shadow-xl">
               <img
                 src="/progress/progress_230.jpg"
-                alt="Starting weight — 230 lbs"
+                alt="Before photo at 230 lbs, August 2023"
                 class="w-full aspect-[3/4] object-cover object-top"
                 loading="eager"
               />
@@ -329,7 +339,7 @@ const insights = [
           {/* Arrow */}
           <div class="flex flex-col items-center text-neutral-500">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-blue-500"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            <span class="text-xs mt-2">−54 lbs</span>
+            <span class="text-xs mt-2">−42 lbs</span>
           </div>
 
           {/* Photo 2: Lowest */}
@@ -337,7 +347,7 @@ const insights = [
             <div class="w-48 md:w-56 rounded-2xl overflow-hidden border border-blue-500/40 shadow-xl shadow-blue-900/20">
               <img
                 src="/progress/progress_188.jpg"
-                alt="Lowest weight — 188 lbs"
+                alt="Lowest weight photo at 188 lbs, January 2024"
                 class="w-full aspect-[3/4] object-cover object-top"
                 loading="eager"
               />
@@ -355,7 +365,7 @@ const insights = [
           {/* Arrow */}
           <div class="flex flex-col items-center text-neutral-500">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-purple-500"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            <span class="text-xs mt-2">+30 lbs</span>
+            <span class="text-xs mt-2">+41 lbs</span>
           </div>
 
           {/* Photo 3: Current */}
@@ -363,7 +373,7 @@ const insights = [
             <div class="w-48 md:w-56 rounded-2xl overflow-hidden border border-purple-500/40 shadow-xl shadow-purple-900/20">
               <img
                 src="/progress/progress_229.jpg"
-                alt="Current weight — 218 lbs"
+                alt="Photo at 229 lbs, February 2026"
                 class="w-full aspect-[3/4] object-cover object-top"
                 loading="eager"
               />
@@ -374,13 +384,13 @@ const insights = [
               </span>
             </div>
             <div class="absolute -top-3 -right-3 bg-purple-600 text-white text-xs font-black px-3 py-1.5 rounded-full">
-              NOW
+              FEB '26
             </div>
           </div>
         </div>
         
         <p class="text-center text-neutral-600 text-sm mt-6">
-          Left: 230 lbs (July 2023) · Center: 188 lbs (Jan 2024) · Right: 229 lbs (Feb 2026)
+          Left: 230 lbs (Aug 2023) · Center: 188 lbs (Jan 2024) · Right: 229 lbs (Feb 2026). The 242 lb starting weight was recorded before the first photo; latest weigh-in: {weightFacts.current} lbs on {weightFacts.currentDate}.
         </p>
       </div>
     </section>
@@ -414,23 +424,23 @@ const insights = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Speediance */}
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">
-            <div class="text-5xl font-bold text-blue-500 mb-2">1.29M</div>
+            <div class="text-5xl font-bold text-blue-500 mb-2">{speedianceCompact}</div>
             <div class="text-neutral-400 mb-1">lbs lifted on Speediance</div>
-            <div class="text-neutral-600 text-sm">125 workouts</div>
+            <div class="text-neutral-600 text-sm">{liftingFacts.speedianceSessions} workouts, {liftingFacts.speedianceWindow}</div>
           </div>
           
           {/* Running */}
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">
-            <div class="text-5xl font-bold text-green-500 mb-2">265</div>
-            <div class="text-neutral-400 mb-1">miles run</div>
-            <div class="text-neutral-600 text-sm">111 runs (84 outdoor, 27 treadmill)</div>
+            <div class="text-5xl font-bold text-green-500 mb-2">{runningFacts.sinceTransformationMilesLabel}</div>
+            <div class="text-neutral-400 mb-1">miles run since the cut</div>
+            <div class="text-neutral-600 text-sm">{runningFacts.sinceTransformationRuns} runs, {runningFacts.sinceTransformationRange}</div>
           </div>
           
           {/* BJJ */}
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">
-            <div class="text-5xl font-bold text-yellow-500 mb-2">10+</div>
-            <div class="text-neutral-400 mb-1">months of BJJ training</div>
-            <div class="text-neutral-600 text-sm">Brown belt achieved</div>
+            <div class="text-5xl font-bold text-yellow-500 mb-2">{new Date().getFullYear() - bjjFacts.startedYear}+</div>
+            <div class="text-neutral-400 mb-1">years of BJJ training</div>
+            <div class="text-neutral-600 text-sm">Black belt, summer 2026</div>
           </div>
         </div>
         

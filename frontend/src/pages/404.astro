@@ -20,10 +20,23 @@ import { Ghost, Home, AlertCircle } from 'lucide-react';
             <a href="/" class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full transition-all hover:scale-105">
                 <Home size={18} /> Go Home
             </a>
-            <a href="/videos/" class="inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white font-medium rounded-full transition-all">
-                <AlertCircle size={18} /> Report Issue
+            <a href="/search/" class="inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white font-medium rounded-full transition-all">
+                Search the site
+            </a>
+            <a href="mailto:admin@tobyonfitnesstech.com?subject=Broken%20link%20on%20tobyonfitnesstech.com" class="inline-flex items-center gap-2 px-6 py-3 bg-neutral-900 border border-neutral-800 hover:bg-neutral-800 text-white font-medium rounded-full transition-all">
+                <AlertCircle size={18} /> Report a broken link
             </a>
         </div>
+        <nav aria-label="Popular pages" class="mt-10 text-sm text-neutral-400">
+            <p class="mb-3 font-semibold text-neutral-300">Popular pages</p>
+            <ul class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+                <li><a href="/compare/" class="hover:text-blue-400">Smart gym and wearable comparison</a></li>
+                <li><a href="/blog/" class="hover:text-blue-400">Latest articles</a></li>
+                <li><a href="/running/" class="hover:text-blue-400">Running log</a></li>
+                <li><a href="/speediance/" class="hover:text-blue-400">Speediance hub</a></li>
+                <li><a href="/videos/" class="hover:text-blue-400">Videos</a></li>
+            </ul>
+        </nav>
     </div>
   </div>
 </Layout>

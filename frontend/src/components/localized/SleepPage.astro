@@ -26,12 +26,12 @@ const COPY = {
     "s1": "Deep",
     "s2": "Light",
     "s3": "Awake",
-    "s4": "8Sleep Data | TobyOnFitnessTech",
-    "s5": "Real sleep data from my 8Sleep Pod 3 — sleep scores, HRV, sleep stages, and temperature tracking. See how I optimize recovery through sleep.",
+    "s4": "Eight Sleep Data | TobyOnFitnessTech",
+    "s5": "Real sleep data from my Eight Sleep Pod 3 — sleep scores, HRV, sleep stages, and temperature tracking. See how I optimize recovery through sleep.",
     "s6": "Sleep Data",
     "s7": "nights tracked",
-    "s8": "Sleep Stats",
-    "s9": "Real sleep data from my 8Sleep Pod 3 — sleep scores, HRV, sleep stages breakdown, and temperature tracking.",
+    "s8": "Sleep Data",
+    "s9": "Real sleep data from my Eight Sleep Pod 3 — sleep scores, HRV, sleep stages breakdown, and temperature tracking.",
     "s10": "Sleep Score",
     "s11": "Sleep Quality",
     "s12": "Avg HRV",
@@ -42,14 +42,14 @@ const COPY = {
     "s17": "Sleep Stages Breakdown",
     "s18": "Sleep Score Trend",
     "s19": "No sleep score data available",
-    "s20": "Recent Sleep (Last 7 Days",
+    "s20": "Latest recorded nights (",
     "s21": "Date",
     "s22": "Sleep Score",
     "s23": "Quality",
     "s24": "HR",
     "s25": "Time Asleep",
     "s26": "Track Your Sleep",
-    "s27": "See how 8Sleep data integrates with my broader fitness ecosystem.",
+    "s27": "See how Eight Sleep data integrates with my broader fitness ecosystem.",
     "s28": "WHOOP Data",
     "s29": "Training Overview",
     "s30": "A Day in the Data",
@@ -80,7 +80,7 @@ const COPY = {
     "s17": "Aufschlüsselung der Schlafphasen",
     "s18": "Trend des Schlafwerts",
     "s19": "Keine Schlafwertdaten verfügbar",
-    "s20": "Letzter Schlaf (letzte 7 Tage",
+    "s20": "Zuletzt erfasste Nächte (",
     "s21": "Datum",
     "s22": "Schlafwert",
     "s23": "Qualität",
@@ -118,7 +118,7 @@ const COPY = {
     "s17": "Desglose de las fases del sueño",
     "s18": "Tendencia de la puntuación de sueño",
     "s19": "No hay datos de puntuación de sueño disponibles",
-    "s20": "Sueño reciente (últimos 7 días",
+    "s20": "Últimas noches registradas (",
     "s21": "Fecha",
     "s22": "Puntuación de sueño",
     "s23": "Calidad",
@@ -156,7 +156,7 @@ const COPY = {
     "s17": "Detalhamento dos estágios do sono",
     "s18": "Tendência da pontuação do sono",
     "s19": "Nenhum dado de pontuação do sono disponível",
-    "s20": "Sono recente (últimos 7 dias",
+    "s20": "Últimas noites registradas (",
     "s21": "Data",
     "s22": "Pontuação do sono",
     "s23": "Qualidade",
@@ -194,7 +194,7 @@ const COPY = {
     "s17": "नींद के चरणों का विवरण",
     "s18": "स्लीप स्कोर रुझान",
     "s19": "कोई स्लीप स्कोर डेटा उपलब्ध नहीं है",
-    "s20": "हाल की नींद (पिछले 7 दिन",
+    "s20": "आखिरी दर्ज की गई रातें (",
     "s21": "तारीख",
     "s22": "स्लीप स्कोर",
     "s23": "गुणवत्ता",
@@ -217,6 +217,13 @@ const COPY = {
 const { lang } = Astro.props;
 const t = COPY[lang];
 const prefix = lang === 'en' ? '' : `/${lang}`;
+
+// Name the real dates of the rows below, so old data never reads as this week.
+const formatRowDate = (value) => new Date(value).toLocaleDateString(t.dateLocale, { month: 'short', day: 'numeric', year: 'numeric' });
+const recentDates = RECENT_SLEEP.map((row) => row.date).filter(Boolean).sort();
+const recentRangeLabel = recentDates.length
+  ? `${formatRowDate(recentDates[0])} – ${formatRowDate(recentDates[recentDates.length - 1])}`
+  : t.na;
 
 
 // Chart dimensions
@@ -417,7 +424,7 @@ const totalPct = stages.reduce((sum, s) => sum + parseFloat(s.pct), 0);
     <section class="px-4 pb-10">
       <div class="max-w-6xl mx-auto">
         <div class="bg-neutral-900 rounded-xl p-6 border border-neutral-800">
-          <h2 class="text-xl font-bold text-white mb-6">{t.s20})</h2>
+          <h2 class="text-xl font-bold text-white mb-6">{t.s20}{recentRangeLabel})</h2>
           <div class="overflow-x-auto">
             <table class="w-full">
               <thead>
