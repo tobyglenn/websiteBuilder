@@ -125,8 +125,10 @@ export function getSpeedianceData() {
     ? (totalVolumeLbs / 1_000_000).toFixed(2) + 'M'
     : (Math.round(totalVolumeLbs / 10000) * 10000).toLocaleString('en-US');
 
-  let tonalWorkouts = 1050;
-  let tonalVolumeLbs = 6530034;
+  // Fallback when the local Tonal export is not on this machine (for example in
+  // CI): the Tonal dashboard's lifetime totals, Oct 2, 2021 to Apr 1, 2025.
+  let tonalWorkouts = 1002;
+  let tonalVolumeLbs = 8844120;
   let tonalDateStart = '2021-10-02';
   try {
     const tonalPath = '/home/toby/clawd/data/tonal/tonal_full_history.json';

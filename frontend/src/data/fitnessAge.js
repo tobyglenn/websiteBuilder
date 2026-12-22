@@ -1,7 +1,9 @@
 import whoopSummary from './whoop-public-summary.json';
 import garminData from './garmin_all_activities.json';
+import whoopAgeData from './whoopAge.json';
 
-const ACTUAL_AGE = 44;
+// Actual age and WHOOP Age come from whoopAge.json (entered from the WHOOP app).
+const ACTUAL_AGE = whoopAgeData.actualAge;
 
 const garminActivities = garminData?.activities ?? [];
 
@@ -65,13 +67,18 @@ const compositeScore =
   cardioScore * 0.15 +
   recoveryScoreNorm * 0.1;
 
-const fitnessAge = Math.round(clamp(ACTUAL_AGE - (compositeScore - 50) * 0.24, 28, 65));
+// The site's own blended estimate, shown as a secondary number.
+const estimatedFitnessAge = Math.round(clamp(ACTUAL_AGE - (compositeScore - 50) * 0.24, 28, 65));
 
-const ageDelta = ACTUAL_AGE - fitnessAge;
+// WHOOP Age from the WHOOP app is the headline number when it is set.
+const fitnessAge = whoopAgeData.whoopAge ?? estimatedFitnessAge;
+const ageDelta = Number((ACTUAL_AGE - fitnessAge).toFixed(1));
 
 const FITNESS_AGE_DATA = {
   actualAge: ACTUAL_AGE,
   fitnessAge,
+  estimatedFitnessAge,
+  whoopAgeAsOf: whoopAgeData.whoopAge != null ? whoopAgeData.asOf : null,
   ageDelta,
   avgHRV: avgHRV ?? "—",
   avgRHR: avgRHR ?? "—",

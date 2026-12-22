@@ -200,6 +200,12 @@ export default defineConfig({
     '/hi/podcasts/openclaw': '/hi/podcasts/',
     // 404 fix 2026-10-06: removed gear entry (2026-07-30), superseded by openclaw-m1-mac-mini
     '/gear/openclaw-mac-studio': '/gear/openclaw-m1-mac-mini/',
+    // Old hand-typed PR page; the PR board at /prs/ reads the real data.
+    '/pr': '/prs/',
+    '/de/pr': '/de/prs/',
+    '/es/pr': '/es/prs/',
+    '/pt/pr': '/pt/prs/',
+    '/hi/pr': '/hi/prs/',
   },
 
   i18n: {

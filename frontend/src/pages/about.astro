@@ -8,7 +8,7 @@ const allRunningStats = runningData.stats;
 const preRunningStats = runningData.preStats;
 const postRunningStats = runningData.postStats;
 import homepageFitnessData from '../data/homepageFitnessData.json';
-import { bjjFacts } from '../data/personalFacts.js';
+import { bjjFacts, trainingStatus } from '../data/personalFacts.js';
 import HealthNote from '../components/HealthNote.astro';
 
 const siteUrl = "https://tobyonfitnesstech.com";
@@ -208,8 +208,8 @@ const profilePageSchema = {
                    <div class="text-sm text-neutral-500 uppercase tracking-wider">Duration</div>
                  </div>
                  <div>
-                   <div class="text-4xl font-bold text-white mb-1">0</div>
-                   <div class="text-sm text-neutral-500 uppercase tracking-wider">Excuses Made</div>
+                   <div class="text-4xl font-bold text-white mb-1">Black</div>
+                   <div class="text-sm text-neutral-500 uppercase tracking-wider">BJJ Belt, Summer 2026</div>
                  </div>
                  <div>
                    <div class="text-4xl font-bold text-white mb-1">54 lbs</div>
@@ -577,7 +577,7 @@ const profilePageSchema = {
         <div class="max-w-5xl mx-auto">
           <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 text-center">My BJJ Journey</h2>
           <p class="text-neutral-300 text-base md:text-lg mb-4">
-            I earned my black belt in summer 2026, and the mat is still where I reset. For years that meant 3-4 classes a week at a dedicated BJJ gym. After the promotion I left my gym, and I now train at home with a longtime partner at least once a week (<a href={bjjFacts.blackBeltPostUrl} class="text-blue-500 hover:text-cyan-400 font-semibold">the black belt story</a>).
+            I earned my black belt in summer 2026, and the mat has long been where I reset. For years that meant 3-4 classes a week at a dedicated BJJ gym. After the promotion I left my gym and trained at home with a longtime partner at least once a week. {trainingStatus.note} (<a href={bjjFacts.blackBeltPostUrl} class="text-blue-500 hover:text-cyan-400 font-semibold">the black belt story</a>).
           </p>
           <p class="text-neutral-300 text-base md:text-lg mb-4">
             The mat story started much earlier: April 4, 2017 at Harrisburg Brazilian Jiu-Jitsu and Judo, according to my <a href={beltcheckerUrl} target="_blank" rel="noopener noreferrer" class="text-blue-500 hover:text-cyan-400 font-semibold">Beltchecker profile</a>. The 2023 cut happened years into that journey, not at the beginning of it, and BJJ stayed in the picture while I rebuilt around WHOOP recovery signals, running, lifting, and calculated caloric control.
@@ -602,8 +602,8 @@ const profilePageSchema = {
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
               <span class="text-xs uppercase tracking-widest text-blue-500">Weekly Mat Time</span>
-              <p class="text-3xl font-black text-white mt-3">1+ sessions</p>
-              <p class="text-neutral-400 text-sm mt-2">At home with a longtime training partner since leaving my gym in 2026; 3-4 gym classes a week before that.</p>
+              <p class="text-3xl font-black text-white mt-3">Paused</p>
+              <p class="text-neutral-400 text-sm mt-2">{trainingStatus.note}</p>
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
               <span class="text-xs uppercase tracking-widest text-blue-500">Current Rank</span>
@@ -739,8 +739,8 @@ const profilePageSchema = {
           {/* BJJ Stats Grid */}
           <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
             <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5 text-center">
-              <div class="text-3xl font-black text-white mb-1">1x+</div>
-              <div class="text-xs text-neutral-500 uppercase tracking-wide">Sessions/Week at Home</div>
+              <div class="text-3xl font-black text-white mb-1">Paused</div>
+              <div class="text-xs text-neutral-500 uppercase tracking-wide">Until Cleared by Doctors</div>
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5 text-center">
               <div class="text-3xl font-black text-white mb-1">Black</div>

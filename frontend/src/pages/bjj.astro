@@ -3,7 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
 import { bjjStats } from '../data/bjj.js';
-import { bjjFacts } from '../data/personalFacts.js';
+import { bjjFacts, trainingStatus } from '../data/personalFacts.js';
+import siteMetrics from '../data/siteMetrics.json';
+
+const bjjSessionsLogged = siteMetrics.lifetimeStats.sourceBreakdown.allTimeBjjSessions;
 
 const beltcheckerUrl = "https://www.beltchecker.com/profile.php?id=11297";
 
@@ -50,7 +53,7 @@ const stats = {
   startedDate: bjjFacts.startedDate,
   brownBeltDate: bjjFacts.brownBeltDate,
   competitions: 3,
-  bjjDaysPerWeek: "1+"
+  bjjDaysPerWeek: trainingStatus.paused ? "0" : "1+"
 };
 
 // Journey timeline data from /about page
@@ -94,7 +97,7 @@ const journeyTimeline = [
   {
     year: "Now",
     title: "Black Belt - Current",
-    description: `${bjjFacts.trainingNow}. Focus on guard retention, submissions, and maintaining conditioning while building strength.`,
+    description: `After leaving my gym I trained at home with a longtime partner. ${trainingStatus.note}`,
     highlight: true
   }
 ];
@@ -139,7 +142,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Brazilian Jiu-Jitsu - Toby on Fitness Tech",
-  "description": "Follow Toby's BJJ journey: started in 2017, black belt since summer 2026, competed at regional tournaments, now training at home. Training philosophy, lessons learned, and progression.",
+  "description": "Follow Toby's BJJ journey: started in 2017, black belt since summer 2026, competed at regional tournaments, training paused for now. Training philosophy, lessons learned, and progression.",
   "url": "https://tobyonfitnesstech.com/bjj",
   "inLanguage": "en",
   "isPartOf": {
@@ -156,7 +159,7 @@ const webPageSchema = {
 
 <Layout
   title="Brazilian Jiu-Jitsu - Black Belt Journey | Toby on Fitness Tech"
-  description="Follow Toby's BJJ journey: started in 2017, black belt since summer 2026, competed at regional tournaments, now training at home. Training philosophy, lessons learned, and progression."
+  description="Follow Toby's BJJ journey: started in 2017, black belt since summer 2026, competed at regional tournaments, training paused for now. Training philosophy, lessons learned, and progression."
   jsonLd={webPageSchema}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
@@ -300,15 +303,15 @@ const webPageSchema = {
           <p class="text-xs font-bold tracking-widest text-blue-500 uppercase mb-2">Training</p>
           <h2 class="text-3xl md:text-4xl font-bold mb-4">BJJ Training Schedule</h2>
           <p class="text-neutral-400 mb-8 leading-relaxed max-w-2xl">
-            After my black belt I left my gym, and I now train at home with a longtime partner at least once a week. Each session includes technique work, positional drilling, and live sparring (rolling).
-            My training is prioritized third in my fitness hierarchy: <span class="text-blue-400 font-semibold">Running &gt; Lifting &gt; BJJ</span>
+            After my black belt I left my gym and trained at home with a longtime partner at least once a week. Each session included technique work, positional drilling, and live sparring (rolling).
+            <span class="block mt-3 text-amber-300">{trainingStatus.note}</span>
           </p>
 
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div class="text-2xl font-bold text-blue-400">1x+</div>
-                <div class="text-sm text-neutral-400">per week at home</div>
+                <div class="text-2xl font-bold text-blue-400">Paused</div>
+                <div class="text-sm text-neutral-400">until cleared by doctors</div>
               </div>
               <div>
                 <div class="text-2xl font-bold text-blue-400">Gi & No-Gi</div>
@@ -319,8 +322,8 @@ const webPageSchema = {
                 <div class="text-sm text-neutral-400">+ Rolling</div>
               </div>
               <div>
-                <div class="text-2xl font-bold text-blue-400">{bjjStats.trainingSessionsLogged}</div>
-                <div class="text-sm text-neutral-400">sessions logged on WHOOP through Feb 2026</div>
+                <div class="text-2xl font-bold text-blue-400">{bjjSessionsLogged}</div>
+                <div class="text-sm text-neutral-400">BJJ sessions logged, all time</div>
               </div>
             </div>
           </div>

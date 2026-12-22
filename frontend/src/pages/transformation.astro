@@ -12,7 +12,8 @@ const transformationData = {
   startWeight: 242,
   lowestWeight: 188,
   currentWeight: currentWeightRounded,
-  startDate: "July 2023",
+  // From the weight-loss post: 242 lbs by June 2023; new doctor and protocol in August 2023.
+  startDate: "June 2023",
   lowestDate: "January 2024",
   currentDate: weightFacts.currentDate,
   durationMonths: 6,
@@ -21,7 +22,7 @@ const transformationData = {
   // Key milestones
   milestones: [
     {
-      date: "July 2023",
+      date: "June 2023",
       weight: 242,
       event: "Started transformation journey"
     },
@@ -71,7 +72,7 @@ const howToSchema = {
     "name": "Toby Glenn Peters"
   },
   "supply": [
-    { "@type": "HowToSupply", "name": "GLP-1 medication (Semaglutide/Wegovy)" },
+    { "@type": "HowToSupply", "name": "GLP-1 medication (tirzepatide)" },
     { "@type": "HowToSupply", "name": "Speediance smart home gym" },
     { "@type": "HowToSupply", "name": "Protein tracking app (Cronometer)" },
     { "@type": "HowToSupply", "name": "Fitness wearable (Garmin or Whoop)" }
@@ -231,7 +232,7 @@ const insights = [
             
             {/* X-axis labels */}
             <g fill="#666" font-size="12" font-family="system-ui">
-              <text x="100" y="280" text-anchor="middle">Jul '23</text>
+              <text x="100" y="280" text-anchor="middle">Jun '23</text>
               <text x="230" y="280" text-anchor="middle">Sep '23</text>
               <text x="360" y="280" text-anchor="middle">Nov '23</text>
               <text x="490" y="280" text-anchor="middle">Jan '24</text>
@@ -291,7 +292,7 @@ const insights = [
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
             <div class="text-blue-400 text-sm font-medium mb-1">Phase 1</div>
             <div class="text-xl font-bold mb-1">242 → 188</div>
-            <div class="text-neutral-500 text-sm">July '23 – Jan '24</div>
+            <div class="text-neutral-500 text-sm">June '23 – Jan '24</div>
             <div class="mt-3 text-neutral-400 text-sm">Lost 54 lbs using GLP-1, strength training, and data-driven nutrition.</div>
           </div>
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-5">

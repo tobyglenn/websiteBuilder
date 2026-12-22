@@ -32,6 +32,13 @@ export const bjjFacts = {
   asOf: 'Oct 29, 2026',
 };
 
+// Toby's own words (Dec 22, 2026): no training until cleared by doctors.
+export const trainingStatus = {
+  paused: true,
+  note: "Training is on hold: my AFib has returned, and I'm not training until my doctors clear me.",
+  asOf: 'Dec 22, 2026',
+};
+
 const lifetime = siteMetrics.lifetimeStats;
 const strength = siteMetrics.strength;
 const weight = siteMetrics.weight;
