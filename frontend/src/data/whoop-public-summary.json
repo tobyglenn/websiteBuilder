@@ -2,40 +2,35 @@
   "schemaVersion": 1,
   "metrics": {
     "available": true,
-    "windowStart": "2026-11-21",
-    "windowEnd": "2026-12-20",
+    "windowStart": "2026-11-23",
+    "windowEnd": "2026-12-22",
     "sampleCount": 30,
-    "recoveryAvg": 37.6,
-    "hrvAvg": 30.1,
-    "rhrAvg": 55.3,
+    "recoveryAvg": 39,
+    "hrvAvg": 29.5,
+    "rhrAvg": 55.7,
     "asleepHoursAvg": 7,
     "remHoursAvg": 2,
     "deepHoursAvg": 1.7,
-    "sleepPerfAvg": 78.6,
+    "sleepPerfAvg": 79.2,
     "respiratoryAvg": 17.5,
-    "strainAvg": 2.8,
-    "totalRecords": 1772,
+    "strainAvg": 2.9,
+    "totalRecords": 1774,
     "allTimeRecoveryAvg": 55.1,
     "allTimeGreenPct": 30.5,
-    "allTimeYellowPct": 52.9,
-    "allTimeRedPct": 16.6,
+    "allTimeYellowPct": 53,
+    "allTimeRedPct": 16.5,
     "lastSynced": null
   },
   "dashboard": {
     "avgRecovery": 55.1,
-    "avgHrv": 33.5,
+    "avgHrv": 33.4,
     "avgRhr": 68.6,
-    "avgSleepPerformance": 78.6,
-    "totalDays": 1395,
+    "avgSleepPerformance": 79.2,
+    "totalDays": 1397,
     "green": 426,
-    "yellow": 738,
+    "yellow": 740,
     "red": 231,
     "weekly": [
-      {
-        "period": "2026-10-19",
-        "recovery": 51.7,
-        "hrv": 29.7
-      },
       {
         "period": "2026-10-26",
         "recovery": 35.3,
@@ -60,11 +55,16 @@
         "period": "2026-12-07",
         "recovery": 25.1,
         "hrv": 24.3
+      },
+      {
+        "period": "2026-12-14",
+        "recovery": 46.6,
+        "hrv": 27.5
       }
     ]
   },
   "fitnessAge": {
-    "avgHrv": 33.5,
+    "avgHrv": 33.4,
     "avgRhr": 68.6,
     "avgRecovery": 55.1,
     "workoutConsistency": 36.7,
