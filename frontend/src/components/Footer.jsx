@@ -118,6 +118,7 @@ export default function Footer({ showNewsletter = true }) {
               <li><a href="/about/" className="hover:text-blue-400 transition-colors">Toby's Story</a></li>
               <li><a href="/gear/" className="hover:text-blue-400 transition-colors">Gear Setup</a></li>
               <li><a href="/faq/" className="hover:text-blue-400 transition-colors">FAQ</a></li>
+              <li><a href="/disclosure/" className="hover:text-blue-400 transition-colors">Disclosure</a></li>
               <li><a href="/contact/" className="hover:text-blue-400 transition-colors">Contact</a></li>
               <li><a href="/privacy/" className="hover:text-blue-400 transition-colors">Privacy Policy</a></li>
               <li><a href="/terms/" className="hover:text-blue-400 transition-colors">Terms of Service</a></li>

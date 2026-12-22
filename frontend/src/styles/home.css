@@ -266,3 +266,30 @@ html[data-theme='light'] :is([data-home-header], .home-lab)[data-mode='games'] {
     display: none;
   }
 }
+
+/* The homepage now uses the standard site header (h-16). Its section tabs
+   sit at the top of .home-lab and stay visible while scrolling. */
+.home-content {
+  padding-top: 4rem;
+}
+.home-tabbar {
+  position: sticky;
+  top: 4rem;
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.home-tabbar .home-sections {
+  position: static;
+  height: 56px;
+}
+@media (max-width: 800px) {
+  .home-content {
+    padding-top: 4rem;
+  }
+  .home-tabbar .home-sections {
+    position: static;
+    width: 90%;
+    height: 50px;
+  }
+}

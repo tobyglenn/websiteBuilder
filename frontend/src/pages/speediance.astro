@@ -133,6 +133,7 @@ const heatColor = (count: number) => {
 // Serialize for client-side charts
 const chartJSON = JSON.stringify(chartData);
 const donutJSON = JSON.stringify(donutData);
+import DisclosureNote from '../components/DisclosureNote.astro';
 ---
 
 <Layout
@@ -208,6 +209,7 @@ const donutJSON = JSON.stringify(donutData);
         </div>
       </div>
     </section>
+    <div class="container mx-auto px-4 pt-4"><DisclosureNote /></div>
 
     <section id="comparison-guide" class="border-t border-neutral-900 py-14">
       <div class="container mx-auto px-4">

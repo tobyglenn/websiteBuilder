@@ -38,7 +38,7 @@
 #youtube .yt-kicker svg {
   width: 13px;
 }
-#youtube h1 {
+#youtube :is(h1, .yt-title) {
   font:
     700 clamp(44px, 4.7vw, 74px)/0.98 Barlow,
     Instrument,
@@ -245,7 +245,7 @@
     gap: 26px;
     padding: 26px 0 32px;
   }
-  #youtube h1 {
+  #youtube :is(h1, .yt-title) {
     font-size: clamp(39px, 7.4vw, 56px);
     margin: 13px 0;
   }

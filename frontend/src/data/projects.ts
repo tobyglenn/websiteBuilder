@@ -416,20 +416,6 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
           aspect: 'wide',
         },
         featuredYoutubeId: 'E3wFSxmlb4I',
-        gallery: [
-          {
-            src: '/images/projects/lilly/qa_contact.jpg',
-            alt: 'Finished full episode quality assurance contact sheet',
-            title: 'Full-Length QA Contact Sheet',
-            description: 'Automated frame inspection verifying chapter overlays, audio sync, and facecam placement across the 15-minute episode.',
-          },
-          {
-            src: '/images/projects/lilly/shorts_contact.jpg',
-            alt: 'Vertical Shorts quality assurance contact sheet',
-            title: 'Vertical Shorts QA Grid',
-            description: 'Verification grid checking 9:16 full-bleed composition and timed caption readability across all scheduled Shorts.',
-          },
-        ],
         episodes: [
           {
             number: 'Full Episode',
@@ -437,11 +423,10 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
             subtitle: 'Sister Gaming in Creative Mode',
             youtubeId: 'E3wFSxmlb4I',
             youtubeUrl: 'https://youtu.be/E3wFSxmlb4I',
-            description: 'Lilly and her little sister Maggie explore village shops, hunt for furniture, get hilariously "broke" in Minecraft, and build a colorful new house with a vibrant purple roof. Features synchronized facecam, sound effects, and custom chapter titles.',
+            description: 'Lilly and her little sister Maggie explore village shops, hunt for furniture, get hilariously "broke" in Minecraft, and build a colorful new house with a vibrant purple roof.',
             highlights: [
               '12 Chapter markers including "Village House Hunt", "Maggie Broke the House", and "Doors, Windows and a Purple Roof"',
-              'Synchronized picture-in-picture webcam and audio balance',
-              'Verified YouTube Subscribe and Watch Next native outro cards',
+              'Lilly’s camera in the corner so you can see her reactions',
             ],
           },
           {
@@ -516,24 +501,19 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
         ],
         overview: [
           'Lilly Plays is Lilly’s gaming and creative video channel (@LillyAxolotl), covering Minecraft, Roblox, AEW, and real-life family adventures. Lilly leads the show with her genuine reactions, comedic commentary, and creative imagination; my role is editing and packaging behind the scenes.',
-          'The production pipeline transforms raw recording sessions into polished YouTube uploads. This includes selecting the best comedic beats, multi-track audio leveling, burned-in dynamic captions, custom section graphics, and generating borderless vertical Shorts for YouTube and TikTok.',
+          'Behind the scenes, I turn each recording session into a finished video: picking the funniest moments, balancing the sound, adding captions and chapter titles, and cutting short vertical clips for YouTube Shorts and TikTok.',
         ],
         features: [
           { title: 'Lilly Leads the Story', description: 'Pacing and editing always serve Lilly’s natural voice, keeping gaming sessions spontaneous rather than over-scripted.' },
           { title: 'Full Episodes & Vertical Shorts', description: 'Long-form videos provide relaxed storytelling, while targeted 9:16 Shorts highlight punchy, laugh-out-loud moments.' },
-          { title: 'Automated Post-Production Tooling', description: 'Custom Python render scripts automate vertical crop composition, Whisper caption alignment, and YouTube API staging.' },
-          { title: 'Verified Studio Publication Manifest', description: 'Every Short is programmatically tied to its full-length parent episode via YouTube’s native "Related video" feature to drive long-form viewership.' },
+          { title: 'Captions on Every Video', description: 'Easy-to-read captions help younger viewers follow along.' },
+          { title: 'Shorts Link to the Full Episode', description: 'Each Short links to the full episode it came from, so it is easy to watch the whole story.' },
         ],
         steps: [
-          { title: 'Capture high-framerate gameplay and facecam', description: 'Record 1080p60 gameplay alongside dedicated webcam and microphone feeds.' },
-          { title: 'Edit the narrative and balance audio', description: 'Cut dead air, highlight funny interactions with Maggie, and balance game sound with speech.' },
-          { title: 'Render vertical Shorts with the full-bleed builder', description: 'Extract peak moments and format them into borderless 9:16 vertical clips with dynamic captions.' },
-          { title: 'Verify native YouTube elements before publish', description: 'Verify that native Related Video links, outro cards, and made-for-kids audience classifications are saved in YouTube Studio.' },
-        ],
-        productionNotes: [
-          { title: 'Borderless Full-Bleed 9:16 Builder', content: 'Our automated clip pipeline recomposes 16:9 widescreen gameplay and webcam streams into borderless 9:16 vertical video. It centers Lilly’s facecam above the action without distracting letterboxing or blurry pillarboxes.' },
-          { title: 'Whisper Timed Captions', content: 'Subtitles are aligned using word-level Whisper timestamping with custom child-friendly typography and automated screen-boundary collision detection.' },
-          { title: 'YouTube Studio Publication Manifest', content: 'Every published Short is hashed and linked to its full-length parent episode via YouTube’s native "Related video" link, verified in Studio before release to drive traffic to the channel’s flagship videos.' },
+          { title: 'Record the game and Lilly together', description: 'Gameplay and Lilly’s camera and microphone are recorded at the same time.' },
+          { title: 'Edit the story and balance the sound', description: 'Cut the slow parts, keep the funny moments with Maggie, and make sure voices are clear over the game.' },
+          { title: 'Make the Shorts', description: 'Pick the best moments and turn them into short vertical clips with captions.' },
+          { title: 'Check before publishing', description: 'Make sure each video has its end screen, its link to the full episode, and the made-for-kids setting before it goes live.' },
         ],
         updates: [
           { date: 'Oct 2026', title: 'YouTube Kids eligibility complete', description: 'The channel default is now made-for-kids and all 37 public videos are marked, so the full catalog is eligible for the YouTube Kids app.' },

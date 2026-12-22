@@ -184,7 +184,7 @@ export default defineConfig({
   ],
 
   redirects: {
-    '/affiliate': '/faq/',
+    '/affiliate': '/disclosure/',
     '/de/affiliate': '/de/faq/',
     '/es/affiliate': '/es/faq/',
     '/pt/affiliate': '/pt/faq/',

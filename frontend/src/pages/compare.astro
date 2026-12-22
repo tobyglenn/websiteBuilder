@@ -3,7 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import ComparisonExperience from '../components/ComparisonExperience.astro';
 const description='Compare 11 smart home gyms and 10 wearables with device photos, feature comparisons, buying opinions and one-, three- and five-year ownership costs.';
 const jsonLd={"@context":"https://schema.org","@type":"WebPage","name":"Smart Gym and Wearable Comparison","description":description,"url":"https://tobyonfitnesstech.com/compare/"};
+import DisclosureNote from '../components/DisclosureNote.astro';
 ---
 <Layout title="Smart Gym & Wearable Comparison | Toby on Fitness Tech" description={description} breadcrumbs={[{name:'Home',url:'/'},{name:'Compare',url:'/compare/'}]} jsonLd={jsonLd}>
  <ComparisonExperience />
+ <div class="container mx-auto px-4 py-6"><DisclosureNote /></div>
 </Layout>
