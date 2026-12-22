@@ -185,10 +185,10 @@ export default defineConfig({
 
   redirects: {
     '/affiliate': '/disclosure/',
-    '/de/affiliate': '/de/faq/',
-    '/es/affiliate': '/es/faq/',
-    '/pt/affiliate': '/pt/faq/',
-    '/hi/affiliate': '/hi/faq/',
+    '/de/affiliate': '/de/disclosure/',
+    '/es/affiliate': '/es/disclosure/',
+    '/pt/affiliate': '/pt/disclosure/',
+    '/hi/affiliate': '/hi/disclosure/',
     '/mma-rpg': 'https://clawdassistant85-netizen.github.io/mma-rpg/',
     '/gridbound-realms': 'https://clawdassistant85-netizen.github.io/gridbound-realms/',
     '/bjj-buddy': 'https://bjj-buddy.tobyonfitnesstech.com',
