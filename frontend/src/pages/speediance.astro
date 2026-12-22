@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getSpeedianceData } from '../data/speediance.js';
+import { weightFacts } from '../data/personalFacts.js';
 import { LISTING_BLOG_POSTS } from '../lib/blogPosts';
 import { ArrowRight, BarChart3, Dumbbell, PlaySquare, Settings, ShieldCheck, Trophy } from 'lucide-react';
 
@@ -132,6 +133,7 @@ const heatColor = (count: number) => {
 // Serialize for client-side charts
 const chartJSON = JSON.stringify(chartData);
 const donutJSON = JSON.stringify(donutData);
+import DisclosureNote from '../components/DisclosureNote.astro';
 ---
 
 <Layout
@@ -207,6 +209,7 @@ const donutJSON = JSON.stringify(donutData);
         </div>
       </div>
     </section>
+    <div class="container mx-auto px-4 pt-4"><DisclosureNote /></div>
 
     <section id="comparison-guide" class="border-t border-neutral-900 py-14">
       <div class="container mx-auto px-4">
@@ -352,7 +355,7 @@ const donutJSON = JSON.stringify(donutData);
       <div class="container mx-auto px-4">
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-2">Personal Records</h2>
-          <p class="text-neutral-400 text-sm">Best 1-rep max estimates tracked by Speediance. These are real numbers.</p>
+          <p class="text-neutral-400 text-sm">Estimated one-rep maxes that Speediance calculates from the weight and reps I logged. They are estimates, not tested lifts.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -528,7 +531,7 @@ const donutJSON = JSON.stringify(donutData);
         <div class="bg-gradient-to-r from-orange-900/20 to-red-900/20 border border-orange-800/30 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6 max-w-3xl mx-auto">
           <div class="text-5xl shrink-0">🏋️</div>
           <div class="flex-1 text-center md:text-left">
-            <h3 class="text-xl font-bold text-white mb-2">From 188 to 218 lbs — without a commercial gym</h3>
+            <h3 class="text-xl font-bold text-white mb-2">From 188 back up to {Math.round(weightFacts.current)} lbs ({weightFacts.currentDate}) without a commercial gym</h3>
             <p class="text-neutral-400 text-sm leading-relaxed">
               Speediance replaced my gym membership. {stats.totalVolumeFmt} lbs of volume, zero commute,
               and more progressive overload than I ever got at a traditional gym.

@@ -1,6 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { trainingStreak } from '../lib/trainingStats.js';
+import { bjjFacts, liftingFacts, runningFacts, weightFacts } from '../data/personalFacts.js';
+
+const lifetimeLbsCompact = `${(Math.floor(liftingFacts.lifetimeLbs / 100000) / 10).toFixed(1)}M`;
+const currentWeightRounded = Math.round(weightFacts.current);
 
 const siteUrl = "https://tobyonfitnesstech.com";
 
@@ -28,10 +32,10 @@ const milestones = [
   },
   {
     category: "weight",
-    title: "Current Weight",
-    date: "2026",
-    description: "Muscle building phase - stronger than ever at 218 lbs",
-    value: "218 lbs",
+    title: "Latest Weigh-in",
+    date: weightFacts.currentDate,
+    description: `Muscle building phase - ${weightFacts.current} lbs at the latest weigh-in`,
+    value: `${currentWeightRounded} lbs`,
     icon: "scale",
     color: "orange"
   },
@@ -66,10 +70,10 @@ const milestones = [
   },
   {
     category: "lifting",
-    title: "Current Total Volume",
-    date: "2026",
-    description: "Total lifetime volume across all Speediance workouts",
-    value: "1.29M lbs",
+    title: "Lifetime Total Volume",
+    date: liftingFacts.asOf,
+    description: `${liftingFacts.lifetimeLbsLabel} lbs recorded across all smart cable machines (Tonal and Speediance)`,
+    value: `${lifetimeLbsCompact} lbs`,
     icon: "dumbbell",
     color: "blue",
     highlight: true
@@ -78,37 +82,37 @@ const milestones = [
   // Running Milestones (green)
   {
     category: "running",
-    title: "First 5K",
+    title: "First 5K After Hospitalization",
     date: "2025-03",
-    description: "Completed first 5K on treadmill - 3.1 miles",
+    description: "First 5K back after my hospitalization - 3.1 miles on the treadmill",
     value: "5K",
     icon: "running",
     color: "green"
   },
   {
     category: "running",
-    title: "First 10K",
+    title: "First 10K After Hospitalization",
     date: "2025-04",
-    description: "Bumped up to 6.2 miles - building endurance",
+    description: "Back up to 6.2 miles after my hospitalization - rebuilding endurance",
     value: "10K",
     icon: "running",
     color: "green"
   },
   {
     category: "running",
-    title: "100 Miles",
+    title: "100 Miles After Hospitalization",
     date: "2025",
-    description: "Hit triple digits - 100 miles total on Garmin",
+    description: "Triple digits again - 100 miles on Garmin since my hospitalization",
     value: "100 mi",
     icon: "running",
     color: "green"
   },
   {
     category: "running",
-    title: "Current Distance",
-    date: "2026",
-    description: "Total miles tracked on Garmin Fenix 7",
-    value: "265 mi",
+    title: "Lifetime Distance",
+    date: runningFacts.asOf,
+    description: `${runningFacts.lifetimeMilesLabel} miles over ${runningFacts.lifetimeRuns.toLocaleString('en-US')} runs tracked on Garmin, ${runningFacts.lifetimeRange}`,
+    value: `${runningFacts.lifetimeMilesLabel} mi`,
     icon: "running",
     color: "green",
     highlight: true
@@ -118,7 +122,7 @@ const milestones = [
   {
     category: "bjj",
     title: "White Belt",
-    date: "Early 2010s",
+    date: bjjFacts.startedDate,
     description: "Started BJJ journey - lost many matches but learned the fundamentals",
     value: "White Belt",
     icon: "jiu-jitsu",
@@ -127,7 +131,7 @@ const milestones = [
   {
     category: "bjj",
     title: "Blue Belt",
-    date: "Mid 2010s",
+    date: bjjFacts.blueBeltDate,
     description: "Competed and medaled - developed positional dominance game",
     value: "Blue Belt",
     icon: "jiu-jitsu",
@@ -136,7 +140,7 @@ const milestones = [
   {
     category: "bjj",
     title: "Purple Belt",
-    date: "Late 2010s",
+    date: bjjFacts.purpleBeltDate,
     description: "Transitioned to coaching - guided students to competition success",
     value: "Purple Belt",
     icon: "jiu-jitsu",
@@ -145,16 +149,25 @@ const milestones = [
   {
     category: "bjj",
     title: "Brown Belt",
-    date: "2023-Present",
+    date: bjjFacts.brownBeltDate,
     description: "Returned to competition - 3rd place in Gi/No-Gi/Absolute, beat black belt in Gi",
     value: "Brown Belt",
+    icon: "jiu-jitsu",
+    color: "purple"
+  },
+  {
+    category: "bjj",
+    title: "Black Belt",
+    date: bjjFacts.currentBeltSince,
+    description: "Tested for and received my black belt in New Jersey; now training at home with a longtime partner",
+    value: "Black Belt",
     icon: "jiu-jitsu",
     color: "purple",
     highlight: true
   },
   
-  // Training Streaks (amber)
-  {
+  // Training Streaks (amber), shown only when there is a streak to show
+  ...(trainingStreak > 0 ? [{
     category: "streak",
     title: "Current Training Streak",
     date: "2026",
@@ -162,7 +175,7 @@ const milestones = [
     value: `${trainingStreak} days`,
     icon: "flame",
     color: "amber"
-  },
+  }] : []),
 ];
 
 // Schema for SEO
@@ -179,8 +192,8 @@ const personSchema = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Fitness Milestone Timeline - 265 Miles, 1.29M Lbs, Brown Belt",
-  "description": "Track the fitness journey from 242 lbs to 188 lbs to 218 lbs. 1.29M lbs lifted, 265 miles run, Brown Belt in BJJ.",
+  "headline": `Fitness Milestone Timeline - ${runningFacts.lifetimeMilesLabel} Miles, ${lifetimeLbsCompact} Lbs, Black Belt`,
+  "description": `Track the fitness journey from 242 lbs to 188 lbs to ${currentWeightRounded} lbs. ${lifetimeLbsCompact} lbs lifted, ${runningFacts.lifetimeMilesLabel} miles run, black belt in BJJ.`,
   "author": personSchema,
   "datePublished": "2026-03-06",
   "url": `${siteUrl}/timeline`
@@ -233,7 +246,7 @@ const colorMap = {
 
 <Layout
   title="Fitness Timeline - Milestones & Progress"
-  description="Track the fitness journey: 242→188→218 lbs, 1.29M lbs lifted, 265 miles run, Brown Belt BJJ. Data-driven training milestones."
+  description={`Track the fitness journey: 242→188→${currentWeightRounded} lbs, ${lifetimeLbsCompact} lbs lifted, ${runningFacts.lifetimeMilesLabel} miles run, BJJ black belt. Data-driven training milestones.`}
   jsonLd={allSchemas}
 >
   <!-- Hero Section -->
@@ -247,7 +260,7 @@ const colorMap = {
           Fitness <span class="text-blue-400">Timeline</span>
         </h1>
         <p class="text-xl text-neutral-400 max-w-2xl mx-auto mb-8">
-          From 242 lbs to brown belt — every milestone tracked, every PR recorded.
+          From 242 lbs to black belt — every milestone tracked, every PR recorded.
         </p>
         
         <!-- Navigation Links -->
@@ -286,19 +299,19 @@ const colorMap = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
         <div class="text-center">
-          <div class="text-3xl md:text-4xl font-bold text-white mb-1">218</div>
-          <div class="text-sm text-neutral-400">Current lbs</div>
+          <div class="text-3xl md:text-4xl font-bold text-white mb-1">{currentWeightRounded}</div>
+          <div class="text-sm text-neutral-400">Lbs at latest weigh-in ({weightFacts.currentDate})</div>
         </div>
         <div class="text-center">
-          <div class="text-3xl md:text-4xl font-bold text-blue-400 mb-1">1.29M</div>
-          <div class="text-sm text-neutral-400">Lbs Lifted</div>
+          <div class="text-3xl md:text-4xl font-bold text-blue-400 mb-1">{lifetimeLbsCompact}</div>
+          <div class="text-sm text-neutral-400">Lbs Lifted, lifetime</div>
         </div>
         <div class="text-center">
-          <div class="text-3xl md:text-4xl font-bold text-green-400 mb-1">265</div>
-          <div class="text-sm text-neutral-400">Miles Run</div>
+          <div class="text-3xl md:text-4xl font-bold text-green-400 mb-1">{runningFacts.lifetimeMilesLabel}</div>
+          <div class="text-sm text-neutral-400">Miles Run, lifetime</div>
         </div>
         <div class="text-center">
-          <div class="text-3xl md:text-4xl font-bold text-purple-400 mb-1">Brown</div>
+          <div class="text-3xl md:text-4xl font-bold text-purple-400 mb-1">Black</div>
           <div class="text-sm text-neutral-400">BJJ Belt</div>
         </div>
       </div>

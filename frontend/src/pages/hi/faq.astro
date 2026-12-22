@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HealthNote from '../../components/HealthNote.astro';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -10,7 +11,7 @@ const faqSchema = {
       "name": "आप सुबह 6:30 बजे ट्रेनिंग क्यों करते हैं?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "सुबह ही वह एकमात्र समय है जब कुछ भी मेरी ट्रेनिंग छीन नहीं सकता। सुबह 8:00 बजे तक मैं खत्म कर चुका होता हूँ — चाहे वेट उठाना हो या मैट पर काम — और बाकी दिन काम और परिवार का होता है। रात में ट्रेनिंग करना मेरे लिए कभी काम नहीं किया: मुझे दूसरी ऊर्जा मिल जाती है जो मेरी नींद खराब कर देती है, और रात 9 बजे तक मैं इतना थक जाता हूँ कि सच में जोर नहीं लगा पाता। जल्दी करना ही एकमात्र भरोसेमंद जवाब है।"
+        "text": "अभी मैं बिल्कुल ट्रेनिंग नहीं कर रहा हूँ: मेरा AFib लौट आया है, और मैं अपने डॉक्टरों की अनुमति का इंतज़ार कर रहा हूँ। जब मैं ट्रेनिंग करता हूँ, तब: सुबह ही वह एकमात्र समय है जब कुछ भी मेरी ट्रेनिंग छीन नहीं सकता। सुबह 8:00 बजे तक मैं खत्म कर चुका होता हूँ — चाहे वेट उठाना हो या मैट पर काम — और बाकी दिन काम और परिवार का होता है। रात में ट्रेनिंग करना मेरे लिए कभी काम नहीं किया: मुझे दूसरी ऊर्जा मिल जाती है जो मेरी नींद खराब कर देती है, और रात 9 बजे तक मैं इतना थक जाता हूँ कि सच में जोर नहीं लगा पाता। जल्दी करना ही एकमात्र भरोसेमंद जवाब है।"
       }
     },
     {
@@ -34,7 +35,7 @@ const faqSchema = {
       "name": "आप प्रोग्रेस कैसे ट्रैक करते हैं?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "दैनिक रिकवरी स्कोर और HRV के लिए WHOOP। हर रन के लिए Garmin (GPS, HR ज़ोन, पेस, ट्रेनिंग लोड)। Speediance अपने-आप लिफ्टिंग वॉल्यूम, 1RM अनुमान और PR हिस्ट्री ट्रैक करता है। नींद के चरणों के लिए 8Sleep। मैंने AI पर एक AI मॉर्निंग रिपोर्ट बनाई है जो मेरे उठने से पहले यह सब एक साथ खींचती है और मुझे confidence percentage के साथ ट्रेनिंग recommendation देती है।"
+        "text": "दैनिक रिकवरी स्कोर और HRV के लिए WHOOP। हर रन के लिए Garmin (GPS, HR ज़ोन, पेस, ट्रेनिंग लोड)। Speediance अपने-आप लिफ्टिंग वॉल्यूम, 1RM अनुमान और PR हिस्ट्री ट्रैक करता है। नींद के चरणों के लिए Eight Sleep। मैंने AI पर एक AI मॉर्निंग रिपोर्ट बनाई है जो मेरे उठने से पहले यह सब एक साथ खींचती है और मुझे confidence percentage के साथ ट्रेनिंग recommendation देती है।"
       }
     },
     {
@@ -55,10 +56,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "क्या 8Sleep Pod पैसे वसूल है?",
+      "name": "क्या Eight Sleep Pod पैसे वसूल है?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "अगर आपको रात में ज्यादा गर्मी लगती है, तो हाँ। यह एकमात्र चीज़ है जिसने मेरे deep sleep percentage को लगातार बेहतर किया है। तापमान नियंत्रण ही इसकी असली खासियत है — sleep tracking नहीं। मैं इसे WHOOP के साथ इस्तेमाल करता हूँ क्योंकि 8Sleep का sleep stages data मुझे एक स्वतंत्र रीड देता है। subscription की लागत वाकई है, लेकिन गंभीर एथलीट के रूप में रिकवरी के लिए यह जो डेटा देता है, उसके खिलाफ बहस करना मुश्किल है।"
+        "text": "अगर आपको रात में ज्यादा गर्मी लगती है, तो हाँ। यह एकमात्र चीज़ है जिसने मेरे deep sleep percentage को लगातार बेहतर किया है। तापमान नियंत्रण ही इसकी असली खासियत है — sleep tracking नहीं। मैं इसे WHOOP के साथ इस्तेमाल करता हूँ क्योंकि Eight Sleep का sleep stages data मुझे एक स्वतंत्र रीड देता है। subscription की लागत वाकई है, लेकिन गंभीर एथलीट के रूप में रिकवरी के लिए यह जो डेटा देता है, उसके खिलाफ बहस करना मुश्किल है।"
       }
     },
     {
@@ -82,7 +83,7 @@ const faqSchema = {
       "name": "क्या आप अभी भी GLP-1 दवा ले रहे हैं?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "नहीं। tirzepatide protocol खास तौर पर 6-महीने वाले cut के लिए था। अब मैं मसल-बिल्डिंग फेज़ में हूँ (188 → 218 lbs), जिसका मतलब है ज्यादा खाना, कम नहीं। मैं अभी भी TRT पर हूँ — यह एक शारीरिक चोट से हुए primary hypogonadism की वजह से स्थायी है। लेकिन GLP-1 एक खास लक्ष्य के लिए इस्तेमाल किया गया टूल था, कोई lifestyle नहीं।"
+        "text": "नहीं। tirzepatide protocol खास तौर पर 6-महीने वाले cut के लिए था। अब मैं मसल-बिल्डिंग फेज़ में हूँ (188 → ~217 lbs), जिसका मतलब है ज्यादा खाना, कम नहीं। मैं अभी भी TRT पर हूँ — यह एक शारीरिक चोट से हुए primary hypogonadism की वजह से स्थायी है। लेकिन GLP-1 एक खास लक्ष्य के लिए इस्तेमाल किया गया टूल था, कोई lifestyle नहीं।"
       }
     },
     {
@@ -90,7 +91,7 @@ const faqSchema = {
       "name": "क्या 40 के बाद मसल बनाई जा सकती है?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "हाँ, कुछ शर्तों के साथ। रिकवरी में ज्यादा समय लगता है। नींद और भी ज़्यादा महत्वपूर्ण हो जाती है। पोषण में गलती की गुंजाइश कम हो जाती है। लेकिन मसल-बिल्डिंग का मैकेनिज़्म गायब नहीं होता — progressive overload अब भी काम करता है, protein synthesis अब भी होती है। cut के बाद से मैं 188 से 218 lbs तक गया हूँ, और उस दौरान Speediance पर 1.29M lbs उठाई हैं। डेटा कहता है कि यह काम कर रहा है।"
+        "text": "हाँ, कुछ शर्तों के साथ। रिकवरी में ज्यादा समय लगता है। नींद और भी ज़्यादा महत्वपूर्ण हो जाती है। पोषण में गलती की गुंजाइश कम हो जाती है। लेकिन मसल-बिल्डिंग का मैकेनिज़्म गायब नहीं होता — progressive overload अब भी काम करता है, protein synthesis अब भी होती है। cut के बाद से वेट ट्रेनिंग करते हुए मैं 188 से लगभग 217 lbs तक गया हूँ। डेटा कहता है कि यह काम कर रहा है।"
       }
     },
     {
@@ -106,7 +107,7 @@ const faqSchema = {
       "name": "क्या कोई कंटेंट sponsored है?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "फिलहाल कोई brand coverage के लिए मुझे भुगतान नहीं करता और न ही यह नियंत्रित करता है कि मैं क्या कहता हूँ। इन reviews में इस्तेमाल किए गए Speediance, Tonal, WHOOP, Garmin और 8Sleep devices मैंने retail पर खरीदे हैं। दिया गया उत्पाद, loan, discount या paid relationship संबंधित पेज पर बताया जाएगा।"
+        "text": "नहीं। मुझे कोई भुगतान नहीं करता, और कोई brand तय नहीं करता कि मैं क्या कहूँ। इस साइट पर जिस भी gear की मैं समीक्षा करता हूँ, वह मैंने खुद खरीदा है। अगर कभी कोई brand मुझे कोई product देता है, उधार देता है, उस पर छूट देता है या मुझे भुगतान करता है, तो मैं उस product के पेज पर यह बताऊँगा।"
       }
     },
     {
@@ -160,7 +161,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                सुबह ही वह एकमात्र समय है जब कुछ भी मेरी ट्रेनिंग छीन नहीं सकता। सुबह 8:00 बजे तक मैं खत्म कर चुका होता हूँ — चाहे वेट उठाना हो या मैट पर काम — और बाकी दिन काम और परिवार का होता है। रात में ट्रेनिंग करना मेरे लिए कभी काम नहीं किया: मुझे दूसरी ऊर्जा मिल जाती है जो मेरी नींद खराब कर देती है, और रात 9 बजे तक मैं इतना थक जाता हूँ कि सच में जोर नहीं लगा पाता। जल्दी करना ही एकमात्र भरोसेमंद जवाब है।
+                अभी मैं बिल्कुल ट्रेनिंग नहीं कर रहा हूँ: मेरा AFib लौट आया है, और मैं अपने डॉक्टरों की अनुमति का इंतज़ार कर रहा हूँ। जब मैं ट्रेनिंग करता हूँ, तब: सुबह ही वह एकमात्र समय है जब कुछ भी मेरी ट्रेनिंग छीन नहीं सकता। सुबह 8:00 बजे तक मैं खत्म कर चुका होता हूँ — चाहे वेट उठाना हो या मैट पर काम — और बाकी दिन काम और परिवार का होता है। रात में ट्रेनिंग करना मेरे लिए कभी काम नहीं किया: मुझे दूसरी ऊर्जा मिल जाती है जो मेरी नींद खराब कर देती है, और रात 9 बजे तक मैं इतना थक जाता हूँ कि सच में जोर नहीं लगा पाता। जल्दी करना ही एकमात्र भरोसेमंद जवाब है।
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -187,7 +188,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                दैनिक रिकवरी स्कोर और HRV के लिए WHOOP। हर रन के लिए Garmin (GPS, HR ज़ोन, पेस, ट्रेनिंग लोड)। Speediance अपने-आप लिफ्टिंग वॉल्यूम, 1RM अनुमान और PR हिस्ट्री ट्रैक करता है। नींद के चरणों के लिए 8Sleep। मैंने AI पर एक AI मॉर्निंग रिपोर्ट बनाई है जो मेरे उठने से पहले यह सब एक साथ खींचती है और मुझे confidence percentage के साथ ट्रेनिंग recommendation देती है।
+                दैनिक रिकवरी स्कोर और HRV के लिए WHOOP। हर रन के लिए Garmin (GPS, HR ज़ोन, पेस, ट्रेनिंग लोड)। Speediance अपने-आप लिफ्टिंग वॉल्यूम, 1RM अनुमान और PR हिस्ट्री ट्रैक करता है। नींद के चरणों के लिए Eight Sleep। मैंने AI पर एक AI मॉर्निंग रिपोर्ट बनाई है जो मेरे उठने से पहले यह सब एक साथ खींचती है और मुझे confidence percentage के साथ ट्रेनिंग recommendation देती है।
               </div>
             </details>
           </div>
@@ -217,11 +218,11 @@ const faqSchema = {
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
-                क्या 8Sleep Pod पैसे वसूल है?
+                क्या Eight Sleep Pod पैसे वसूल है?
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                अगर आपको रात में ज्यादा गर्मी लगती है, तो हाँ। यह एकमात्र चीज़ है जिसने मेरे deep sleep percentage को लगातार बेहतर किया है। तापमान नियंत्रण ही इसकी असली खासियत है — sleep tracking नहीं। मैं इसे WHOOP के साथ इस्तेमाल करता हूँ क्योंकि 8Sleep का sleep stages data मुझे एक स्वतंत्र रीड देता है। subscription की लागत वाकई है, लेकिन गंभीर एथलीट के रूप में रिकवरी के लिए यह जो डेटा देता है, उसके खिलाफ बहस करना मुश्किल है।
+                अगर आपको रात में ज्यादा गर्मी लगती है, तो हाँ। यह एकमात्र चीज़ है जिसने मेरे deep sleep percentage को लगातार बेहतर किया है। तापमान नियंत्रण ही इसकी असली खासियत है — sleep tracking नहीं। मैं इसे WHOOP के साथ इस्तेमाल करता हूँ क्योंकि Eight Sleep का sleep stages data मुझे एक स्वतंत्र रीड देता है। subscription की लागत वाकई है, लेकिन गंभीर एथलीट के रूप में रिकवरी के लिए यह जो डेटा देता है, उसके खिलाफ बहस करना मुश्किल है।
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -239,6 +240,7 @@ const faqSchema = {
         {/* Weight & Nutrition */}
         <div>
           <h2 class="text-2xl font-bold text-white mb-4 pb-3 border-b border-neutral-800">📊 वज़न और पोषण</h2>
+          <HealthNote lang="hi" class="mb-4" />
           <div class="space-y-3">
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
@@ -255,7 +257,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                नहीं। tirzepatide protocol खास तौर पर 6-महीने वाले cut के लिए था। अब मैं मसल-बिल्डिंग फेज़ में हूँ (188 → 218 lbs), जिसका मतलब है ज्यादा खाना, कम नहीं। मैं अभी भी TRT पर हूँ — यह एक शारीरिक चोट से हुए primary hypogonadism की वजह से स्थायी है। लेकिन GLP-1 एक खास लक्ष्य के लिए इस्तेमाल किया गया टूल था, कोई lifestyle नहीं।
+                नहीं। tirzepatide protocol खास तौर पर 6-महीने वाले cut के लिए था। अब मैं मसल-बिल्डिंग फेज़ में हूँ (188 → ~217 lbs), जिसका मतलब है ज्यादा खाना, कम नहीं। मैं अभी भी TRT पर हूँ — यह एक शारीरिक चोट से हुए primary hypogonadism की वजह से स्थायी है। लेकिन GLP-1 एक खास लक्ष्य के लिए इस्तेमाल किया गया टूल था, कोई lifestyle नहीं।
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -264,7 +266,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                हाँ, कुछ शर्तों के साथ। रिकवरी में ज्यादा समय लगता है। नींद और भी ज़्यादा महत्वपूर्ण हो जाती है। पोषण में गलती की गुंजाइश कम हो जाती है। लेकिन मसल-बिल्डिंग का मैकेनिज़्म गायब नहीं होता — progressive overload अब भी काम करता है, protein synthesis अब भी होती है। cut के बाद से मैं 188 से 218 lbs तक गया हूँ, और उस दौरान Speediance पर 1.29M lbs उठाई हैं। डेटा कहता है कि यह काम कर रहा है।
+                हाँ, कुछ शर्तों के साथ। रिकवरी में ज्यादा समय लगता है। नींद और भी ज़्यादा महत्वपूर्ण हो जाती है। पोषण में गलती की गुंजाइश कम हो जाती है। लेकिन मसल-बिल्डिंग का मैकेनिज़्म गायब नहीं होता — progressive overload अब भी काम करता है, protein synthesis अब भी होती है। cut के बाद से वेट ट्रेनिंग करते हुए मैं 188 से लगभग 217 lbs तक गया हूँ। डेटा कहता है कि यह काम कर रहा है।
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -289,7 +291,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                फिलहाल कोई brand coverage के लिए मुझे भुगतान नहीं करता और न ही यह नियंत्रित करता है कि मैं क्या कहता हूँ। इन reviews में इस्तेमाल किए गए Speediance, Tonal, WHOOP, Garmin और 8Sleep devices मैंने retail पर खरीदे हैं। दिया गया उत्पाद, loan, discount या paid relationship संबंधित पेज पर बताया जाएगा।
+                नहीं। मुझे कोई भुगतान नहीं करता, और कोई brand तय नहीं करता कि मैं क्या कहूँ। इस साइट पर जिस भी gear की मैं समीक्षा करता हूँ, वह मैंने खुद खरीदा है। अगर कभी कोई brand मुझे कोई product देता है, उधार देता है, उस पर छूट देता है या मुझे भुगतान करता है, तो मैं उस product के पेज पर यह बताऊँगा। <a href="/hi/disclosure/" class="text-blue-400 underline">मैं किसकी समीक्षा करता हूँ, यह कैसे चुनता हूँ</a>.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">

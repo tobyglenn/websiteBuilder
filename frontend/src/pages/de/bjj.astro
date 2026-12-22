@@ -2,6 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
+import { bjjFacts, trainingStatus } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+
+const bjjSessionsLogged = siteMetrics.lifetimeStats.sourceBreakdown.allTimeBjjSessions;
+const trainingNote = "Das Training ruht: Mein Vorhofflimmern (AFib) ist zurückgekehrt, und ich trainiere erst wieder, wenn meine Ärzte mich freigeben.";
 
 function readTime(content = '') {
   const words = content.split(/\s+/).filter(Boolean).length;
@@ -41,48 +46,54 @@ const totalBjjPosts = CANONICAL_BLOG_POSTS.filter(post => {
 
 // BJJ Stats
 const stats = {
-  rank: "Braungurt",
-  startedYear: 2023,
-  competitions: 1,
-  bjjDaysPerWeek: "2-3"
+  rank: "Schwarzgurt",
+  startedYear: bjjFacts.startedYear,
+  competitions: 3,
+  bjjDaysPerWeek: trainingStatus.paused ? "0" : "1+"
 };
 
 // Journey timeline data from /about page
 const journeyTimeline = [
   {
-    year: "2023",
+    year: "4. Apr. 2017",
     title: "BJJ-Reise begonnen",
-    description: "Begann mit Brazilian Jiu-Jitsu als Teil einer Transformation von 242 auf 188 lb. Nutzte BJJ sowohl als körperlichen Ausgleich als auch als mentalen Anker während der Gewichtsabnahme.",
+    description: "Begann mit Brazilian Jiu-Jitsu bei Harrisburg Brazilian Jiu-Jitsu and Judo. Die ersten Jahre bauten die Überlebensschicht, die Guard-Grundlagen und die Demut auf, die jeder Weißgurt braucht.",
     highlight: true
   },
   {
-    year: "2023",
+    year: "2017-2019",
     title: "Weißgurt",
-    description: "Lernte die Grundlagen, Positionshierarchie und Basis-Submissions. Fokus auf Überleben und darauf, mich in der Guard wohlzufühlen.",
+    description: "Lernte die Grundlagen, die Positionshierarchie und Basis-Submissions. Fokus auf Überleben, Guard und darauf, mich unter Druck wohlzufühlen.",
     highlight: false
   },
   {
-    year: "2024",
+    year: "22. Sep. 2019",
     title: "Blaugurt",
-    description: "Zum Blaugurt befördert. Begann, ein ausgefeilteres Guard-Spiel zu entwickeln und regelmäßig Wettkämpfe zu bestreiten.",
+    description: "Beim Seminar von Frederic Rabert bei Harrisburg Brazilian Jiu-Jitsu and Judo befördert. Begann, ein zusammenhängenderes Guard- und Positionsspiel zu entwickeln.",
     highlight: false
   },
   {
-    year: "2024-2025",
+    year: "7. Dez. 2020",
     title: "Lila Gurt",
-    description: "Phase des fortgeschrittenen Zwischengurts. Verfeinerte weiter die Techniken und balancierte das Training mit Krafttraining.",
+    description: "Bei The Factory Dillsburg von Ademir Oliveira und Jeff Galino befördert. Verfeinerte weiter meine Technik und balancierte Training, Coaching und Alltag.",
     highlight: false
   },
   {
-    year: "2025",
+    year: "9. Apr. 2024",
     title: "Zum Braungurt befördert",
-    description: "Erhielt den Braungurt bei einem regionalen Turnier mit einem dritten Platz und einer Reverse-Triangle-Submission.",
+    description: "Bei The Factory Dillsburg von Ademir Oliveira und Jeff Galino befördert.",
+    highlight: false
+  },
+  {
+    year: bjjFacts.currentBeltSince === 'Summer 2026' ? "Sommer 2026" : bjjFacts.currentBeltSince,
+    title: "Zum Schwarzgurt befördert",
+    description: "In New Jersey geprüft und mit dem Schwarzgurt ausgezeichnet; kurz danach habe ich mein Gym verlassen.",
     highlight: true
   },
   {
     year: "Heute",
-    title: "Braungurt - Aktuell",
-    description: "Training 2-3x pro Woche in einer spezialisierten BJJ-Schule. Fokus auf Guard Retention, Submissions und darauf, die Kondition zu halten und gleichzeitig Kraft aufzubauen.",
+    title: "Schwarzgurt - Aktuell",
+    description: `Nach dem Abschied von meinem Gym habe ich zu Hause mit einem langjährigen Trainingspartner trainiert. ${trainingNote}`,
     highlight: true
   }
 ];
@@ -113,10 +124,13 @@ const philosophy = [
 
 // Notable moments
 const notableMoments = [
-  { year: "2023", event: "Mit BJJ begonnen - 242 lbs" },
+  { year: "2017", event: "Mit BJJ bei Harrisburg Brazilian Jiu-Jitsu and Judo begonnen" },
+  { year: "2019", event: "Blaugurt-Beförderung" },
+  { year: "2020", event: "Lila-Gurt-Beförderung" },
   { year: "2023", event: "54-lb-Transformation abgeschlossen - 188 lbs" },
-  { year: "2025", event: "Braungurt-Beförderung" },
-  { year: "2025", event: "3. Platz regionales Turnier - Reverse Triangle" }
+  { year: "2024", event: "Braungurt-Beförderung" },
+  { year: "2024", event: "3. Platz regionales Turnier - Reverse Triangle" },
+  { year: "2026", event: "Schwarzgurt-Beförderung" }
 ];
 
 // JSON-LD Schema
@@ -124,7 +138,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Brazilian Jiu-Jitsu - Toby über Fitness Tech",
-  "description": "Verfolge Tobys BJJ-Reise: Start 2023, Braungurt, Teilnahme an regionalen Turnieren, Training 2-3x pro Woche. Trainingsphilosophie, gelernte Lektionen und Fortschritt.",
+  "description": "Verfolge Tobys BJJ-Reise: Start 2017, Schwarzgurt seit Sommer 2026, Teilnahme an regionalen Turnieren, Training derzeit pausiert. Trainingsphilosophie, gelernte Lektionen und Fortschritt.",
   "url": "https://tobyonfitnesstech.com/bjj",
   "inLanguage": "en",
   "isPartOf": {
@@ -133,15 +147,15 @@ const webPageSchema = {
   "about": {
     "@type": "Person",
     "name": "Toby Peters",
-    "description": "Braungurt im Brazilian Jiu-Jitsu, Training seit 2023"
+    "description": "Schwarzgurt im Brazilian Jiu-Jitsu, Training seit 2017"
   },
-  "keywords": "BJJ, Brazilian Jiu-Jitsu, Jiu-Jitsu, Braungurt, Grappling, Kampfsport, Training, Wettkampf"
+  "keywords": "BJJ, Brazilian Jiu-Jitsu, Jiu-Jitsu, Schwarzgurt, Grappling, Kampfsport, Training, Wettkampf"
 };
 ---
 
 <Layout
-  title="Brazilian Jiu-Jitsu - Braungurt-Reise | Toby über Fitness Tech"
-  description="Verfolge Tobys BJJ-Reise: Start 2023, Braungurt, Teilnahme an regionalen Turnieren, Training 2-3x pro Woche. Trainingsphilosophie, gelernte Lektionen und Fortschritt."
+  title="Brazilian Jiu-Jitsu - Schwarzgurt-Reise | Toby über Fitness Tech"
+  description="Verfolge Tobys BJJ-Reise: Start 2017, Schwarzgurt seit Sommer 2026, Teilnahme an regionalen Turnieren, Training derzeit pausiert. Trainingsphilosophie, gelernte Lektionen und Fortschritt."
   jsonLd={webPageSchema}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
@@ -158,7 +172,7 @@ const webPageSchema = {
             <span class="text-blue-500">Jiu-Jitsu</span>
           </h1>
           <p class="text-xl text-neutral-400 mb-10 leading-relaxed max-w-2xl">
-            Begonnen im Jahr 2023. Braungurt. Teilnahme an regionalen Turnieren.
+            Begonnen im Jahr 2017. Schwarzgurt seit Sommer 2026 (<a href={bjjFacts.blackBeltPostUrl} class="text-blue-400 hover:text-blue-300 underline">die Geschichte</a>). Teilnahme an regionalen Turnieren.
             Die technische Reise, bei der Technik statt roher Kraft genutzt wird — mit Fokus auf Sicherheit und Langlebigkeit.
           </p>
 
@@ -181,10 +195,10 @@ const webPageSchema = {
               <span class="text-sm font-semibold text-white">Begonnen {stats.startedYear}</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.competitions} Wettkampf</span>
+              <span class="text-sm font-semibold text-white">{stats.competitions} Wettkämpfe</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek}x / Woche</span>
+              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek} Einheiten / Woche</span>
             </div>
           </div>
         </div>
@@ -219,7 +233,7 @@ const webPageSchema = {
           <div class="flex flex-wrap gap-4">
             {notableMoments.map(moment => (
               <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-                <span class="text-xs font-bold text-blue-400">{moment.year}</span>
+                <span class="text-xs font-bold text-blue-400">{moment.year}</span>{' '}
                 <span class="text-sm text-neutral-300">{moment.event}</span>
               </div>
             ))}
@@ -276,15 +290,15 @@ const webPageSchema = {
           <p class="text-xs font-bold tracking-widest text-blue-500 uppercase mb-2">Training</p>
           <h2 class="text-3xl md:text-4xl font-bold mb-4">BJJ-Trainingsplan</h2>
           <p class="text-neutral-400 mb-8 leading-relaxed max-w-2xl">
-            Ich trainiere BJJ 2-3 Mal pro Woche in einer spezialisierten BJJ-Schule. Jede Einheit umfasst Technikarbeit, Positionsdrills und Live-Sparring (Rolling).
-            Mein Training hat in meiner Fitness-Hierarchie die dritte Priorität: <span class="text-blue-400 font-semibold">Laufen &gt; Krafttraining &gt; BJJ</span>
+            Nach dem Schwarzgurt habe ich mein Gym verlassen und mindestens einmal pro Woche zu Hause mit einem langjährigen Trainingspartner trainiert. Jede Einheit umfasste Technikarbeit, Positionsdrills und Live-Sparring (Rolling).
+            <span class="block mt-3 text-amber-300">{trainingNote}</span>
           </p>
 
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div class="text-2xl font-bold text-blue-400">2-3x</div>
-                <div class="text-sm text-neutral-400">pro Woche</div>
+                <div class="text-2xl font-bold text-blue-400">Pausiert</div>
+                <div class="text-sm text-neutral-400">bis zur ärztlichen Freigabe</div>
               </div>
               <div>
                 <div class="text-2xl font-bold text-blue-400">Gi & No-Gi</div>
@@ -295,8 +309,8 @@ const webPageSchema = {
                 <div class="text-sm text-neutral-400">+ Rolling</div>
               </div>
               <div>
-                <div class="text-2xl font-bold text-blue-400">242</div>
-                <div class="text-sm text-neutral-400">protokollierte Einheiten</div>
+                <div class="text-2xl font-bold text-blue-400">{bjjSessionsLogged}</div>
+                <div class="text-sm text-neutral-400">BJJ-Einheiten protokolliert, insgesamt</div>
               </div>
             </div>
           </div>

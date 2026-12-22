@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HealthNote from '../../components/HealthNote.astro';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -10,7 +11,7 @@ const faqSchema = {
       "name": "¿Por qué entrenas a las 6:30 AM?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Las mañanas son el único momento en que nada puede robarme la sesión. A las 8:00 AM ya terminé — levantando pesas o en el tatami — y el resto del día pertenece al trabajo y a la familia. Entrenar de noche nunca me ha funcionado: me da un segundo aire que arruina mi sueño, y para las 9 PM estoy demasiado cansado como para exigirme de verdad. Temprano es la única respuesta confiable."
+        "text": "Ahora mismo no estoy entrenando en absoluto: mi fibrilación auricular (AFib) ha vuelto y estoy esperando a que mis médicos me den el visto bueno. Cuando sí entreno, las mañanas son el único momento en que nada puede robarme la sesión. A las 8:00 AM ya terminé — levantando pesas o en el tatami — y el resto del día pertenece al trabajo y a la familia. Entrenar de noche nunca me ha funcionado: me da un segundo aire que arruina mi sueño, y para las 9 PM estoy demasiado cansado como para exigirme de verdad. Temprano es la única respuesta confiable."
       }
     },
     {
@@ -34,7 +35,7 @@ const faqSchema = {
       "name": "¿Cómo haces seguimiento del progreso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WHOOP para la puntuación diaria de recuperación y HRV. Garmin para cada carrera (GPS, zonas de FC, ritmo, carga de entrenamiento). Speediance registra automáticamente el volumen de pesas, las estimaciones de 1RM y el historial de PR. 8Sleep para las etapas del sueño. Construí un reporte matutino con IA en AI que junta todo esto antes de que me despierte y me da una recomendación de entrenamiento con porcentaje de confianza."
+        "text": "WHOOP para la puntuación diaria de recuperación y HRV. Garmin para cada carrera (GPS, zonas de FC, ritmo, carga de entrenamiento). Speediance registra automáticamente el volumen de pesas, las estimaciones de 1RM y el historial de PR. Eight Sleep para las etapas del sueño. Construí un reporte matutino con IA en AI que junta todo esto antes de que me despierte y me da una recomendación de entrenamiento con porcentaje de confianza."
       }
     },
     {
@@ -55,10 +56,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "¿Vale la pena el 8Sleep Pod?",
+      "name": "¿Vale la pena el Eight Sleep Pod?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Si tiendes a dormir con calor, sí. Es lo único que ha mejorado de forma consistente mi porcentaje de sueño profundo. La regulación de temperatura es la función clave — no el seguimiento del sueño. Lo uso junto con WHOOP porque los datos de etapas del sueño de 8Sleep me dan una lectura independiente. El costo de la suscripción es real, pero para la recuperación de un atleta serio es difícil discutir con los datos que produce."
+        "text": "Si tiendes a dormir con calor, sí. Es lo único que ha mejorado de forma consistente mi porcentaje de sueño profundo. La regulación de temperatura es la función clave — no el seguimiento del sueño. Lo uso junto con WHOOP porque los datos de etapas del sueño de Eight Sleep me dan una lectura independiente. El costo de la suscripción es real, pero para la recuperación de un atleta serio es difícil discutir con los datos que produce."
       }
     },
     {
@@ -82,7 +83,7 @@ const faqSchema = {
       "name": "¿Sigues usando medicación GLP-1?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. El protocolo de tirzepatida fue específicamente para el corte de 6 meses. Ahora estoy en una fase de construcción muscular (188 → 218 lbs), lo que significa comer más, no menos. Sigo en TRT — eso es permanente debido a hipogonadismo primario por una lesión física. Pero el GLP-1 fue una herramienta para un objetivo específico, no un estilo de vida."
+        "text": "No. El protocolo de tirzepatida fue específicamente para el corte de 6 meses. Ahora estoy en una fase de construcción muscular (188 → ~217 lbs), lo que significa comer más, no menos. Sigo en TRT — eso es permanente debido a hipogonadismo primario por una lesión física. Pero el GLP-1 fue una herramienta para un objetivo específico, no un estilo de vida."
       }
     },
     {
@@ -90,7 +91,7 @@ const faqSchema = {
       "name": "¿Puedes ganar músculo después de los 40?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí, con matices. La recuperación tarda más. El sueño se vuelve todavía más importante. El margen de error en la nutrición es menor. Pero el mecanismo para construir músculo no desaparece — la sobrecarga progresiva sigue funcionando, la síntesis de proteína sigue ocurriendo. He pasado de 188 a 218 lbs desde el corte, con 1.29M lbs levantadas en el Speediance en esa ventana. Los datos dicen que está funcionando."
+        "text": "Sí, con matices. La recuperación tarda más. El sueño se vuelve todavía más importante. El margen de error en la nutrición es menor. Pero el mecanismo para construir músculo no desaparece — la sobrecarga progresiva sigue funcionando, la síntesis de proteína sigue ocurriendo. He pasado de 188 a unas 217 lbs desde el corte mientras levantaba pesas. Los datos dicen que está funcionando."
       }
     },
     {
@@ -106,7 +107,7 @@ const faqSchema = {
       "name": "¿Hay contenido patrocinado?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Actualmente ninguna marca me paga por la cobertura ni controla lo que digo. Compré a precio normal los dispositivos Speediance, Tonal, WHOOP, Garmin y 8Sleep usados en estas reseñas. Cualquier producto cedido, préstamo, descuento o relación pagada se indicará en la página correspondiente."
+        "text": "No. Nadie me paga y ninguna marca decide lo que digo. Compré yo mismo cada equipo que analizo en este sitio. Si alguna vez una marca me regala, presta o rebaja un producto, o me paga, lo diré en la página de ese producto."
       }
     },
     {
@@ -160,7 +161,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Las mañanas son el único momento en que nada puede robarme la sesión. A las 8:00 AM ya terminé — levantando pesas o en el tatami — y el resto del día pertenece al trabajo y a la familia. Entrenar de noche nunca me ha funcionado: me da un segundo aire que arruina mi sueño, y para las 9 PM estoy demasiado cansado como para exigirme de verdad. Temprano es la única respuesta confiable.
+                Ahora mismo no estoy entrenando en absoluto: mi fibrilación auricular (AFib) ha vuelto y estoy esperando a que mis médicos me den el visto bueno. Cuando sí entreno, las mañanas son el único momento en que nada puede robarme la sesión. A las 8:00 AM ya terminé — levantando pesas o en el tatami — y el resto del día pertenece al trabajo y a la familia. Entrenar de noche nunca me ha funcionado: me da un segundo aire que arruina mi sueño, y para las 9 PM estoy demasiado cansado como para exigirme de verdad. Temprano es la única respuesta confiable.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -187,7 +188,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                WHOOP para la puntuación diaria de recuperación y HRV. Garmin para cada carrera (GPS, zonas de FC, ritmo, carga de entrenamiento). Speediance registra automáticamente el volumen de pesas, las estimaciones de 1RM y el historial de PR. 8Sleep para las etapas del sueño. Construí un reporte matutino con IA en AI que junta todo esto antes de que me despierte y me da una recomendación de entrenamiento con porcentaje de confianza.
+                WHOOP para la puntuación diaria de recuperación y HRV. Garmin para cada carrera (GPS, zonas de FC, ritmo, carga de entrenamiento). Speediance registra automáticamente el volumen de pesas, las estimaciones de 1RM y el historial de PR. Eight Sleep para las etapas del sueño. Construí un reporte matutino con IA en AI que junta todo esto antes de que me despierte y me da una recomendación de entrenamiento con porcentaje de confianza.
               </div>
             </details>
           </div>
@@ -217,11 +218,11 @@ const faqSchema = {
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
-                ¿Vale la pena el 8Sleep Pod?
+                ¿Vale la pena el Eight Sleep Pod?
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Si tiendes a dormir con calor, sí. Es lo único que ha mejorado de forma consistente mi porcentaje de sueño profundo. La regulación de temperatura es la función clave — no el seguimiento del sueño. Lo uso junto con WHOOP porque los datos de etapas del sueño de 8Sleep me dan una lectura independiente. El costo de la suscripción es real, pero para la recuperación de un atleta serio es difícil discutir con los datos que produce.
+                Si tiendes a dormir con calor, sí. Es lo único que ha mejorado de forma consistente mi porcentaje de sueño profundo. La regulación de temperatura es la función clave — no el seguimiento del sueño. Lo uso junto con WHOOP porque los datos de etapas del sueño de Eight Sleep me dan una lectura independiente. El costo de la suscripción es real, pero para la recuperación de un atleta serio es difícil discutir con los datos que produce.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -239,6 +240,7 @@ const faqSchema = {
         {/* Weight & Nutrition */}
         <div>
           <h2 class="text-2xl font-bold text-white mb-4 pb-3 border-b border-neutral-800">📊 Peso y nutrición</h2>
+          <HealthNote lang="es" class="mb-4" />
           <div class="space-y-3">
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
@@ -255,7 +257,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                No. El protocolo de tirzepatida fue específicamente para el corte de 6 meses. Ahora estoy en una fase de construcción muscular (188 → 218 lbs), lo que significa comer más, no menos. Sigo en TRT — eso es permanente debido a hipogonadismo primario por una lesión física. Pero el GLP-1 fue una herramienta para un objetivo específico, no un estilo de vida.
+                No. El protocolo de tirzepatida fue específicamente para el corte de 6 meses. Ahora estoy en una fase de construcción muscular (188 → ~217 lbs), lo que significa comer más, no menos. Sigo en TRT — eso es permanente debido a hipogonadismo primario por una lesión física. Pero el GLP-1 fue una herramienta para un objetivo específico, no un estilo de vida.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -264,7 +266,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Sí, con matices. La recuperación tarda más. El sueño se vuelve todavía más importante. El margen de error en la nutrición es menor. Pero el mecanismo para construir músculo no desaparece — la sobrecarga progresiva sigue funcionando, la síntesis de proteína sigue ocurriendo. He pasado de 188 a 218 lbs desde el corte, con 1.29M lbs levantadas en el Speediance en esa ventana. Los datos dicen que está funcionando.
+                Sí, con matices. La recuperación tarda más. El sueño se vuelve todavía más importante. El margen de error en la nutrición es menor. Pero el mecanismo para construir músculo no desaparece — la sobrecarga progresiva sigue funcionando, la síntesis de proteína sigue ocurriendo. He pasado de 188 a unas 217 lbs desde el corte mientras levantaba pesas. Los datos dicen que está funcionando.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -289,7 +291,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Actualmente ninguna marca me paga por la cobertura ni controla lo que digo. Compré a precio normal los dispositivos Speediance, Tonal, WHOOP, Garmin y 8Sleep usados en estas reseñas. Cualquier producto cedido, préstamo, descuento o relación pagada se indicará en la página correspondiente.
+                No. Nadie me paga y ninguna marca decide lo que digo. Compré yo mismo cada equipo que analizo en este sitio. Si alguna vez una marca me regala, presta o rebaja un producto, o me paga, lo diré en la página de ese producto. <a href="/es/disclosure/" class="text-blue-400 underline">Cómo elijo qué analizar</a>.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">

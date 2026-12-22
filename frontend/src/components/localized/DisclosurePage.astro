@@ -1,0 +1,134 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Shared disclosure page for every locale; files under src/pages only pick the language.
+type Lang = 'en' | 'de' | 'es' | 'pt' | 'hi';
+interface Props {
+  lang: Lang;
+}
+
+const COPY = {
+  en: {
+    title: 'Disclosure: How I Choose What to Review | Toby on Fitness Tech',
+    description: 'Nobody pays me. I bought every piece of gear I review on this site myself, and no links here earn me money.',
+    eyebrow: 'Disclosure',
+    h1: 'How I choose what to review',
+    intro: 'This site is my own experience with the fitness tech I train with. Here is where that experience comes from and how money does and doesn’t come into it.',
+    updated: 'Last updated: December 2026',
+    sections: [
+      ['Nobody pays me', 'Nobody pays me, and no brand controls what I say. I bought every piece of gear I review on this site myself.'],
+      ['I review what I use', 'Everything I review is gear I use now or have used in the past: smart home gyms like Tonal and several Speediance models, WHOOP, Garmin and Apple Watch, Eight Sleep, and the apps around them. My opinions come from living with these products, and the numbers on my data pages come from my own training. When I compare a product I don’t own, the comparison says so and is based on the maker’s published specifications.'],
+      ['No affiliate links', 'No links on this site earn me money. When I link to a product or a store, it is so you can look at it yourself, not because I get a commission.'],
+      ['“Partner” is a Speediance feature', 'Some of my videos and posts mention Speediance “Partner” workouts. Partner is the name of a training mode in the Speediance app, not a business relationship.'],
+      ['If that ever changes', 'If a brand ever gives, lends or discounts a product, or pays me, I’ll say so on the page about that product.'],
+    ],
+    questions: 'Questions are welcome at',
+  },
+  de: {
+    title: 'Offenlegung: Wie ich auswähle, was ich teste | Toby on Fitness Tech',
+    description: 'Niemand bezahlt mich. Jedes Gerät, das ich auf dieser Seite teste, habe ich selbst gekauft, und keine Links bringen mir Geld.',
+    eyebrow: 'Offenlegung',
+    h1: 'Wie ich auswähle, was ich teste',
+    intro: 'Diese Seite zeigt meine eigenen Erfahrungen mit der Fitness-Technik, mit der ich trainiere. Hier steht, woher diese Erfahrung kommt und welche Rolle Geld spielt und welche nicht.',
+    updated: 'Zuletzt aktualisiert: Dezember 2026',
+    sections: [
+      ['Niemand bezahlt mich', 'Niemand bezahlt mich, und keine Marke bestimmt, was ich sage. Jedes Gerät, das ich auf dieser Seite teste, habe ich selbst gekauft.'],
+      ['Ich teste, was ich nutze', 'Alles, was ich teste, nutze ich heute oder habe es früher genutzt: smarte Heimstudios wie Tonal und mehrere Speediance-Modelle, WHOOP, Garmin und die Apple Watch, Eight Sleep und die dazugehörigen Apps. Meine Meinung kommt aus dem Alltag mit diesen Produkten, und die Zahlen auf meinen Datenseiten stammen aus meinem eigenen Training. Wenn ich ein Produkt vergleiche, das ich nicht besitze, steht das dabei, und der Vergleich beruht auf den veröffentlichten Herstellerangaben.'],
+      ['Keine Affiliate-Links', 'Kein Link auf dieser Seite bringt mir Geld. Wenn ich auf ein Produkt oder einen Shop verlinke, dann damit du es dir selbst ansehen kannst, nicht wegen einer Provision.'],
+      ['„Partner“ ist eine Speediance-Funktion', 'In einigen Videos und Beiträgen geht es um Speediance-„Partner“-Workouts. Partner ist der Name eines Trainingsmodus in der Speediance-App, keine Geschäftsbeziehung.'],
+      ['Falls sich das ändert', 'Falls mir eine Marke jemals ein Produkt schenkt, leiht oder vergünstigt oder mich bezahlt, schreibe ich das auf die Seite zu diesem Produkt.'],
+    ],
+    questions: 'Fragen gerne an',
+  },
+  es: {
+    title: 'Divulgación: cómo elijo qué analizar | Toby on Fitness Tech',
+    description: 'Nadie me paga. Compré yo mismo cada equipo que analizo en este sitio, y ningún enlace me genera dinero.',
+    eyebrow: 'Divulgación',
+    h1: 'Cómo elijo qué analizar',
+    intro: 'Este sitio es mi propia experiencia con la tecnología fitness con la que entreno. Aquí explico de dónde viene esa experiencia y qué papel tiene el dinero y cuál no.',
+    updated: 'Última actualización: diciembre de 2026',
+    sections: [
+      ['Nadie me paga', 'Nadie me paga y ninguna marca decide lo que digo. Compré yo mismo cada equipo que analizo en este sitio.'],
+      ['Analizo lo que uso', 'Todo lo que analizo es equipo que uso ahora o que usé antes: gimnasios inteligentes como Tonal y varios modelos de Speediance, WHOOP, Garmin y Apple Watch, Eight Sleep y sus aplicaciones. Mis opiniones vienen de convivir con estos productos, y los números de mis páginas de datos vienen de mi propio entrenamiento. Cuando comparo un producto que no tengo, la comparación lo dice y se basa en las especificaciones publicadas por el fabricante.'],
+      ['Sin enlaces de afiliado', 'Ningún enlace de este sitio me genera dinero. Cuando enlazo un producto o una tienda, es para que puedas verlo tú mismo, no porque reciba una comisión.'],
+      ['“Partner” es una función de Speediance', 'Algunos de mis videos y artículos mencionan los entrenamientos “Partner” de Speediance. Partner es el nombre de un modo de entrenamiento de la app de Speediance, no una relación comercial.'],
+      ['Si eso cambia', 'Si alguna vez una marca me regala, presta o rebaja un producto, o me paga, lo diré en la página de ese producto.'],
+    ],
+    questions: 'Puedes escribirme a',
+  },
+  pt: {
+    title: 'Transparência: como escolho o que analisar | Toby on Fitness Tech',
+    description: 'Ninguém me paga. Comprei eu mesmo cada equipamento que analiso neste site, e nenhum link me rende dinheiro.',
+    eyebrow: 'Transparência',
+    h1: 'Como escolho o que analisar',
+    intro: 'Este site é a minha própria experiência com a tecnologia fitness com que eu treino. Aqui explico de onde vem essa experiência e qual papel o dinheiro tem e não tem.',
+    updated: 'Última atualização: dezembro de 2026',
+    sections: [
+      ['Ninguém me paga', 'Ninguém me paga e nenhuma marca decide o que eu digo. Comprei eu mesmo cada equipamento que analiso neste site.'],
+      ['Analiso o que uso', 'Tudo o que analiso é equipamento que uso hoje ou já usei: academias inteligentes como Tonal e vários modelos da Speediance, WHOOP, Garmin e Apple Watch, Eight Sleep e os apps deles. Minhas opiniões vêm de conviver com esses produtos, e os números das minhas páginas de dados vêm do meu próprio treino. Quando comparo um produto que não tenho, a comparação diz isso e se baseia nas especificações publicadas pelo fabricante.'],
+      ['Sem links de afiliado', 'Nenhum link deste site me rende dinheiro. Quando coloco um link para um produto ou loja, é para você ver por conta própria, não porque recebo comissão.'],
+      ['“Partner” é um recurso da Speediance', 'Alguns vídeos e posts falam dos treinos “Partner” da Speediance. Partner é o nome de um modo de treino do app da Speediance, não uma relação comercial.'],
+      ['Se isso mudar', 'Se algum dia uma marca me der, emprestar ou der desconto em um produto, ou me pagar, vou dizer isso na página desse produto.'],
+    ],
+    questions: 'Dúvidas são bem-vindas em',
+  },
+  hi: {
+    title: 'खुलासा: मैं किसकी समीक्षा करता हूँ, यह कैसे चुनता हूँ | Toby on Fitness Tech',
+    description: 'मुझे कोई भुगतान नहीं करता। इस साइट पर जिस भी gear की मैं समीक्षा करता हूँ, वह मैंने खुद खरीदा है, और किसी link से मुझे पैसे नहीं मिलते।',
+    eyebrow: 'खुलासा',
+    h1: 'मैं किसकी समीक्षा करता हूँ, यह कैसे चुनता हूँ',
+    intro: 'यह साइट उस फिटनेस तकनीक के साथ मेरा अपना अनुभव है जिससे मैं ट्रेनिंग करता हूँ। यहाँ बताया गया है कि यह अनुभव कहाँ से आता है और पैसे की इसमें क्या भूमिका है और क्या नहीं।',
+    updated: 'आखिरी अपडेट: दिसंबर 2026',
+    sections: [
+      ['मुझे कोई भुगतान नहीं करता', 'मुझे कोई भुगतान नहीं करता, और कोई brand तय नहीं करता कि मैं क्या कहूँ। इस साइट पर जिस भी gear की मैं समीक्षा करता हूँ, वह मैंने खुद खरीदा है।'],
+      ['मैं वही समीक्षा करता हूँ जो इस्तेमाल करता हूँ', 'मैं जिसकी भी समीक्षा करता हूँ, वह gear मैं अभी इस्तेमाल करता हूँ या पहले कर चुका हूँ: Tonal और Speediance के कई मॉडल जैसे स्मार्ट होम जिम, WHOOP, Garmin और Apple Watch, Eight Sleep, और इनके apps। मेरी राय इन products के साथ रहकर बनी है, और मेरे डेटा पेजों के आँकड़े मेरी अपनी ट्रेनिंग से आते हैं। जब मैं किसी ऐसे product की तुलना करता हूँ जो मेरे पास नहीं है, तो तुलना में यह लिखा होता है और वह निर्माता की प्रकाशित specifications पर आधारित होती है।'],
+      ['कोई affiliate link नहीं', 'इस साइट के किसी भी link से मुझे पैसे नहीं मिलते। जब मैं किसी product या store का link देता हूँ, तो इसलिए कि आप खुद देख सकें, commission के लिए नहीं।'],
+      ['“Partner” Speediance की एक सुविधा है', 'मेरे कुछ वीडियो और लेखों में Speediance “Partner” workouts का ज़िक्र है। Partner, Speediance app के एक ट्रेनिंग मोड का नाम है, कोई व्यावसायिक संबंध नहीं।'],
+      ['अगर यह कभी बदले', 'अगर कभी कोई brand मुझे कोई product देता है, उधार देता है, उस पर छूट देता है या मुझे भुगतान करता है, तो मैं उस product के पेज पर यह बताऊँगा।'],
+    ],
+    questions: 'सवाल यहाँ भेजें:',
+  },
+} as const;
+
+const { lang } = Astro.props;
+const t = COPY[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const url = `https://tobyonfitnesstech.com${prefix}/disclosure/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${url}#webpage`,
+  name: t.title,
+  description: t.description,
+  url,
+  inLanguage: lang,
+  isPartOf: { '@id': 'https://tobyonfitnesstech.com/#website' },
+  author: { '@id': 'https://tobyonfitnesstech.com/#toby' },
+};
+---
+
+<Layout title={t.title} description={t.description} lang={lang} jsonLd={schema}>
+  <section data-page-intro class="bg-neutral-950 text-white border-b border-neutral-800">
+    <div class="container mx-auto max-w-4xl px-4 py-6 md:py-8">
+      <p class="text-blue-400 font-semibold uppercase tracking-wider text-sm">{t.eyebrow}</p>
+      <h1 data-page-title class="mt-3 text-4xl md:text-5xl font-bold">{t.h1}</h1>
+      <p class="mt-4 text-neutral-400 max-w-3xl">{t.intro}</p>
+      <p class="mt-3 text-sm text-neutral-500">{t.updated}</p>
+    </div>
+  </section>
+
+  <section class="bg-neutral-950 text-neutral-200">
+    <div class="container mx-auto max-w-4xl px-4 py-12 md:py-16 space-y-10 leading-relaxed">
+      {t.sections.map(([heading, body]) => (
+        <section class="rounded-xl border border-neutral-800 bg-neutral-900/40 p-6 md:p-8">
+          <h2 class="text-2xl font-bold text-white">{heading}</h2>
+          <p class="mt-4">{body}</p>
+        </section>
+      ))}
+      <p class="text-neutral-400">
+        {t.questions}{' '}
+        <a href="mailto:admin@tobyonfitnesstech.com" class="text-blue-400 underline hover:text-blue-300">admin@tobyonfitnesstech.com</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

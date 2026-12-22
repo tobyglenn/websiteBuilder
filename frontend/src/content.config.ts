@@ -34,6 +34,8 @@ const videos = defineCollection({
     views: z.string().default('0'),
     is_short: z.boolean().default(false),
     is_live: z.boolean().default(false),
+    parent_id: z.string().nullable().optional(),
+    summary: z.string().nullable().optional(),
     comments: z.array(z.any()).default([]),
   }),
 });

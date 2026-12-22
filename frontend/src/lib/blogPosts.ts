@@ -154,6 +154,8 @@ function defaultCoverImage(slug: string, title: string, category: string): strin
   // Editorial cover overrides take precedence over older generated covers.
   const editorialCovers: Record<string, string> = {
     'checking-ai-written-biographies-and-choosing-website-photos': '/images/blog/ai-automation-qa-hero.jpg',
+    // Renamed from anthropic-refund-scam on December 22, 2026; keeps the original screenshot cover.
+    'my-claude-refund-request': '/images/blog/anthropic-refund-scam.jpg',
   };
   if (imageExists(editorialCovers[slug])) return editorialCovers[slug];
 

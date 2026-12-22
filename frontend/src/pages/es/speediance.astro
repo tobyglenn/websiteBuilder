@@ -1,6 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getSpeedianceData } from '../../data/speediance.js';
+import { weightFacts } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+const latestWeightRounded = Math.round(weightFacts.current);
+const latestWeightDate = new Date(`${siteMetrics.weight.currentDate}T12:00:00Z`).toLocaleDateString('es-ES', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const { stats, chartData, donutData, workoutTypeBreakdown, exercisePRs, recentSessions } = getSpeedianceData();
 
@@ -119,7 +123,7 @@ const donutJSON = JSON.stringify(donutData);
           <p class="text-xl text-neutral-400 leading-relaxed max-w-2xl mb-8">
             Cambié el gimnasio comercial por un gimnasio inteligente para casa de Speediance y no he mirado atrás.
             {stats.totalWorkouts} entrenamientos, {stats.totalVolumeFmt} lbs de volumen y un cuerpo que pasó de
-            188 lbs a 218 lbs de músculo. Cada sesión registrada, cada PR seguido.
+            188 lbs y volvió a {latestWeightRounded} lbs levantando pesas (último pesaje, {latestWeightDate}). Cada sesión registrada, cada PR seguido.
           </p>
           <div class="flex flex-wrap gap-4">
             <a
@@ -225,7 +229,7 @@ const donutJSON = JSON.stringify(donutData);
       <div class="container mx-auto px-4">
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-2">Récords personales</h2>
-          <p class="text-neutral-400 text-sm">Las mejores estimaciones de 1RM registradas por Speediance. Son números reales.</p>
+          <p class="text-neutral-400 text-sm">Máximos estimados a una repetición que Speediance calcula a partir del peso y las repeticiones que registré. Son estimaciones, no levantamientos probados.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -401,7 +405,7 @@ const donutJSON = JSON.stringify(donutData);
         <div class="bg-gradient-to-r from-orange-900/20 to-red-900/20 border border-orange-800/30 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6 max-w-3xl mx-auto">
           <div class="text-5xl shrink-0">🏋️</div>
           <div class="flex-1 text-center md:text-left">
-            <h3 class="text-xl font-bold text-white mb-2">De 188 a 218 lbs, sin gimnasio comercial</h3>
+            <h3 class="text-xl font-bold text-white mb-2">De 188 de vuelta a {latestWeightRounded} lbs ({latestWeightDate}) sin gimnasio comercial</h3>
             <p class="text-neutral-400 text-sm leading-relaxed">
               Speediance reemplazó mi membresía del gimnasio. {stats.totalVolumeFmt} lbs de volumen, cero traslados,
               y más sobrecarga progresiva de la que jamás obtuve en un gimnasio tradicional.

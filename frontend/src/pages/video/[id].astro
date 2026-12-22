@@ -7,10 +7,13 @@ import VideoTranscript from '../../components/VideoTranscript.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.jsx';
 import { getVideoTranscript, videoTranscriptLocales } from '../../lib/videoTranscripts';
 import TopicNextSteps from '../../components/TopicNextSteps.astro';
-import { VIDEOS } from '../../data/mock.js';
+import VideoShorts from '../../components/VideoShorts.astro';
+import { VIDEOS, shortsForVideo } from '../../data/mock.js';
 import { Share2, ThumbsUp, Calendar, Eye, MessageSquare, CheckCircle2 } from 'lucide-react';
 import { relatedRecordings, watchChapters, watchVideoSchema } from '../../lib/watchVideo.js';
 
+// VIDEOS leaves out Shorts that belong to a long-form video; their old URLs
+// redirect to it (src/lib/videoShortRedirects.mjs) and it lists them below.
 export function getStaticPaths() {
   return VIDEOS.map(video => ({
     params: { id: video.id },
@@ -21,6 +24,8 @@ export function getStaticPaths() {
 const { video } = Astro.props;
 const chapters = watchChapters(video);
 const takeaways = (video.key_takeaways && video.key_takeaways.length > 0) ? video.key_takeaways : [];
+const shorts = shortsForVideo(video.id);
+const summary = video.summary || '';
 
 const transcript = getVideoTranscript(video);
 const transcriptContent = transcript?.segments.map(segment => segment.text).join('\n\n');
@@ -36,6 +41,7 @@ const videoJsonLd: Record<string, unknown> = {
     "@type": "SpeakableSpecification",
     "cssSelector": [
       ".video-title",
+      ...(summary ? [".video-summary"] : []),
       ...(takeaways.length ? [".video-takeaways"] : []),
       ...(transcriptContent ? [".video-transcript"] : []),
     ]
@@ -83,7 +89,7 @@ const relatedVideos = relatedRecordings(video, VIDEOS);
 
 <Layout 
   title={`${video.title} - TobyOnFitnessTech`}
-  description={video.description?.slice(0, 155) || video.title}
+  description={summary ? summary.replace(/^(.{0,155})\s.*$/s, '$1') : (video.description?.slice(0, 155) || video.title)}
   image={video.thumbnail}
   ogType="video.other"
   jsonLd={videoJsonLd}
@@ -190,6 +196,15 @@ const relatedVideos = relatedRecordings(video, VIDEOS);
                 </button>
             </div>
           </div>
+
+          {summary && (
+            <section class="mb-6" aria-labelledby="video-summary-heading">
+              <h2 id="video-summary-heading" class="text-base md:text-lg font-semibold text-white mb-2">What this video covers</h2>
+              <p class="video-summary text-neutral-300 leading-relaxed">{summary}</p>
+            </section>
+          )}
+
+          <VideoShorts shorts={shorts} />
 
           {transcriptContent && <a href="#transcript" class="mb-6 inline-flex rounded-lg border border-blue-500/40 px-4 py-2 text-sm font-semibold text-blue-400"
             data-analytics-event="transcript_open" data-analytics-content-type="video" data-analytics-content-slug={video.id}>

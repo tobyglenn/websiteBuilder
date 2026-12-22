@@ -47,7 +47,7 @@ const TRANSLATION_LEAK_PATTERNS = [
 ];
 const PRIORITY_SLUGS = [
   'garmin-and-whoop-what-each-is-actually-for',
-  'anthropic-refund-scam',
+  'my-claude-refund-request',
   'gym-monster-2-vs-original',
   'whoop-5-not-smaller-review',
   'openclaw-fitness-reports-garmin-whoop-speediance',

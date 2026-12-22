@@ -42,3 +42,47 @@ test('catalog preserves fresh inventory and metadata, quotes sources, and verifi
   run();
   assert.equal(readFileSync(join(root, 'frontend/src/data/videos.json'), 'utf8'), first);
 });
+
+test('catalog links Shorts to their long-form parent and copies page summaries', t => {
+  const root = mkdtempSync(join(tmpdir(), 'video-catalog-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const write = (name, data) => {
+    mkdirSync(join(root, name, '..'), { recursive: true });
+    writeFileSync(join(root, name), typeof data === 'string' ? data : JSON.stringify(data));
+  };
+  const row = (id, duration_iso, extra = {}) => ({ id, title: `Video ${id}`, description: '', publishedAt: '2026-09-21T12:00:00Z', duration_iso, ...extra });
+  write('scripts/channel_videos_base.json', { fetchedAt: '2026-09-21', videos: [
+    row('long1', 'PT20M'),
+    // An old import flagged this hour-long upload as a Short.
+    row('long2', 'PT1H2M', { is_short: true }),
+    row('short1', 'PT45S', { is_short: true }),
+    row('short2', 'PT50S'),
+    row('orphan', 'PT40S'),
+    row('badparent', 'PT30S'),
+    row('gone', 'PT30S'),
+  ] });
+  write('frontend/src/data/excludedVideos.json', []);
+  write('frontend/src/data/videoShortParents.json', { shorts: {
+    short1: { parent: 'long1', method: 'description-link' },
+    short2: { parent: 'long2', method: 'transcript-overlap' },
+    badparent: { parent: 'orphan', method: 'manual' },
+    gone: { parent: 'not-in-catalog', method: 'manual' },
+  } });
+  write('frontend/src/data/videoSummaries.json', { summaries: { long1: { summary: '  I explain the long video.  ', source: 'transcript' }, long2: { summary: '' } } });
+  write('yt_videos_full.json', []);
+  write('transcript_index.json', []);
+  execFileSync(process.execPath, [resolve('scripts/generate_videos_data.mjs')], { env: { ...process.env, VIDEO_CATALOG_ROOT: root } });
+  const output = JSON.parse(readFileSync(join(root, 'frontend/src/data/videos.json'), 'utf8'));
+  const byId = Object.fromEntries(output.videos.map(v => [v.id, v]));
+  assert.equal(byId.long2.is_short, false, 'uploads over three minutes are long-form');
+  assert.equal(byId.short2.is_short, true);
+  assert.equal(byId.short1.parent_id, 'long1');
+  assert.equal(byId.short2.parent_id, 'long2');
+  assert.equal(byId.badparent.parent_id, null, 'a Short is never the parent of another Short');
+  assert.equal(byId.gone.parent_id, null, 'a parent missing from the catalog is ignored');
+  assert.equal(byId.long1.parent_id, null);
+  assert.equal(byId.long1.summary, 'I explain the long video.');
+  assert.equal(byId.long2.summary, null);
+  assert.equal(output.shortsWithParent, 2);
+  assert.equal(output.videosWithSummary, 1);
+});

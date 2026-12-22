@@ -15,7 +15,7 @@ export default function Hero({lang='en', feature}) {
   return <section className="home-intro" data-page-intro data-homepage-section="weekly-pick" data-homepage-title="Compact introduction and weekly pick" data-homepage-purpose="orientation" data-homepage-layout-version="interactive-2026-12-21">
     <div className="home-intro-grid">
       <div className="home-intro-copy">
-        <h2 className="text-2xl font-bold">{t.title}</h2>
+        <h1 data-page-title className="text-2xl font-bold">{t.title}</h1>
         <p>{t.intro}</p>
         <nav className="home-intro-links" aria-label={t.title}>
           <a className="home-compare-link" href={`${prefix}/compare/`} data-analytics-event="content_card_click" data-analytics-content-type="comparison" data-analytics-content-slug="gym" data-analytics-position="homepage_intro">{t.gyms} <ArrowRight size={16} aria-hidden="true" /></a>

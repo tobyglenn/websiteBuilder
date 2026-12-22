@@ -1,9 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const garminRuns = 111;
-const garminMiles = 265.1;
-const garminAvgPace = 15.21;
+import { runningFacts } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+
+const garminRuns = runningFacts.lifetimeRuns.toLocaleString('en-US');
+const garminMiles = runningFacts.lifetimeMilesLabel;
+const garminAvgPace = siteMetrics.running.stats.avgPace;
 
 const whoopAvgRecovery = 54.9;
 const whoopAvgHRV = 36.6;
@@ -141,7 +144,7 @@ const appleCons = [
 
 <Layout
   title="WHOOP vs Garmin vs Apple Watch | Toby sobre trackers de fitness"
-  description="Comparación honesta de WHOOP, Garmin Fenix y Apple Watch basada en datos reales: 111 carreras con Garmin, más de 1500 días con WHOOP."
+  description={`Comparación honesta de WHOOP, Garmin y Apple Watch basada en datos reales: ${garminRuns} carreras con Garmin, más de 1500 días con WHOOP.`}
   breadcrumbs={[{ name: "Inicio", url: "/" }, { name: "Comparar", url: "/compare" }]}
   jsonLd={jsonLdProducts}
 >
@@ -161,12 +164,12 @@ const appleCons = [
             </span>
           </h1>
           <p class="text-xl text-neutral-400 leading-relaxed max-w-2xl mb-8">
-            He registrado <strong class="text-white">111 carreras</strong> con Garmin y he usado WHOOP durante <strong class="text-blue-400">más de 1500 días</strong>. Aquí está la comparación entre los tres, con los inconvenientes explicados con claridad y datos de años de uso real.
+            He registrado <strong class="text-white">{garminRuns} carreras</strong> con Garmin y he usado WHOOP durante <strong class="text-blue-400">más de 1500 días</strong>. Aquí está la comparación entre los tres, con los inconvenientes explicados con claridad y datos de años de uso real.
           </p>
           <div class="flex flex-wrap gap-4 mt-6">
             <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-800/60 border border-neutral-700/50 text-neutral-300 font-medium rounded-full text-sm">
               <span class="w-2 h-2 rounded-full bg-neutral-400 inline-block"></span>
-              111 carreras con Garmin
+              {garminRuns} carreras con Garmin
             </div>
             <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-purple-900/20 border border-purple-500/30 text-purple-300 font-medium rounded-full text-sm">
               <span class="w-2 h-2 rounded-full bg-purple-400 inline-block"></span>
@@ -310,11 +313,11 @@ const appleCons = [
                 <div class="text-xs text-neutral-500 mt-0.5">carreras totales</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
-                <div class="text-2xl font-bold text-green-400">{garminMiles.toFixed(0)} mi</div>
+                <div class="text-2xl font-bold text-green-400">{garminMiles} mi</div>
                 <div class="text-xs text-neutral-500 mt-0.5">distancia total</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
-                <div class="text-2xl font-bold text-white">{garminAvgPace.toFixed(1)}</div>
+                <div class="text-2xl font-bold text-white">{garminAvgPace}</div>
                 <div class="text-xs text-neutral-500 mt-0.5">promedio min/milla</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
@@ -588,7 +591,7 @@ const appleCons = [
               </div>
             </div>
             <p class="text-neutral-300 text-center leading-relaxed">
-              Llevo WHOOP 24/7 para seguir mi recuperación y mi sueño. Cuando salgo a correr, uso mi Garmin Fenix 7 para el seguimiento GPS. Apple Watch se encarga de mis notificaciones diarias y de los entrenamientos que no son running. Es más equipo del que la mayoría necesita, pero cada dispositivo destaca en su función específica.
+              Llevo WHOOP 24/7 para seguir mi recuperación y mi sueño. Cuando salgo a correr, uso mi Garmin Forerunner 265S para el seguimiento GPS. Apple Watch se encarga de mis notificaciones diarias y de los entrenamientos que no son running. Es más equipo del que la mayoría necesita, pero cada dispositivo destaca en su función específica.
             </p>
           </div>
         </div>

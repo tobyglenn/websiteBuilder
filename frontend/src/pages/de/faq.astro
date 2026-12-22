@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HealthNote from '../../components/HealthNote.astro';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -10,7 +11,7 @@ const faqSchema = {
       "name": "Warum trainierst du um 6:30 Uhr morgens?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Der Morgen ist die einzige Zeit, in der mir nichts das Training wegnehmen kann. Um 8:00 Uhr bin ich fertig — entweder mit dem Krafttraining oder auf der Matte — und der Rest des Tages gehört Arbeit und Familie. Abends zu trainieren hat für mich nie funktioniert: Ich bekomme dann einen zweiten Energieschub, der meinen Schlaf ruiniert, und um 21 Uhr bin ich zu müde, um wirklich hart zu pushen. Früh ist die einzige verlässliche Lösung."
+        "text": "Gerade trainiere ich überhaupt nicht: Mein Vorhofflimmern (AFib) ist zurückgekehrt, und ich warte, bis meine Ärzte mich freigeben. Wenn ich trainiere, gilt: Der Morgen ist die einzige Zeit, in der mir nichts das Training wegnehmen kann. Um 8:00 Uhr bin ich fertig — entweder mit dem Krafttraining oder auf der Matte — und der Rest des Tages gehört Arbeit und Familie. Abends zu trainieren hat für mich nie funktioniert: Ich bekomme dann einen zweiten Energieschub, der meinen Schlaf ruiniert, und um 21 Uhr bin ich zu müde, um wirklich hart zu pushen. Früh ist die einzige verlässliche Lösung."
       }
     },
     {
@@ -34,7 +35,7 @@ const faqSchema = {
       "name": "Wie verfolgst du deinen Fortschritt?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WHOOP für den täglichen Erholungswert und HRV. Garmin für jeden Lauf (GPS, Herzfrequenzzonen, Pace, Trainingsbelastung). Speediance erfasst Trainingsvolumen, 1RM-Schätzungen und PR-Verlauf automatisch. 8Sleep für Schlafphasen. Ich habe in AI einen KI-Morgenbericht gebaut, der all das zusammenführt, bevor ich aufwache, und mir eine Trainingsempfehlung mit Vertrauensprozent gibt."
+        "text": "WHOOP für den täglichen Erholungswert und HRV. Garmin für jeden Lauf (GPS, Herzfrequenzzonen, Pace, Trainingsbelastung). Speediance erfasst Trainingsvolumen, 1RM-Schätzungen und PR-Verlauf automatisch. Eight Sleep für Schlafphasen. Ich habe in AI einen KI-Morgenbericht gebaut, der all das zusammenführt, bevor ich aufwache, und mir eine Trainingsempfehlung mit Vertrauensprozent gibt."
       }
     },
     {
@@ -55,10 +56,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "Lohnt sich das 8Sleep Pod?",
+      "name": "Lohnt sich das Eight Sleep Pod?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Wenn dir im Schlaf eher warm ist, ja. Es ist das einzige Produkt, das meinen Anteil an Tiefschlaf konstant verbessert hat. Die Temperaturregelung ist das eigentliche Feature — nicht das Schlaftracking. Ich nutze es zusammen mit WHOOP, weil mir die Daten zu den Schlafphasen von 8Sleep eine unabhängige Einschätzung geben. Die Abo-Kosten sind real, aber für Regeneration als ernsthafter Athlet ist es schwer, gegen die Daten zu argumentieren, die es liefert."
+        "text": "Wenn dir im Schlaf eher warm ist, ja. Es ist das einzige Produkt, das meinen Anteil an Tiefschlaf konstant verbessert hat. Die Temperaturregelung ist das eigentliche Feature — nicht das Schlaftracking. Ich nutze es zusammen mit WHOOP, weil mir die Daten zu den Schlafphasen von Eight Sleep eine unabhängige Einschätzung geben. Die Abo-Kosten sind real, aber für Regeneration als ernsthafter Athlet ist es schwer, gegen die Daten zu argumentieren, die es liefert."
       }
     },
     {
@@ -82,7 +83,7 @@ const faqSchema = {
       "name": "Nimmst du noch GLP-1-Medikamente?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein. Das Tirzepatid-Protokoll war speziell für den 6-monatigen Cut gedacht. Ich bin jetzt in einer Muskelaufbauphase (188 → 218 lbs), was bedeutet: mehr essen, nicht weniger. Ich bin weiterhin auf TRT — das ist dauerhaft wegen primärem Hypogonadismus infolge einer körperlichen Verletzung. Aber GLP-1 war ein Werkzeug für ein bestimmtes Ziel, kein Lebensstil."
+        "text": "Nein. Das Tirzepatid-Protokoll war speziell für den 6-monatigen Cut gedacht. Ich bin jetzt in einer Muskelaufbauphase (188 → ~217 lbs), was bedeutet: mehr essen, nicht weniger. Ich bin weiterhin auf TRT — das ist dauerhaft wegen primärem Hypogonadismus infolge einer körperlichen Verletzung. Aber GLP-1 war ein Werkzeug für ein bestimmtes Ziel, kein Lebensstil."
       }
     },
     {
@@ -90,7 +91,7 @@ const faqSchema = {
       "name": "Kann man nach 40 noch Muskeln aufbauen?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja, mit Einschränkungen. Die Regeneration dauert länger. Schlaf wird noch wichtiger. Die Fehlertoleranz bei der Ernährung ist kleiner. Aber der Mechanismus des Muskelaufbaus verschwindet nicht — progressive Überlastung funktioniert weiterhin, Proteinsynthese findet weiterhin statt. Seit dem Cut bin ich von 188 auf 218 lbs gegangen, mit 1,29 Mio. lbs auf dem Speediance in diesem Zeitraum. Die Daten sagen, dass es funktioniert."
+        "text": "Ja, mit Einschränkungen. Die Regeneration dauert länger. Schlaf wird noch wichtiger. Die Fehlertoleranz bei der Ernährung ist kleiner. Aber der Mechanismus des Muskelaufbaus verschwindet nicht — progressive Überlastung funktioniert weiterhin, Proteinsynthese findet weiterhin statt. Seit dem Cut bin ich mit Krafttraining von 188 auf etwa 217 lbs gegangen. Die Daten sagen, dass es funktioniert."
       }
     },
     {
@@ -106,7 +107,7 @@ const faqSchema = {
       "name": "Ist irgendein Inhalt gesponsert?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Derzeit bezahlt mich keine Marke für Berichterstattung oder kontrolliert, was ich sage. Die in diesen Reviews verwendeten Geräte von Speediance, Tonal, WHOOP, Garmin und 8Sleep habe ich zum regulären Preis gekauft. Bereitgestellte Produkte, Leihgeräte, Rabatte oder bezahlte Beziehungen werden auf der jeweiligen Seite offengelegt."
+        "text": "Nein. Niemand bezahlt mich, und keine Marke bestimmt, was ich sage. Jedes Gerät, das ich auf dieser Seite teste, habe ich selbst gekauft. Falls mir eine Marke jemals ein Produkt schenkt, leiht oder vergünstigt oder mich bezahlt, schreibe ich das auf die Seite zu diesem Produkt."
       }
     },
     {
@@ -160,7 +161,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Der Morgen ist die einzige Zeit, in der mir nichts das Training wegnehmen kann. Um 8:00 Uhr bin ich fertig — entweder mit dem Krafttraining oder auf der Matte — und der Rest des Tages gehört Arbeit und Familie. Abends zu trainieren hat für mich nie funktioniert: Ich bekomme dann einen zweiten Energieschub, der meinen Schlaf ruiniert, und um 21 Uhr bin ich zu müde, um wirklich hart zu pushen. Früh ist die einzige verlässliche Lösung.
+                Gerade trainiere ich überhaupt nicht: Mein Vorhofflimmern (AFib) ist zurückgekehrt, und ich warte, bis meine Ärzte mich freigeben. Wenn ich trainiere, gilt: Der Morgen ist die einzige Zeit, in der mir nichts das Training wegnehmen kann. Um 8:00 Uhr bin ich fertig — entweder mit dem Krafttraining oder auf der Matte — und der Rest des Tages gehört Arbeit und Familie. Abends zu trainieren hat für mich nie funktioniert: Ich bekomme dann einen zweiten Energieschub, der meinen Schlaf ruiniert, und um 21 Uhr bin ich zu müde, um wirklich hart zu pushen. Früh ist die einzige verlässliche Lösung.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -187,7 +188,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                WHOOP für den täglichen Erholungswert und HRV. Garmin für jeden Lauf (GPS, Herzfrequenzzonen, Pace, Trainingsbelastung). Speediance erfasst Trainingsvolumen, 1RM-Schätzungen und PR-Verlauf automatisch. 8Sleep für Schlafphasen. Ich habe in AI einen KI-Morgenbericht gebaut, der all das zusammenführt, bevor ich aufwache, und mir eine Trainingsempfehlung mit Vertrauensprozent gibt.
+                WHOOP für den täglichen Erholungswert und HRV. Garmin für jeden Lauf (GPS, Herzfrequenzzonen, Pace, Trainingsbelastung). Speediance erfasst Trainingsvolumen, 1RM-Schätzungen und PR-Verlauf automatisch. Eight Sleep für Schlafphasen. Ich habe in AI einen KI-Morgenbericht gebaut, der all das zusammenführt, bevor ich aufwache, und mir eine Trainingsempfehlung mit Vertrauensprozent gibt.
               </div>
             </details>
           </div>
@@ -217,11 +218,11 @@ const faqSchema = {
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
-                Lohnt sich das 8Sleep Pod?
+                Lohnt sich das Eight Sleep Pod?
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Wenn dir im Schlaf eher warm ist, ja. Es ist das einzige Produkt, das meinen Anteil an Tiefschlaf konstant verbessert hat. Die Temperaturregelung ist das eigentliche Feature — nicht das Schlaftracking. Ich nutze es zusammen mit WHOOP, weil mir die Daten zu den Schlafphasen von 8Sleep eine unabhängige Einschätzung geben. Die Abo-Kosten sind real, aber für Regeneration als ernsthafter Athlet ist es schwer, gegen die Daten zu argumentieren, die es liefert.
+                Wenn dir im Schlaf eher warm ist, ja. Es ist das einzige Produkt, das meinen Anteil an Tiefschlaf konstant verbessert hat. Die Temperaturregelung ist das eigentliche Feature — nicht das Schlaftracking. Ich nutze es zusammen mit WHOOP, weil mir die Daten zu den Schlafphasen von Eight Sleep eine unabhängige Einschätzung geben. Die Abo-Kosten sind real, aber für Regeneration als ernsthafter Athlet ist es schwer, gegen die Daten zu argumentieren, die es liefert.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -239,6 +240,7 @@ const faqSchema = {
         {/* Weight & Nutrition */}
         <div>
           <h2 class="text-2xl font-bold text-white mb-4 pb-3 border-b border-neutral-800">📊 Gewicht & Ernährung</h2>
+          <HealthNote lang="de" class="mb-4" />
           <div class="space-y-3">
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
@@ -255,7 +257,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Nein. Das Tirzepatid-Protokoll war speziell für den 6-monatigen Cut gedacht. Ich bin jetzt in einer Muskelaufbauphase (188 → 218 lbs), was bedeutet: mehr essen, nicht weniger. Ich bin weiterhin auf TRT — das ist dauerhaft wegen primärem Hypogonadismus infolge einer körperlichen Verletzung. Aber GLP-1 war ein Werkzeug für ein bestimmtes Ziel, kein Lebensstil.
+                Nein. Das Tirzepatid-Protokoll war speziell für den 6-monatigen Cut gedacht. Ich bin jetzt in einer Muskelaufbauphase (188 → ~217 lbs), was bedeutet: mehr essen, nicht weniger. Ich bin weiterhin auf TRT — das ist dauerhaft wegen primärem Hypogonadismus infolge einer körperlichen Verletzung. Aber GLP-1 war ein Werkzeug für ein bestimmtes Ziel, kein Lebensstil.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -264,7 +266,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Ja, mit Einschränkungen. Die Regeneration dauert länger. Schlaf wird noch wichtiger. Die Fehlertoleranz bei der Ernährung ist kleiner. Aber der Mechanismus des Muskelaufbaus verschwindet nicht — progressive Überlastung funktioniert weiterhin, Proteinsynthese findet weiterhin statt. Seit dem Cut bin ich von 188 auf 218 lbs gegangen, mit 1,29 Mio. lbs auf dem Speediance in diesem Zeitraum. Die Daten sagen, dass es funktioniert.
+                Ja, mit Einschränkungen. Die Regeneration dauert länger. Schlaf wird noch wichtiger. Die Fehlertoleranz bei der Ernährung ist kleiner. Aber der Mechanismus des Muskelaufbaus verschwindet nicht — progressive Überlastung funktioniert weiterhin, Proteinsynthese findet weiterhin statt. Seit dem Cut bin ich mit Krafttraining von 188 auf etwa 217 lbs gegangen. Die Daten sagen, dass es funktioniert.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -289,7 +291,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Derzeit bezahlt mich keine Marke für Berichterstattung oder kontrolliert, was ich sage. Die in diesen Reviews verwendeten Geräte von Speediance, Tonal, WHOOP, Garmin und 8Sleep habe ich zum regulären Preis gekauft. Bereitgestellte Produkte, Leihgeräte, Rabatte oder bezahlte Beziehungen werden auf der jeweiligen Seite offengelegt.
+                Nein. Niemand bezahlt mich, und keine Marke bestimmt, was ich sage. Jedes Gerät, das ich auf dieser Seite teste, habe ich selbst gekauft. Falls mir eine Marke jemals ein Produkt schenkt, leiht oder vergünstigt oder mich bezahlt, schreibe ich das auf die Seite zu diesem Produkt. <a href="/de/disclosure/" class="text-blue-400 underline">Wie ich auswähle, was ich teste</a>.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">

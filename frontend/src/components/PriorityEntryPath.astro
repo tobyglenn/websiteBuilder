@@ -17,8 +17,8 @@ const {
 } = Astro.props;
 
 const topic = articleTopic({category, title:context, slug:Astro.url.pathname});
-const isAnthropicRefundArticle = /\/blog\/anthropic-refund-scam\/?$/.test(sourceSlug)
-  || /\/blog\/anthropic-refund-scam\/?$/.test(Astro.url.pathname);
+const isAnthropicRefundArticle = /\/blog\/(?:anthropic-refund-scam|my-claude-refund-request)\/?$/.test(sourceSlug)
+  || /\/blog\/(?:anthropic-refund-scam|my-claude-refund-request)\/?$/.test(Astro.url.pathname);
 
 const route = isAnthropicRefundArticle
   ? {

@@ -1,0 +1,9 @@
+---
+// One-line disclosure for review and comparison pages. Full policy: /disclosure/.
+const { class: className = '' } = Astro.props;
+---
+<p class={`text-sm text-neutral-400 ${className}`} data-disclosure-note>
+  My reviews cover gear I use now or have used, and products I haven't owned are marked as based on published specs.
+  No links on this site earn me money.
+  <a href="/disclosure/" class="text-blue-400 underline hover:text-blue-300">How I choose what to review</a>.
+</p>

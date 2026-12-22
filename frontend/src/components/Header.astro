@@ -15,7 +15,9 @@ import {
 
 const pathname = Astro.url.pathname;
 const { locale, t, reviewItems, trainingItems, projectItems, primaryItems } = navigationFor(pathname);
-const home = /^\/(?:es\/|pt\/|hi\/|de\/)?$/.test(pathname);
+// The homepage uses the same header as every other page; its section tabs
+// (YouTube, Games, Running, Strength) live in the page itself (home/Homepage.astro).
+const home = false;
 const labels = {
   en: ['Games','Running','Strength','Language','Sections','Menu'],
   es: ['Juegos','Carrera','Fuerza','Idioma','Secciones','Menú'],

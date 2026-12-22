@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { loadVideoShortRedirects } from './src/lib/videoShortRedirects.mjs';
 
 const blogRedirects = JSON.parse(readFileSync(new URL('./src/data/blog-redirects.json', import.meta.url), 'utf8'));
 const SITE_URL = 'https://tobyonfitnesstech.com';
@@ -183,11 +184,11 @@ export default defineConfig({
   ],
 
   redirects: {
-    '/affiliate': '/faq/',
-    '/de/affiliate': '/de/faq/',
-    '/es/affiliate': '/es/faq/',
-    '/pt/affiliate': '/pt/faq/',
-    '/hi/affiliate': '/hi/faq/',
+    '/affiliate': '/disclosure/',
+    '/de/affiliate': '/de/disclosure/',
+    '/es/affiliate': '/es/disclosure/',
+    '/pt/affiliate': '/pt/disclosure/',
+    '/hi/affiliate': '/hi/disclosure/',
     '/mma-rpg': 'https://clawdassistant85-netizen.github.io/mma-rpg/',
     '/gridbound-realms': 'https://clawdassistant85-netizen.github.io/gridbound-realms/',
     '/bjj-buddy': 'https://bjj-buddy.tobyonfitnesstech.com',
@@ -200,6 +201,14 @@ export default defineConfig({
     '/hi/podcasts/openclaw': '/hi/podcasts/',
     // 404 fix 2026-10-06: removed gear entry (2026-07-30), superseded by openclaw-m1-mac-mini
     '/gear/openclaw-mac-studio': '/gear/openclaw-m1-mac-mini/',
+    // Old hand-typed PR page; the PR board at /prs/ reads the real data.
+    '/pr': '/prs/',
+    '/de/pr': '/de/prs/',
+    '/es/pr': '/es/prs/',
+    '/pt/pr': '/pt/prs/',
+    '/hi/pr': '/hi/prs/',
+    // Shorts listed on their long-form video's page (src/data/videoShortParents.json).
+    ...loadVideoShortRedirects(),
   },
 
   i18n: {

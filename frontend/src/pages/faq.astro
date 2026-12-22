@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HealthNote from '../components/HealthNote.astro';
 import trainingPlan from '../data/trainingPlan.json';
 
 const faqSchema = {
@@ -11,7 +12,7 @@ const faqSchema = {
       "name": "Why do you train at 6:30 AM?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mornings are the only time nothing can steal the session. By 8:00 AM I'm done — lifting or on the mat — and the rest of the day belongs to work and family. Training at night has never worked for me: I get a second wind that wrecks my sleep, and by 9 PM I'm too tired to actually push hard. Early is the only reliable answer."
+        "text": "Right now I'm not training at all: my AFib has returned, and I'm waiting until my doctors clear me. When I am training, mornings are the only time nothing can steal the session. By 8:00 AM I'm done — lifting or on the mat — and the rest of the day belongs to work and family. Training at night has never worked for me: I get a second wind that wrecks my sleep, and by 9 PM I'm too tired to actually push hard. Early is the only reliable answer."
       }
     },
     {
@@ -35,7 +36,7 @@ const faqSchema = {
       "name": "How do you track progress?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WHOOP for daily recovery score and HRV. Garmin for every run (GPS, HR zones, pace, training load). Speediance tracks lifting volume, 1RM estimates, and PR history automatically. 8Sleep for sleep stages. I built an AI morning report with AI agents that pulls all of this together before I wake up and gives me a training recommendation with confidence percentage."
+        "text": "WHOOP for daily recovery score and HRV. Garmin for every run (GPS, HR zones, pace, training load). Speediance tracks lifting volume, 1RM estimates, and PR history automatically. Eight Sleep for sleep stages. I built an AI morning report with AI agents that pulls all of this together before I wake up and gives me a training recommendation with confidence percentage."
       }
     },
     {
@@ -56,10 +57,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "Is the 8Sleep Pod worth it?",
+      "name": "Is the Eight Sleep Pod worth it?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you run warm, yes. It's the only thing that consistently improved my deep sleep percentage. The temperature regulation is the feature — not the sleep tracking. I use it alongside WHOOP because 8Sleep's sleep stages data gives me an independent read. The subscription cost is real, but for recovery as a serious athlete it's hard to argue with the data it produces."
+        "text": "If you run warm, yes. It's the only thing that consistently improved my deep sleep percentage. The temperature regulation is the feature — not the sleep tracking. I use it alongside WHOOP because Eight Sleep's sleep stages data gives me an independent read. The subscription cost is real, but for recovery as a serious athlete it's hard to argue with the data it produces."
       }
     },
     {
@@ -83,7 +84,7 @@ const faqSchema = {
       "name": "Are you still on GLP-1 medication?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The tirzepatide protocol was for the 6-month cut specifically. I'm in a muscle-building phase now (188 → 218 lbs), which means eating more, not less. I'm still on TRT — that's permanent due to primary hypogonadism from a physical injury. But the GLP-1 was a tool for a specific goal, not a lifestyle."
+        "text": "No. The tirzepatide protocol was for the 6-month cut specifically. I'm in a muscle-building phase now (188 → about 217 lbs), which means eating more, not less. I'm still on TRT — that's permanent due to primary hypogonadism from a physical injury. But the GLP-1 was a tool for a specific goal, not a lifestyle."
       }
     },
     {
@@ -91,7 +92,7 @@ const faqSchema = {
       "name": "Can you build muscle after 40?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, with caveats. Recovery takes longer. Sleep becomes even more important. The margin for error on nutrition is smaller. But the muscle-building mechanism doesn't disappear — progressive overload still works, protein synthesis still happens. I've gone from 188 to 218 lbs since the cut, with 1.29M lbs lifted on the Speediance in that window. The data says it's working."
+        "text": "Yes, with caveats. Recovery takes longer. Sleep becomes even more important. The margin for error on nutrition is smaller. But the muscle-building mechanism doesn't disappear — progressive overload still works, protein synthesis still happens. I've gone from 188 back up to about 217 lbs since the cut while lifting. The data says it's working."
       }
     },
     {
@@ -107,7 +108,7 @@ const faqSchema = {
       "name": "Is any content sponsored?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No brand currently pays for coverage or controls what I say. I bought the Speediance, Tonal, WHOOP, Garmin, and 8Sleep devices used in these reviews at retail. Any supplied product, loan, discount, or paid relationship will be disclosed on the relevant page."
+        "text": "No. Nobody pays me, and no brand controls what I say. I bought every piece of gear I review on this site myself. If a brand ever gives, lends or discounts a product, or pays me, I'll say so on the page about that product."
       }
     },
     {
@@ -161,7 +162,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Mornings are the only time nothing can steal the session. By 8:00 AM I'm done — lifting or on the mat — and the rest of the day belongs to work and family. Training at night has never worked for me: I get a second wind that wrecks my sleep, and by 9 PM I'm too tired to actually push hard. Early is the only reliable answer.
+                Right now I'm not training at all: my AFib has returned, and I'm waiting until my doctors clear me. When I am training, mornings are the only time nothing can steal the session. By 8:00 AM I'm done — lifting or on the mat — and the rest of the day belongs to work and family. Training at night has never worked for me: I get a second wind that wrecks my sleep, and by 9 PM I'm too tired to actually push hard. Early is the only reliable answer.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -188,7 +189,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                WHOOP for daily recovery score and HRV. Garmin for every run (GPS, HR zones, pace, training load). Speediance tracks lifting volume, 1RM estimates, and PR history automatically. 8Sleep for sleep stages. I built an AI morning report with AI agents that pulls all of this together before I wake up and gives me a training recommendation with confidence percentage.
+                WHOOP for daily recovery score and HRV. Garmin for every run (GPS, HR zones, pace, training load). Speediance tracks lifting volume, 1RM estimates, and PR history automatically. Eight Sleep for sleep stages. I built an AI morning report with AI agents that pulls all of this together before I wake up and gives me a training recommendation with confidence percentage.
               </div>
             </details>
           </div>
@@ -218,11 +219,11 @@ const faqSchema = {
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
-                Is the 8Sleep Pod worth it?
+                Is the Eight Sleep Pod worth it?
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                If you run warm, yes. It's the only thing that consistently improved my deep sleep percentage. The temperature regulation is the feature — not the sleep tracking. I use it alongside WHOOP because 8Sleep's sleep stages data gives me an independent read. The subscription cost is real, but for recovery as a serious athlete it's hard to argue with the data it produces.
+                If you run warm, yes. It's the only thing that consistently improved my deep sleep percentage. The temperature regulation is the feature — not the sleep tracking. I use it alongside WHOOP because Eight Sleep's sleep stages data gives me an independent read. The subscription cost is real, but for recovery as a serious athlete it's hard to argue with the data it produces.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -240,6 +241,7 @@ const faqSchema = {
         {/* Weight & Nutrition */}
         <div>
           <h2 class="text-2xl font-bold text-white mb-4 pb-3 border-b border-neutral-800">📊 Weight & Nutrition</h2>
+          <HealthNote class="mb-4" />
           <div class="space-y-3">
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
@@ -256,7 +258,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                No. The tirzepatide protocol was for the 6-month cut specifically. I'm in a muscle-building phase now (188 → 218 lbs), which means eating more, not less. I'm still on TRT — that's permanent due to primary hypogonadism from a physical injury. But the GLP-1 was a tool for a specific goal, not a lifestyle.
+                No. The tirzepatide protocol was for the 6-month cut specifically. I'm in a muscle-building phase now (188 → about 217 lbs), which means eating more, not less. I'm still on TRT — that's permanent due to primary hypogonadism from a physical injury. But the GLP-1 was a tool for a specific goal, not a lifestyle.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -265,7 +267,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Yes, with caveats. Recovery takes longer. Sleep becomes even more important. The margin for error on nutrition is smaller. But the muscle-building mechanism doesn't disappear — progressive overload still works, protein synthesis still happens. I've gone from 188 to 218 lbs since the cut, with 1.29M lbs lifted on the Speediance in that window. The data says it's working.
+                Yes, with caveats. Recovery takes longer. Sleep becomes even more important. The margin for error on nutrition is smaller. But the muscle-building mechanism doesn't disappear — progressive overload still works, protein synthesis still happens. I've gone from 188 back up to about 217 lbs since the cut while lifting. The data says it's working.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -290,7 +292,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                No brand currently pays for coverage or controls what I say. I bought the Speediance, Tonal, WHOOP, Garmin, and 8Sleep devices used in these reviews at retail. Any supplied product, loan, discount, or paid relationship will be disclosed on the relevant page.
+                No. Nobody pays me, and no brand controls what I say. I bought every piece of gear I review on this site myself. If a brand ever gives, lends or discounts a product, or pays me, I'll say so on the page about that product. <a href="/disclosure/" class="text-blue-400 underline">How I choose what to review</a>.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">

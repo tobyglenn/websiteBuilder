@@ -1,5 +1,5 @@
 // BJJ data — sourced from video transcripts and real match history
-// Toby is a brown belt who competes in Gi, No-Gi, and Absolute divisions
+// Toby is a black belt (summer 2026) who competes in Gi, No-Gi, and Absolute divisions
 
 import { latestBodyComposition } from './weight.js';
 
@@ -146,7 +146,7 @@ export const bjjVideos = [
 ];
 
 export const bjjStats = {
-  currentBelt: 'Brown Belt',
+  currentBelt: 'Black Belt',
   beltsSinceStart: 4,
   compsEntered: 3,
   compsWithMedal: 3,
@@ -157,8 +157,9 @@ export const bjjStats = {
   grappleStyle: 'Gi & No-Gi',
   yearsTraining: '9+',
   startedDate: '2017-04-04',
-  currentBeltDate: '2024-04-09',
-  academy: 'The Factory Dillsburg',
+  // Black belt earned summer 2026; exact date not published. Brown belt was 2024-04-09.
+  currentBeltDate: '2026',
+  academy: 'Training at home (formerly The Factory Dillsburg)',
   // WHOOP-tracked data (sport_id: 98, jiu-jitsu)
   trainingSessionsLogged: 272,
   totalMatHours: 165.7,

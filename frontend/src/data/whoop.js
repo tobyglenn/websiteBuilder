@@ -15,7 +15,9 @@ export const RECOVERY_BREAKDOWN = {
   red: dashboard.red,
   total: dashboard.totalDays,
 };
-export const LAST_SYNC_DAY = metrics.lastSynced;
+// The public summary may not carry a sync stamp; the last day in its 30-day
+// window is then the newest day the page's numbers cover.
+export const LAST_SYNC_DAY = metrics.lastSynced ?? metrics.windowEnd ?? null;
 
 // Shared by the English and localized weekly charts. A single point is centered.
 export function whoopTrendPoints(weekly, field, width, height, padding) {

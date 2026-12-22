@@ -1,6 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getSpeedianceData } from '../../data/speediance.js';
+import { weightFacts } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+const latestWeightRounded = Math.round(weightFacts.current);
+const latestWeightDate = new Date(`${siteMetrics.weight.currentDate}T12:00:00Z`).toLocaleDateString('hi-IN', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const { stats, chartData, donutData, workoutTypeBreakdown, exercisePRs, recentSessions } = getSpeedianceData();
 
@@ -119,7 +123,7 @@ const donutJSON = JSON.stringify(donutData);
           <p class="text-xl text-neutral-400 leading-relaxed max-w-2xl mb-8">
             मैंने कमर्शियल जिम छोड़कर स्पीडिएंस स्मार्ट होम जिम चुना और फिर पीछे मुड़कर नहीं देखा।
             {stats.totalWorkouts} वर्कआउट, {stats.totalVolumeFmt} lbs वॉल्यूम, और एक शरीर जो
-            188 lbs से 218 lbs मसल तक पहुँच गया। हर सेशन लॉग किया गया, हर PR ट्रैक किया गया।
+            188 lbs से लिफ्टिंग करते हुए फिर {latestWeightRounded} lbs तक पहुँचा (आख़िरी माप, {latestWeightDate})। हर सेशन लॉग किया गया, हर PR ट्रैक किया गया।
           </p>
           <div class="flex flex-wrap gap-4">
             <a
@@ -225,7 +229,7 @@ const donutJSON = JSON.stringify(donutData);
       <div class="container mx-auto px-4">
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-2">व्यक्तिगत रिकॉर्ड</h2>
-          <p class="text-neutral-400 text-sm">स्पीडिएंस द्वारा ट्रैक किए गए सर्वश्रेष्ठ 1-रेप मैक्स अनुमान। ये वास्तविक नंबर हैं।</p>
+          <p class="text-neutral-400 text-sm">अनुमानित 1-रेप मैक्स, जिन्हें स्पीडिएंस मेरे लॉग किए गए वजन और रेप्स से निकालता है। ये अनुमान हैं, टेस्ट की गई लिफ्ट नहीं।</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -401,7 +405,7 @@ const donutJSON = JSON.stringify(donutData);
         <div class="bg-gradient-to-r from-orange-900/20 to-red-900/20 border border-orange-800/30 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6 max-w-3xl mx-auto">
           <div class="text-5xl shrink-0">🏋️</div>
           <div class="flex-1 text-center md:text-left">
-            <h3 class="text-xl font-bold text-white mb-2">188 से 218 lbs तक — बिना कमर्शियल जिम के</h3>
+            <h3 class="text-xl font-bold text-white mb-2">188 से फिर {latestWeightRounded} lbs तक ({latestWeightDate}) — बिना कमर्शियल जिम के</h3>
             <p class="text-neutral-400 text-sm leading-relaxed">
               स्पीडिएंस ने मेरी जिम सदस्यता की जगह ले ली। {stats.totalVolumeFmt} lbs वॉल्यूम, शून्य आना-जाना,
               और पारंपरिक जिम की तुलना में कहीं ज़्यादा प्रोग्रेसिव ओवरलोड।

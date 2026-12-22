@@ -15,6 +15,15 @@ const videosJsonPath = path.join(rootDir, 'frontend', 'src', 'data', 'videos.jso
 const excludedVideos = new Set(JSON.parse(fs.readFileSync(path.join(rootDir, 'frontend/src/data/excludedVideos.json'), 'utf8')));
 const editorialOverridesPath = path.join(rootDir, 'frontend/src/data/videoEditorialOverrides.json');
 const editorialOverrides = fs.existsSync(editorialOverridesPath) ? JSON.parse(fs.readFileSync(editorialOverridesPath, 'utf8')) : {};
+// Short -> long-form parent links (scripts/build_video_short_parents.mjs) and
+// hand-written page summaries. Both are committed sources, so CI rebuilds them.
+const readOptionalJson = (name, fallback) => {
+  const file = path.join(rootDir, 'frontend/src/data', name);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
+};
+const shortParents = readOptionalJson('videoShortParents.json', { shorts: {} }).shorts || {};
+const videoSummaries = readOptionalJson('videoSummaries.json', { summaries: {} }).summaries || {};
+const SHORT_MAX_SECONDS = 180;
 
 
 const ytVideos = JSON.parse(fs.readFileSync(ytPath, 'utf8'));
@@ -192,14 +201,18 @@ const generatedVideos = Array.from(allVideoItemsMap.values()).filter(v => !exclu
   const chapters = parseChapters(v.description || '');
 
   let isShort = v.is_short ?? false;
-  if (!isShort && v.duration_iso) {
+  if (v.duration_iso) {
     const match = v.duration_iso.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
     if (match) {
       const h = parseInt(match[1] || '0', 10);
       const m = parseInt(match[2] || '0', 10);
       const s = parseInt(match[3] || '0', 10);
       const totalSec = h * 3600 + m * 60 + s;
-      if (totalSec > 0 && totalSec <= 180) {
+      // YouTube Shorts are at most three minutes; longer uploads are long-form
+      // even when an older import flagged them as Shorts.
+      if (totalSec > SHORT_MAX_SECONDS) {
+        isShort = false;
+      } else if (totalSec > 0) {
         isShort = true;
       }
     }
@@ -229,9 +242,23 @@ const generatedVideos = Array.from(allVideoItemsMap.values()).filter(v => !exclu
     views: String(v.viewCount || 0),
     is_short: isShort,
     is_live: v.is_live || false,
+    parent_id: null,
+    summary: typeof videoSummaries[v.id]?.summary === 'string' && videoSummaries[v.id].summary.trim()
+      ? videoSummaries[v.id].summary.trim() : null,
     comments: v.comments || [],
   };
 });
+
+// A Short points at its long-form parent only when both are in this catalog;
+// its own page then redirects there and the parent lists it.
+const catalogById = new Map(generatedVideos.map((video) => [video.id, video]));
+for (const video of generatedVideos) {
+  const parentId = shortParents[video.id]?.parent;
+  const parent = parentId && catalogById.get(parentId);
+  if (video.is_short && !video.is_live && parent && parent.id !== video.id && !parent.is_short && !parent.is_live && !shortParents[parent.id]) {
+    video.parent_id = parent.id;
+  }
+}
 
 const output = {
   ...(sourceData.channelId ? { channelId: sourceData.channelId } : {}),
@@ -239,6 +266,8 @@ const output = {
   fetchedAt: sourceData.fetchedAt,
   totalVideos: generatedVideos.length,
   videosWithTranscripts: generatedVideos.filter((v) => v.has_transcript).length,
+  shortsWithParent: generatedVideos.filter((v) => v.parent_id).length,
+  videosWithSummary: generatedVideos.filter((v) => v.summary).length,
   videos: generatedVideos,
 };
 
@@ -246,6 +275,7 @@ fs.writeFileSync(videosJsonPath, JSON.stringify(output, null, 2), 'utf8');
 
 console.log(`Generated ${generatedVideos.length} videos into ${videosJsonPath}`);
 console.log(`Videos with transcripts: ${output.videosWithTranscripts}`);
+console.log(`Shorts linked to a parent video: ${output.shortsWithParent}; videos with summaries: ${output.videosWithSummary}`);
 console.log(`Categories summary:`);
 const catCounts = {};
 generatedVideos.forEach((v) => {

@@ -2,6 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
+import { bjjFacts, trainingStatus } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+
+const bjjSessionsLogged = siteMetrics.lifetimeStats.sourceBreakdown.allTimeBjjSessions;
+const trainingNote = "El entrenamiento está en pausa: mi fibrilación auricular (AFib) ha vuelto y no voy a entrenar hasta que mis médicos me den el visto bueno.";
 
 function readTime(content = '') {
   const words = content.split(/\s+/).filter(Boolean).length;
@@ -41,48 +46,54 @@ const totalBjjPosts = CANONICAL_BLOG_POSTS.filter(post => {
 
 // BJJ Stats
 const stats = {
-  rank: "Cinturón Marrón",
-  startedYear: 2023,
-  competitions: 1,
-  bjjDaysPerWeek: "2-3"
+  rank: "Cinturón Negro",
+  startedYear: bjjFacts.startedYear,
+  competitions: 3,
+  bjjDaysPerWeek: trainingStatus.paused ? "0" : "1+"
 };
 
 // Journey timeline data from /about page
 const journeyTimeline = [
   {
-    year: "2023",
-    title: "Comenzó el viaje en BJJ",
-    description: "Empezó en Brazilian Jiu-Jitsu como parte de una transformación de 242→188 lb. Usó el BJJ tanto como una vía física de escape como un ancla mental durante la pérdida de peso.",
+    year: "4 abr 2017",
+    title: "Comenzó el recorrido en BJJ",
+    description: "Empecé Brazilian Jiu-Jitsu en Harrisburg Brazilian Jiu-Jitsu and Judo. Los primeros años construyeron la capa de supervivencia, las bases de guardia y la humildad que todo cinturón blanco necesita.",
     highlight: true
   },
   {
-    year: "2023",
-    title: "Cinturón Blanco",
-    description: "Aprendió fundamentos, jerarquía posicional y sumisiones básicas. Enfocado en sobrevivir y en sentirse cómodo en la guardia.",
+    year: "2017-2019",
+    title: "Cinturón blanco",
+    description: "Aprendí fundamentos, jerarquía posicional y sumisiones básicas. Me enfoqué en sobrevivir, en la guardia y en sentirme cómodo bajo presión.",
     highlight: false
   },
   {
-    year: "2024",
-    title: "Cinturón Azul",
-    description: "Ascendió a cinturón azul. Empezó a desarrollar un juego de guardia más sofisticado y comenzó a competir con regularidad.",
+    year: "22 sept 2019",
+    title: "Cinturón azul",
+    description: "Promovido en el seminario de Frederic Rabert en Harrisburg Brazilian Jiu-Jitsu and Judo. Empecé a desarrollar una guardia y un juego posicional más conectados.",
     highlight: false
   },
   {
-    year: "2024-2025",
-    title: "Cinturón Morado",
-    description: "Etapa de cinturón intermedio. Siguió refinando técnicas mientras lo equilibraba con entrenamiento de fuerza.",
+    year: "7 dic 2020",
+    title: "Cinturón morado",
+    description: "Promovido en The Factory Dillsburg por Ademir Oliveira y Jeff Galino. Seguí puliendo la técnica mientras equilibraba entrenamiento, coaching y vida.",
     highlight: false
   },
   {
-    year: "2025",
+    year: "9 abr 2024",
     title: "Ascenso a cinturón marrón",
-    description: "Obtuvo el cinturón marrón en un torneo regional con un tercer lugar y una sumisión de triángulo invertido.",
+    description: "Promovido en The Factory Dillsburg por Ademir Oliveira y Jeff Galino.",
+    highlight: false
+  },
+  {
+    year: bjjFacts.currentBeltSince === 'Summer 2026' ? "Verano de 2026" : bjjFacts.currentBeltSince,
+    title: "Ascenso a cinturón negro",
+    description: "Me examiné y recibí el cinturón negro en Nueva Jersey; poco después dejé mi gimnasio.",
     highlight: true
   },
   {
-    year: "Actualidad",
-    title: "Cinturón Marrón - Actual",
-    description: "Entrena 2-3x por semana en un gimnasio dedicado a BJJ. Enfoque en retención de guardia, sumisiones y mantener la condición mientras desarrolla fuerza.",
+    year: "Ahora",
+    title: "Cinturón negro - Actual",
+    description: `Después de dejar mi gimnasio entrené en casa con un compañero de muchos años. ${trainingNote}`,
     highlight: true
   }
 ];
@@ -113,10 +124,13 @@ const philosophy = [
 
 // Notable moments
 const notableMoments = [
-  { year: "2023", event: "Comenzó BJJ - 242 lbs" },
+  { year: "2017", event: "Comenzó BJJ en Harrisburg Brazilian Jiu-Jitsu and Judo" },
+  { year: "2019", event: "Ascenso a cinturón azul" },
+  { year: "2020", event: "Ascenso a cinturón morado" },
   { year: "2023", event: "Transformación de 54 lb completada - 188 lbs" },
-  { year: "2025", event: "Ascenso a cinturón marrón" },
-  { year: "2025", event: "3er lugar en torneo regional - triángulo invertido" }
+  { year: "2024", event: "Ascenso a cinturón marrón" },
+  { year: "2024", event: "3er lugar en torneo regional - triángulo invertido" },
+  { year: "2026", event: "Ascenso a cinturón negro" }
 ];
 
 // JSON-LD Schema
@@ -124,7 +138,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Brazilian Jiu-Jitsu - Toby en Fitness Tech",
-  "description": "Sigue el recorrido de Toby en BJJ: comenzó en 2023, cinturón marrón, compitió en torneos regionales, entrena 2-3x por semana. Filosofía de entrenamiento, lecciones aprendidas y progresión.",
+  "description": "Sigue el recorrido de Toby en BJJ: comenzó en 2017, cinturón negro desde el verano de 2026, compitió en torneos regionales, entrenamiento en pausa por ahora. Filosofía de entrenamiento, lecciones aprendidas y progresión.",
   "url": "https://tobyonfitnesstech.com/bjj",
   "inLanguage": "en",
   "isPartOf": {
@@ -133,15 +147,15 @@ const webPageSchema = {
   "about": {
     "@type": "Person",
     "name": "Toby Peters",
-    "description": "Cinturón marrón en Brazilian Jiu-Jitsu, entrenando desde 2023"
+    "description": "Cinturón negro en Brazilian Jiu-Jitsu, entrenando desde 2017"
   },
-  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, cinturón marrón, grappling, artes marciales, entrenamiento, competencia"
+  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, cinturón negro, grappling, artes marciales, entrenamiento, competencia"
 };
 ---
 
 <Layout
-  title="Brazilian Jiu-Jitsu - Recorrido de cinturón marrón | Toby en Fitness Tech"
-  description="Sigue el recorrido de Toby en BJJ: comenzó en 2023, cinturón marrón, compitió en torneos regionales, entrena 2-3x por semana. Filosofía de entrenamiento, lecciones aprendidas y progresión."
+  title="Brazilian Jiu-Jitsu - Recorrido de cinturón negro | Toby en Fitness Tech"
+  description="Sigue el recorrido de Toby en BJJ: comenzó en 2017, cinturón negro desde el verano de 2026, compitió en torneos regionales, entrenamiento en pausa por ahora. Filosofía de entrenamiento, lecciones aprendidas y progresión."
   jsonLd={webPageSchema}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
@@ -158,7 +172,7 @@ const webPageSchema = {
             <span class="text-blue-500">Jiu-Jitsu</span>
           </h1>
           <p class="text-xl text-neutral-400 mb-10 leading-relaxed max-w-2xl">
-            Comenzó en 2023. Cinturón marrón. Compitió en torneos regionales.
+            Comenzó en 2017. Cinturón negro desde el verano de 2026 (<a href={bjjFacts.blackBeltPostUrl} class="text-blue-400 hover:text-blue-300 underline">la historia</a>). Compitió en torneos regionales.
             El recorrido técnico de aprovechar la técnica por encima de la fuerza bruta, con enfoque en seguridad y longevidad.
           </p>
 
@@ -181,10 +195,10 @@ const webPageSchema = {
               <span class="text-sm font-semibold text-white">Comenzó en {stats.startedYear}</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.competitions} competencia</span>
+              <span class="text-sm font-semibold text-white">{stats.competitions} competencias</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek}x / semana</span>
+              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek} sesiones / semana</span>
             </div>
           </div>
         </div>
@@ -219,7 +233,7 @@ const webPageSchema = {
           <div class="flex flex-wrap gap-4">
             {notableMoments.map(moment => (
               <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-                <span class="text-xs font-bold text-blue-400">{moment.year}</span>
+                <span class="text-xs font-bold text-blue-400">{moment.year}</span>{' '}
                 <span class="text-sm text-neutral-300">{moment.event}</span>
               </div>
             ))}
@@ -276,15 +290,15 @@ const webPageSchema = {
           <p class="text-xs font-bold tracking-widest text-blue-500 uppercase mb-2">Entrenamiento</p>
           <h2 class="text-3xl md:text-4xl font-bold mb-4">Horario de entrenamiento de BJJ</h2>
           <p class="text-neutral-400 mb-8 leading-relaxed max-w-2xl">
-            Entreno BJJ 2-3 veces por semana en un gimnasio dedicado a BJJ. Cada sesión incluye trabajo técnico, drills posicionales y sparring en vivo (rolling).
-            Mi entrenamiento ocupa el tercer lugar en mi jerarquía de fitness: <span class="text-blue-400 font-semibold">Running &gt; Lifting &gt; BJJ</span>
+            Después del cinturón negro dejé mi gimnasio y entrené en casa con un compañero de muchos años al menos una vez por semana. Cada sesión incluía trabajo técnico, drills posicionales y sparring en vivo (rolling).
+            <span class="block mt-3 text-amber-300">{trainingNote}</span>
           </p>
 
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div class="text-2xl font-bold text-blue-400">2-3x</div>
-                <div class="text-sm text-neutral-400">por semana</div>
+                <div class="text-2xl font-bold text-blue-400">En pausa</div>
+                <div class="text-sm text-neutral-400">hasta el visto bueno médico</div>
               </div>
               <div>
                 <div class="text-2xl font-bold text-blue-400">Gi y No-Gi</div>
@@ -295,8 +309,8 @@ const webPageSchema = {
                 <div class="text-sm text-neutral-400">+ Rolling</div>
               </div>
               <div>
-                <div class="text-2xl font-bold text-blue-400">242</div>
-                <div class="text-sm text-neutral-400">sesiones registradas</div>
+                <div class="text-2xl font-bold text-blue-400">{bjjSessionsLogged}</div>
+                <div class="text-sm text-neutral-400">sesiones de BJJ registradas, en total</div>
               </div>
             </div>
           </div>

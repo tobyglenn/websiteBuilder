@@ -1,6 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getSpeedianceData } from '../../data/speediance.js';
+import { weightFacts } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+const latestWeightRounded = Math.round(weightFacts.current);
+const latestWeightDate = new Date(`${siteMetrics.weight.currentDate}T12:00:00Z`).toLocaleDateString('de-DE', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const { stats, chartData, donutData, workoutTypeBreakdown, exercisePRs, recentSessions } = getSpeedianceData();
 
@@ -119,7 +123,7 @@ const donutJSON = JSON.stringify(donutData);
           <p class="text-xl text-neutral-400 leading-relaxed max-w-2xl mb-8">
             Ich habe das kommerzielle Fitnessstudio gegen ein Speediance Smart-Home-Gym getauscht und nie zurückgeblickt.
             {stats.totalWorkouts} Workouts, {stats.totalVolumeFmt} lbs Volumen und ein Körper, der sich von
-            188 lbs auf 218 lbs Muskelmasse entwickelt hat. Jede Einheit protokolliert, jeder PR verfolgt.
+            188 lbs beim Krafttraining wieder auf {latestWeightRounded} lbs entwickelt hat (letzte Messung, {latestWeightDate}). Jede Einheit protokolliert, jeder PR verfolgt.
           </p>
           <div class="flex flex-wrap gap-4">
             <a
@@ -225,7 +229,7 @@ const donutJSON = JSON.stringify(donutData);
       <div class="container mx-auto px-4">
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-2">Persönliche Rekorde</h2>
-          <p class="text-neutral-400 text-sm">Beste geschätzte 1-Wiederholungs-Maxima, von Speediance erfasst. Das sind echte Zahlen.</p>
+          <p class="text-neutral-400 text-sm">Geschätzte 1-Wiederholungs-Maxima, die Speediance aus dem Gewicht und den Wiederholungen berechnet, die ich protokolliert habe. Es sind Schätzungen, keine getesteten Versuche.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -401,7 +405,7 @@ const donutJSON = JSON.stringify(donutData);
         <div class="bg-gradient-to-r from-orange-900/20 to-red-900/20 border border-orange-800/30 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6 max-w-3xl mx-auto">
           <div class="text-5xl shrink-0">🏋️</div>
           <div class="flex-1 text-center md:text-left">
-            <h3 class="text-xl font-bold text-white mb-2">Von 188 auf 218 lbs — ohne kommerzielles Fitnessstudio</h3>
+            <h3 class="text-xl font-bold text-white mb-2">Von 188 wieder auf {latestWeightRounded} lbs ({latestWeightDate}) ohne kommerzielles Fitnessstudio</h3>
             <p class="text-neutral-400 text-sm leading-relaxed">
               Speediance hat meine Studiomitgliedschaft ersetzt. {stats.totalVolumeFmt} lbs Volumen, kein Arbeitsweg,
               und mehr progressive Überlastung, als ich je in einem traditionellen Studio bekommen habe.

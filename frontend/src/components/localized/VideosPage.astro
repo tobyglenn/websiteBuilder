@@ -19,7 +19,7 @@ const COPY = {
     "schemaDescription": "All {count} videos covering Speediance reviews, BJJ commentary, fitness tech deep-dives, and real transformation data. No scripts, no sponsors.",
     "aboutTech": "Fitness Technology",
     "aboutHomeGym": "Home Gym Equipment",
-    "archive": "Browse all {count} videos and Shorts by topic",
+    "archive": "Browse all {total} videos and Shorts by topic",
     "listName": "Latest videos",
     "home": "Home",
     "eyebrow": "VIDEO LIBRARY",
@@ -35,7 +35,7 @@ const COPY = {
     "schemaDescription": "Alle {count} Videos mit Speediance-Reviews, BJJ-Kommentaren, Fitness-Tech-Tiefenanalyse und echten Transformationsdaten. Keine Skripte, keine Sponsoren.",
     "aboutTech": "Fitnesstechnologie",
     "aboutHomeGym": "Heimtrainingsgeräte",
-    "archive": "Alle {count} Videos und Shorts nach Thema (Englisch)",
+    "archive": "Alle {total} Videos und Shorts nach Thema (Englisch)",
     "listName": "Neueste Videos",
     "home": "Startseite",
     "eyebrow": "VIDEOBIBLIOTHEK",
@@ -51,7 +51,7 @@ const COPY = {
     "schemaDescription": "Los {count} videos sobre reseñas de Speediance, comentarios de BJJ, análisis profundos de tecnología fitness y datos reales de transformación. Sin guiones, sin patrocinadores.",
     "aboutTech": "Tecnología fitness",
     "aboutHomeGym": "Equipo de gimnasio en casa",
-    "archive": "Ver los {count} videos y Shorts por tema (en inglés)",
+    "archive": "Ver los {total} videos y Shorts por tema (en inglés)",
     "listName": "Últimos videos",
     "home": "Inicio",
     "eyebrow": "BIBLIOTECA DE VIDEOS",
@@ -67,7 +67,7 @@ const COPY = {
     "schemaDescription": "Todos os {count} vídeos com análises de Speediance, comentários de BJJ, mergulhos profundos em tecnologia fitness e dados reais de transformação. Sem roteiros, sem patrocinadores.",
     "aboutTech": "Tecnologia fitness",
     "aboutHomeGym": "Equipamentos de academia em casa",
-    "archive": "Ver os {count} vídeos e Shorts por tema (em inglês)",
+    "archive": "Ver os {total} vídeos e Shorts por tema (em inglês)",
     "listName": "Vídeos mais recentes",
     "home": "Início",
     "eyebrow": "BIBLIOTECA DE VÍDEOS",
@@ -83,7 +83,7 @@ const COPY = {
     "schemaDescription": "Speediance रिव्यू, BJJ कमेंट्री, फिटनेस टेक की गहराई वाली पड़ताल और वास्तविक ट्रांसफॉर्मेशन डेटा वाले सभी {count} वीडियो। बिना स्क्रिप्ट, बिना स्पॉन्सर।",
     "aboutTech": "फिटनेस टेक्नोलॉजी",
     "aboutHomeGym": "होम जिम उपकरण",
-    "archive": "विषय के अनुसार सभी {count} वीडियो और शॉर्ट्स देखें (अंग्रेज़ी में)",
+    "archive": "विषय के अनुसार सभी {total} वीडियो और शॉर्ट्स देखें (अंग्रेज़ी में)",
     "listName": "नवीनतम वीडियो",
     "home": "होम",
     "eyebrow": "वीडियो लाइब्रेरी",
@@ -96,7 +96,11 @@ const COPY = {
 
 const { lang } = Astro.props;
 const t = COPY[lang];
-const withCount = (text: string) => text.replaceAll('{count}', String(VIDEOS.length));
+// Shorts cut from a long-form video are listed on that video's page, so they
+// are not separate library entries. {count} is the long-form videos the grid
+// shows by default; {total} adds the standalone Shorts behind "Show Shorts".
+const longFormCount = VIDEOS.filter(video => !isLikelyShortVideo(video)).length;
+const withCount = (text: string) => text.replaceAll('{count}', String(longFormCount)).replaceAll('{total}', String(VIDEOS.length));
 const prefix = lang === 'en' ? '' : `/${lang}`;
 const siteUrl = "https://tobyonfitnesstech.com";
 

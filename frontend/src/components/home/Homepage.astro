@@ -18,25 +18,35 @@ interface Props {
 }
 const { lang } = Astro.props;
 const prefix = lang === 'en' ? '' : '/' + lang;
+// Section tabs, moved here from the header so the homepage uses the standard header.
+const tabLabels = {
+  en: ['Games', 'Running', 'Strength', 'Language', 'Sections'],
+  es: ['Juegos', 'Carrera', 'Fuerza', 'Idioma', 'Secciones'],
+  de: ['Spiele', 'Laufen', 'Kraft', 'Sprache', 'Bereiche'],
+  pt: ['Jogos', 'Corrida', 'Força', 'Idioma', 'Seções'],
+  hi: ['गेम्स', 'दौड़', 'शक्ति', 'भाषा', 'अनुभाग'],
+}[lang];
+const homeModes = ['youtube', 'games', 'running', 'lifting'];
+const homeDestinations = ['videos', 'games', 'running', 'speediance'];
 const [title, description] = {
   en: [
-    'Toby on Fitness Tech | Videos, Games and Training',
-    'Watch Toby’s latest videos, explore Wild Rebellion, and see the Garmin runs and Speediance workouts behind his fitness tech reviews.',
+    'Toby on Fitness Tech | Fitness Tech Reviews and Real Data',
+    'Independent reviews of smart gyms and wearables, backed by Toby’s real Garmin, WHOOP and Speediance training data, plus his latest videos and games.',
   ],
   es: [
-    'Toby on Fitness Tech | Videos, juegos y entrenamiento',
+    'Toby on Fitness Tech | Análisis fitness y datos reales',
     'Mira los videos de Toby, descubre Wild Rebellion y explora los datos de Garmin y Speediance que respaldan sus análisis.',
   ],
   de: [
-    'Toby on Fitness Tech | Videos, Spiele und Training',
+    'Toby on Fitness Tech | Fitness-Tech-Tests und echte Daten',
     'Entdecke Tobys Videos, Wild Rebellion und die Lauf- und Trainingsdaten von Garmin und Speediance hinter seinen Tests.',
   ],
   pt: [
-    'Toby on Fitness Tech | Vídeos, jogos e treinos',
+    'Toby on Fitness Tech | Análises fitness e dados reais',
     'Assista aos vídeos do Toby, explore Wild Rebellion e veja as corridas com Garmin e os treinos com Speediance por trás das análises.',
   ],
   hi: [
-    'Toby on Fitness Tech | वीडियो, गेम्स और ट्रेनिंग',
+    'Toby on Fitness Tech | फिटनेस तकनीक समीक्षाएँ, असली डेटा',
     'टोबी के वीडियो देखें, Wild Rebellion खेलें और उनकी समीक्षाओं के पीछे Garmin की दौड़ और Speediance की ट्रेनिंग के आँकड़े जानें।',
   ],
 }[lang];
@@ -67,18 +77,34 @@ const recentPosts = selectDiverseBlogPosts(
 ---
 
 <Layout title={title} description={description} lang={lang} jsonLd={jsonLd}>
+  <Hero lang={lang} {...getHomepageFeature(lang)} />
   <div
     class="home-lab"
     data-mode="youtube"
-    data-homepage-layout-version="interactive-2026-12-21"
+    data-homepage-layout-version="interactive-2026-12-22"
     data-homepage-test-id="interactive-home"
     data-homepage-test-variant="four-sections"
   >
+    <nav class="home-tabbar" aria-label={tabLabels[4]} data-home-tabs>
+      <div class="wrap home-sections">
+        {homeModes.map((mode, i) => (
+          <a data-home-link={mode} href={`${prefix}/${homeDestinations[i]}/`}
+            aria-current={i === 0 ? 'page' : undefined}
+            data-analytics-event="navigation_click" data-analytics-content-type="navigation"
+            data-analytics-content-slug={mode} data-analytics-content-title={mode}
+            data-navigation-group="homepage" data-navigation-position={i + 1}
+            data-navigation-item="true" data-navigation-surface="homepage"
+            data-navigation-label={i === 0 ? 'YouTube' : tabLabels[i - 1]}
+            data-navigation-current={i === 0 ? 'true' : 'false'}>
+            {i === 0 ? 'YouTube' : tabLabels[i - 1]}
+          </a>
+        ))}
+      </div>
+    </nav>
     <YouTube lang={lang} />
     <Games lang={lang} />
     <Training lang={lang} />
   </div>
-  <Hero lang={lang} {...getHomepageFeature(lang)} />
   <section
     id="blog"
     data-homepage-section="latest-articles"

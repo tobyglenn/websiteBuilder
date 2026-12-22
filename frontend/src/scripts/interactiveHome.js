@@ -3,7 +3,7 @@ import { captureEvent } from '../lib/analytics.js';
 
 function mountHome() {
   const root = document.querySelector('.home-lab');
-  const header = document.querySelector('[data-home-header]');
+  const header = root.querySelector('[data-home-tabs]');
   if (!root || !header || root.dataset.ready) return;
   root.dataset.ready = 'true';
   const controller = new AbortController();
@@ -19,7 +19,7 @@ function mountHome() {
     const requested = location.hash.slice(1);
     const mode =
       links.find((link) => link.dataset.homeLink === requested)?.dataset.homeLink || 'youtube';
-    header.dataset.mode = root.dataset.mode = mode;
+    root.dataset.mode = mode;
     for (const link of links) {
       link.dataset.navigationCurrent = String(link.dataset.homeLink === mode);
       if (link.dataset.homeLink === mode) link.setAttribute('aria-current', 'page');
@@ -55,7 +55,7 @@ function mountHome() {
           history.pushState(history.state, '', link.hash);
           activate();
         }
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        root.scrollIntoView({ behavior: 'instant', block: 'start' });
         captureEvent('filter_changed', { filter_type: 'homepage_section', filter_value: mode });
       },
       { signal }

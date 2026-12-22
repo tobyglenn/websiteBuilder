@@ -25,8 +25,14 @@ const output = {
   generatedAt: new Date().toISOString(),
   definitions: { running: 'Garmin running and treadmill_running activities only', lifting: 'Lifetime recorded volume across smart cable machines', whoop: '30 calendar days ending on the most recent recovery day; duplicate measurements and naps excluded; sparse groups withheld' },
   sourceDates: { fitness: homepage.generatedAt, running: running.stats.lastDate, whoop: whoop.metrics.lastSynced, weight: body.latest?.date ?? null },
+  // The homepage refresh reads strength sessions from the Tonal dashboard only.
+  // Lifetime strength sessions are Tonal plus the recorded Speediance sessions,
+  // matching totalLbsLifted (Tonal 8.84M + Speediance volume).
   lifetimeStats: { ...homepage.lifetimeStats, totalMilesRun: running.stats.totalDistMi,
-    sourceBreakdown: { ...homepage.lifetimeStats.sourceBreakdown, garminRuns: running.stats.totalRuns } },
+    sourceBreakdown: { ...homepage.lifetimeStats.sourceBreakdown, garminRuns: running.stats.totalRuns,
+      tonalSessions: homepage.lifetimeStats.sourceBreakdown.strengthSessions,
+      speedianceSessions: speediance.totalWorkouts || 0,
+      strengthSessions: homepage.lifetimeStats.sourceBreakdown.strengthSessions + (speediance.totalWorkouts || 0) } },
   running, whoop: whoop.metrics,
   strength: { totalVolumeLbs: speediance.totalVolumeLbs || 0, totalWorkouts: speediance.totalWorkouts || 0, dateRange: speediance.dateRange ?? null },
   eightSleep: summarizeSleep(sleepRecords),

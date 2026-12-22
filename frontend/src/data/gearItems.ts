@@ -43,7 +43,7 @@ export const gearItems: GearItem[] = [
     shortDescription: 'Quiet cable machine with huge logged volume, but firmware decisions introduced regressions.',
     detailIntro: 'Primary upstairs machine with massive real-world usage.',
     details: [
-      '`It is significantly quieter than my original unit and office-friendly. My recorded Speediance history shows ${currentSpeedianceStats.totalVolumeLbs.toLocaleString("en-US")} lbs across ${currentSpeedianceStats.totalWorkouts} sessions (${currentSpeedianceStats.dateRange?.start} – ${currentSpeedianceStats.dateRange?.end}). My best single session was 35,305 lbs in 50 minutes.`',
+      `It is significantly quieter than my original unit and office-friendly. My recorded Speediance history shows ${Math.round(currentSpeedianceStats.totalVolumeLbs).toLocaleString("en-US")} lbs across ${currentSpeedianceStats.totalWorkouts} sessions (${currentSpeedianceStats.dateRange?.start} – ${currentSpeedianceStats.dateRange?.end}). My best single session was 35,305 lbs in 50 minutes.`,
       'Post-V3.1 firmware changes made cable behavior worse for my training style. I have publicly criticized the retraction behavior and app responsiveness issues.',
       'Even with software frustrations, the physical utility for daily heavy cable work is high enough that it remains a core part of my training.'
     ],
@@ -58,7 +58,7 @@ export const gearItems: GearItem[] = [
       'Software changes hurt user trust over time'
     ],
     metrics: [
-      { label: 'Recorded Speediance Volume', value: `${currentSpeedianceStats.totalVolumeLbs.toLocaleString("en-US")} lbs` },
+      { label: 'Recorded Speediance Volume', value: `${Math.round(currentSpeedianceStats.totalVolumeLbs).toLocaleString("en-US")} lbs` },
       { label: 'Single Session Best Volume', value: '35,305 lbs' },
       { label: 'Single Session Duration', value: '50 minutes' }
     ],
@@ -223,7 +223,7 @@ export const gearItems: GearItem[] = [
   },
   {
     slug: '8sleep-pod',
-    name: '8Sleep Pod',
+    name: 'Eight Sleep Pod 6',
     category: 'Sleep & Recovery',
     categoryEmoji: '😴',
     status: 'current',
@@ -231,7 +231,7 @@ export const gearItems: GearItem[] = [
     location: 'Bedroom',
     image: '/images/gear/8sleep-pod.jpg',
     shortDescription: 'Active thermal regulation mattress cover with automated temperature adjustments.',
-    detailIntro: 'The single highest-impact sleep environment upgrade in my setup.',
+    detailIntro: 'The single highest-impact sleep environment upgrade in my setup. I have owned most Eight Sleep generations and am just upgrading to the Pod 6.',
     details: [
       'Dynamically cools and warms throughout the night based on sleep stages and biometrics.',
       'Has drastically improved my deep sleep consistency and reduced nighttime wake-ups.',
@@ -250,7 +250,7 @@ export const gearItems: GearItem[] = [
       { label: 'Recorded Avg Sleep Score', value: formatMetric(eightSleepStats.avgScore) },
       { label: 'Recorded Avg Sleep Duration', value: `${formatMetric(eightSleepStats.avgHours, 1)}h` }
     ],
-    editorialNote: `Recorded 8Sleep sample: ${eightSleepWindowDescription}. These historical observations are separate from current WHOOP readings.`,
+    editorialNote: `Recorded Eight Sleep sample: ${eightSleepWindowDescription}, measured on my earlier Pod before the Pod 6 upgrade. These historical observations are separate from current WHOOP readings.`,
     sortOrder: 7
   },
   {

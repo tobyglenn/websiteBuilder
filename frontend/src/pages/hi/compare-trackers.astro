@@ -1,9 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const garminRuns = 111;
-const garminMiles = 265.1;
-const garminAvgPace = 15.21;
+import { runningFacts } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+
+const garminRuns = runningFacts.lifetimeRuns.toLocaleString('en-US');
+const garminMiles = runningFacts.lifetimeMilesLabel;
+const garminAvgPace = siteMetrics.running.stats.avgPace;
 
 const whoopAvgRecovery = 54.9;
 const whoopAvgHRV = 36.6;
@@ -141,7 +144,7 @@ const appleCons = [
 
 <Layout
   title="WHOOP vs Garmin vs Apple Watch | Toby की फिटनेस ट्रैकर तुलना"
-  description="WHOOP, Garmin Fenix और Apple Watch की ईमानदार तुलना, असली डेटा के आधार पर: Garmin पर 111 रन, WHOOP के साथ 1500+ दिन।"
+  description={`WHOOP, Garmin और Apple Watch की ईमानदार तुलना, असली डेटा के आधार पर: Garmin पर ${garminRuns} रन, WHOOP के साथ 1500+ दिन।`}
   breadcrumbs={[{ name: "होम", url: "/" }, { name: "तुलना", url: "/compare" }]}
   jsonLd={jsonLdProducts}
 >
@@ -161,12 +164,12 @@ const appleCons = [
             </span>
           </h1>
           <p class="text-xl text-neutral-400 leading-relaxed max-w-2xl mb-8">
-            मैंने Garmin के साथ <strong class="text-white">111 रन</strong> ट्रैक किए हैं और WHOOP को <strong class="text-blue-400">1500+ दिनों</strong> तक पहना है। यह तीन-तरफ़ा तुलना कमियों को साफ़ तौर पर बताती है और कई सालों के असली इस्तेमाल के डेटा पर आधारित है।
+            मैंने Garmin के साथ <strong class="text-white">{garminRuns} रन</strong> ट्रैक किए हैं और WHOOP को <strong class="text-blue-400">1500+ दिनों</strong> तक पहना है। यह तीन-तरफ़ा तुलना कमियों को साफ़ तौर पर बताती है और कई सालों के असली इस्तेमाल के डेटा पर आधारित है।
           </p>
           <div class="flex flex-wrap gap-4 mt-6">
             <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-800/60 border border-neutral-700/50 text-neutral-300 font-medium rounded-full text-sm">
               <span class="w-2 h-2 rounded-full bg-neutral-400 inline-block"></span>
-              Garmin पर 111 रन
+              Garmin पर {garminRuns} रन
             </div>
             <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-purple-900/20 border border-purple-500/30 text-purple-300 font-medium rounded-full text-sm">
               <span class="w-2 h-2 rounded-full bg-purple-400 inline-block"></span>
@@ -310,11 +313,11 @@ const appleCons = [
                 <div class="text-xs text-neutral-500 mt-0.5">कुल रन</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
-                <div class="text-2xl font-bold text-green-400">{garminMiles.toFixed(0)} mi</div>
+                <div class="text-2xl font-bold text-green-400">{garminMiles} mi</div>
                 <div class="text-xs text-neutral-500 mt-0.5">कुल दूरी</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
-                <div class="text-2xl font-bold text-white">{garminAvgPace.toFixed(1)}</div>
+                <div class="text-2xl font-bold text-white">{garminAvgPace}</div>
                 <div class="text-xs text-neutral-500 mt-0.5">औसत min/mile</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
@@ -588,7 +591,7 @@ const appleCons = [
               </div>
             </div>
             <p class="text-neutral-300 text-center leading-relaxed">
-              मैं रिकवरी और स्लीप ट्रैकिंग के लिए WHOOP को 24/7 पहनता हूँ। जब मैं दौड़ने जाता हूँ, तो GPS ट्रैकिंग के लिए अपना Garmin Fenix 7 लेता हूँ। Apple Watch मेरी रोज़मर्रा की notifications और non-running workouts संभालती है। यह ज़्यादातर लोगों की ज़रूरत से अधिक gear है, लेकिन हर डिवाइस अपनी खास भूमिका में बेहतरीन है।
+              मैं रिकवरी और स्लीप ट्रैकिंग के लिए WHOOP को 24/7 पहनता हूँ। जब मैं दौड़ने जाता हूँ, तो GPS ट्रैकिंग के लिए अपना Garmin Forerunner 265S लेता हूँ। Apple Watch मेरी रोज़मर्रा की notifications और non-running workouts संभालती है। यह ज़्यादातर लोगों की ज़रूरत से अधिक gear है, लेकिन हर डिवाइस अपनी खास भूमिका में बेहतरीन है।
             </p>
           </div>
         </div>

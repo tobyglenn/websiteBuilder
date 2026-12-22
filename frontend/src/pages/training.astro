@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import trainingPlan from '../data/trainingPlan.json';
+import { trainingStatus } from '../data/personalFacts.js';
 
 // Disciplines are declared once; every colour, label and blurb on the page
 // comes from here so nothing has to be kept in sync by hand.
@@ -138,6 +139,11 @@ const courseSchema = {
         An example week balancing my three pillars: BJJ, running, and upper-body lifting.
         Everything's prioritized: <span class="text-blue-400 font-semibold">{priorityLabel}</span>
       </p>
+      {trainingStatus.paused && (
+        <p role="note" class="mt-6 mx-auto max-w-2xl rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-neutral-300">
+          <strong class="text-amber-300">Right now:</strong> {trainingStatus.note} This is the week I followed before that, kept here as an example.
+        </p>
+      )}
     </section>
 
     {/* Stats Overview */}
@@ -149,7 +155,7 @@ const courseSchema = {
         </div>
         <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">
           <div class="text-3xl font-bold text-white mb-1">{restDays}</div>
-          <div class="text-sm text-neutral-400">Rest Days</div>
+          <div class="text-sm text-neutral-400">{restDays === 1 ? 'Rest Day' : 'Rest Days'}</div>
         </div>
         {priority.map((d) => (
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">

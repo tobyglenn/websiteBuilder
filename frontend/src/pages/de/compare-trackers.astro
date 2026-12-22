@@ -1,9 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const garminRuns = 111;
-const garminMiles = 265.1;
-const garminAvgPace = 15.21;
+import { runningFacts } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+
+const garminRuns = runningFacts.lifetimeRuns.toLocaleString('en-US');
+const garminMiles = runningFacts.lifetimeMilesLabel;
+const garminAvgPace = siteMetrics.running.stats.avgPace;
 
 const whoopAvgRecovery = 54.9;
 const whoopAvgHRV = 36.6;
@@ -141,7 +144,7 @@ const appleCons = [
 
 <Layout
   title="WHOOP vs Garmin vs Apple Watch | Toby über Fitness-Tracker"
-  description="Ehrlicher Vergleich von WHOOP, Garmin Fenix und Apple Watch basierend auf echten Daten: 111 Läufe mit Garmin, über 1500 Tage mit WHOOP."
+  description={`Ehrlicher Vergleich von WHOOP, Garmin und Apple Watch basierend auf echten Daten: ${garminRuns} Läufe mit Garmin, über 1500 Tage mit WHOOP.`}
   breadcrumbs={[{ name: "Start", url: "/" }, { name: "Vergleich", url: "/compare" }]}
   jsonLd={jsonLdProducts}
 >
@@ -161,12 +164,12 @@ const appleCons = [
             </span>
           </h1>
           <p class="text-xl text-neutral-400 leading-relaxed max-w-2xl mb-8">
-            Ich habe <strong class="text-white">111 Läufe</strong> mit Garmin aufgezeichnet und WHOOP über <strong class="text-blue-400">1500 Tage</strong> getragen. Hier ist der Drei-Wege-Vergleich, mit klar benannten Nachteilen und Daten aus jahrelanger echter Nutzung.
+            Ich habe <strong class="text-white">{garminRuns} Läufe</strong> mit Garmin aufgezeichnet und WHOOP über <strong class="text-blue-400">1500 Tage</strong> getragen. Hier ist der Drei-Wege-Vergleich, mit klar benannten Nachteilen und Daten aus jahrelanger echter Nutzung.
           </p>
           <div class="flex flex-wrap gap-4 mt-6">
             <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-neutral-800/60 border border-neutral-700/50 text-neutral-300 font-medium rounded-full text-sm">
               <span class="w-2 h-2 rounded-full bg-neutral-400 inline-block"></span>
-              111 Läufe mit Garmin
+              {garminRuns} Läufe mit Garmin
             </div>
             <div class="inline-flex items-center gap-2 px-5 py-2.5 bg-purple-900/20 border border-purple-500/30 text-purple-300 font-medium rounded-full text-sm">
               <span class="w-2 h-2 rounded-full bg-purple-400 inline-block"></span>
@@ -310,11 +313,11 @@ const appleCons = [
                 <div class="text-xs text-neutral-500 mt-0.5">Läufe insgesamt</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
-                <div class="text-2xl font-bold text-green-400">{garminMiles.toFixed(0)} mi</div>
+                <div class="text-2xl font-bold text-green-400">{garminMiles} mi</div>
                 <div class="text-xs text-neutral-500 mt-0.5">Gesamtdistanz</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
-                <div class="text-2xl font-bold text-white">{garminAvgPace.toFixed(1)}</div>
+                <div class="text-2xl font-bold text-white">{garminAvgPace}</div>
                 <div class="text-xs text-neutral-500 mt-0.5">durchschn. min/Meile</div>
               </div>
               <div class="bg-green-900/20 rounded-xl p-3 border border-green-500/10">
@@ -588,7 +591,7 @@ const appleCons = [
               </div>
             </div>
             <p class="text-neutral-300 text-center leading-relaxed">
-              Ich trage WHOOP 24/7 für Erholungs- und Schlaftracking. Wenn ich laufen gehe, nehme ich meine Garmin Fenix 7 für GPS-Tracking mit. Die Apple Watch übernimmt meine Alltagsbenachrichtigungen und Workouts ohne Laufen. Das ist mehr Ausrüstung, als die meisten brauchen, aber jedes Gerät glänzt in seiner spezifischen Rolle.
+              Ich trage WHOOP 24/7 für Erholungs- und Schlaftracking. Wenn ich laufen gehe, nehme ich meine Garmin Forerunner 265S für GPS-Tracking mit. Die Apple Watch übernimmt meine Alltagsbenachrichtigungen und Workouts ohne Laufen. Das ist mehr Ausrüstung, als die meisten brauchen, aber jedes Gerät glänzt in seiner spezifischen Rolle.
             </p>
           </div>
         </div>

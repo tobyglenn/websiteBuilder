@@ -1,0 +1,56 @@
+---
+// Short note shown beside pages that talk about medication, supplements or
+// weight loss. Keep it to one or two sentences; /terms/ has the full text.
+// Optional `lang` (de, es, pt, hi) shows a translated note; English is the default.
+const { class: className = '', lang = 'en' } = Astro.props;
+
+const translations = {
+  de: {
+    label: 'Medizinischer Hinweis',
+    title: 'Persönliche Erfahrung, keine medizinische Beratung.',
+    body: 'Ich beschreibe Medikamente (etwa GLP-1-Medikamente, TRT und Anavar), weil sie Teil meiner Geschichte waren, nicht als Empfehlung. Sprich mit deinem Arzt, bevor du ein Medikament oder Nahrungsergänzungsmittel beginnst, absetzt oder änderst.',
+    link: 'Vollständiger Haftungsausschluss',
+  },
+  es: {
+    label: 'Nota médica',
+    title: 'Experiencia personal, no consejo médico.',
+    body: 'Describo medicamentos (como fármacos GLP-1, TRT y Anavar) porque fueron parte de mi historia, no como recomendaciones. Habla con tu médico antes de empezar, dejar o cambiar cualquier medicamento o suplemento.',
+    link: 'Aviso completo',
+  },
+  pt: {
+    label: 'Nota médica',
+    title: 'Experiência pessoal, não conselho médico.',
+    body: 'Descrevo medicamentos (como remédios GLP-1, TRT e Anavar) porque fizeram parte da minha história, não como recomendações. Fale com seu médico antes de começar, parar ou mudar qualquer medicamento ou suplemento.',
+    link: 'Aviso completo',
+  },
+  hi: {
+    label: 'चिकित्सा नोट',
+    title: 'निजी अनुभव, चिकित्सा सलाह नहीं।',
+    body: 'मैं दवाओं (जैसे GLP-1 दवाएँ, TRT और Anavar) का ज़िक्र इसलिए करता हूँ क्योंकि वे मेरी कहानी का हिस्सा थीं, सुझाव के तौर पर नहीं। कोई भी दवा या सप्लीमेंट शुरू करने, बंद करने या बदलने से पहले अपने डॉक्टर से बात करें।',
+    link: 'पूरा अस्वीकरण',
+  },
+};
+const t = translations[lang];
+---
+{t ? (
+<aside
+  role="note"
+  aria-label={t.label}
+  class={`rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-neutral-300 ${className}`}
+>
+  <strong class="text-amber-300">{t.title}</strong>{' '}
+  {t.body}{' '}
+  <a href={`/${lang}/terms/#medical`} class="text-amber-300 underline hover:text-amber-200">{t.link}</a>.
+</aside>
+) : (
+<aside
+  role="note"
+  aria-label="Medical note"
+  class={`rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-neutral-300 ${className}`}
+>
+  <strong class="text-amber-300">Personal experience, not medical advice.</strong>{' '}
+  I describe medications (such as GLP-1 drugs, TRT and Anavar) because they were part of my story, not as
+  recommendations. Talk to your doctor before starting, stopping or changing any medication or supplement.{' '}
+  <a href="/terms/#medical" class="text-amber-300 underline hover:text-amber-200">Full disclaimer</a>.
+</aside>
+)}

@@ -126,33 +126,47 @@ const countChars = (value = '') => Array.from(value).length;
 
 const normalizeText = (value = '') => value.replace(/\s+/g, ' ').trim();
 
+// Return the phrase whole when it fits, otherwise nothing. A title context
+// cut at a word count reads as a broken sentence ("...Speediance personal").
 const compactText = (value = '', maxChars = MAX_TITLE_LENGTH) => {
   const normalized = normalizeText(value).replace(/[|:;,.!?…-]+$/u, '').trim();
   if (!normalized) return '';
-  if (countChars(normalized) <= maxChars) return normalized;
-
-  let compacted = '';
-  for (const word of normalized.split(' ')) {
-    const candidate = compacted ? `${compacted} ${word}` : word;
-    if (countChars(candidate) > maxChars) break;
-    compacted = candidate;
-  }
-
-  if (compacted) return compacted.replace(/[|:;,.!?…-]+$/u, '').trim();
-  return Array.from(normalized).slice(0, maxChars).join('').replace(/[|:;,.!?…-]+$/u, '').trim();
+  return countChars(normalized) <= maxChars ? normalized : '';
 };
 
+const TITLE_SEPARATOR = /\s+[|—–-]\s+/u;
+const DANGLING_TITLE_WORDS = /\s+(?:and|or|for|to|the|of|with|a|an|in|on|your|my|see|vs\.?|&)$/iu;
+const TRAILING_TITLE_PUNCTUATION = /[|:;,.!?…\-—–&]+$/u;
+
+// Shorten a title without ever cutting a word in half. First drop trailing
+// " | Brand" or " - context" segments, then cut at a space and drop any
+// connecting word left dangling at the end. Too long beats broken.
 const trimTitleForSerp = (value = '', maxChars = MAX_TITLE_LENGTH) => {
   const normalized = normalizeText(value);
   if (countChars(normalized) <= maxChars) return normalized;
 
-  const clipped = Array.from(normalized).slice(0, maxChars).join('').trim();
-  const lastSpaceIndex = clipped.lastIndexOf(' ');
-  const safeBreak = lastSpaceIndex >= MIN_TITLE_LENGTH && lastSpaceIndex >= maxChars - 8
-    ? clipped.slice(0, lastSpaceIndex)
-    : clipped;
+  const segments = normalized.split(TITLE_SEPARATOR);
+  const separators = normalized.match(new RegExp(TITLE_SEPARATOR.source, 'gu')) || [];
+  while (segments.length > 1) {
+    segments.pop();
+    const joined = segments
+      .map((segment, index) => (index === 0 ? segment : `${separators[index - 1]}${segment}`))
+      .join('')
+      .trim();
+    if (countChars(joined) <= maxChars && countChars(joined) >= 20) return joined;
+  }
 
-  return safeBreak.replace(/[|:;,.!?…-]+$/u, '').trim();
+  const clipped = Array.from(normalized).slice(0, maxChars + 1).join('');
+  const lastSpaceIndex = clipped.lastIndexOf(' ');
+  if (lastSpaceIndex < 20) return normalized;
+
+  let shortened = clipped.slice(0, lastSpaceIndex).trim();
+  for (let i = 0; i < 3; i += 1) {
+    const next = shortened.replace(TRAILING_TITLE_PUNCTUATION, '').trim().replace(DANGLING_TITLE_WORDS, '').trim();
+    if (next === shortened) break;
+    shortened = next;
+  }
+  return shortened || normalized;
 };
 
 const sanitizeDescriptionForTitle = (rawDescription = '') => {
@@ -229,12 +243,13 @@ const selectTitleContext = ({
 
   for (const candidate of candidates) {
     const compacted = compactText(candidate, maxChars);
-    if (compacted && countNovelWords(currentTitle, compacted) >= 2) {
+    // Skip two-word scraps such as "Top lift" that read as cut-off labels.
+    if (compacted && compacted.split(' ').length >= 3 && countNovelWords(currentTitle, compacted) >= 2) {
       return compacted;
     }
   }
 
-  return candidates.length > 0 ? compactText(candidates[0], maxChars) : '';
+  return '';
 };
 
 const hasCustomDescription = normalizeText(description) !== normalizeText(DEFAULT_PAGE_DESCRIPTION);
