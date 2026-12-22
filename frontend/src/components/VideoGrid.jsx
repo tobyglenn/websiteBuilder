@@ -632,6 +632,13 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                     </div>
                   )}
 
+                  {/* Shorts cut from this video, listed on its page */}
+                  {video.shorts_count > 0 && (
+                    <div className="absolute bottom-2 left-2 rounded bg-black/75 border border-white/10 px-2 py-1 text-[11px] font-semibold text-white">
+                      +{video.shorts_count} Short{video.shorts_count === 1 ? '' : 's'}
+                    </div>
+                  )}
+
                   {/* Category Badge (Top Left) */}
                   {primaryCategory && primaryCategory !== 'all' && (
                     <div className="absolute top-2 left-2">

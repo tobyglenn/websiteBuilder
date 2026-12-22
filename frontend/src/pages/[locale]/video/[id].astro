@@ -5,7 +5,8 @@ import { watchVideoSchema } from '../../../lib/watchVideo.js';
 import Layout from '../../../layouts/Layout.astro';
 import VideoPlayer from '../../../components/VideoPlayer.astro';
 import VideoTranscript from '../../../components/VideoTranscript.astro';
-import { VIDEOS } from '../../../data/mock.js';
+import VideoShorts from '../../../components/VideoShorts.astro';
+import { VIDEOS, shortsForVideo } from '../../../data/mock.js';
 import { getVideoTranscript, videoTranscriptLocales, videoTranscriptPath } from '../../../lib/videoTranscripts';
 export function getStaticPaths() {
   return VIDEOS.flatMap(video => videoTranscriptLocales(video).filter(locale => locale !== 'en').map(locale => ({ params: { locale, id: video.id }, props: { video, locale } })));
@@ -13,10 +14,10 @@ export function getStaticPaths() {
 const { video, locale } = Astro.props;
 const transcript = getVideoTranscript(video, locale);
 const copy = {
-  de: { videos: 'Videos', original: 'Originalvideo und englisches Transkript', heading: 'Deutsches Transkript' },
-  es: { videos: 'Vídeos', original: 'Vídeo original y transcripción en inglés', heading: 'Transcripción en español' },
-  pt: { videos: 'Vídeos', original: 'Vídeo original e transcrição em inglês', heading: 'Transcrição em português' },
-  hi: { videos: 'वीडियो', original: 'मूल वीडियो और अंग्रेज़ी प्रतिलेख', heading: 'हिन्दी प्रतिलेख' },
+  de: { videos: 'Videos', original: 'Originalvideo und englisches Transkript', heading: 'Deutsches Transkript', shorts: 'Shorts aus diesem Video', shortsIntro: 'Kurze Clips aus dieser Aufnahme (auf Englisch). Zum Abspielen antippen.' },
+  es: { videos: 'Vídeos', original: 'Vídeo original y transcripción en inglés', heading: 'Transcripción en español', shorts: 'Shorts de este vídeo', shortsIntro: 'Clips cortos de esta grabación (en inglés). Tócalos para reproducirlos aquí.' },
+  pt: { videos: 'Vídeos', original: 'Vídeo original e transcrição em inglês', heading: 'Transcrição em português', shorts: 'Shorts deste vídeo', shortsIntro: 'Clipes curtos desta gravação (em inglês). Toque para assistir aqui.' },
+  hi: { videos: 'वीडियो', original: 'मूल वीडियो और अंग्रेज़ी प्रतिलेख', heading: 'हिन्दी प्रतिलेख', shorts: 'इस वीडियो के शॉर्ट्स', shortsIntro: 'इस रिकॉर्डिंग से बने छोटे क्लिप (अंग्रेज़ी में)। यहीं चलाने के लिए टैप करें।' },
 }[locale];
 const path = videoTranscriptPath(video.id, locale);
 const original = videoTranscriptPath(video.id);
@@ -33,6 +34,7 @@ const jsonLd = watchVideoSchema(video, `https://tobyonfitnesstech.com${path}`, t
     <h1 data-page-title class="video-title mt-2 mb-6 text-2xl font-bold leading-tight md:text-4xl" data-pagefind-meta="title">{transcript.title}</h1>
     <div id="video-player-wrapper" class="scroll-mt-24"><VideoPlayer videoId={video.id} title={transcript.title} thumbnail={video.thumbnail} origin={Astro.site?.origin} /></div>
     <p class="mt-4"><a href={original} class="text-blue-400 underline underline-offset-4">{copy.original}</a></p>
+    <div class="mt-6"><VideoShorts shorts={shortsForVideo(video.id)} heading={copy.shorts} intro={copy.shortsIntro} /></div>
     <VideoTranscript video={video} locale={locale} expanded />
   </article>
 </Layout>

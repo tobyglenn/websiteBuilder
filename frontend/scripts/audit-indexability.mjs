@@ -57,6 +57,8 @@ for (const file of sitemapFiles) {
 const failures = [];
 const warnings = [];
 const brokenLinks = new Map();
+// Redirect stubs, e.g. Shorts that now live on their parent video's page.
+const redirectRoutes = new Set();
 let structuredDataScripts = 0;
 let productSchemas = 0;
 const archiveLinks = new Set();
@@ -128,6 +130,7 @@ for (const file of htmlFiles) {
   const routeLocale = sourceRoute.match(/^\/(de|es|hi|pt)(?:\/|$)/)?.[1];
   const documentLang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1];
   const isRedirect = /<meta\b[^>]*http-equiv=["']refresh["']/i.test(html);
+  if (isRedirect) redirectRoutes.add(sourceRoute);
   if (routeLocale && !isRedirect && documentLang?.split('-')[0] !== routeLocale) {
     failures.push(`${sourceRoute} declares html lang="${documentLang || '(missing)'}" instead of "${routeLocale}".`);
   }
@@ -191,7 +194,7 @@ if (!archiveLinked || !sitemapUrls.has(SITE_ORIGIN + archiveRoute)) {
   failures.push('The video archive must be linked from /videos/ and included in the sitemap.');
 }
 for (const route of routeSet) {
-  if (!/^\/video\/[^/]+\/$/.test(route)) continue;
+  if (!/^\/video\/[^/]+\/$/.test(route) || redirectRoutes.has(route)) continue;
   if (!archiveLinks.has(route)) failures.push(`Watch page missing from the video archive: ${route}`);
   if (!sitemapUrls.has(SITE_ORIGIN + route)) failures.push(`Watch page missing from the sitemap: ${route}`);
 }

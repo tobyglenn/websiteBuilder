@@ -1,12 +1,12 @@
 ---
-updated: "2026-10-13"
+updated: "2026-12-22"
 layout: "../../layouts/MarkdownBlogPostLayout.astro"
 title: "My Claude Refund Request: Lockout, Denial and Evidence"
 date: 2026-04-06
 image: "/images/anthropic-refund-scam.jpg"
 description: "My April 2026 account of a Claude access interruption and rejected refund request, with the original screenshot and an evidence checklist."
-categories: ["AI Tech", "Rant"]
-tags: ["AI", "Claude", "Anthropic", "Customer Experience", "Subscription", "Scam"]
+categories: ["Reviews"]
+tags: ["AI", "Claude", "Anthropic", "Customer Experience", "Subscription"]
 ---
 
 ## What happened in my case
@@ -39,5 +39,9 @@ For a new refund request, use the current terms and support routes shown in your
 | Support messages | Separates attempted contact from replies received |
 
 Keep the original records and redact private account information before sharing them publicly. If support does not resolve a billing dispute, your payment provider can explain its dispute process and deadlines; a successful refund is not guaranteed.
+
+## Where I stand now
+
+I'm now on the $20 plan. I decided to keep using Claude because the models are fantastic, even though the refund policy was bad.
 
 My objection remains the gap between the refund option I expected and the denial I received. This page is a documented personal complaint, not a general finding about every customer or a current policy guide.

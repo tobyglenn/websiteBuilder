@@ -1,5 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { trainingStatus } from '../../data/personalFacts.js';
+
+const trainingNote = "ट्रेनिंग अभी रुकी हुई है: मेरा AFib (एट्रियल फ़िब्रिलेशन) लौट आया है, और जब तक मेरे डॉक्टर मुझे अनुमति नहीं देते, मैं ट्रेनिंग नहीं करूँगा।";
 
 // Disciplines are declared once; every colour, label and blurb on the page
 // comes from here so nothing has to be kept in sync by hand.
@@ -137,6 +140,11 @@ const courseSchema = {
         एक सामान्य सप्ताह जिसमें मेरे तीन स्तंभ संतुलित रहते हैं: BJJ, दौड़, और फुल-बॉडी वेट ट्रेनिंग (पैरों को छोड़कर)।
         सब कुछ प्राथमिकता के अनुसार: <span class="text-blue-400 font-semibold">{priorityLabel}</span>
       </p>
+      {trainingStatus.paused && (
+        <p role="note" class="mt-6 mx-auto max-w-2xl rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-neutral-300">
+          <strong class="text-amber-300">अभी:</strong> {trainingNote} यह वह हफ़्ता है जिसे मैं उससे पहले फॉलो करता था, उदाहरण के तौर पर यहाँ रखा गया है।
+        </p>
+      )}
     </section>
 
     {/* Stats Overview */}
@@ -148,7 +156,7 @@ const courseSchema = {
         </div>
         <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">
           <div class="text-3xl font-bold text-white mb-1">{restDays}</div>
-          <div class="text-sm text-neutral-400">आराम के दिन</div>
+          <div class="text-sm text-neutral-400">{restDays === 1 ? "आराम का दिन" : "आराम के दिन"}</div>
         </div>
         {priority.map((d) => (
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">

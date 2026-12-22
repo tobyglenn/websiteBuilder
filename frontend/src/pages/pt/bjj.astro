@@ -2,6 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
+import { bjjFacts, trainingStatus } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+
+const bjjSessionsLogged = siteMetrics.lifetimeStats.sourceBreakdown.allTimeBjjSessions;
+const trainingNote = "O treino está em pausa: minha fibrilação atrial (AFib) voltou, e não vou treinar até meus médicos me liberarem.";
 
 function readTime(content = '') {
   const words = content.split(/\s+/).filter(Boolean).length;
@@ -41,48 +46,54 @@ const totalBjjPosts = CANONICAL_BLOG_POSTS.filter(post => {
 
 // BJJ Stats
 const stats = {
-  rank: "Faixa Marrom",
-  startedYear: 2023,
-  competitions: 1,
-  bjjDaysPerWeek: "2-3"
+  rank: "Faixa Preta",
+  startedYear: bjjFacts.startedYear,
+  competitions: 3,
+  bjjDaysPerWeek: trainingStatus.paused ? "0" : "1+"
 };
 
 // Journey timeline data from /about page
 const journeyTimeline = [
   {
-    year: "2023",
-    title: "Início da jornada no BJJ",
-    description: "Começou no Brazilian Jiu-Jitsu como parte de uma transformação de 242→188 lb. Usou o BJJ tanto como válvula de escape física quanto como âncora mental durante a jornada de perda de peso.",
+    year: "4 abr. 2017",
+    title: "Começou a jornada no BJJ",
+    description: "Comecei no Brazilian Jiu-Jitsu na Harrisburg Brazilian Jiu-Jitsu and Judo. Os primeiros anos construíram a camada de sobrevivência, a base de guarda e a humildade que toda faixa branca precisa.",
     highlight: true
   },
   {
-    year: "2023",
-    title: "Faixa Branca",
-    description: "Aprendeu fundamentos, hierarquia posicional e finalizações básicas. Foco em sobrevivência e em ficar confortável na guarda.",
+    year: "2017-2019",
+    title: "Faixa branca",
+    description: "Aprendi fundamentos, hierarquia posicional e finalizações básicas. Foco em sobreviver, na guarda e em ficar confortável sob pressão.",
     highlight: false
   },
   {
-    year: "2024",
-    title: "Faixa Azul",
-    description: "Promovido a faixa azul. Começou a desenvolver um jogo de guarda mais sofisticado e a competir regularmente.",
+    year: "22 set. 2019",
+    title: "Faixa azul",
+    description: "Graduado no seminário de Frederic Rabert na Harrisburg Brazilian Jiu-Jitsu and Judo. Comecei a desenvolver uma guarda e um jogo posicional mais conectados.",
     highlight: false
   },
   {
-    year: "2024-2025",
-    title: "Faixa Roxa",
-    description: "Fase intermediária de faixa. Continuou refinando as técnicas enquanto equilibrava com treino de força.",
+    year: "7 dez. 2020",
+    title: "Faixa roxa",
+    description: "Graduado na The Factory Dillsburg por Ademir Oliveira e Jeff Galino. Continuei refinando a técnica enquanto equilibrava treino, coaching e vida.",
     highlight: false
   },
   {
-    year: "2025",
-    title: "Promovido a faixa marrom",
-    description: "Conquistou a faixa marrom em um torneio regional com um terceiro lugar e uma finalização de triângulo invertido.",
+    year: "9 abr. 2024",
+    title: "Graduado faixa marrom",
+    description: "Graduado na The Factory Dillsburg por Ademir Oliveira e Jeff Galino.",
+    highlight: false
+  },
+  {
+    year: bjjFacts.currentBeltSince === 'Summer 2026' ? "Verão de 2026" : bjjFacts.currentBeltSince,
+    title: "Graduado faixa preta",
+    description: "Fiz o exame e recebi a faixa preta em Nova Jersey; pouco depois saí da minha academia.",
     highlight: true
   },
   {
-    year: "Atual",
-    title: "Faixa Marrom - Atual",
-    description: "Treinando 2-3x por semana em uma academia dedicada ao BJJ. Foco em retenção de guarda, finalizações e em manter o condicionamento enquanto constrói força.",
+    year: "Agora",
+    title: "Faixa preta - Atual",
+    description: `Depois de sair da academia, treinei em casa com um parceiro de longa data. ${trainingNote}`,
     highlight: true
   }
 ];
@@ -113,10 +124,13 @@ const philosophy = [
 
 // Notable moments
 const notableMoments = [
-  { year: "2023", event: "Começou no BJJ - 242 lbs" },
+  { year: "2017", event: "Começou no BJJ na Harrisburg Brazilian Jiu-Jitsu and Judo" },
+  { year: "2019", event: "Graduação para faixa azul" },
+  { year: "2020", event: "Graduação para faixa roxa" },
   { year: "2023", event: "Transformação de 54 lb concluída - 188 lbs" },
-  { year: "2025", event: "Promoção para faixa marrom" },
-  { year: "2025", event: "3º lugar em torneio regional - triângulo invertido" }
+  { year: "2024", event: "Graduação para faixa marrom" },
+  { year: "2024", event: "3º lugar em torneio regional - triângulo invertido" },
+  { year: "2026", event: "Graduação para faixa preta" }
 ];
 
 // JSON-LD Schema
@@ -124,7 +138,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Brazilian Jiu-Jitsu - Toby no Fitness Tech",
-  "description": "Acompanhe a jornada de Toby no BJJ: começou em 2023, faixa marrom, competiu em torneios regionais, treinando 2-3x por semana. Filosofia de treino, lições aprendidas e progressão.",
+  "description": "Acompanhe a jornada de Toby no BJJ: começou em 2017, faixa preta desde o verão de 2026, competiu em torneios regionais, treino em pausa por enquanto. Filosofia de treino, lições aprendidas e progressão.",
   "url": "https://tobyonfitnesstech.com/bjj",
   "inLanguage": "en",
   "isPartOf": {
@@ -133,15 +147,15 @@ const webPageSchema = {
   "about": {
     "@type": "Person",
     "name": "Toby Peters",
-    "description": "Faixa marrom em Brazilian Jiu-Jitsu, treinando desde 2023"
+    "description": "Faixa preta em Brazilian Jiu-Jitsu, treinando desde 2017"
   },
-  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, faixa marrom, grappling, artes marciais, treino, competição"
+  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, faixa preta, grappling, artes marciais, treino, competição"
 };
 ---
 
 <Layout
-  title="Brazilian Jiu-Jitsu - Jornada da faixa marrom | Toby no Fitness Tech"
-  description="Acompanhe a jornada de Toby no BJJ: começou em 2023, faixa marrom, competiu em torneios regionais, treinando 2-3x por semana. Filosofia de treino, lições aprendidas e progressão."
+  title="Brazilian Jiu-Jitsu - Jornada da faixa preta | Toby no Fitness Tech"
+  description="Acompanhe a jornada de Toby no BJJ: começou em 2017, faixa preta desde o verão de 2026, competiu em torneios regionais, treino em pausa por enquanto. Filosofia de treino, lições aprendidas e progressão."
   jsonLd={webPageSchema}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
@@ -158,7 +172,7 @@ const webPageSchema = {
             <span class="text-blue-500">Jiu-Jitsu</span>
           </h1>
           <p class="text-xl text-neutral-400 mb-10 leading-relaxed max-w-2xl">
-            Começou em 2023. Faixa marrom. Competiu em torneios regionais.
+            Começou em 2017. Faixa preta desde o verão de 2026 (<a href={bjjFacts.blackBeltPostUrl} class="text-blue-400 hover:text-blue-300 underline">a história</a>). Competiu em torneios regionais.
             A jornada técnica de usar técnica acima da força bruta, com foco em segurança e longevidade.
           </p>
 
@@ -181,10 +195,10 @@ const webPageSchema = {
               <span class="text-sm font-semibold text-white">Começou em {stats.startedYear}</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.competitions} competição</span>
+              <span class="text-sm font-semibold text-white">{stats.competitions} competições</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek}x / semana</span>
+              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek} sessões / semana</span>
             </div>
           </div>
         </div>
@@ -219,7 +233,7 @@ const webPageSchema = {
           <div class="flex flex-wrap gap-4">
             {notableMoments.map(moment => (
               <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-                <span class="text-xs font-bold text-blue-400">{moment.year}</span>
+                <span class="text-xs font-bold text-blue-400">{moment.year}</span>{' '}
                 <span class="text-sm text-neutral-300">{moment.event}</span>
               </div>
             ))}
@@ -276,15 +290,15 @@ const webPageSchema = {
           <p class="text-xs font-bold tracking-widest text-blue-500 uppercase mb-2">Treino</p>
           <h2 class="text-3xl md:text-4xl font-bold mb-4">Agenda de treino de BJJ</h2>
           <p class="text-neutral-400 mb-8 leading-relaxed max-w-2xl">
-            Eu treino BJJ 2-3 vezes por semana em uma academia dedicada ao BJJ. Cada sessão inclui trabalho técnico, drills posicionais e sparring ao vivo (rolling).
-            Meu treino tem prioridade número três na minha hierarquia fitness: <span class="text-blue-400 font-semibold">Corrida &gt; Musculação &gt; BJJ</span>
+            Depois da faixa preta saí da minha academia e treinei em casa com um parceiro de longa data pelo menos uma vez por semana. Cada sessão incluía trabalho técnico, drills posicionais e sparring ao vivo (rolling).
+            <span class="block mt-3 text-amber-300">{trainingNote}</span>
           </p>
 
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div class="text-2xl font-bold text-blue-400">2-3x</div>
-                <div class="text-sm text-neutral-400">por semana</div>
+                <div class="text-2xl font-bold text-blue-400">Pausado</div>
+                <div class="text-sm text-neutral-400">até a liberação médica</div>
               </div>
               <div>
                 <div class="text-2xl font-bold text-blue-400">Gi & No-Gi</div>
@@ -295,8 +309,8 @@ const webPageSchema = {
                 <div class="text-sm text-neutral-400">+ Rolling</div>
               </div>
               <div>
-                <div class="text-2xl font-bold text-blue-400">242</div>
-                <div class="text-sm text-neutral-400">sessões registradas</div>
+                <div class="text-2xl font-bold text-blue-400">{bjjSessionsLogged}</div>
+                <div class="text-sm text-neutral-400">sessões de BJJ registradas, no total</div>
               </div>
             </div>
           </div>

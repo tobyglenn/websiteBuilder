@@ -113,10 +113,10 @@ const profilePageSchema = {
             PR बोर्ड
           </span>
           <h1 data-page-title class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            नंबर झूठ नहीं बोलते।
+            व्यक्तिगत रिकॉर्ड
           </h1>
           <p class="text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10">
-            {totalPRs} व्यक्तिगत रिकॉर्ड, {totalWorkouts} दर्ज वर्कआउट्स और {lifetimeVolumeLbs.toLocaleString()} lbs कुल ट्रेनिंग वॉल्यूम। हर रेप ट्रैक की गई, हर PR लॉग किया गया।
+            {totalPRs} व्यक्तिगत रिकॉर्ड, {totalWorkouts} दर्ज वर्कआउट्स और {lifetimeVolumeLbs.toLocaleString()} lbs कुल ट्रेनिंग वॉल्यूम। वज़न 1-रेप मैक्स हैं जिन्हें स्पीडिएंस मेरे लॉग किए गए रेप्स से अनुमानित करता है, इसलिए मशीन की {SPEEDIANCE_MAX_LBS} lb सीमा से ऊपर की लिफ्ट्स पर * लगाया गया है।
           </p>
           
           <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto">
@@ -129,8 +129,8 @@ const profilePageSchema = {
               <div class="text-xs text-neutral-500 uppercase tracking-wider">कुल वॉल्यूम (lbs)</div>
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div class="text-2xl md:text-3xl font-black text-yellow-400">{heaviestPR.weight}{heaviestPR.weight > SPEEDIANCE_MAX_LBS && <span class="text-yellow-300" title="Speediance estimate">*</span>}</div>
-              <div class="text-xs text-neutral-500 uppercase tracking-wider">सबसे भारी</div>
+              <div class="text-2xl md:text-3xl font-black text-yellow-400">{heaviestPR.weight}<span class="text-base text-neutral-400"> lbs</span>{heaviestPR.weight > SPEEDIANCE_MAX_LBS && <span class="text-yellow-300" title="Speediance estimate">*</span>}</div>
+              <div class="text-xs text-neutral-500 uppercase tracking-wider">{heaviestPR.weight > SPEEDIANCE_MAX_LBS ? "सबसे भारी (अनुमानित)" : "सबसे भारी"}</div>
             </div>
           </div>
         </div>
@@ -216,6 +216,7 @@ const profilePageSchema = {
         <div class="max-w-2xl mx-auto text-center">
           <p class="text-neutral-500 text-sm">
             <strong class="text-white">Speediance Gym Monster 2S</strong> पर ट्रैक किए गए सभी PRs।
+            एक्सरसाइज़ के नाम वैसे ही दिखाए गए हैं जैसे स्पीडिएंस उन्हें अपने ऐप में लिखता है (उदाहरण: "HandsWU-1")।
             कुल वॉल्यूम: <strong class="text-white">{lifetimeVolumeLbs.toLocaleString()} lbs</strong>, <strong class="text-white">{totalWorkouts} वर्कआउट्स</strong>।
           </p>
           {estimatedPRs.length > 0 && (

@@ -12,7 +12,8 @@ function estimateReadTime(content = '') {
   return `${minutes} min read`;
 }
 
-export const VIDEOS = (videosData.videos || []).map(v => ({
+// Every catalog row, including Shorts that live on their parent video's page.
+export const ALL_VIDEOS = (videosData.videos || []).map(v => ({
   id: v.id,
   title: v.title,
   description: v.description?.slice(0, 300) || v.title,
@@ -34,7 +35,27 @@ export const VIDEOS = (videosData.videos || []).map(v => ({
   duration_iso: v.duration_iso || null,
   is_short: v.is_short || false,
   is_live: v.is_live || false,
+  parent_id: v.parent_id || null,
+  summary: v.summary || null,
 }));
+
+// Shorts cut from a long-form video are listed on that video's page and their
+// old /video/<id>/ URLs redirect there (src/lib/videoShortRedirects.mjs), so
+// the library, search, feeds and page routes use only standalone videos.
+export const VIDEOS = ALL_VIDEOS.filter(v => !v.parent_id);
+
+const SHORTS_BY_PARENT = new Map();
+for (const video of ALL_VIDEOS) {
+  if (!video.parent_id) continue;
+  if (!SHORTS_BY_PARENT.has(video.parent_id)) SHORTS_BY_PARENT.set(video.parent_id, []);
+  SHORTS_BY_PARENT.get(video.parent_id).push(video);
+}
+for (const shorts of SHORTS_BY_PARENT.values()) {
+  shorts.sort((a, b) => a.upload_date.localeCompare(b.upload_date) || a.id.localeCompare(b.id));
+}
+
+// The Shorts cut from a long-form video, oldest first.
+export const shortsForVideo = (id) => SHORTS_BY_PARENT.get(id) || [];
 
 // The fields VideoGrid reads. Island props and /videos/all.json ship only these,
 // so browsers don't download chapters, takeaways, comments or full descriptions.
@@ -51,12 +72,26 @@ export const toGridVideo = (video) => ({
   duration_iso: video.duration_iso,
   is_short: video.is_short,
   is_live: video.is_live,
+  ...(shortsForVideo(video.id).length ? { shorts_count: shortsForVideo(video.id).length } : {}),
 });
 
 export const CHANNEL_ID = videosData.channelId || "UCmSwMp2gPo5PGl32d4oCu-Q";
 export const FETCHED_AT = videosData.fetchedAt || "2026-02-18T20:50Z";
 
 export const BLOG_POSTS = [
+  {
+    // Archived April 2026 text of the renamed Claude refund post. Kept so the old
+    // /blog/anthropic-refund-scam/ route redirects to /blog/my-claude-refund-request/.
+    id: "anthropic_refund_scam",
+    slug: "anthropic-refund-scam",
+    title: "My Claude Refund Request: Lockout, Denial and Evidence",
+    excerpt: "My April 2026 account of a Claude access interruption and rejected refund request, with the original screenshot and an evidence checklist.",
+    category: "Reviews",
+    date: "2026-04-06",
+    thumbnail: "/images/blog/anthropic-refund-scam.jpg",
+    tags: ["AI", "Claude", "Anthropic", "Customer Experience", "Subscription"],
+    content: "## What happened in my case\n\nIn this account, originally published in April 2026, I described losing access to my paid Claude subscription and trying to obtain a refund. I reported receiving an email promising a follow-up refund option, not receiving that follow-up, and then being rejected by the self-service tool.\n\n![My original screenshot of the Claude refund attempt](/images/anthropic-refund-scam.jpg)\n\nThe rejection said:\n\n> “We've determined that your purchase doesn't meet our refund eligibility criteria due to falling outside of the timeframe for our policy.”\n\nI also reported unsuccessful cancellation attempts. I was angry because I could not find a working resolution path while paying for access I said I could not use.\n\n## What the evidence establishes\n\nThe screenshot and this account preserve my complaint. They do not establish how every refund request is handled, prove deliberate misconduct, or describe Anthropic's current refund policy. My difficulty reaching a person is not proof that nobody can reach support.\n\nFor a new refund request, use the current terms and support routes shown in your account. Do not assume my April experience establishes your eligibility or the result you will receive.\n\n## Keep the record of your own case\n\n| Record | Why it matters |\n| --- | --- |\n| Original refund email | Preserves the promise, sender and date |\n| Access-error screenshots | Documents when the problem occurred |\n| Full rejection screen | Shows the reason given |\n| Cancellation attempts | Records what the account controls did |\n| Invoice and billing period | Identifies the payment and service period |\n| Support messages | Separates attempted contact from replies received |\n\nKeep the original records and redact private account information before sharing them publicly. If support does not resolve a billing dispute, your payment provider can explain its dispute process and deadlines; a successful refund is not guaranteed.\n\nMy objection remains the gap between the refund option I expected and the denial I received. This page is a documented personal complaint, not a general finding about every customer or a current policy guide."
+  },
   {
     id: "ai_agent_only_as_good_as_its_receipts",
     slug: "ai-agent-only-as-good-as-its-receipts",

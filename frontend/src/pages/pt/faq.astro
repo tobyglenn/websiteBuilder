@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import HealthNote from '../../components/HealthNote.astro';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -10,7 +11,7 @@ const faqSchema = {
       "name": "Por que você treina às 6:30 da manhã?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "As manhãs são o único horário em que nada pode roubar meu treino. Às 8:00 da manhã eu já terminei — levantando peso ou no tatame — e o resto do dia pertence ao trabalho e à família. Treinar à noite nunca funcionou para mim: eu ganho um segundo gás que destrói meu sono, e às 9 PM estou cansado demais para realmente pegar pesado. Cedo é a única resposta confiável."
+        "text": "No momento não estou treinando nada: minha fibrilação atrial (AFib) voltou, e estou esperando meus médicos me liberarem. Quando estou treinando, as manhãs são o único horário em que nada pode roubar meu treino. Às 8:00 da manhã eu já terminei — levantando peso ou no tatame — e o resto do dia pertence ao trabalho e à família. Treinar à noite nunca funcionou para mim: eu ganho um segundo gás que destrói meu sono, e às 9 PM estou cansado demais para realmente pegar pesado. Cedo é a única resposta confiável."
       }
     },
     {
@@ -34,7 +35,7 @@ const faqSchema = {
       "name": "Como você acompanha o progresso?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "WHOOP para pontuação diária de recuperação e HRV. Garmin para cada corrida (GPS, zonas de FC, ritmo, carga de treino). O Speediance rastreia automaticamente volume de treino, estimativas de 1RM e histórico de PR. 8Sleep para estágios do sono. Eu criei um relatório matinal com IA no AI que junta tudo isso antes de eu acordar e me dá uma recomendação de treino com percentual de confiança."
+        "text": "WHOOP para pontuação diária de recuperação e HRV. Garmin para cada corrida (GPS, zonas de FC, ritmo, carga de treino). O Speediance rastreia automaticamente volume de treino, estimativas de 1RM e histórico de PR. Eight Sleep para estágios do sono. Eu criei um relatório matinal com IA no AI que junta tudo isso antes de eu acordar e me dá uma recomendação de treino com percentual de confiança."
       }
     },
     {
@@ -55,10 +56,10 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      "name": "O 8Sleep Pod vale a pena?",
+      "name": "O Eight Sleep Pod vale a pena?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Se você sente muito calor à noite, sim. É a única coisa que melhorou de forma consistente meu percentual de sono profundo. O controle de temperatura é o recurso principal — não o rastreamento do sono. Eu uso junto com o WHOOP porque os dados de estágios do sono do 8Sleep me dão uma leitura independente. O custo da assinatura é real, mas para recuperação como atleta sério é difícil discutir com os dados que ele produz."
+        "text": "Se você sente muito calor à noite, sim. É a única coisa que melhorou de forma consistente meu percentual de sono profundo. O controle de temperatura é o recurso principal — não o rastreamento do sono. Eu uso junto com o WHOOP porque os dados de estágios do sono do Eight Sleep me dão uma leitura independente. O custo da assinatura é real, mas para recuperação como atleta sério é difícil discutir com os dados que ele produz."
       }
     },
     {
@@ -106,7 +107,7 @@ const faqSchema = {
       "name": "Algum conteúdo é patrocinado?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Atualmente nenhuma marca me paga pela cobertura nem controla o que eu digo. Comprei no varejo os dispositivos Speediance, Tonal, WHOOP, Garmin e 8Sleep usados nestas análises. Qualquer produto fornecido, empréstimo, desconto ou relação paga será informado na página relevante."
+        "text": "Atualmente nenhuma marca me paga pela cobertura nem controla o que eu digo. Comprei no varejo os dispositivos Speediance, Tonal, WHOOP, Garmin e Eight Sleep usados nestas análises. Qualquer produto fornecido, empréstimo, desconto ou relação paga será informado na página relevante."
       }
     },
     {
@@ -160,7 +161,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                As manhãs são o único horário em que nada pode roubar meu treino. Às 8:00 da manhã eu já terminei — levantando peso ou no tatame — e o resto do dia pertence ao trabalho e à família. Treinar à noite nunca funcionou para mim: eu ganho um segundo gás que destrói meu sono, e às 9 PM estou cansado demais para realmente pegar pesado. Cedo é a única resposta confiável.
+                No momento não estou treinando nada: minha fibrilação atrial (AFib) voltou, e estou esperando meus médicos me liberarem. Quando estou treinando, as manhãs são o único horário em que nada pode roubar meu treino. Às 8:00 da manhã eu já terminei — levantando peso ou no tatame — e o resto do dia pertence ao trabalho e à família. Treinar à noite nunca funcionou para mim: eu ganho um segundo gás que destrói meu sono, e às 9 PM estou cansado demais para realmente pegar pesado. Cedo é a única resposta confiável.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -187,7 +188,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                WHOOP para pontuação diária de recuperação e HRV. Garmin para cada corrida (GPS, zonas de FC, ritmo, carga de treino). O Speediance rastreia automaticamente volume de treino, estimativas de 1RM e histórico de PR. 8Sleep para estágios do sono. Eu criei um relatório matinal com IA no AI que junta tudo isso antes de eu acordar e me dá uma recomendação de treino com percentual de confiança.
+                WHOOP para pontuação diária de recuperação e HRV. Garmin para cada corrida (GPS, zonas de FC, ritmo, carga de treino). O Speediance rastreia automaticamente volume de treino, estimativas de 1RM e histórico de PR. Eight Sleep para estágios do sono. Eu criei um relatório matinal com IA no AI que junta tudo isso antes de eu acordar e me dá uma recomendação de treino com percentual de confiança.
               </div>
             </details>
           </div>
@@ -217,11 +218,11 @@ const faqSchema = {
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
-                O 8Sleep Pod vale a pena?
+                O Eight Sleep Pod vale a pena?
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Se você sente muito calor à noite, sim. É a única coisa que melhorou de forma consistente meu percentual de sono profundo. O controle de temperatura é o recurso principal — não o rastreamento do sono. Eu uso junto com o WHOOP porque os dados de estágios do sono do 8Sleep me dão uma leitura independente. O custo da assinatura é real, mas para recuperação como atleta sério é difícil discutir com os dados que ele produz.
+                Se você sente muito calor à noite, sim. É a única coisa que melhorou de forma consistente meu percentual de sono profundo. O controle de temperatura é o recurso principal — não o rastreamento do sono. Eu uso junto com o WHOOP porque os dados de estágios do sono do Eight Sleep me dão uma leitura independente. O custo da assinatura é real, mas para recuperação como atleta sério é difícil discutir com os dados que ele produz.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
@@ -239,6 +240,7 @@ const faqSchema = {
         {/* Weight & Nutrition */}
         <div>
           <h2 class="text-2xl font-bold text-white mb-4 pb-3 border-b border-neutral-800">📊 Peso e nutrição</h2>
+          <HealthNote lang="pt" class="mb-4" />
           <div class="space-y-3">
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">
               <summary class="flex items-center justify-between cursor-pointer p-5 font-semibold text-white hover:text-blue-400 transition-colors list-none">
@@ -289,7 +291,7 @@ const faqSchema = {
                 <span class="text-neutral-500 group-open:rotate-180 transition-transform flex-shrink-0 ml-4">▼</span>
               </summary>
               <div class="px-5 pb-5 text-neutral-400 leading-relaxed">
-                Atualmente nenhuma marca me paga pela cobertura nem controla o que eu digo. Comprei no varejo os dispositivos Speediance, Tonal, WHOOP, Garmin e 8Sleep usados nestas análises. Qualquer produto fornecido, empréstimo, desconto ou relação paga será informado na página relevante.
+                Atualmente nenhuma marca me paga pela cobertura nem controla o que eu digo. Comprei no varejo os dispositivos Speediance, Tonal, WHOOP, Garmin e Eight Sleep usados nestas análises. Qualquer produto fornecido, empréstimo, desconto ou relação paga será informado na página relevante.
               </div>
             </details>
             <details class="group bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden">

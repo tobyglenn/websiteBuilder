@@ -1,6 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getSpeedianceData } from '../../data/speediance.js';
+import { weightFacts } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+const latestWeightRounded = Math.round(weightFacts.current);
+const latestWeightDate = new Date(`${siteMetrics.weight.currentDate}T12:00:00Z`).toLocaleDateString('pt-BR', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 const { stats, chartData, donutData, workoutTypeBreakdown, exercisePRs, recentSessions } = getSpeedianceData();
 
@@ -119,7 +123,7 @@ const donutJSON = JSON.stringify(donutData);
           <p class="text-xl text-neutral-400 leading-relaxed max-w-2xl mb-8">
             Troquei a academia comercial por uma academia inteligente em casa da Speediance e não me arrependi.
             {stats.totalWorkouts} treinos, {stats.totalVolumeFmt} lbs de volume e um corpo que foi de
-            188 lbs para 218 lbs de músculo. Cada sessão registrada, cada PR acompanhado.
+            188 lbs e voltou a {latestWeightRounded} lbs na musculação (última pesagem, {latestWeightDate}). Cada sessão registrada, cada PR acompanhado.
           </p>
           <div class="flex flex-wrap gap-4">
             <a
@@ -225,7 +229,7 @@ const donutJSON = JSON.stringify(donutData);
       <div class="container mx-auto px-4">
         <div class="mb-8">
           <h2 class="text-2xl font-bold mb-2">Recordes pessoais</h2>
-          <p class="text-neutral-400 text-sm">Melhores estimativas de 1 repetição máxima registradas pela Speediance. Esses números são reais.</p>
+          <p class="text-neutral-400 text-sm">Estimativas de 1 repetição máxima que a Speediance calcula a partir do peso e das repetições que registrei. São estimativas, não cargas testadas.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -401,7 +405,7 @@ const donutJSON = JSON.stringify(donutData);
         <div class="bg-gradient-to-r from-orange-900/20 to-red-900/20 border border-orange-800/30 rounded-2xl p-8 flex flex-col md:flex-row items-center gap-6 max-w-3xl mx-auto">
           <div class="text-5xl shrink-0">🏋️</div>
           <div class="flex-1 text-center md:text-left">
-            <h3 class="text-xl font-bold text-white mb-2">De 188 para 218 lbs — sem academia comercial</h3>
+            <h3 class="text-xl font-bold text-white mb-2">De 188 de volta a {latestWeightRounded} lbs ({latestWeightDate}) sem academia comercial</h3>
             <p class="text-neutral-400 text-sm leading-relaxed">
               A Speediance substituiu minha matrícula na academia. {stats.totalVolumeFmt} lbs de volume, zero deslocamento,
               e mais sobrecarga progressiva do que eu já consegui em uma academia tradicional.

@@ -2,6 +2,11 @@
 import Layout from '../../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
+import { bjjFacts, trainingStatus } from '../../data/personalFacts.js';
+import siteMetrics from '../../data/siteMetrics.json';
+
+const bjjSessionsLogged = siteMetrics.lifetimeStats.sourceBreakdown.allTimeBjjSessions;
+const trainingNote = "ट्रेनिंग अभी रुकी हुई है: मेरा AFib (एट्रियल फ़िब्रिलेशन) लौट आया है, और जब तक मेरे डॉक्टर मुझे अनुमति नहीं देते, मैं ट्रेनिंग नहीं करूँगा।";
 
 function readTime(content = '') {
   const words = content.split(/\s+/).filter(Boolean).length;
@@ -41,48 +46,54 @@ const totalBjjPosts = CANONICAL_BLOG_POSTS.filter(post => {
 
 // BJJ Stats
 const stats = {
-  rank: "ब्राउन बेल्ट",
-  startedYear: 2023,
-  competitions: 1,
-  bjjDaysPerWeek: "2-3"
+  rank: "ब्लैक बेल्ट",
+  startedYear: bjjFacts.startedYear,
+  competitions: 3,
+  bjjDaysPerWeek: trainingStatus.paused ? "0" : "1+"
 };
 
 // Journey timeline data from /about page
 const journeyTimeline = [
   {
-    year: "2023",
-    title: "BJJ यात्रा की शुरुआत",
-    description: "242→188 lb परिवर्तन के हिस्से के रूप में Brazilian Jiu-Jitsu शुरू किया। वजन घटाने की यात्रा के दौरान BJJ को शारीरिक आउटलेट और मानसिक सहारे, दोनों के रूप में इस्तेमाल किया।",
+    year: "4 अप्रैल 2017",
+    title: "BJJ यात्रा शुरू हुई",
+    description: "Harrisburg Brazilian Jiu-Jitsu and Judo में Brazilian Jiu-Jitsu शुरू किया। शुरुआती सालों ने survival, guard की बुनियाद और वह विनम्रता बनाई जिसकी हर व्हाइट बेल्ट को ज़रूरत होती है।",
     highlight: true
   },
   {
-    year: "2023",
+    year: "2017-2019",
     title: "व्हाइट बेल्ट",
-    description: "बुनियादी बातें, पोज़िशनल हायरार्की और बेसिक सबमिशन सीखे। ध्यान सर्वाइवल पर और गार्ड में सहज होने पर रहा।",
+    description: "बुनियादी बातें, positional hierarchy और basic submissions सीखे। survival, guard और दबाव में सहज रहने पर ध्यान दिया।",
     highlight: false
   },
   {
-    year: "2024",
+    year: "22 सितंबर 2019",
     title: "ब्लू बेल्ट",
-    description: "ब्लू बेल्ट पर प्रमोट हुए। अधिक परिष्कृत गार्ड गेम विकसित करना शुरू किया और नियमित प्रतियोगिता भी शुरू की।",
+    description: "Harrisburg Brazilian Jiu-Jitsu and Judo में Frederic Rabert के सेमिनार में प्रमोट हुआ। ज़्यादा जुड़ा हुआ guard और positional game विकसित करना शुरू किया।",
     highlight: false
   },
   {
-    year: "2024-2025",
+    year: "7 दिसंबर 2020",
     title: "पर्पल बेल्ट",
-    description: "मध्यवर्ती बेल्ट चरण। स्ट्रेंथ ट्रेनिंग के संतुलन के साथ तकनीकों को निखारना जारी रखा।",
+    description: "The Factory Dillsburg में Ademir Oliveira और Jeff Galino ने प्रमोट किया। ट्रेनिंग, कोचिंग और ज़िंदगी को संतुलित करते हुए तकनीक निखारता रहा।",
     highlight: false
   },
   {
-    year: "2025",
+    year: "9 अप्रैल 2024",
     title: "ब्राउन बेल्ट पर प्रमोशन",
-    description: "एक क्षेत्रीय टूर्नामेंट में तीसरा स्थान और रिवर्स ट्रायंगल सबमिशन के साथ ब्राउन बेल्ट हासिल की।",
+    description: "The Factory Dillsburg में Ademir Oliveira और Jeff Galino ने प्रमोट किया।",
+    highlight: false
+  },
+  {
+    year: bjjFacts.currentBeltSince === 'Summer 2026' ? "गर्मी 2026" : bjjFacts.currentBeltSince,
+    title: "ब्लैक बेल्ट पर प्रमोशन",
+    description: "न्यू जर्सी में टेस्ट देकर ब्लैक बेल्ट हासिल की, और उसके कुछ समय बाद अपना जिम छोड़ दिया।",
     highlight: true
   },
   {
-    year: "वर्तमान",
-    title: "ब्राउन बेल्ट - वर्तमान",
-    description: "एक समर्पित BJJ जिम में सप्ताह में 2-3x ट्रेनिंग। फोकस गार्ड रिटेंशन, सबमिशन और स्ट्रेंथ बनाते हुए कंडीशनिंग बनाए रखने पर है।",
+    year: "अभी",
+    title: "ब्लैक बेल्ट - वर्तमान",
+    description: `जिम छोड़ने के बाद मैंने एक पुराने ट्रेनिंग पार्टनर के साथ घर पर ट्रेनिंग की। ${trainingNote}`,
     highlight: true
   }
 ];
@@ -113,10 +124,13 @@ const philosophy = [
 
 // Notable moments
 const notableMoments = [
-  { year: "2023", event: "BJJ शुरू किया - 242 lbs" },
-  { year: "2023", event: "54 lb परिवर्तन पूरा - 188 lbs" },
-  { year: "2025", event: "ब्राउन बेल्ट प्रमोशन" },
-  { year: "2025", event: "क्षेत्रीय टूर्नामेंट में तीसरा स्थान - रिवर्स ट्रायंगल" }
+  { year: "2017", event: "Harrisburg Brazilian Jiu-Jitsu and Judo में BJJ शुरू किया" },
+  { year: "2019", event: "ब्लू बेल्ट प्रमोशन" },
+  { year: "2020", event: "पर्पल बेल्ट प्रमोशन" },
+  { year: "2023", event: "54 lb ट्रांसफ़ॉर्मेशन पूरा - 188 lbs" },
+  { year: "2024", event: "ब्राउन बेल्ट प्रमोशन" },
+  { year: "2024", event: "क्षेत्रीय टूर्नामेंट में तीसरा स्थान - reverse triangle" },
+  { year: "2026", event: "ब्लैक बेल्ट प्रमोशन" }
 ];
 
 // JSON-LD Schema
@@ -124,7 +138,7 @@ const webPageSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "Brazilian Jiu-Jitsu - Toby on Fitness Tech",
-  "description": "Toby की BJJ यात्रा को फॉलो करें: 2023 में शुरुआत, ब्राउन बेल्ट, क्षेत्रीय टूर्नामेंटों में हिस्सा, सप्ताह में 2-3x ट्रेनिंग। ट्रेनिंग फ़िलॉसफ़ी, सीखे गए सबक और प्रगति।",
+  "description": "Toby की BJJ यात्रा को फॉलो करें: 2017 में शुरुआत, 2026 की गर्मियों से ब्लैक बेल्ट, क्षेत्रीय टूर्नामेंटों में हिस्सा, फ़िलहाल ट्रेनिंग रुकी हुई। ट्रेनिंग फ़िलॉसफ़ी, सीखे गए सबक और प्रगति।",
   "url": "https://tobyonfitnesstech.com/bjj",
   "inLanguage": "en",
   "isPartOf": {
@@ -133,15 +147,15 @@ const webPageSchema = {
   "about": {
     "@type": "Person",
     "name": "Toby Peters",
-    "description": "Brazilian Jiu-Jitsu में ब्राउन बेल्ट, 2023 से ट्रेनिंग"
+    "description": "Brazilian Jiu-Jitsu में ब्लैक बेल्ट, 2017 से ट्रेनिंग"
   },
-  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, ब्राउन बेल्ट, grappling, मार्शल आर्ट्स, ट्रेनिंग, प्रतियोगिता"
+  "keywords": "BJJ, Brazilian Jiu-Jitsu, jiu-jitsu, ब्लैक बेल्ट, grappling, मार्शल आर्ट्स, ट्रेनिंग, प्रतियोगिता"
 };
 ---
 
 <Layout
-  title="Brazilian Jiu-Jitsu - ब्राउन बेल्ट यात्रा | Toby on Fitness Tech"
-  description="Toby की BJJ यात्रा को फॉलो करें: 2023 में शुरुआत, ब्राउन बेल्ट, क्षेत्रीय टूर्नामेंटों में हिस्सा, सप्ताह में 2-3x ट्रेनिंग। ट्रेनिंग फ़िलॉसफ़ी, सीखे गए सबक और प्रगति।"
+  title="Brazilian Jiu-Jitsu - ब्लैक बेल्ट यात्रा | Toby on Fitness Tech"
+  description="Toby की BJJ यात्रा को फॉलो करें: 2017 में शुरुआत, 2026 की गर्मियों से ब्लैक बेल्ट, क्षेत्रीय टूर्नामेंटों में हिस्सा, फ़िलहाल ट्रेनिंग रुकी हुई। ट्रेनिंग फ़िलॉसफ़ी, सीखे गए सबक और प्रगति।"
   jsonLd={webPageSchema}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
@@ -158,7 +172,7 @@ const webPageSchema = {
             <span class="text-blue-500">Jiu-Jitsu</span>
           </h1>
           <p class="text-xl text-neutral-400 mb-10 leading-relaxed max-w-2xl">
-            2023 में शुरुआत। ब्राउन बेल्ट। क्षेत्रीय टूर्नामेंटों में हिस्सा लिया।
+            2017 में शुरुआत। 2026 की गर्मियों से ब्लैक बेल्ट (<a href={bjjFacts.blackBeltPostUrl} class="text-blue-400 hover:text-blue-300 underline">पूरी कहानी</a>)। क्षेत्रीय टूर्नामेंटों में हिस्सा लिया।
             तकनीक को कच्ची ताकत से ऊपर रखने वाली यह तकनीकी यात्रा सुरक्षा और दीर्घकालिकता पर केंद्रित है।
           </p>
 
@@ -181,10 +195,10 @@ const webPageSchema = {
               <span class="text-sm font-semibold text-white">शुरुआत {stats.startedYear}</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.competitions} प्रतियोगिता</span>
+              <span class="text-sm font-semibold text-white">{stats.competitions} प्रतियोगिताएँ</span>
             </div>
             <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek}x / सप्ताह</span>
+              <span class="text-sm font-semibold text-white">{stats.bjjDaysPerWeek} सेशन / सप्ताह</span>
             </div>
           </div>
         </div>
@@ -219,7 +233,7 @@ const webPageSchema = {
           <div class="flex flex-wrap gap-4">
             {notableMoments.map(moment => (
               <div class="flex items-center gap-2 bg-neutral-900 border border-neutral-800 rounded-full px-4 py-2">
-                <span class="text-xs font-bold text-blue-400">{moment.year}</span>
+                <span class="text-xs font-bold text-blue-400">{moment.year}</span>{' '}
                 <span class="text-sm text-neutral-300">{moment.event}</span>
               </div>
             ))}
@@ -276,15 +290,15 @@ const webPageSchema = {
           <p class="text-xs font-bold tracking-widest text-blue-500 uppercase mb-2">ट्रेनिंग</p>
           <h2 class="text-3xl md:text-4xl font-bold mb-4">BJJ ट्रेनिंग शेड्यूल</h2>
           <p class="text-neutral-400 mb-8 leading-relaxed max-w-2xl">
-            मैं एक समर्पित BJJ जिम में सप्ताह में 2-3 बार BJJ ट्रेन करता हूँ। हर सेशन में तकनीकी अभ्यास, पोज़िशनल ड्रिल्स और लाइव स्पैरिंग (रोलिंग) शामिल होते हैं।
-            मेरी फिटनेस हायरार्की में BJJ तीसरी प्राथमिकता है: <span class="text-blue-400 font-semibold">दौड़ना &gt; वेट ट्रेनिंग &gt; BJJ</span>
+            ब्लैक बेल्ट के बाद मैंने अपना जिम छोड़ दिया और एक पुराने ट्रेनिंग पार्टनर के साथ घर पर हफ्ते में कम से कम एक बार ट्रेनिंग की। हर सेशन में तकनीकी अभ्यास, पोज़िशनल ड्रिल्स और लाइव स्पैरिंग (रोलिंग) शामिल थे।
+            <span class="block mt-3 text-amber-300">{trainingNote}</span>
           </p>
 
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div class="text-2xl font-bold text-blue-400">2-3x</div>
-                <div class="text-sm text-neutral-400">प्रति सप्ताह</div>
+                <div class="text-2xl font-bold text-blue-400">रुका हुआ</div>
+                <div class="text-sm text-neutral-400">डॉक्टरों की अनुमति तक</div>
               </div>
               <div>
                 <div class="text-2xl font-bold text-blue-400">Gi & No-Gi</div>
@@ -295,8 +309,8 @@ const webPageSchema = {
                 <div class="text-sm text-neutral-400">+ रोलिंग</div>
               </div>
               <div>
-                <div class="text-2xl font-bold text-blue-400">242</div>
-                <div class="text-sm text-neutral-400">लॉग किए गए सेशन</div>
+                <div class="text-2xl font-bold text-blue-400">{bjjSessionsLogged}</div>
+                <div class="text-sm text-neutral-400">लॉग किए गए BJJ सेशन, कुल</div>
               </div>
             </div>
           </div>

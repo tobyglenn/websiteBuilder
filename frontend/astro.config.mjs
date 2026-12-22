@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { loadVideoShortRedirects } from './src/lib/videoShortRedirects.mjs';
 
 const blogRedirects = JSON.parse(readFileSync(new URL('./src/data/blog-redirects.json', import.meta.url), 'utf8'));
 const SITE_URL = 'https://tobyonfitnesstech.com';
@@ -206,6 +207,8 @@ export default defineConfig({
     '/es/pr': '/es/prs/',
     '/pt/pr': '/pt/prs/',
     '/hi/pr': '/hi/prs/',
+    // Shorts listed on their long-form video's page (src/data/videoShortParents.json).
+    ...loadVideoShortRedirects(),
   },
 
   i18n: {

@@ -114,10 +114,10 @@ const profilePageSchema = {
             PR-Board
           </span>
           <h1 data-page-title class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Zahlen lügen nicht.
+            Persönliche Rekorde
           </h1>
           <p class="text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed mb-10">
-            {totalPRs} persönliche Rekorde aus {totalWorkouts} protokollierten Workouts und {lifetimeVolumeLbs.toLocaleString()} lbs Gesamttrainingsvolumen. Jede Wiederholung verfolgt, jeder PR protokolliert.
+            {totalPRs} persönliche Rekorde aus {totalWorkouts} protokollierten Workouts und {lifetimeVolumeLbs.toLocaleString()} lbs Gesamttrainingsvolumen. Die Gewichte sind 1-Wiederholungs-Maxima, die Speediance aus meinen protokollierten Wiederholungen schätzt; Lifts über dem Maschinenlimit von {SPEEDIANCE_MAX_LBS} lb sind daher mit * markiert.
           </p>
           
           {/* Quick Stats */}
@@ -131,8 +131,8 @@ const profilePageSchema = {
               <div class="text-xs text-neutral-500 uppercase tracking-wider">Lbs Volumen</div>
             </div>
             <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-4">
-              <div class="text-2xl md:text-3xl font-black text-yellow-400">{heaviestPR.weight}{heaviestPR.weight > SPEEDIANCE_MAX_LBS && <span class="text-yellow-300" title="Speediance estimate">*</span>}</div>
-              <div class="text-xs text-neutral-500 uppercase tracking-wider">Am schwersten</div>
+              <div class="text-2xl md:text-3xl font-black text-yellow-400">{heaviestPR.weight}<span class="text-base text-neutral-400"> lbs</span>{heaviestPR.weight > SPEEDIANCE_MAX_LBS && <span class="text-yellow-300" title="Speediance estimate">*</span>}</div>
+              <div class="text-xs text-neutral-500 uppercase tracking-wider">{heaviestPR.weight > SPEEDIANCE_MAX_LBS ? "Am schwersten (geschätzt)" : "Am schwersten"}</div>
             </div>
           </div>
         </div>
@@ -221,6 +221,7 @@ const profilePageSchema = {
         <div class="max-w-2xl mx-auto text-center">
           <p class="text-neutral-500 text-sm">
             Alle PRs erfasst auf dem <strong class="text-white">Speediance Gym Monster 2S</strong>.
+            Übungsnamen werden so angezeigt, wie Speediance sie in seiner App benennt (zum Beispiel „HandsWU-1“).
             Gesamtvolumen: <strong class="text-white">{lifetimeVolumeLbs.toLocaleString()} lbs</strong> über <strong class="text-white">{totalWorkouts} Workouts</strong>.
           </p>
           {estimatedPRs.length > 0 && (

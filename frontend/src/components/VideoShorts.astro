@@ -1,0 +1,65 @@
+---
+// Shorts cut from this long-form video (src/data/videoShortParents.json).
+// Each plays in place on click (src/scripts/youtubeFacade.js, which defaults to
+// click-to-play and the page origin); the main player stays first in the page,
+// so chapter links keep seeking it. Markup is kept small because a video can
+// have 30+ Shorts and watch pages have a 300 KB HTML budget.
+interface ShortVideo {
+  id: string;
+  title: string;
+  thumbnail?: string;
+}
+interface Props {
+  shorts: ShortVideo[];
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  shorts,
+  heading = 'Shorts from this video',
+  intro = 'Short clips I cut from this recording. Tap one to play it here, or open the title on YouTube.',
+} = Astro.props;
+---
+
+{shorts.length > 0 && (
+  <section class="vshorts" aria-labelledby="video-shorts-heading">
+    <h2 id="video-shorts-heading">{heading} <span>({shorts.length})</span></h2>
+    <p>{intro}</p>
+    <ul>
+      {shorts.map((short) => (
+        <li>
+          <div class="vshorts-player" data-youtube-player data-video-id={short.id} data-video-title={short.title} data-start-time="0">
+            <button type="button" data-youtube-facade data-analytics-video-id={short.id} aria-label={`Play ${short.title}`}>
+              <img src={short.thumbnail || `https://i.ytimg.com/vi/${short.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
+            </button>
+          </div>
+          <a href={`https://www.youtube.com/shorts/${short.id}`} target="_blank" rel="noopener">{short.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style is:global>
+  .vshorts { margin-bottom: 1.5rem; border: 1px solid rgb(38 38 38); border-radius: 0.75rem; background: rgb(10 10 10); padding: 1rem; }
+  .vshorts h2 { font-size: 1.05rem; font-weight: 600; color: #fff; }
+  .vshorts h2 span, .vshorts > p { color: rgb(163 163 163); font-weight: 400; }
+  .vshorts > p { margin: 0.25rem 0 1rem; font-size: 0.875rem; }
+  .vshorts ul { display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.5rem; scroll-snap-type: x mandatory; }
+  .vshorts li { flex: none; width: 9rem; scroll-snap-align: start; }
+  .vshorts-player { position: relative; height: 0; padding-bottom: 177.78%; overflow: hidden; border-radius: 0.5rem; background: #000; }
+  .vshorts-player button { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .vshorts-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .vshorts-player button::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3.25rem; height: 2.25rem; transform: translate(-50%, -50%); border-radius: 0.75rem; background: rgb(220 38 38 / 0.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpolygon points='8 5 19 12 8 19'/%3E%3C/svg%3E") center / 1.25rem no-repeat; transition: transform 0.2s; }
+  .vshorts-player button:hover::after, .vshorts-player button:focus-visible::after { transform: translate(-50%, -50%) scale(1.1); }
+  .vshorts li > a { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.5rem; font-size: 0.75rem; font-weight: 600; line-height: 1.35; color: rgb(229 229 229); }
+  .vshorts li > a:hover { color: rgb(96 165 250); }
+  @media (min-width: 640px) { .vshorts li { width: 10rem; } .vshorts { padding: 1.25rem; } }
+  html[data-theme='light'] .vshorts { background: #fff; border-color: rgb(203 213 225); }
+  html[data-theme='light'] .vshorts h2, html[data-theme='light'] .vshorts li > a { color: rgb(15 23 42); }
+</style>
+
+<script>
+  import '../scripts/youtubeFacade.js';
+</script>

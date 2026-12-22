@@ -1,5 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { trainingStatus } from '../../data/personalFacts.js';
+
+const trainingNote = "O treino está em pausa: minha fibrilação atrial (AFib) voltou, e não vou treinar até meus médicos me liberarem.";
 
 // Disciplines are declared once; every colour, label and blurb on the page
 // comes from here so nothing has to be kept in sync by hand.
@@ -137,6 +140,11 @@ const courseSchema = {
         Uma semana típica equilibrando meus três pilares: BJJ, corrida e musculação de corpo inteiro (sem pernas).
         Tudo é priorizado: <span class="text-blue-400 font-semibold">{priorityLabel}</span>
       </p>
+      {trainingStatus.paused && (
+        <p role="note" class="mt-6 mx-auto max-w-2xl rounded-xl border border-amber-500/30 bg-amber-500/5 px-4 py-3 text-sm text-neutral-300">
+          <strong class="text-amber-300">Agora:</strong> {trainingNote} Esta é a semana que eu seguia antes disso, mantida aqui como exemplo.
+        </p>
+      )}
     </section>
 
     {/* Stats Overview */}
@@ -148,7 +156,7 @@ const courseSchema = {
         </div>
         <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">
           <div class="text-3xl font-bold text-white mb-1">{restDays}</div>
-          <div class="text-sm text-neutral-400">Dias de descanso</div>
+          <div class="text-sm text-neutral-400">{restDays === 1 ? "Dia de descanso" : "Dias de descanso"}</div>
         </div>
         {priority.map((d) => (
           <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-6 text-center">

@@ -44,13 +44,19 @@ export function isLikelyShortVideo(video = {}) {
     return false;
   }
 
+  // A known duration over the Shorts limit is long-form, even when the
+  // description mentions "short" or an old import flagged it as a Short.
+  const durationSeconds = parseVideoDurationSeconds(video.duration_iso || video.duration_formatted || video.duration);
+  if (durationSeconds > SHORT_FORM_MAX_SECONDS) {
+    return false;
+  }
+
   const text = `${video.title || ''} ${video.description || ''}`;
   if (video.is_short === true || hasShortsMarker(text)) {
     return true;
   }
 
-  const durationSeconds = parseVideoDurationSeconds(video.duration_iso || video.duration_formatted || video.duration);
-  return durationSeconds > 0 && durationSeconds <= SHORT_FORM_MAX_SECONDS;
+  return durationSeconds > 0;
 }
 
 export function isLongFormVideo(video = {}) {
