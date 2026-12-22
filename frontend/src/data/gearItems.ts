@@ -223,7 +223,7 @@ export const gearItems: GearItem[] = [
   },
   {
     slug: '8sleep-pod',
-    name: '8Sleep Pod',
+    name: 'Eight Sleep Pod 6',
     category: 'Sleep & Recovery',
     categoryEmoji: '😴',
     status: 'current',
@@ -231,7 +231,7 @@ export const gearItems: GearItem[] = [
     location: 'Bedroom',
     image: '/images/gear/8sleep-pod.jpg',
     shortDescription: 'Active thermal regulation mattress cover with automated temperature adjustments.',
-    detailIntro: 'The single highest-impact sleep environment upgrade in my setup.',
+    detailIntro: 'The single highest-impact sleep environment upgrade in my setup. I have owned most Eight Sleep generations and am just upgrading to the Pod 6.',
     details: [
       'Dynamically cools and warms throughout the night based on sleep stages and biometrics.',
       'Has drastically improved my deep sleep consistency and reduced nighttime wake-ups.',
@@ -250,7 +250,7 @@ export const gearItems: GearItem[] = [
       { label: 'Recorded Avg Sleep Score', value: formatMetric(eightSleepStats.avgScore) },
       { label: 'Recorded Avg Sleep Duration', value: `${formatMetric(eightSleepStats.avgHours, 1)}h` }
     ],
-    editorialNote: `Recorded 8Sleep sample: ${eightSleepWindowDescription}. These historical observations are separate from current WHOOP readings.`,
+    editorialNote: `Recorded Eight Sleep sample: ${eightSleepWindowDescription}, measured on my earlier Pod before the Pod 6 upgrade. These historical observations are separate from current WHOOP readings.`,
     sortOrder: 7
   },
   {
