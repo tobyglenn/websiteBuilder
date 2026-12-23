@@ -186,7 +186,7 @@ What I'd pushed for in feedback was the opposite: keep the L/R indicator and pin
 
 ### The Pilates set
 
-Speediance sent over its Pilates set for us to try. I didn't know they did that for people in the community, but others in the Speediance online community confirmed the same thing. When I realized it wasn't a permanent loan, I bought the Pilates set myself.
+I bought the Speediance Pilates set myself. Speediance later ran a promotion on it, after I'd already paid, and refunded me the difference so I got the promotion price. That's rare: most companies would have told me I was out of luck.
 
 My verdict, based mostly on watching my wife use it: if you want Pilates, it's a good purchase; if you don't, it's an easy pass. She seemed to get an effective workout from it, and the build quality matches the rest of the Speediance ecosystem.
 
