@@ -8,6 +8,7 @@ import sitemap from '@astrojs/sitemap';
 import { loadVideoShortRedirects } from './src/lib/videoShortRedirects.mjs';
 
 const blogRedirects = JSON.parse(readFileSync(new URL('./src/data/blog-redirects.json', import.meta.url), 'utf8'));
+const untranslatedGuides = new Set(JSON.parse(readFileSync(new URL('./src/data/blog-untranslated-guides.json', import.meta.url), 'utf8')));
 const SITE_URL = 'https://tobyonfitnesstech.com';
 
 const EXCLUDED_SITEMAP_PATHS = [
@@ -26,6 +27,11 @@ const shouldIncludeInSitemap = (page) => {
   const pathname = new URL(page).pathname;
   const blogSlug = pathname.match(/^\/(?:de\/|es\/|pt\/|hi\/)?blog\/([^/]+)\/$/)?.[1];
   if (blogSlug && blogRedirects[blogSlug]) return false;
+  const localizedBlog = pathname.match(/^\/(de|es|pt|hi)\/blog\/([^/]+)\/$/);
+  if (localizedBlog && untranslatedGuides.has(localizedBlog[2])
+    && !existsSync(new URL(`./src/generated/blog-translations/${localizedBlog[1]}/${localizedBlog[2]}.json`, import.meta.url))) {
+    return false;
+  }
   if (pathname === '/speediance/workouts/' && process.env.PUBLIC_WORKOUT_HUB_ENABLED !== 'true') {
     return false;
   }
