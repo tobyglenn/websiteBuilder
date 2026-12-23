@@ -56,20 +56,27 @@ for (const path of malformed) {
   if (!target) throw new Error(`Invalid malformed-path mapping: ${path}`);
   alias(path, target);
 }
-// Read redirect stubs from the actual build to include automatic and manual aliases.
-for (const locale of ['', ...locales]) {
-  const prefix = locale ? `/${locale}` : '';
-  const directory = join(dist, prefix, 'blog');
-  for (const entry of readdirSync(directory, {withFileTypes:true})) {
-    if (!entry.isDirectory()) continue;
-    const htmlPath = join(directory, entry.name, 'index.html');
-    if (!existsSync(htmlPath)) continue;
-    const html = readFileSync(htmlPath, 'utf8');
-    if (!/http-equiv=["']refresh["']/i.test(html)) continue;
-    const canonical = html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)?.[1];
-    if (!canonical || new URL(canonical).origin !== origin) throw new Error(`Invalid blog redirect: ${htmlPath}`);
-    alias(`${prefix}/blog/${entry.name}/`, new URL(canonical).pathname);
-  }
+// Read every redirect page in the build (blog merges, Shorts grouped under
+// their main video, /pr/ and others) so Cloudflare can answer with a real 301
+// instead of a page that bounces visitors.
+const walk = (directory) => readdirSync(directory, {withFileTypes:true}).flatMap(entry => {
+  if (!entry.isDirectory() || entry.name.startsWith('_') || entry.name === 'pagefind') return [];
+  const child = join(directory, entry.name);
+  return [child, ...walk(child)];
+});
+for (const directory of walk(dist)) {
+  const htmlPath = join(directory, 'index.html');
+  if (!existsSync(htmlPath)) continue;
+  const html = readFileSync(htmlPath, 'utf8');
+  if (!/http-equiv=["']refresh["']/i.test(html)) continue;
+  const canonical = html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)/i)?.[1];
+  if (!canonical) throw new Error(`Invalid redirect page: ${htmlPath}`);
+  // Redirects to other hosts (app subdomains, GitHub Pages games) stay as pages.
+  if (new URL(canonical, origin).origin !== origin) continue;
+  const path = `/${directory.slice(dist.length + 1).split(/[\\/]/).join('/')}/`;
+  const target = new URL(canonical, origin).pathname;
+  if (path === target) continue;
+  alias(path, target);
 }
 for (const [path, target] of aliases) {
   const variants = new Set([path]);

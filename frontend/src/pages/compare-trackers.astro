@@ -11,62 +11,7 @@ const whoopAvgRecovery = 54.9;
 const whoopAvgHRV = 36.6;
 const whoopAvgRHR = 66.6;
 
-const jsonLdProducts = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "WHOOP 4.0",
-    "description": "24/7 fitness and health tracker with continuous heart rate monitoring, HRV, sleep tracking, and recovery insights.",
-    "brand": { "@type": "Brand", "name": "WHOOP" },
-    "offers": {
-      "@type": "Offer",
-      "price": "239",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.2",
-      "reviewCount": "15000"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Garmin Fenix 7",
-    "description": "Premium multisport GPS watch with advanced training features, mapping, and 24/7 health monitoring.",
-    "brand": { "@type": "Brand", "name": "Garmin" },
-    "offers": {
-      "@type": "Offer",
-      "price": "599",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.7",
-      "reviewCount": "8000"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Apple Watch Ultra 2",
-    "description": "Premium GPS + Cellular smartwatch with advanced health sensors, dual speakers, and precision GPS.",
-    "brand": { "@type": "Brand", "name": "Apple" },
-    "offers": {
-      "@type": "Offer",
-      "price": "799",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "12000"
-    }
-  }
-];
+// No Product markup: this page compares devices but has no review data to mark up.
 
 const comparisonFeatures = [
   { feature: "Cost", whoop: "$239", garmin: "$599", apple: "$799" },
@@ -145,7 +90,6 @@ const appleCons = [
   title="WHOOP vs Garmin vs Apple Watch | Toby on Fitness Trackers"
   description={`Honest comparison of WHOOP, Garmin and Apple Watch based on real data: ${garminRuns} runs on Garmin, 1500+ days on WHOOP.`}
   breadcrumbs={[{ name: "Home", url: "/" }, { name: "Compare", url: "/compare" }]}
-  jsonLd={jsonLdProducts}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
 

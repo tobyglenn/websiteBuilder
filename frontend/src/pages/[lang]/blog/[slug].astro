@@ -20,6 +20,8 @@ import {
   type LocalizedBlogPost,
 } from '../../../lib/localizedBlogPosts';
 import { MANUAL_REDIRECTS } from '../../../lib/blogSlugRedirects';
+import UNTRANSLATED_GUIDES from '../../../data/blog-untranslated-guides.json';
+import { CANONICAL_BLOG_POSTS } from '../../../lib/blogPosts';
 
 const UI = {
   de: {
@@ -69,13 +71,22 @@ const UI = {
 } as const;
 
 export function getStaticPaths() {
+  const englishTitle = (slug: string) => CANONICAL_BLOG_POSTS.find((post) => post.slug === slug)?.title || slug;
   return BLOG_TRANSLATION_LOCALES.flatMap((lang) => {
     const posts = getLocalizedBlogPosts(lang);
     const redirects = Object.entries(MANUAL_REDIRECTS).flatMap(([slug, target]) => {
       const destination = posts.find(post => post.slug === target);
-      return destination ? [{ ...destination, slug }] : [];
+      if (destination) return [{ ...destination, slug }];
+      // Merged guides that are not translated yet: send the old translated
+      // address to the English guide instead of leaving it missing.
+      return [{ slug, title: englishTitle(target), excerpt: '', redirectToEnglish: true } as unknown as LocalizedBlogPost];
     });
-    return [...posts, ...redirects].map((post) => ({
+    // Guides rewritten on December 23, 2026 had their stale translations removed.
+    // Their old translated addresses go to the English guide until new translations exist.
+    const untranslated = (UNTRANSLATED_GUIDES as string[])
+      .filter((slug) => !posts.some((post) => post.slug === slug))
+      .map((slug) => ({ slug, title: englishTitle(slug), excerpt: '', redirectToEnglish: true } as unknown as LocalizedBlogPost));
+    return [...posts, ...redirects, ...untranslated].map((post) => ({
       params: { lang, slug: post.slug },
       props: { lang, post },
     }));
@@ -167,9 +178,9 @@ const usesMuseArtwork = post.slug === "what-changed-my-mind-about-muse" && post.
 // The old slug stays out of the sitemap (see EXCLUDED_SITEMAP_PATHS in
 // astro.config.mjs) and renders a redirect page whose canonical points
 // at the new localized URL.
-const redirectSlug = MANUAL_REDIRECTS[post.slug];
+const redirectSlug = MANUAL_REDIRECTS[post.slug] || ((post as { redirectToEnglish?: boolean }).redirectToEnglish ? post.slug : undefined);
 if (redirectSlug) {
-  const redirectUrl = `/${lang}/blog/${redirectSlug}/`;
+  const redirectUrl = (post as { redirectToEnglish?: boolean }).redirectToEnglish ? `/blog/${redirectSlug}/` : `/${lang}/blog/${redirectSlug}/`;
   const redirectDescription = (post.excerpt?.slice(0, 155) || post.title).replace(/"/g, '&quot;');
   const escapedTitle = post.title.replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return new Response(

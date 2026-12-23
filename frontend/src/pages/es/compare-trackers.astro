@@ -12,62 +12,7 @@ const whoopAvgRecovery = 54.9;
 const whoopAvgHRV = 36.6;
 const whoopAvgRHR = 66.6;
 
-const jsonLdProducts = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "WHOOP 4.0",
-    "description": "Tracker de fitness y salud 24/7 con monitoreo continuo de frecuencia cardíaca, HRV, seguimiento del sueño e información sobre recuperación.",
-    "brand": { "@type": "Brand", "name": "WHOOP" },
-    "offers": {
-      "@type": "Offer",
-      "price": "239",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.2",
-      "reviewCount": "15000"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Garmin Fenix 7",
-    "description": "Reloj GPS multideporte premium con funciones avanzadas de entrenamiento, mapas y monitoreo de salud 24/7.",
-    "brand": { "@type": "Brand", "name": "Garmin" },
-    "offers": {
-      "@type": "Offer",
-      "price": "599",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.7",
-      "reviewCount": "8000"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Apple Watch Ultra 2",
-    "description": "Smartwatch premium con GPS + Cellular, sensores avanzados de salud, altavoces duales y GPS de precisión.",
-    "brand": { "@type": "Brand", "name": "Apple" },
-    "offers": {
-      "@type": "Offer",
-      "price": "799",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "12000"
-    }
-  }
-];
+// No Product markup: this page compares devices but has no review data to mark up.
 
 const comparisonFeatures = [
   { feature: "Costo", whoop: "$239", garmin: "$599", apple: "$799" },
@@ -146,7 +91,6 @@ const appleCons = [
   title="WHOOP vs Garmin vs Apple Watch | Toby sobre trackers de fitness"
   description={`Comparación honesta de WHOOP, Garmin y Apple Watch basada en datos reales: ${garminRuns} carreras con Garmin, más de 1500 días con WHOOP.`}
   breadcrumbs={[{ name: "Inicio", url: "/" }, { name: "Comparar", url: "/compare" }]}
-  jsonLd={jsonLdProducts}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
 

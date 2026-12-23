@@ -214,11 +214,11 @@ test('loads exactly one canonical translation source per slug', async () => {
   const posts = await loadSourcePosts();
   assert.equal(posts.length, new Set(posts.map((post) => post.slug)).size);
 
-  const speediance = posts.filter((post) =>
-    post.slug === '2026-08-16-speediance-partner-custom-workouts-are-finally-here'
+  const healthyFoods = posts.filter((post) =>
+    post.slug === 'healthy-foods-can-still-make-you-gain-fat-heres-why'
   );
-  assert.equal(speediance.length, 1);
-  assert.match(speediance[0].title, /Surprise Update That Changes Everything/);
+  assert.equal(healthyFoods.length, 1);
+  assert.match(healthyFoods[0].title, /Healthy Foods/);
 });
 
 
