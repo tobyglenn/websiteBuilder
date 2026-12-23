@@ -135,12 +135,9 @@ const compactText = (value = '', maxChars = MAX_TITLE_LENGTH) => {
 };
 
 const TITLE_SEPARATOR = /\s+[|—–-]\s+/u;
-const DANGLING_TITLE_WORDS = /\s+(?:and|or|for|to|the|of|with|a|an|in|on|your|my|see|vs\.?|&)$/iu;
-const TRAILING_TITLE_PUNCTUATION = /[|:;,.!?…\-—–&]+$/u;
 
-// Shorten a title without ever cutting a word in half. First drop trailing
-// " | Brand" or " - context" segments, then cut at a space and drop any
-// connecting word left dangling at the end. Too long beats broken.
+// Shorten a title by dropping trailing " | Brand" or " - context" segments.
+// Never cut the headline itself. Too long beats broken.
 const trimTitleForSerp = (value = '', maxChars = MAX_TITLE_LENGTH) => {
   const normalized = normalizeText(value);
   if (countChars(normalized) <= maxChars) return normalized;
@@ -156,17 +153,10 @@ const trimTitleForSerp = (value = '', maxChars = MAX_TITLE_LENGTH) => {
     if (countChars(joined) <= maxChars && countChars(joined) >= 20) return joined;
   }
 
-  const clipped = Array.from(normalized).slice(0, maxChars + 1).join('');
-  const lastSpaceIndex = clipped.lastIndexOf(' ');
-  if (lastSpaceIndex < 20) return normalized;
-
-  let shortened = clipped.slice(0, lastSpaceIndex).trim();
-  for (let i = 0; i < 3; i += 1) {
-    const next = shortened.replace(TRAILING_TITLE_PUNCTUATION, '').trim().replace(DANGLING_TITLE_WORDS, '').trim();
-    if (next === shortened) break;
-    shortened = next;
-  }
-  return shortened || normalized;
+  // The headline itself is still too long. Keep it whole: search engines shorten
+  // long titles on their own, and a title cut mid-sentence ("...and the Cost")
+  // reads as broken in results and in browser tabs.
+  return segments[0].trim() || normalized;
 };
 
 const sanitizeDescriptionForTitle = (rawDescription = '') => {

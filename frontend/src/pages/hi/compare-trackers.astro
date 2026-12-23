@@ -12,62 +12,7 @@ const whoopAvgRecovery = 54.9;
 const whoopAvgHRV = 36.6;
 const whoopAvgRHR = 66.6;
 
-const jsonLdProducts = [
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "WHOOP 4.0",
-    "description": "24/7 फिटनेस और हेल्थ ट्रैकर, जिसमें लगातार हार्ट रेट मॉनिटरिंग, HRV, स्लीप ट्रैकिंग और रिकवरी इनसाइट्स मिलते हैं।",
-    "brand": { "@type": "Brand", "name": "WHOOP" },
-    "offers": {
-      "@type": "Offer",
-      "price": "239",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.2",
-      "reviewCount": "15000"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Garmin Fenix 7",
-    "description": "प्रीमियम मल्टीस्पोर्ट GPS वॉच, जिसमें एडवांस्ड ट्रेनिंग फीचर्स, मैप्स और 24/7 हेल्थ मॉनिटरिंग है।",
-    "brand": { "@type": "Brand", "name": "Garmin" },
-    "offers": {
-      "@type": "Offer",
-      "price": "599",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.7",
-      "reviewCount": "8000"
-    }
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Apple Watch Ultra 2",
-    "description": "प्रीमियम GPS + Cellular स्मार्टवॉच, जिसमें एडवांस्ड हेल्थ सेंसर, डुअल स्पीकर्स और प्रिसीजन GPS है।",
-    "brand": { "@type": "Brand", "name": "Apple" },
-    "offers": {
-      "@type": "Offer",
-      "price": "799",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "reviewCount": "12000"
-    }
-  }
-];
+// No Product markup: this page compares devices but has no review data to mark up.
 
 const comparisonFeatures = [
   { feature: "कीमत", whoop: "$239", garmin: "$599", apple: "$799" },
@@ -146,7 +91,6 @@ const appleCons = [
   title="WHOOP vs Garmin vs Apple Watch | Toby की फिटनेस ट्रैकर तुलना"
   description={`WHOOP, Garmin और Apple Watch की ईमानदार तुलना, असली डेटा के आधार पर: Garmin पर ${garminRuns} रन, WHOOP के साथ 1500+ दिन।`}
   breadcrumbs={[{ name: "होम", url: "/" }, { name: "तुलना", url: "/compare" }]}
-  jsonLd={jsonLdProducts}
 >
   <main class="min-h-screen bg-neutral-950 text-white">
 

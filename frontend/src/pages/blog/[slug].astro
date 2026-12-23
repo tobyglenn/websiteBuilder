@@ -32,7 +32,16 @@ function formatPostDate(value = '') {
 }
 
 export function getStaticPaths() {
-  return DYNAMIC_BLOG_POSTS.map(post => ({
+  const dynamicSlugs = new Set(DYNAMIC_BLOG_POSTS.map(post => post.slug));
+  const canonicalBySlug = new Map(BLOG_POSTS.map(post => [post.slug, post]));
+  // Merged Markdown posts have no catalog row, so they need their own redirect page.
+  const redirectOnly = Object.entries(BLOG_REDIRECTS)
+    .filter(([slug]) => !dynamicSlugs.has(slug) && !canonicalBySlug.has(slug))
+    .map(([slug, target]) => {
+      const destination = BLOG_POSTS.find(post => post.slug === target);
+      return { slug, title: destination?.title || slug, excerpt: destination?.excerpt || '' };
+    });
+  return [...DYNAMIC_BLOG_POSTS, ...redirectOnly].map(post => ({
     params: { slug: post.slug },
     props: { post },
   }));
