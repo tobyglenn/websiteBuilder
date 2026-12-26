@@ -445,7 +445,8 @@ const schema = {
   h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
   h3 { font-size: 1.05rem; line-height: 1.5; font-weight: 650; }
   p { line-height: 1.75; }
-  .overview { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3rem; }
+  .overview { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 0 3rem; }
+  .overview .tags { grid-row: 1 / span 2; align-self: start; margin-bottom: 1.6rem; }
   .prose { max-width: 47rem; color: var(--color-neutral-300); }
   .prose p + p { margin-top: 1rem; }
   .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }

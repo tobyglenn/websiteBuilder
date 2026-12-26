@@ -298,6 +298,61 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
     description: 'Fitness utilities for remembering what happened in training and keeping everyday habits visible.',
     projects: [
       {
+        slug: 'open-gm', title: 'Open GM', status: 'Open source',
+        description: 'Hands-free voice control for the Speediance Gym Monster, plus a workout manager in your browser. Free, open source, and no USB dongle.',
+        tags: ['Speediance', 'Voice control', 'Mac + iPhone + Android', 'Workout planning', 'MIT license'],
+        heroImage: {
+          src: '/images/projects/open-gm/hero.png',
+          alt: 'Open Manager progress page with weekly volume bars, next to the Open GM phone remote showing 25 lbs with the weight off',
+          caption: 'Open Manager on the left, the Open GM phone remote on the right. Both are showing demo data.',
+          aspect: 'wide',
+        },
+        overview: [
+          'With both hands on the bar, the last thing you want is to reach for a touchscreen. Open GM lets you say “Fred, turn on” or “Fred, add 10 pounds” and the Gym Monster does it. Your phone recognizes the words itself, so your voice is not sent to a server.',
+          'The second half is Open Manager, a website that runs on your own Mac. Build workouts from the Speediance exercise library, drag them onto a calendar, and see your history set by set with charts and personal records.',
+          'It is unofficial: Speediance does not make or support it. The code is public under the MIT license and builds on work other Gym Monster owners shared, credited in the repository.',
+        ],
+        features: [
+          { title: 'Say it the way you would say it', description: 'Turn the weight on or off, add, remove or set weight, switch between barbell and dumbbell, change modes, pause, skip, or go to the next screen. “Stop” turns the weight off, and one sentence can hold two commands.' },
+          { title: 'A remote on your phone', description: 'Every command also has a button. You can mirror the Gym Monster screen to your phone and tap it from there.' },
+          { title: 'Exercise details on the machine', description: 'Optional cards on the Gym Monster show the current exercise, your last sets, your progress, and any note you wrote for that movement.' },
+          { title: 'Plan the month', description: 'Build workouts, drag them onto the calendar, and compare what you planned with what you finished.' },
+          { title: 'A coach that remembers', description: 'Get a weekly plan from your history, your free days and your time. Tell it you skipped a day or a shoulder hurts and it changes the plan.' },
+          { title: 'Open to your own tools', description: 'Connect an AI assistant such as Claude, or subscribe to your workouts in your calendar app. You create the access and can switch it off at any time.' },
+        ],
+        gallery: [
+          {
+            src: '/images/projects/open-gm/progress.png',
+            alt: 'Open Manager progress page with sessions, time, volume and calories, weekly volume bars and a training heatmap',
+            title: 'Progress',
+            description: 'Volume, time and calories by week, a training heatmap, and sets per muscle. Demo data.',
+          },
+          {
+            src: '/images/projects/open-gm/calendar.png',
+            alt: 'Open Manager training calendar for a month with push, pull and leg days marked as finished, missed or planned',
+            title: 'Calendar',
+            description: 'Finished, missed and planned workouts together in one month. Demo data.',
+          },
+        ],
+        steps: [
+          { title: 'Check what you need', description: 'An Apple silicon Mac with macOS 14 or later, and a Gym Monster on the same Wi-Fi.' },
+          { title: 'Download the Mac app', description: 'Get OpenGM for Mac from the release page, open the zip, and move the app to Applications. It is signed and has been checked by Apple.' },
+          { title: 'Follow Wi-Fi Pairing', description: 'The app walks you through each step, including installing a small helper on the Gym Monster. Allow time for one slow restart of the machine.' },
+          { title: 'Add your phone', description: 'Plug in an Android phone and the Mac app installs Open GM on it. The iPhone app is not in the App Store yet; for now it has to be built from the source code.' },
+          { title: 'Start light', description: 'Try it with the weight off first, then at the lightest setting, with the machine’s own off control in reach.' },
+        ],
+        updates: [
+          { date: 'Dec 25, 2026', title: 'Open GM 1.2.0 for Mac', description: 'The first ready-made download. Setup, Open Manager and the Android app are all inside.' },
+        ],
+        notes: 'Voice commands change real resistance, so keep the machine’s own off control in reach. The controls have been tried on one Gym Monster 2S with Speediance 3.17. Spoken commands in a real workout and Open Manager with a real Speediance account still need testing. Speediance has no public API, so an update on their side can break things.',
+        links: [
+          { label: 'Download for Mac', href: 'https://github.com/tobyglenn/open-gm/releases/latest' },
+          { label: 'View the source code', href: 'https://github.com/tobyglenn/open-gm' },
+          { label: 'All voice commands', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
+          { label: 'Privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
+        ],
+      },
+      {
         slug: 'bjj-buddy', title: 'BJJ Buddy', status: 'Project',
         description: 'A Brazilian Jiu-Jitsu companion for logging rolls, organizing techniques, and following grappling progress.',
         tags: ['BJJ', 'React Native', 'Expo', 'Training log', 'Grappling'],

@@ -18,6 +18,7 @@ const EXCLUDED_SITEMAP_PATHS = [
   /^\/(?:de\/|es\/|pt\/|hi\/)?podcasts\/openclaw\/?$/,  // redirect pages (deleted 2026-07-04) -> /{locale}/podcasts/
   /^\/gear\/openclaw-mac-studio\/?$/,  // redirect page (removed 2026-07-30) -> /gear/openclaw-m1-mac-mini/
   /^\/(?:mma-rpg|gridbound-realms|bjj-buddy|nutritrack)\/?$/,
+  /^\/(?:opengm|open-gm)\/?$/,  // short links -> /projects/open-gm/
   /^\/(?:(?:de|es|pt|hi)\/)?blog\/(?:2025-09-09-discover-the-truth-behind-workout-tech-transparency|i-pulled-260-pounds-on-the-speediance-2s-did-it-break|speediance-2s-260-lb-lat-pulldown|speediance-broke-partner-mode-lost-free-lift-feature|the-submission-that-could-have-ended-everything|why-running-might-have-saved-my-life)\/$/,
   /^\/(?:(?:de|es|pt|hi)\/)?blog\/mflx3omqzw\/$/,  // slug renamed 2026-09-30; old URLs render redirect pages
   /^\/(?:(?:de|es|pt|hi)\/)?videos\/all\.json\/$/,  // data endpoint backing the /videos/ "Load more" grid
@@ -199,6 +200,8 @@ export default defineConfig({
     '/gridbound-realms': 'https://clawdassistant85-netizen.github.io/gridbound-realms/',
     '/bjj-buddy': 'https://bjj-buddy.tobyonfitnesstech.com',
     '/nutritrack': 'https://nutritrack.tobyonfitnesstech.com',
+    '/opengm': '/projects/open-gm/',
+    '/open-gm': '/projects/open-gm/',
     // 404 fixes 2026-10-06: deleted OpenClaw podcast archive pages (2026-07-04)
     '/podcasts/openclaw': '/podcasts/',
     '/de/podcasts/openclaw': '/de/podcasts/',
