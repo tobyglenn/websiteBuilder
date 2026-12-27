@@ -1,6 +1,7 @@
 import { captureEvent } from '../lib/analytics.js';
 
-const storageKey = 'toft-home-youtube-v1';
+// v2: v1 could hold an 'all' saved while All was the default, not picked by the visitor.
+const storageKey = 'toft-home-youtube-v2';
 const normalize = (value) =>
   value
     .toLowerCase()
@@ -36,7 +37,8 @@ function mountYouTube() {
     year: 'numeric',
     timeZone: 'UTC',
   });
-  let format = 'all';
+  const defaultFormat = root.dataset.defaultFormat;
+  let format = defaultFormat;
   let limit = pageSize;
   let catalog;
   let loading = false;
@@ -180,7 +182,7 @@ function mountYouTube() {
   get('.yt-empty button').addEventListener(
     'click',
     () => {
-      format = 'all';
+      format = defaultFormat;
       input.value = '';
       apply();
       input.focus();
@@ -195,7 +197,7 @@ function mountYouTube() {
     },
     { signal }
   );
-  if (format !== 'all' || input.value) apply();
+  if (format !== defaultFormat || input.value) apply();
   captureEvent('homepage_video_selection', {
     mode: 'featured',
     video_id: get('.yt-cover').dataset.analyticsContentSlug,

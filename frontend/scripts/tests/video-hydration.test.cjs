@@ -59,10 +59,15 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
               frames: doc.querySelectorAll('#youtube iframe').length,
               cards: doc.querySelectorAll('#home-video-results a').length,
               link: doc.querySelector('.yt-cta').href,
+              pressed: Array.from(doc.querySelectorAll('.yt-formats [aria-pressed="true"]'), b => b.dataset.filter),
+              fullCards: Array.from(doc.querySelectorAll('#home-video-results .yt-meta'))
+                .filter(meta => meta.textContent.startsWith(doc.querySelector('#youtube').dataset.full)).length,
             };
           }, html);
           assert.equal(preview.frames, 0);
           assert.equal(preview.cards, 12);
+          assert.deepEqual(preview.pressed, ['full']);
+          assert.equal(preview.fullCards, 12);
           await page.locator('.home-lab[data-ready]').waitFor();
           const cover = page.locator('.yt-cover');
           assert.equal(await cover.getAttribute('href'), preview.link);

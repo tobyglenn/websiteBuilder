@@ -14,6 +14,9 @@ const copy={
 const [featured, description, watch, library, all, full, shorts, search, more, empty, clear,
   format, plural, browse, error, retry, loading, fullLabel, singular] = copy[lang as keyof typeof copy] ?? copy.en;
 const videos = [...VIDEOS].sort((a, b) => b.published_at.localeCompare(a.published_at));
+// The library opens on full videos. homeYouTube.js reads the same default from data-default-format.
+const defaultFormat = 'full';
+const fullVideos = videos.filter(video => !video.is_short);
 // The localized introduction describes this particular episode.
 const selected = videos.find(video => video.id === '_2CE47cyRMw');
 const feature = selected ?? videos.find(video => !video.is_short) ?? videos[0];
@@ -31,7 +34,7 @@ const linkProps = (video: typeof videos[number]) => ({
 <section id="youtube" data-home-panel="youtube" lang={lang}
   data-homepage-section="video-hub" data-homepage-title="YouTube" data-homepage-purpose="video-discovery"
   data-full={fullLabel} data-short={shorts} data-loading={loading}
-  data-plural={plural} data-singular={singular}>
+  data-plural={plural} data-singular={singular} data-default-format={defaultFormat}>
   <div class="wrap">
     <div class="yt-feature" data-video-location="homepage_featured">
       <div class="yt-copy">
@@ -54,9 +57,9 @@ const linkProps = (video: typeof videos[number]) => ({
     <div class="yt-tools">
       <h2>{library}</h2>
       <div class="yt-formats" role="group" aria-label={format} hidden>
-        {[all,full,shorts].map((label,index) => (
-          <button type="button" data-filter={['all','full','short'][index]}
-            aria-controls="home-video-results" aria-pressed={index===0 ? 'true' : 'false'}>{label}</button>
+        {[['all',all],['full',full],['short',shorts]].map(([value,label]) => (
+          <button type="button" data-filter={value}
+            aria-controls="home-video-results" aria-pressed={value===defaultFormat ? 'true' : 'false'}>{label}</button>
         ))}
       </div>
       <label class="yt-find" hidden>
@@ -65,11 +68,11 @@ const linkProps = (video: typeof videos[number]) => ({
       </label>
     </div>
     <div class="yt-summary">
-      <span class="yt-count" role="status">{videos.length.toLocaleString(lang)} {plural}</span>
+      <span class="yt-count" role="status">{fullVideos.length.toLocaleString(lang)} {plural}</span>
       <a href={lang==='en'?'/videos/':`/${lang}/videos/`}>{browse} <span aria-hidden="true">↗</span></a>
     </div>
     <div id="home-video-results" class="yt-grid">
-      {videos.slice(0, 12).map(video => (
+      {fullVideos.slice(0, 12).map(video => (
         <a {...linkProps(video)}>
           <div class="yt-still">
             <img width="480" height="270" alt="" loading="lazy" src={video.thumbnail} />
