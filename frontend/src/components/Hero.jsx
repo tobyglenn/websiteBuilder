@@ -11,6 +11,8 @@ const copy = {
 
 export default function Hero({lang='en', feature}) {
   const t=copy[lang] || copy.en;
+  const apps = feature.slug === 'pogo-fleet-pokemon-go-automation-mac-windows';
+  const downloads = { en: 'See apps and downloads', es: 'Ver aplicaciones y descargas', de: 'Apps und Downloads', pt: 'Ver aplicativos e downloads', hi: 'ऐप और डाउनलोड देखें' };
   const prefix=lang==='en'?'':`/${lang}`;
   return <section className="home-intro" data-page-intro data-homepage-section="weekly-pick" data-homepage-title="Compact introduction and weekly pick" data-homepage-purpose="orientation" data-homepage-layout-version="interactive-2026-12-21">
     <div className="home-intro-grid">
@@ -23,11 +25,11 @@ export default function Hero({lang='en', feature}) {
         </nav>
       </div>
       <a href={feature.href} className="weekly-pick-card" aria-label={`${t.pick}: ${feature.title}`} data-analytics-event="content_card_click" data-analytics-content-type="blog" data-analytics-position="homepage_weekly_pick" data-analytics-content-slug={feature.slug} data-analytics-content-title={feature.title} data-analytics-item-position="1">
-        <img src={feature.image} srcSet={feature.responsiveImage?.srcset} sizes={feature.responsiveImage?.sizes} alt={feature.imageAlt} width="160" height="120" loading="lazy" decoding="async" />
+        <img src={feature.image} srcSet={feature.responsiveImage?.srcset} sizes={feature.responsiveImage?.sizes} style={apps ? {objectFit: 'contain'} : undefined} alt={feature.imageAlt} width="160" height="120" loading="lazy" decoding="async" />
         <article data-weekly-pick={feature.week}>
           <p className="weekly-pick-label">{t.pick}</p>
           <h2>{feature.title}</h2>
-          <span>{t.read} <ArrowRight size={14} aria-hidden="true" /></span>
+          <span>{apps ? downloads[lang] || downloads.en : t.read} <ArrowRight size={14} aria-hidden="true" /></span>
         </article>
       </a>
     </div>

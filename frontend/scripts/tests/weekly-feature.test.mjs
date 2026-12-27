@@ -41,3 +41,12 @@ test('ignores incomplete and future articles and is independent of catalog order
   assert.equal(selectWeeklyPost(invalid, now), null);
   assert.equal(selectWeeklyPost([posts[0]], now).slug, 'post-0');
 });
+
+test('PoGO Fleet is featured only when published and during the selected week', () => {
+  const fleet = { ...posts[0], slug: 'pogo-fleet-pokemon-go-automation-mac-windows', published_at: '2026-12-26' };
+  const newer = { ...posts[1], slug: 'newer', published_at: '2026-12-27' };
+  const catalog = [newer, fleet, ...posts];
+  assert.notEqual(selectWeeklyPost(catalog, new Date('2026-12-24T17:00:00Z')).slug, fleet.slug);
+  assert.equal(selectWeeklyPost(catalog, new Date('2026-12-28T04:59:59Z')), fleet);
+  assert.equal(selectWeeklyPost(catalog, new Date('2026-12-28T05:00:00Z')), newer);
+});
