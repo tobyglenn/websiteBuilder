@@ -3,8 +3,9 @@ import { captureEvent } from '../lib/analytics.js';
 
 function mountHome() {
   const root = document.querySelector('.home-lab');
+  if (!root || root.dataset.ready) return;
   const header = root.querySelector('[data-home-tabs]');
-  if (!root || !header || root.dataset.ready) return;
+  if (!header) return;
   root.dataset.ready = 'true';
   const controller = new AbortController();
   const { signal } = controller;
