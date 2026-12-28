@@ -1,0 +1,11 @@
+---
+// The site scrolls smoothly, and the client router replaces the history entry
+// while the page loads, which cancels that scroll. Jump instantly instead so a
+// direct visit to /projects/#games lands on the section.
+---
+
+<script is:inline>
+  if (location.hash) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }
+</script>

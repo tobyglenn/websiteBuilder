@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 
 import { projectGroups, projectHref } from '../../data/projects';
+import ScrollToHash from '../../components/projects/ScrollToHash.astro';
 
 const allProjects = projectGroups.flatMap((group) => group.projects.map((project) => ({
   ...project,
@@ -59,7 +60,7 @@ const projectSchema = {
 
       <div class="space-y-14 py-10">
         {projectGroups.map((group) => (
-          <section id={group.id} aria-labelledby={`${group.id}-heading`}>
+          <section id={group.id} class="scroll-mt-24" aria-labelledby={`${group.id}-heading`}>
             <div class="mb-6 max-w-3xl">
               <p class="text-xs font-bold uppercase tracking-widest text-neutral-500">{group.eyebrow}</p>
               <h2 id={`${group.id}-heading`} class="mt-2 text-2xl font-bold text-white">{group.title}</h2>
@@ -119,4 +120,5 @@ const projectSchema = {
       </div>
     </div>
   </main>
+  <ScrollToHash />
 </Layout>

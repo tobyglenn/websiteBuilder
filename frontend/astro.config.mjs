@@ -198,8 +198,8 @@ export default defineConfig({
     '/hi/affiliate': '/hi/disclosure/',
     '/mma-rpg': 'https://clawdassistant85-netizen.github.io/mma-rpg/',
     '/gridbound-realms': 'https://clawdassistant85-netizen.github.io/gridbound-realms/',
-    '/bjj-buddy': 'https://bjj-buddy.tobyonfitnesstech.com',
-    '/nutritrack': 'https://nutritrack.tobyonfitnesstech.com',
+    '/bjj-buddy': 'https://bjj-buddy.pages.dev/',
+    '/nutritrack': 'https://tobyglenn.github.io/nutritrack/',
     '/opengm': '/projects/open-gm/',
     '/open-gm': '/projects/open-gm/',
     // 404 fixes 2026-10-06: deleted OpenClaw podcast archive pages (2026-07-04)

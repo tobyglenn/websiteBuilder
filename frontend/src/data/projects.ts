@@ -97,6 +97,24 @@ function gameProject(slug: string): Project {
 
 export const projectGroups: { id: string; eyebrow: string; title: string; description: string; projects: Project[] }[] = [
   {
+    id: 'writing', eyebrow: 'Writing', title: 'Writing and reading tools',
+    description: 'Apps for writing documents on a Mac and reading them on other devices.',
+    projects: [
+      {
+        // The full guide is src/pages/markdown-shelf.astro.
+        slug: 'markdown-shelf', title: 'Markdown Shelf', status: stores.some((store) => store.url) ? 'Live' : 'Coming soon',
+        description: 'A free Markdown editor for the Mac that shows the finished page as you type, and a reader that puts your recent documents on iPhone, iPad, Apple Vision Pro and Android.',
+        tags: ['Markdown', 'Mac + iPhone + Android', 'MIT license'],
+        heroImage: {
+          src: '/images/projects/markdown-shelf/mac-editor.webp',
+          alt: 'Markdown Shelf on a Mac, with Markdown on the left and the finished page on the right',
+        },
+        overview: [], features: [], steps: [], notes: '',
+        links: [{ label: 'Download for Mac', href: macDownload }],
+      },
+    ],
+  },
+  {
     id: 'automation', eyebrow: 'Automation', title: 'Pokémon GO automation',
     description: 'Reusable Python workflows for connected phones, with personal device configuration kept outside the source code.',
     projects: [{
@@ -163,75 +181,8 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
     }],
   },
   {
-    id: 'games', eyebrow: 'Games', title: 'Playable experiments',
-    description: 'Browser games built around fighting, tactics, and the choices that make a round interesting.',
-    projects: [
-      {
-        slug: 'mma-rpg', title: 'MMA RPG', status: 'Live',
-        description: 'A browser fighting RPG with an arena, training room, and stand-up and ground-game controls.',
-        tags: ['Fighting', 'RPG', 'Browser game', 'JavaScript', 'HTML5 Canvas'],
-        heroImage: {
-          src: '/images/projects/mma-rpg/hero.png',
-          alt: 'MMA RPG title screen and fighter archetype selection',
-          caption: 'Turn-based mixed martial arts RPG interface with Brawler and Featherweight fighter archetypes.',
-          aspect: 'wide',
-        },
-        overview: [
-          'MMA RPG brings the tactical tension of mixed martial arts into a responsive browser-based game. Built collaboratively with Digi, the game translates striking, clinch fighting, takedowns, ground-and-pound, and submission transitions into clean turn-based decisions.',
-          'The project solves the challenge of making a sport with dynamic positional shifts readable on screens of any size. Players navigate a full career loop: training in the weight room to build stamina and power, managing camp fatigue, and stepping into the cage under the roar of the crowd hype meter.',
-        ],
-        features: [
-          { title: 'Stand-up & Ground State Machines', description: 'Fights transition smoothly between orthodox striking range, Thai clinch knees, double-leg takedown shots, half guard scrambles, and full mount.' },
-          { title: 'Stamina & Crowd Hype Systems', description: 'Throwing high-damage hooks drains stamina quickly; maintaining pressure builds crowd hype, unlocking signature fight-ending combinations.' },
-          { title: 'Weight Room Progression', description: 'Between bouts, train bench press, heavy bag endurance, and mat drills to level up core attributes and prepare for ranked contenders.' },
-          { title: 'Local & Networked Play', description: 'Play solo against responsive AI fighters or challenge a peer via direct browser room hosting.' },
-        ],
-        steps: [
-          { title: 'Choose your fighter archetype', description: 'Select between high-power Brawlers or lightning-fast Featherweights with distinct move pools.' },
-          { title: 'Master the combat wheel', description: 'Use directional arena controls to time jabs, parries, feints, and takedown entries.' },
-          { title: 'Advance through the rankings', description: 'Win bouts by decision, knockout, or submission to climb the circuit and unlock championship belts.' },
-        ],
-        productionNotes: [
-          { title: 'Pure Canvas & Vanilla DOM Architecture', content: 'Engineered with zero bulky game engine dependencies, running at 60 FPS on both mobile touch screens and desktop keyboards.' },
-        ],
-        notes: 'MMA RPG is an actively updated playable prototype. You can play directly in your browser without installs or accounts.',
-        links: [{ label: 'Play MMA RPG Live', href: 'https://clawdassistant85-netizen.github.io/mma-rpg/' }],
-      },
-      {
-        slug: 'gridbound-realms', title: 'Gridbound Realms', status: 'Live',
-        description: 'A tactical browser game with a grid-based battlefield, unit actions, and solo or local multiplayer modes.',
-        tags: ['Strategy', 'Tactics', 'Grid', 'Turn-based', 'Multiplayer'],
-        heroImage: {
-          src: '/images/projects/gridbound-realms/hero.png',
-          alt: 'Gridbound Realms tactical grid battlefield and turn controls',
-          caption: 'Turn-based grid tactics battlefield showing unit positions, combat action panels, and zone objectives.',
-          aspect: 'wide',
-        },
-        overview: [
-          'Gridbound Realms is a turn-based tactical strategy game built for players who love spatial puzzles and unit positioning. Command a squad across a terrain grid, carefully balancing movement range, action points, line of sight, and special abilities.',
-          'The game features a multi-map solo campaign alongside hotseat Local Co-op and Local Versus modes. Every decision is transparent: selected units display attack reach, defensive cover bonuses, and a chronological battle log recapping every engagement.',
-        ],
-        features: [
-          { title: 'Readable Tactical Battlefield', description: 'Inspect friendly and enemy units on the grid to review health pools, attack values, defense modifiers, and movement radius.' },
-          { title: 'Distinct Unit Action Economy', description: 'Move, Attack, Wait, and Special action menus organize each turn around clear tactical trade-offs.' },
-          { title: 'Campaign & Hotseat Modes', description: 'Progress through zone campaigns or play alongside a friend on the same machine with hotseat co-op and versus rules.' },
-          { title: 'In-Game State Persistence', description: 'Full battle log, turn history, and save-state capabilities allow pausing and resuming skirmishes seamlessly.' },
-        ],
-        steps: [
-          { title: 'Select your battle mode', description: 'Start the Solo Campaign to learn mechanics or boot into Local Versus to test squad compositions.' },
-          { title: 'Position your squad', description: 'Navigate high-ground terrain and obstacle choke-points to protect vulnerable support units.' },
-          { title: 'Complete zone objectives', description: 'Eliminate enemy grunts or secure capture points before turn timers expire.' },
-        ],
-        productionNotes: [
-          { title: 'Lightweight Grid Engine', content: 'Built with modular ES6 classes managing pathfinding, tile occupancy, and turn queues with zero framework bloat.' },
-        ],
-        notes: 'The game is live at v0.0.3. New map zones, enemy archetypes, and tactical mechanics are added incrementally.',
-        links: [{ label: 'Play Gridbound Realms Live', href: 'https://clawdassistant85-netizen.github.io/gridbound-realms/' }],
-      },
-    ],
-  },
-  {
-    id: 'roblox', eyebrow: 'Roblox', title: 'Roblox games & worlds',
+    // The header menu's Roblox Games item links to /projects/#games.
+    id: 'games', eyebrow: 'Roblox', title: 'Roblox games & worlds',
     description: 'Multiplayer 3D games engineered in native Luau with Rojo and Open Cloud—spanning open-world family adventures, dark fantasy action-RPGs, and creature raising.',
     projects: [
       gameProject('wild-rebellion'),
@@ -298,185 +249,72 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
     ],
   },
   {
-    id: 'apps', eyebrow: 'Apps', title: 'Training and nutrition tools',
-    description: 'Fitness utilities for remembering what happened in training and keeping everyday habits visible.',
+    id: 'opus-games', eyebrow: 'Opus 4.x', title: 'Opus 4.x games',
+    description: 'Browser games built around fighting, tactics, and the choices that make a round interesting.',
     projects: [
       {
-        slug: 'open-gm', title: 'Open GM', status: 'Open source',
-        description: 'Hands-free voice control for the Speediance Gym Monster, plus a workout manager in your browser. Free, open source, and no USB dongle.',
-        tags: ['Speediance', 'Voice control', 'Mac + iPhone + Android', 'Workout planning', 'MIT license'],
+        slug: 'mma-rpg', title: 'MMA RPG', status: 'Live',
+        description: 'A browser fighting RPG with an arena, training room, and stand-up and ground-game controls.',
+        tags: ['Fighting', 'RPG', 'Browser game', 'JavaScript', 'HTML5 Canvas'],
         heroImage: {
-          src: '/images/projects/open-gm/hero.png',
-          alt: 'Open Manager progress page with weekly volume bars, next to the Open GM phone remote showing 25 lbs with the weight off',
-          caption: 'Open Manager on the left, the Open GM phone remote on the right. Both are showing demo data.',
+          src: '/images/projects/mma-rpg/hero.png',
+          alt: 'MMA RPG title screen and fighter archetype selection',
+          caption: 'Turn-based mixed martial arts RPG interface with Brawler and Featherweight fighter archetypes.',
           aspect: 'wide',
         },
         overview: [
-          'With both hands on the bar, the last thing you want is to reach for a touchscreen. Open GM lets you say “Fred, turn on” or “Fred, add 10 pounds” and the Gym Monster does it. Your phone recognizes the words itself, so your voice is not sent to a server.',
-          'The second half is Open Manager, a website that runs on your own Mac. Build workouts from the Speediance exercise library, drag them onto a calendar, and see your history set by set with charts and personal records.',
-          'It is unofficial: Speediance does not make or support it. The code is public under the MIT license and builds on work other Gym Monster owners shared, credited in the repository.',
+          'MMA RPG brings the tactical tension of mixed martial arts into a responsive browser-based game. Built collaboratively with Digi, the game translates striking, clinch fighting, takedowns, ground-and-pound, and submission transitions into clean turn-based decisions.',
+          'The project solves the challenge of making a sport with dynamic positional shifts readable on screens of any size. Players navigate a full career loop: training in the weight room to build stamina and power, managing camp fatigue, and stepping into the cage under the roar of the crowd hype meter.',
         ],
         features: [
-          { title: 'Say it the way you would say it', description: 'Turn the weight on or off, add, remove or set weight, switch between barbell and dumbbell, change modes, pause, skip, or go to the next screen. “Stop” turns the weight off, and one sentence can hold two commands.' },
-          { title: 'A remote on your phone', description: 'Every command also has a button. You can mirror the Gym Monster screen to your phone and tap it from there.' },
-          { title: 'Exercise details on the machine', description: 'Optional cards on the Gym Monster show the current exercise, your last sets, your progress, and any note you wrote for that movement.' },
-          { title: 'Plan the month', description: 'Build workouts, drag them onto the calendar, and compare what you planned with what you finished.' },
-          { title: 'A coach that remembers', description: 'Get a weekly plan from your history, your free days and your time. Tell it you skipped a day or a shoulder hurts and it changes the plan.' },
-          { title: 'Open to your own tools', description: 'Connect an AI assistant such as Claude, or subscribe to your workouts in your calendar app. You create the access and can switch it off at any time.' },
-        ],
-        gallery: [
-          {
-            src: '/images/projects/open-gm/progress.png',
-            alt: 'Open Manager progress page with sessions, time, volume and calories, weekly volume bars and a training heatmap',
-            title: 'Progress',
-            description: 'Volume, time and calories by week, a training heatmap, and sets per muscle. Demo data.',
-          },
-          {
-            src: '/images/projects/open-gm/calendar.png',
-            alt: 'Open Manager training calendar for a month with push, pull and leg days marked as finished, missed or planned',
-            title: 'Calendar',
-            description: 'Finished, missed and planned workouts together in one month. Demo data.',
-          },
+          { title: 'Stand-up & Ground State Machines', description: 'Fights transition smoothly between orthodox striking range, Thai clinch knees, double-leg takedown shots, half guard scrambles, and full mount.' },
+          { title: 'Stamina & Crowd Hype Systems', description: 'Throwing high-damage hooks drains stamina quickly; maintaining pressure builds crowd hype, unlocking signature fight-ending combinations.' },
+          { title: 'Weight Room Progression', description: 'Between bouts, train bench press, heavy bag endurance, and mat drills to level up core attributes and prepare for ranked contenders.' },
+          { title: 'Local & Networked Play', description: 'Play solo against responsive AI fighters or challenge a peer via direct browser room hosting.' },
         ],
         steps: [
-          { title: 'Check what you need', description: 'An Apple silicon Mac with macOS 14 or later, and a Gym Monster on the same Wi-Fi.' },
-          { title: 'Download the Mac app', description: 'Get OpenGM for Mac from the release page, open the zip, and move the app to Applications. It is signed and has been checked by Apple.' },
-          { title: 'Follow Wi-Fi Pairing', description: 'The app walks you through each step, including installing a small helper on the Gym Monster. Allow time for one slow restart of the machine.' },
-          { title: 'Add your phone', description: 'Plug in an Android phone and the Mac app installs Open GM on it. The iPhone app is not in the App Store yet; for now it has to be built from the source code.' },
-          { title: 'Start light', description: 'Try it with the weight off first, then at the lightest setting, with the machine’s own off control in reach.' },
+          { title: 'Choose your fighter archetype', description: 'Select between high-power Brawlers or lightning-fast Featherweights with distinct move pools.' },
+          { title: 'Master the combat wheel', description: 'Use directional arena controls to time jabs, parries, feints, and takedown entries.' },
+          { title: 'Advance through the rankings', description: 'Win bouts by decision, knockout, or submission to climb the circuit and unlock championship belts.' },
         ],
-        updates: [
-          { date: 'Dec 25, 2026', title: 'Open GM 1.2.0 for Mac', description: 'The first ready-made download. Setup, Open Manager and the Android app are all inside.' },
+        productionNotes: [
+          { title: 'Pure Canvas & Vanilla DOM Architecture', content: 'Engineered with zero bulky game engine dependencies, running at 60 FPS on both mobile touch screens and desktop keyboards.' },
         ],
-        notes: 'Voice commands change real resistance, so keep the machine’s own off control in reach. The controls have been tried on one Gym Monster 2S with Speediance 3.17. Spoken commands in a real workout and Open Manager with a real Speediance account still need testing. Speediance has no public API, so an update on their side can break things.',
-        links: [
-          { label: 'Download for Mac', href: 'https://github.com/tobyglenn/open-gm/releases/latest' },
-          { label: 'View the source code', href: 'https://github.com/tobyglenn/open-gm' },
-          { label: 'All voice commands', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
-          { label: 'Privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
-        ],
+        notes: 'MMA RPG is an actively updated playable prototype. You can play directly in your browser without installs or accounts.',
+        links: [{ label: 'Play MMA RPG Live', href: 'https://clawdassistant85-netizen.github.io/mma-rpg/' }],
       },
       {
-        slug: 'bjj-buddy', title: 'BJJ Buddy', status: 'Project',
-        description: 'A Brazilian Jiu-Jitsu companion for logging rolls, organizing techniques, and following grappling progress.',
-        tags: ['BJJ', 'React Native', 'Expo', 'Training log', 'Grappling'],
+        slug: 'gridbound-realms', title: 'Gridbound Realms', status: 'Live',
+        description: 'A tactical browser game with a grid-based battlefield, unit actions, and solo or local multiplayer modes.',
+        tags: ['Strategy', 'Tactics', 'Grid', 'Turn-based', 'Multiplayer'],
         heroImage: {
-          src: '/images/projects/bjj-buddy/hero.png',
-          alt: 'BJJ Buddy training dashboard with a demo White Belt profile showing belt progress and training streaks',
-          caption: 'Demo profile: the grappling companion dashboard tracking belt progress, streak consistency, and roll histories.',
+          src: '/images/projects/gridbound-realms/hero.png',
+          alt: 'Gridbound Realms tactical grid battlefield and turn controls',
+          caption: 'Turn-based grid tactics battlefield showing unit positions, combat action panels, and zone objectives.',
           aspect: 'wide',
         },
         overview: [
-          'BJJ Buddy is a specialized training companion built to solve a problem every grappler faces: technique amnesia on the drive home from the academy. By providing structured logging immediately after training, key adjustments, submissions, and sweeps stay fresh.',
-          'Built with React Native and Expo, the app pairs a detailed roll log with a positional technique library. Grapplers can record sparring partners, gi vs. no-gi sessions, submissions landed or conceded, and attach video references for future drill sessions.',
+          'Gridbound Realms is a turn-based tactical strategy game built for players who love spatial puzzles and unit positioning. Command a squad across a terrain grid, carefully balancing movement range, action points, line of sight, and special abilities.',
+          'The game features a multi-map solo campaign alongside hotseat Local Co-op and Local Versus modes. Every decision is transparent: selected units display attack reach, defensive cover bonuses, and a chronological battle log recapping every engagement.',
         ],
         features: [
-          { title: 'Comprehensive Roll Logging', description: 'Capture rounds rolled, sparring intensity, partner rank, and specific submissions caught or conceded.' },
-          { title: 'Positional Technique Library', description: 'Filter moves by position (Closed Guard, Half Guard, Side Control, Mount, Back Control) and submission type.' },
-          { title: 'Belt & Stripe Milestones', description: 'Track mat hours, continuous training streaks, and promotions from White Belt through advanced ranks.' },
-          { title: 'Video Timestamp Integration', description: 'Attach instructional timestamps from YouTube or competition footage directly to your technique notes.' },
+          { title: 'Readable Tactical Battlefield', description: 'Inspect friendly and enemy units on the grid to review health pools, attack values, defense modifiers, and movement radius.' },
+          { title: 'Distinct Unit Action Economy', description: 'Move, Attack, Wait, and Special action menus organize each turn around clear tactical trade-offs.' },
+          { title: 'Campaign & Hotseat Modes', description: 'Progress through zone campaigns or play alongside a friend on the same machine with hotseat co-op and versus rules.' },
+          { title: 'In-Game State Persistence', description: 'Full battle log, turn history, and save-state capabilities allow pausing and resuming skirmishes seamlessly.' },
         ],
         steps: [
-          { title: 'Open the app after training', description: 'Log today’s rounds, note what guards were tested, and record where sweeps were stopped.' },
-          { title: 'Tag focus techniques', description: 'Pin positions you struggled with to review instructional breakdowns before your next open mat.' },
-          { title: 'Review longitudinal progress', description: 'Look at submission defense patterns over 30, 60, and 90 days to guide deliberate practice.' },
+          { title: 'Select your battle mode', description: 'Start the Solo Campaign to learn mechanics or boot into Local Versus to test squad compositions.' },
+          { title: 'Position your squad', description: 'Navigate high-ground terrain and obstacle choke-points to protect vulnerable support units.' },
+          { title: 'Complete zone objectives', description: 'Eliminate enemy grunts or secure capture points before turn timers expire.' },
         ],
         productionNotes: [
-          { title: 'Cross-Platform React Native Architecture', content: 'Built with Expo, TypeScript, and Zustand for snappy state management, syncing seamlessly with local SQLite storage for offline mat access.' },
+          { title: 'Lightweight Grid Engine', content: 'Built with modular ES6 classes managing pathfinding, tile occupancy, and turn queues with zero framework bloat.' },
         ],
-        notes: 'The companion app is deployed to Cloudflare Pages. A deep architectural review was featured on Toby’s main channel.',
-        links: [
-          { label: 'Open BJJ Buddy Live', href: 'https://bjj-buddy.pages.dev/' },
-          { label: 'Watch the Development Walkthrough', href: '/video/MsdQU6uuHaE/' },
-        ],
-      },
-      {
-        slug: 'nutritrack', title: 'NutriTrack', status: 'Project',
-        description: 'A nutrition-tracking project for recording meals and keeping calorie and macro intake connected to training goals.',
-        tags: ['Nutrition', 'React Native', 'Macros', 'Strength Training', 'BJJ Sync'],
-        heroImage: {
-          src: '/images/projects/nutritrack/hero.png',
-          alt: 'NutriTrack mobile UI showing daily calorie ring, macro distribution, and BJJ Buddy sync',
-          caption: 'Daily nutrition dashboard designed for strength athletes, integrating macro goals and BJJ energy expenditure.',
-          aspect: 'portrait',
-        },
-        overview: [
-          'NutriTrack is an athlete-centric nutrition tracker engineered to keep daily caloric and macronutrient targets tightly aligned with heavy lifting and grappling demands. Instead of generic calorie counters designed purely for weight loss, NutriTrack emphasizes protein pacing and training recovery.',
-          'The application features dynamic daily targets that adapt based on energy expenditure from Speediance workouts and BJJ mat time, providing immediate feedback on whether you have fueled adequately for recovery.',
-        ],
-        features: [
-          { title: 'Visual Calorie & Macro Rings', description: 'Clear concentric rings and progress bars displaying real-time protein, carbohydrate, and healthy fat intake against personalized targets.' },
-          { title: 'Strength & Grappling Sync', description: 'Automatically factors in heavy digital weight volume and high-intensity sparring sessions to adjust daily calorie burn.' },
-          { title: 'Meal Pacing Breakdown', description: 'Organizes nutrition into breakfast, lunch, pre-workout fuel, dinner, and post-workout recovery shakes.' },
-          { title: 'Water & Hydration Tracking', description: 'Monitors daily fluid intake against target hydration levels essential for intense training days.' },
-        ],
-        steps: [
-          { title: 'Establish your training baseline', description: 'Configure your body composition targets, daily lifting schedule, and grappling days.' },
-          { title: 'Log meals with instant macro math', description: 'Input daily foods or select saved athlete meal templates to track protein grams effortlessly.' },
-          { title: 'Review weekly recovery adherence', description: 'Correlate nutrition adherence with strength gains and recovery metrics to optimize performance.' },
-        ],
-        productionNotes: [
-          { title: 'Dynamic Energy Balancing Engine', content: 'Integrates telemetry algorithms that dynamically scale carbohydrate recommendations based on eccentric load from strength sessions.' },
-        ],
-        notes: 'NutriTrack was developed as part of the broader fitness telemetry suite. Its core data structures power our automated daily fitness rollups.',
-        links: [{ label: 'Explore Nutrition Telemetry', href: '/gear/' }],
+        notes: 'The game is live at v0.0.3. New map zones, enemy archetypes, and tactical mechanics are added incrementally.',
+        links: [{ label: 'Play Gridbound Realms Live', href: 'https://clawdassistant85-netizen.github.io/gridbound-realms/' }],
       },
     ],
-  },
-  {
-    id: 'writing', eyebrow: 'Writing', title: 'Writing and reading tools',
-    description: 'Apps for writing documents on a Mac and reading them on other devices.',
-    projects: [
-      {
-        // The full guide is src/pages/markdown-shelf.astro.
-        slug: 'markdown-shelf', title: 'Markdown Shelf', status: stores.some((store) => store.url) ? 'Live' : 'Coming soon',
-        description: 'A free Markdown editor for the Mac that shows the finished page as you type, and a reader that puts your recent documents on iPhone, iPad, Apple Vision Pro and Android.',
-        tags: ['Markdown', 'Mac + iPhone + Android', 'MIT license'],
-        heroImage: {
-          src: '/images/projects/markdown-shelf/mac-editor.webp',
-          alt: 'Markdown Shelf on a Mac, with Markdown on the left and the finished page on the right',
-        },
-        overview: [], features: [], steps: [], notes: '',
-        links: [{ label: 'Download for Mac', href: macDownload }],
-      },
-    ],
-  },
-  {
-    id: 'church', eyebrow: 'Church', title: 'Scripture and memory work',
-    description: 'Tools for practicing a passage, checking recall, and returning to it over time.',
-    projects: [{
-      slug: 'one-peter-memory', title: '1 Peter Memory Trainer', status: 'Live',
-      description: 'A KJV scripture memorization trainer with audio, disappearing text, recitation checks, and scheduled review.',
-      tags: ['Scripture', 'Memorization', 'KJV', 'Web App', 'Edge-TTS'],
-      heroImage: {
-        src: '/images/projects/one-peter-memory/hero.png',
-        alt: '1 Peter Memory Trainer interface with chapter navigation and neural audio narrators',
-        caption: 'Interactive scripture memorization tool featuring 24 memory units, echo audio, and blind recitation checks.',
-        aspect: 'wide',
-      },
-      overview: [
-        'The 1 Peter Memory Trainer was created for systematic scripture memorization of the complete King James text of 1 Peter, originally developed to prepare for Alert Academy. It splits the epistle’s five chapters into twenty-four bite-sized memory units.',
-        'The application employs a proven four-stage cognitive progression: Listen and Read, Vanishing Words, First-Letter Prompts, and Blind Recitation with automated diff checking. Two distinct AI neural voice models provide pitch-perfect auditory repetition.',
-      ],
-      features: [
-        { title: '24 Manageable Memory Units', description: 'Carefully segmented passage units across all 5 chapters, allowing steady daily mastery.' },
-        { title: 'Dual Neural Voice Narrators', description: 'Switch between "Aldric Command" (en-US-BrianNeural) and "IronVane Narrator" (en-GB-RyanNeural) for focused auditory repetition.' },
-        { title: 'Progressive Vanishing Text', description: 'Gradually hide 25%, 50%, 75%, or 100% of the words to force active recall before attempting recitation.' },
-        { title: 'Automated Recitation Diffing', description: 'Type or speak your recitation and instantly see color-coded diffs highlighting missed or transposed words.' },
-        { title: 'Local Browser Persistence', description: 'All progress, review queues, and mastery scores are stored securely in local browser storage with zero external tracking.' },
-      ],
-      steps: [
-        { title: 'Select a memory unit', description: 'Choose your chapter and passage, starting with unit 1:1-2 "Scattered and Kept".' },
-        { title: 'Listen and echo practice', description: 'Play the neural narration while reading along, then engage the echo loop.' },
-        { title: 'Hide words and recite', description: 'Switch on disappearing words to test recall, then submit a typed recitation for instant scoring.' },
-        { title: 'Maintain your review queue', description: 'Revisit completed chapters through the scheduled review system to ensure long-term retention.' },
-      ],
-      productionNotes: [
-        { title: 'Pre-Rendered Audio Pipeline', content: 'Every verse unit is pre-rendered into high-fidelity MP3 audio using Edge-TTS models, served directly from static storage without cloud API delays.' },
-      ],
-      notes: 'The trainer runs entirely in client-side JavaScript. All 24 units across 1 Peter are fully playable right now.',
-      links: [{ label: 'Open the 1 Peter Trainer Live', href: '/one-peter-memory/' }],
-    }],
   },
   {
     id: 'video', eyebrow: 'Video', title: 'Video channels and creative work',
@@ -839,6 +677,169 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
       },
     ],
   },
+  {
+    id: 'church', eyebrow: 'Church', title: 'Scripture and memory work',
+    description: 'Tools for practicing a passage, checking recall, and returning to it over time.',
+    projects: [{
+      slug: 'one-peter-memory', title: '1 Peter Memory Trainer', status: 'Live',
+      description: 'A KJV scripture memorization trainer with audio, disappearing text, recitation checks, and scheduled review.',
+      tags: ['Scripture', 'Memorization', 'KJV', 'Web App', 'Edge-TTS'],
+      heroImage: {
+        src: '/images/projects/one-peter-memory/hero.png',
+        alt: '1 Peter Memory Trainer interface with chapter navigation and neural audio narrators',
+        caption: 'Interactive scripture memorization tool featuring 24 memory units, echo audio, and blind recitation checks.',
+        aspect: 'wide',
+      },
+      overview: [
+        'The 1 Peter Memory Trainer was created for systematic scripture memorization of the complete King James text of 1 Peter, originally developed to prepare for Alert Academy. It splits the epistle’s five chapters into twenty-four bite-sized memory units.',
+        'The application employs a proven four-stage cognitive progression: Listen and Read, Vanishing Words, First-Letter Prompts, and Blind Recitation with automated diff checking. Two distinct AI neural voice models provide pitch-perfect auditory repetition.',
+      ],
+      features: [
+        { title: '24 Manageable Memory Units', description: 'Carefully segmented passage units across all 5 chapters, allowing steady daily mastery.' },
+        { title: 'Dual Neural Voice Narrators', description: 'Switch between "Aldric Command" (en-US-BrianNeural) and "IronVane Narrator" (en-GB-RyanNeural) for focused auditory repetition.' },
+        { title: 'Progressive Vanishing Text', description: 'Gradually hide 25%, 50%, 75%, or 100% of the words to force active recall before attempting recitation.' },
+        { title: 'Automated Recitation Diffing', description: 'Type or speak your recitation and instantly see color-coded diffs highlighting missed or transposed words.' },
+        { title: 'Local Browser Persistence', description: 'All progress, review queues, and mastery scores are stored securely in local browser storage with zero external tracking.' },
+      ],
+      steps: [
+        { title: 'Select a memory unit', description: 'Choose your chapter and passage, starting with unit 1:1-2 "Scattered and Kept".' },
+        { title: 'Listen and echo practice', description: 'Play the neural narration while reading along, then engage the echo loop.' },
+        { title: 'Hide words and recite', description: 'Switch on disappearing words to test recall, then submit a typed recitation for instant scoring.' },
+        { title: 'Maintain your review queue', description: 'Revisit completed chapters through the scheduled review system to ensure long-term retention.' },
+      ],
+      productionNotes: [
+        { title: 'Pre-Rendered Audio Pipeline', content: 'Every verse unit is pre-rendered into high-fidelity MP3 audio using Edge-TTS models, served directly from static storage without cloud API delays.' },
+      ],
+      notes: 'The trainer runs entirely in client-side JavaScript. All 24 units across 1 Peter are fully playable right now.',
+      links: [{ label: 'Open the 1 Peter Trainer Live', href: '/one-peter-memory/' }],
+    }],
+  },
+  {
+    id: 'apps', eyebrow: 'Apps', title: 'Training and nutrition tools',
+    description: 'Fitness utilities for remembering what happened in training and keeping everyday habits visible.',
+    projects: [
+      {
+        slug: 'nutritrack', title: 'NutriTrack', status: 'Live',
+        description: 'A nutrition-tracking project for recording meals and keeping calorie and macro intake connected to training goals.',
+        tags: ['Nutrition', 'React Native', 'Macros', 'Strength Training', 'BJJ Sync'],
+        heroImage: {
+          src: '/images/projects/nutritrack/hero.png',
+          alt: 'NutriTrack mobile UI showing daily calorie ring, macro distribution, and BJJ Buddy sync',
+          caption: 'Daily nutrition dashboard designed for strength athletes, integrating macro goals and BJJ energy expenditure.',
+          aspect: 'portrait',
+        },
+        overview: [
+          'NutriTrack is an athlete-centric nutrition tracker engineered to keep daily caloric and macronutrient targets tightly aligned with heavy lifting and grappling demands. Instead of generic calorie counters designed purely for weight loss, NutriTrack emphasizes protein pacing and training recovery.',
+          'The application features dynamic daily targets that adapt based on energy expenditure from Speediance workouts and BJJ mat time, providing immediate feedback on whether you have fueled adequately for recovery.',
+        ],
+        features: [
+          { title: 'Visual Calorie & Macro Rings', description: 'Clear concentric rings and progress bars displaying real-time protein, carbohydrate, and healthy fat intake against personalized targets.' },
+          { title: 'Strength & Grappling Sync', description: 'Automatically factors in heavy digital weight volume and high-intensity sparring sessions to adjust daily calorie burn.' },
+          { title: 'Meal Pacing Breakdown', description: 'Organizes nutrition into breakfast, lunch, pre-workout fuel, dinner, and post-workout recovery shakes.' },
+          { title: 'Water & Hydration Tracking', description: 'Monitors daily fluid intake against target hydration levels essential for intense training days.' },
+        ],
+        steps: [
+          { title: 'Establish your training baseline', description: 'Configure your body composition targets, daily lifting schedule, and grappling days.' },
+          { title: 'Log meals with instant macro math', description: 'Input daily foods or select saved athlete meal templates to track protein grams effortlessly.' },
+          { title: 'Review weekly recovery adherence', description: 'Correlate nutrition adherence with strength gains and recovery metrics to optimize performance.' },
+        ],
+        productionNotes: [
+          { title: 'Dynamic Energy Balancing Engine', content: 'Integrates telemetry algorithms that dynamically scale carbohydrate recommendations based on eccentric load from strength sessions.' },
+        ],
+        notes: 'NutriTrack was developed as part of the broader fitness telemetry suite. Its core data structures power our automated daily fitness rollups.',
+        links: [{ label: 'Open NutriTrack Live', href: 'https://tobyglenn.github.io/nutritrack/' }],
+      },
+      {
+        slug: 'bjj-buddy', title: 'BJJ Buddy', status: 'Live',
+        description: 'A Brazilian Jiu-Jitsu companion for logging rolls, organizing techniques, and following grappling progress. It runs in your browser today, and an app is on the way.',
+        tags: ['BJJ', 'React Native', 'Expo', 'Training log', 'Grappling'],
+        heroImage: {
+          src: '/images/projects/bjj-buddy/hero.png',
+          alt: 'BJJ Buddy training dashboard with a demo White Belt profile showing belt progress and training streaks',
+          caption: 'Demo profile: the grappling companion dashboard tracking belt progress, streak consistency, and roll histories.',
+          aspect: 'wide',
+        },
+        overview: [
+          'BJJ Buddy is a specialized training companion built to solve a problem every grappler faces: technique amnesia on the drive home from the academy. By providing structured logging immediately after training, key adjustments, submissions, and sweeps stay fresh.',
+          'Built with React Native and Expo, the app pairs a detailed roll log with a positional technique library. Grapplers can record sparring partners, gi vs. no-gi sessions, submissions landed or conceded, and attach video references for future drill sessions.',
+        ],
+        features: [
+          { title: 'Comprehensive Roll Logging', description: 'Capture rounds rolled, sparring intensity, partner rank, and specific submissions caught or conceded.' },
+          { title: 'Positional Technique Library', description: 'Filter moves by position (Closed Guard, Half Guard, Side Control, Mount, Back Control) and submission type.' },
+          { title: 'Belt & Stripe Milestones', description: 'Track mat hours, continuous training streaks, and promotions from White Belt through advanced ranks.' },
+          { title: 'Video Timestamp Integration', description: 'Attach instructional timestamps from YouTube or competition footage directly to your technique notes.' },
+        ],
+        steps: [
+          { title: 'Open the app after training', description: 'Log today’s rounds, note what guards were tested, and record where sweeps were stopped.' },
+          { title: 'Tag focus techniques', description: 'Pin positions you struggled with to review instructional breakdowns before your next open mat.' },
+          { title: 'Review longitudinal progress', description: 'Look at submission defense patterns over 30, 60, and 90 days to guide deliberate practice.' },
+        ],
+        productionNotes: [
+          { title: 'Cross-Platform React Native Architecture', content: 'Built with Expo, TypeScript, and Zustand for snappy state management, syncing seamlessly with local SQLite storage for offline mat access.' },
+        ],
+        notes: 'The companion app is deployed to Cloudflare Pages. A deep architectural review was featured on Toby’s main channel.',
+        links: [
+          { label: 'Open BJJ Buddy Live', href: 'https://bjj-buddy.pages.dev/' },
+          { label: 'Watch the Development Walkthrough', href: '/video/MsdQU6uuHaE/' },
+        ],
+      },
+      {
+        slug: 'open-gm', title: 'Open GM', status: 'Open source',
+        description: 'Hands-free voice control for the Speediance Gym Monster, plus a workout manager in your browser. Free, open source, and no USB dongle.',
+        tags: ['Speediance', 'Voice control', 'Mac + iPhone + Android', 'Workout planning', 'MIT license'],
+        heroImage: {
+          src: '/images/projects/open-gm/hero.png',
+          alt: 'Open Manager progress page with weekly volume bars, next to the Open GM phone remote showing 25 lbs with the weight off',
+          caption: 'Open Manager on the left, the Open GM phone remote on the right. Both are showing demo data.',
+          aspect: 'wide',
+        },
+        overview: [
+          'With both hands on the bar, the last thing you want is to reach for a touchscreen. Open GM lets you say “Fred, turn on” or “Fred, add 10 pounds” and the Gym Monster does it. Your phone recognizes the words itself, so your voice is not sent to a server.',
+          'The second half is Open Manager, a website that runs on your own Mac. Build workouts from the Speediance exercise library, drag them onto a calendar, and see your history set by set with charts and personal records.',
+          'It is unofficial: Speediance does not make or support it. The code is public under the MIT license and builds on work other Gym Monster owners shared, credited in the repository.',
+        ],
+        features: [
+          { title: 'Say it the way you would say it', description: 'Turn the weight on or off, add, remove or set weight, switch between barbell and dumbbell, change modes, pause, skip, or go to the next screen. “Stop” turns the weight off, and one sentence can hold two commands.' },
+          { title: 'A remote on your phone', description: 'Every command also has a button. You can mirror the Gym Monster screen to your phone and tap it from there.' },
+          { title: 'Exercise details on the machine', description: 'Optional cards on the Gym Monster show the current exercise, your last sets, your progress, and any note you wrote for that movement.' },
+          { title: 'Plan the month', description: 'Build workouts, drag them onto the calendar, and compare what you planned with what you finished.' },
+          { title: 'A coach that remembers', description: 'Get a weekly plan from your history, your free days and your time. Tell it you skipped a day or a shoulder hurts and it changes the plan.' },
+          { title: 'Open to your own tools', description: 'Connect an AI assistant such as Claude, or subscribe to your workouts in your calendar app. You create the access and can switch it off at any time.' },
+        ],
+        gallery: [
+          {
+            src: '/images/projects/open-gm/progress.png',
+            alt: 'Open Manager progress page with sessions, time, volume and calories, weekly volume bars and a training heatmap',
+            title: 'Progress',
+            description: 'Volume, time and calories by week, a training heatmap, and sets per muscle. Demo data.',
+          },
+          {
+            src: '/images/projects/open-gm/calendar.png',
+            alt: 'Open Manager training calendar for a month with push, pull and leg days marked as finished, missed or planned',
+            title: 'Calendar',
+            description: 'Finished, missed and planned workouts together in one month. Demo data.',
+          },
+        ],
+        steps: [
+          { title: 'Check what you need', description: 'An Apple silicon Mac with macOS 14 or later, and a Gym Monster on the same Wi-Fi.' },
+          { title: 'Download the Mac app', description: 'Get OpenGM for Mac from the release page, open the zip, and move the app to Applications. It is signed and has been checked by Apple.' },
+          { title: 'Follow Wi-Fi Pairing', description: 'The app walks you through each step, including installing a small helper on the Gym Monster. Allow time for one slow restart of the machine.' },
+          { title: 'Add your phone', description: 'Plug in an Android phone and the Mac app installs Open GM on it. The iPhone app is not in the App Store yet; for now it has to be built from the source code.' },
+          { title: 'Start light', description: 'Try it with the weight off first, then at the lightest setting, with the machine’s own off control in reach.' },
+        ],
+        updates: [
+          { date: 'Dec 25, 2026', title: 'Open GM 1.2.0 for Mac', description: 'The first ready-made download. Setup, Open Manager and the Android app are all inside.' },
+        ],
+        notes: 'Voice commands change real resistance, so keep the machine’s own off control in reach. The controls have been tried on one Gym Monster 2S with Speediance 3.17. Spoken commands in a real workout and Open Manager with a real Speediance account still need testing. Speediance has no public API, so an update on their side can break things.',
+        links: [
+          { label: 'Download for Mac', href: 'https://github.com/tobyglenn/open-gm/releases/latest' },
+          { label: 'View the source code', href: 'https://github.com/tobyglenn/open-gm' },
+          { label: 'All voice commands', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
+          { label: 'Privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
+        ],
+      },
+    ],
+  },
 ];
 
 export const projects = projectGroups.flatMap((group) => group.projects.map((project) => ({ ...project, group: group.eyebrow })));
@@ -863,8 +864,8 @@ const PROJECT_TRANSLATIONS: Record<string, {
   de: {
     groups: {
       automation: { eyebrow: 'Automatisierung', title: 'Pokémon GO-Automatisierung', description: 'Wiederverwendbare Python-Workflows für verbundene Geräte, mit persönlicher Gerätekonfiguration außerhalb des Quellcodes.' },
-      games: { eyebrow: 'Spiele', title: 'Spielbare Experimente', description: 'Browsergames rund um Kampf, Taktik und die Entscheidungen, die eine Runde spannend machen.' },
-      roblox: { eyebrow: 'Roblox', title: 'Roblox-Spiele & -Welten', description: 'Mehrspieler-3D-Spiele, entwickelt in nativem Luau mit Rojo und Open Cloud – von Open-World-Familienabenteuern bis hin zu Dark-Fantasy-Action-RPGs und Monsterzucht.' },
+      'opus-games': { eyebrow: 'Opus 4.x', title: 'Opus 4.x Spiele', description: 'Browsergames rund um Kampf, Taktik und die Entscheidungen, die eine Runde spannend machen.' },
+      games: { eyebrow: 'Roblox', title: 'Roblox-Spiele & -Welten', description: 'Mehrspieler-3D-Spiele, entwickelt in nativem Luau mit Rojo und Open Cloud – von Open-World-Familienabenteuern bis hin zu Dark-Fantasy-Action-RPGs und Monsterzucht.' },
       apps: { eyebrow: 'Apps', title: 'Trainings- und Ernährungstools', description: 'Fitness-Tools, um Trainingserfolge festzuhalten und tägliche Gewohnheiten im Blick zu behalten.' },
       church: { eyebrow: 'Bibel', title: 'Bibelverse & Memorierung', description: 'Tools zum Einprägen von Bibeltexten, Überprüfen des Gedächtnisses und regelmäßigen Wiederholen.' },
       video: { eyebrow: 'Video', title: 'Videokanäle und kreative Projekte', description: 'Familienvideos und Story-Serien mit individuellem Format, Videoschnitt und Veröffentlichungsrhythmus.' },
@@ -886,8 +887,8 @@ const PROJECT_TRANSLATIONS: Record<string, {
   es: {
     groups: {
       automation: { eyebrow: 'Automatización', title: 'Automatización de Pokémon GO', description: 'Flujos de trabajo reutilizables en Python para teléfonos conectados, con configuración de dispositivos mantenida fuera del código fuente.' },
-      games: { eyebrow: 'Juegos', title: 'Experimentos jugables', description: 'Juegos de navegador basados en combate, táctica y decisiones estratégicas en cada ronda.' },
-      roblox: { eyebrow: 'Roblox', title: 'Juegos y mundos en Roblox', description: 'Juegos multijugador 3D desarrollados en Luau nativo con Rojo y Open Cloud: desde aventuras familiares en mundo abierto hasta RPGs de acción y crianza de criaturas.' },
+      'opus-games': { eyebrow: 'Opus 4.x', title: 'Juegos de Opus 4.x', description: 'Juegos de navegador basados en combate, táctica y decisiones estratégicas en cada ronda.' },
+      games: { eyebrow: 'Roblox', title: 'Juegos y mundos en Roblox', description: 'Juegos multijugador 3D desarrollados en Luau nativo con Rojo y Open Cloud: desde aventuras familiares en mundo abierto hasta RPGs de acción y crianza de criaturas.' },
       apps: { eyebrow: 'Apps', title: 'Herramientas de entrenamiento y nutrición', description: 'Utilidades de fitness para registrar entrenamientos y mantener visibles los hábitos diarios.' },
       church: { eyebrow: 'Escrituras', title: 'Memorización de las Escrituras', description: 'Herramientas interactivas para practicar pasajes bíblicos, comprobar la memoria y repasarlos con el tiempo.' },
       video: { eyebrow: 'Vídeo', title: 'Canales de vídeo y proyectos creativos', description: 'Vídeos familiares y series de historias con formatos únicos, edición cuidada y ritmo de publicación constante.' },
@@ -909,8 +910,8 @@ const PROJECT_TRANSLATIONS: Record<string, {
   hi: {
     groups: {
       automation: { eyebrow: 'ऑटोमेशन', title: 'पोकेमॉन गो ऑटोमेशन', description: 'कनेक्टेड फोन के लिए पुन: प्रयोज्य पायथन वर्कफ़्लो, व्यक्तिगत डिवाइस सेटिंग्स को कोड से अलग रखा गया है।' },
-      games: { eyebrow: 'गेम्स', title: 'खेलने योग्य प्रयोग', description: 'लड़ाई, रणनीति और दिलचस्प निर्णयों के इर्द-गिर्द बने ब्राउज़र गेम्स।' },
-      roblox: { eyebrow: 'रोब्लॉक्स', title: 'रोब्लॉक्स गेम्स और संसार', description: 'Rojo और Open Cloud के साथ मूल Luau में तैयार किए गए मल्टीप्लेयर 3D गेम्स — ओपन-वर्ल्ड एडवेंचर्स, डार्क फैंटेसी एक्शन-RPG और जीव पालन।' },
+      'opus-games': { eyebrow: 'Opus 4.x', title: 'Opus 4.x गेम्स', description: 'लड़ाई, रणनीति और दिलचस्प निर्णयों के इर्द-गिर्द बने ब्राउज़र गेम्स।' },
+      games: { eyebrow: 'रोब्लॉक्स', title: 'रोब्लॉक्स गेम्स और संसार', description: 'Rojo और Open Cloud के साथ मूल Luau में तैयार किए गए मल्टीप्लेयर 3D गेम्स — ओपन-वर्ल्ड एडवेंचर्स, डार्क फैंटेसी एक्शन-RPG और जीव पालन।' },
       apps: { eyebrow: 'ऐप्स', title: 'ट्रेनिंग और पोषण टूल्स', description: 'ट्रेनिंग की प्रोग्रेस रिकॉर्ड करने और दैनिक आदतों को ट्रैक करने के लिए फिटनेस यूटिलिटीज।' },
       church: { eyebrow: 'धर्मग्रंथ', title: 'धर्मग्रंथ और याद करने के टूल्स', description: 'धर्मग्रंथों को याद करने, स्मरण शक्ति की जांच करने और नियमित अभ्यास के लिए इंटरैक्टिव टूल्स।' },
       video: { eyebrow: 'वीडियो', title: 'वीडियो चैनल और रचनात्मक प्रोजेक्ट्स', description: 'पारिवारिक वीडियो और कहानी श्रृंखला, प्रत्येक का अपना प्रारूप, संपादन और रिलीज शेड्यूल।' },
@@ -932,8 +933,8 @@ const PROJECT_TRANSLATIONS: Record<string, {
   pt: {
     groups: {
       automation: { eyebrow: 'Automação', title: 'Automação do Pokémon GO', description: 'Fluxos de trabalho reutilizáveis em Python para celulares conectados, com configurações particulares de dispositivos fora do código-fonte.' },
-      games: { eyebrow: 'Jogos', title: 'Experimentos jogáveis', description: 'Jogos de navegador focados em combate, táticas e escolhas dinâmicas a cada rodada.' },
-      roblox: { eyebrow: 'Roblox', title: 'Jogos e mundos no Roblox', description: 'Jogos 3D multijogador desenvolvidos em Luau nativo com Rojo e Open Cloud — de aventuras familiares em mundo aberto a RPGs de ação e criação de criaturas.' },
+      'opus-games': { eyebrow: 'Opus 4.x', title: 'Jogos do Opus 4.x', description: 'Jogos de navegador focados em combate, táticas e escolhas dinâmicas a cada rodada.' },
+      games: { eyebrow: 'Roblox', title: 'Jogos e mundos no Roblox', description: 'Jogos 3D multijogador desenvolvidos em Luau nativo com Rojo e Open Cloud — de aventuras familiares em mundo aberto a RPGs de ação e criação de criaturas.' },
       apps: { eyebrow: 'Aplicativos', title: 'Ferramentas de treino e nutrição', description: 'Utilitários fitness para registrar treinos e manter hábitos diários em evidência.' },
       church: { eyebrow: 'Escrituras', title: 'Memorização das Escrituras', description: 'Ferramentas para praticar passagens bíblicas, testar a memória e revisar periodicamente.' },
       video: { eyebrow: 'Vídeo', title: 'Canais de vídeo e projetos criativos', description: 'Vídeos em família e séries com narrativa própria, edição refinada e cronograma constante.' },
