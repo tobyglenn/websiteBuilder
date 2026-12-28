@@ -14,7 +14,7 @@ export default function Hero({lang='en', feature}) {
   const apps = feature.slug === 'pogo-fleet-pokemon-go-automation-mac-windows';
   const downloads = { en: 'See apps and downloads', es: 'Ver aplicaciones y descargas', de: 'Apps und Downloads', pt: 'Ver aplicativos e downloads', hi: 'ऐप और डाउनलोड देखें' };
   const prefix=lang==='en'?'':`/${lang}`;
-  return <section className="home-intro" data-page-intro data-homepage-section="weekly-pick" data-homepage-title="Compact introduction and weekly pick" data-homepage-purpose="orientation" data-homepage-layout-version="interactive-2026-12-21">
+  return <section className="home-intro" data-page-intro data-homepage-section="weekly-pick" data-homepage-title="Compact introduction and weekly pick" data-homepage-purpose="orientation">
     <div className="home-intro-grid">
       <div className="home-intro-copy">
         <h1 data-page-title className="text-2xl font-bold">{t.title}</h1>
