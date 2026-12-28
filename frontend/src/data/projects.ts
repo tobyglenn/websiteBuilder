@@ -1,4 +1,5 @@
 import { gameBySlug, releasesFor } from '../lib/gameJournal.mjs';
+import { macDownload, stores } from './markdownShelf';
 export type ProjectLink = { label: string; href: string };
 export type ProjectFeature = { title: string; description: string };
 export type WorkflowFile = {
@@ -73,7 +74,10 @@ export type Project = {
 // Public source only. Device inventories, machine addresses and account data
 // belong in the automation project's external private configuration directory.
 export const pokemonRepository = 'https://github.com/tobyglenn/pokemon-go-automation';
-export const projectHref = (slug: string) => `/projects/${slug}/`;
+// Projects with a page of their own. Their cards link there, and no
+// /projects/<slug>/ guide is generated for them.
+export const standalonePages: Record<string, string> = { 'markdown-shelf': '/markdown-shelf/' };
+export const projectHref = (slug: string) => standalonePages[slug] || `/projects/${slug}/`;
 
 // All catalog surfaces consume the same editorial records as the game pages.
 function gameProject(slug: string): Project {
@@ -416,6 +420,24 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
         ],
         notes: 'NutriTrack was developed as part of the broader fitness telemetry suite. Its core data structures power our automated daily fitness rollups.',
         links: [{ label: 'Explore Nutrition Telemetry', href: '/gear/' }],
+      },
+    ],
+  },
+  {
+    id: 'writing', eyebrow: 'Writing', title: 'Writing and reading tools',
+    description: 'Apps for writing documents on a Mac and reading them on other devices.',
+    projects: [
+      {
+        // The full guide is src/pages/markdown-shelf.astro.
+        slug: 'markdown-shelf', title: 'Markdown Shelf', status: stores.some((store) => store.url) ? 'Live' : 'Coming soon',
+        description: 'A free Markdown editor for the Mac that shows the finished page as you type, and a reader that puts your recent documents on iPhone, iPad, Apple Vision Pro and Android.',
+        tags: ['Markdown', 'Mac + iPhone + Android', 'MIT license'],
+        heroImage: {
+          src: '/images/projects/markdown-shelf/mac-editor.webp',
+          alt: 'Markdown Shelf on a Mac, with Markdown on the left and the finished page on the right',
+        },
+        overview: [], features: [], steps: [], notes: '',
+        links: [{ label: 'Download for Mac', href: macDownload }],
       },
     ],
   },

@@ -4,10 +4,10 @@ import PokemonProject from '../../components/projects/PokemonProject.astro';
 import GameShowcase from '../../components/games/GameShowcase.astro';
 import WildRacingShowcase from '../../components/games/WildRacingShowcase.astro';
 import { gameBySlug } from '../../lib/gameJournal.mjs';
-import { pokemonRepository, projectHref, projects } from '../../data/projects';
+import { pokemonRepository, projectHref, projects, standalonePages } from '../../data/projects';
 
 export function getStaticPaths() {
-  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return projects.filter((project) => !standalonePages[project.slug]).map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
 const { project } = Astro.props;
