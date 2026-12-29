@@ -7,6 +7,15 @@ const section = name => source('pages/wild-rebellion/' + name + '.astro');
 const base = '/wild-rebellion/';
 const address = 'toby@tobyonfitness.tech';
 
+test('players can distinguish the combined audio packs from the earlier dialogue packs', () => {
+  const guide = section('index');
+  assert.match(guide, /84 songs/);
+  assert.match(guide, /1\.0\.13 has translated dialogue only/);
+  assert.doesNotMatch(guide, /Songs stay in English|17–19 MB/);
+  assert.match(section('support'), /Voices and songs ready/);
+  assert.match(section('privacy'), /recorded dialogue and, in version 1\.0\.14, translated songs/);
+});
+
 test('all four game destinations work as direct, public pages with real topic anchors', () => {
   const shell = source('components/games/WildRebellionHelp.astro');
   assert.ok(shell.includes("const home = '" + base + "'"));
