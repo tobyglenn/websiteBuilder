@@ -12,10 +12,12 @@ export function translateText(text, messages = {}) {
   const translated = messages[key].replace(/\{\{n(\d+)\}\}/g, (_, i) => values[Number(i)] ?? '');
   return String(text).replace(/\S[\s\S]*\S|\S/, () => translated);
 }
+const comparisonCatalogs = new WeakMap();
 export function translateComparison(root) {
   const script = document.getElementById('comparison-locale');
   if (!script) return;
-  const messages = JSON.parse(script.textContent);
+  if (!comparisonCatalogs.has(script)) comparisonCatalogs.set(script, JSON.parse(script.textContent));
+  const messages = comparisonCatalogs.get(script);
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {

@@ -1,7 +1,8 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import PodcastSubscribeButtons from '../../../components/PodcastSubscribeButtons.jsx';
-import { getFitnessEpisodeSlug, getFitnessPodcastFeedXml } from '../../../lib/fitnessPodcast';
+import { getFitnessEpisodeNumber, getFitnessEpisodeSlug, getFitnessPodcastFeedXml } from '../../../lib/fitnessPodcast';
+import { getFitnessTranscript } from '../../../lib/fitnessTranscripts';
 
 const FITNESS_COVER = 'https://d3t3ozftmdmh3i.cloudfront.net/staging/podcast_uploaded_nologo/44315441/44315441-1769259381156-db3a704d94734.jpg';
 
@@ -12,6 +13,7 @@ const FITNESS_AMAZON = 'https://music.amazon.com/podcasts/0b8655b3-ecde-4762-9cf
 
 interface FitnessEpisode {
   slug: string;
+  hasTranscript: boolean;
   title: string;
   description: string;
   pubDate: string;
@@ -73,8 +75,10 @@ try {
     const itunesImageMatch = item.match(/<itunes:image[^>]+href="([^"]+)"/i);
     const coverImage = itunesImageMatch ? itunesImageMatch[1].trim() : FITNESS_COVER;
 
+    const guid = extractTag(item, 'guid');
     fitnessEpisodes.push({
-      slug: getFitnessEpisodeSlug(extractTag(item, 'guid'), spotifyUrl),
+      slug: getFitnessEpisodeSlug(guid, spotifyUrl),
+      hasTranscript: Boolean(getFitnessTranscript(getFitnessEpisodeNumber(guid))),
       title,
       description,
       pubDate,
@@ -168,16 +172,18 @@ try {
               </a>
               <a
                 href={`/podcasts/${ep.slug}/`}
-                class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-800 border border-neutral-700 text-neutral-400 hover:text-white hover:border-neutral-500 transition-all"
+                class:list={['flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-800 border border-neutral-700 text-neutral-400 hover:text-white hover:border-neutral-500 transition-all', { 'col-span-2': !ep.hasTranscript }]}
               >
                 📄 Shownotes
               </a>
-              <a
-                href={`/podcasts/${ep.slug}/#transcript`}
-                class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-800 border border-neutral-700 text-neutral-400 hover:text-white hover:border-neutral-500 transition-all"
-              >
-                📝 Transkript
-              </a>
+              {ep.hasTranscript && (
+                <a
+                  href={`/podcasts/${ep.slug}/#transcript`}
+                  class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-800 border border-neutral-700 text-neutral-400 hover:text-white hover:border-neutral-500 transition-all"
+                >
+                  📝 Transkript
+                </a>
+              )}
             </div>
           </article>
         ))}

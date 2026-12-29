@@ -1,5 +1,9 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import TrainingAppGuide from '../../components/projects/TrainingAppGuide.astro';
+import LillyShowcase from '../../components/projects/LillyShowcase.astro';
+import { isAppPath } from '../../lib/projectRoutes.mjs';
+import { imageDimensions, imageVariants } from '../../lib/imageVariants.mjs';
 import PokemonProject from '../../components/projects/PokemonProject.astro';
 import GameShowcase from '../../components/games/GameShowcase.astro';
 import WildRacingShowcase from '../../components/games/WildRacingShowcase.astro';
@@ -13,41 +17,32 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const game = gameBySlug(project.slug);
 const isPokemon = project.slug === 'pokemon-go-automation';
-const description = isPokemon
-  ? 'Open-source Python workflows for Pokémon GO on connected Android phones and iPhones, with a daily starter, fleet routing, and step-by-step setup.'
-  : project.description;
-const sourceHref = (file: string) => `${pokemonRepository}/blob/main/${file}`;
-const documentation = [
-  { file: 'README.md', label: 'Start here', description: 'Installation, entry points, and the project overview.' },
-  { file: 'docs/getting-started.md', label: 'First device', description: 'Prepare your environment and run the initial checks.' },
-  { file: 'docs/configuration.md', label: 'Private configuration', description: 'Inventory, connection settings, and generic examples.' },
-  { file: 'docs/workflows.md', label: 'Workflow guide', description: 'Options and operating steps for each command.' },
-  { file: 'docs/architecture.md', label: 'Architecture', description: 'How commands, fleet routing, and device workers fit together.' },
-  { file: 'docs/file-reference.md', label: 'File reference', description: 'Find the source file responsible for each part of the system.' },
-  { file: 'docs/ai-handoff.md', label: 'AI handoff', description: 'Context and reproduction steps for another coding agent.' },
-  { file: 'docs/testing.md', label: 'Verification', description: 'Separate code checks from live physical-device evidence.' },
-  { file: 'docs/privacy.md', label: 'Privacy', description: 'Keep personal inventory and runtime data out of the public repository.' },
-];
+const trainingApp = ['open-gm','nutritrack','bjj-buddy'].includes(project.slug);
+const description = project.description;
+const lang = Astro.url.pathname.match(/^\/(de|es|hi|pt)\//)?.[1] || 'en';
 const schema = {
   '@context': 'https://schema.org',
-  '@type': isPokemon ? 'SoftwareSourceCode' : 'CreativeWork',
+  '@type': isPokemon ? 'SoftwareSourceCode' : trainingApp ? 'WebApplication' : 'CreativeWork',
   name: project.title,
   description,
   url: `https://tobyonfitnesstech.com${projectHref(project.slug)}`,
   author: { '@type': 'Person', name: 'Toby Glenn Peters', url: 'https://tobyonfitnesstech.com/about/' },
   image: project.heroImage ? `https://tobyonfitnesstech.com${project.heroImage.src}` : undefined,
+  ...(trainingApp ? {applicationCategory:'HealthApplication', operatingSystem:'Web', offers:{'@type':'Offer',price:0,priceCurrency:'USD'}} : {}),
   ...(isPokemon ? { codeRepository: pokemonRepository, programmingLanguage: 'Python' } : {}),
 };
 ---
 
 {game?.slug === 'wild-rebellion' && !/^\/(de|es|hi|pt)\//.test(Astro.url.pathname) ? <WildRacingShowcase/> : game ? <GameShowcase game={game}/> : <Layout
   title={`${project.title} project guide | Toby on Fitness Tech`}
+  lang={lang}
+  translationBase={project.slug === 'lilly' ? '/projects/lilly/' : undefined}
   description={description}
   image={project.heroImage?.src}
   jsonLd={schema}
   breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Projects', url: '/projects/' }, { name: project.title, url: projectHref(project.slug) }]}
 >
-  {isPokemon ? <PokemonProject project={project} /> : <div class="project-page">
+  {isPokemon ? <PokemonProject project={project} /> : project.slug === 'lilly' ? <LillyShowcase project={project} /> : trainingApp ? <TrainingAppGuide project={project} /> : <div class="project-page">
     <div class="project-shell">
       <a class="back-link" href="/projects/">← All Projects</a>
 
@@ -62,6 +57,7 @@ const schema = {
               <a
                 class:list={['action-link', { primary: index === 0 }]}
                 href={link.href}
+                data-astro-reload={isAppPath(link.href) || undefined}
                 target={link.href.startsWith('http') ? '_blank' : undefined}
                 rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                 data-analytics-event="project_destination_click"
@@ -73,29 +69,22 @@ const schema = {
               </a>
             ))}
           </div>
+          <nav class="page-nav" aria-label={`${project.title} sections`}>
+            {project.episodes && <a href="#episodes">Episodes</a>}
+            {project.characters && <a href="#characters">Characters</a>}
+            {project.gallery && <a href="#gallery">Gallery</a>}
+            {!project.episodes && <a href="#getting-started">Get started</a>}
+            <a href="#capabilities">How it works</a>
+            {project.updates?.length > 0 && <a href="#updates">Updates</a>}
+          </nav>
         </div>
-        <details class="project-page-menu"><summary>On this page</summary><nav class="page-nav" aria-label={`${project.title} page sections`}>
-          <a href="#overview"><span>What it is</span></a>
-          {project.updates && <a href="#updates"><span>Latest updates</span></a>}
-          {project.featuredYoutubeId && <a href="#featured-video"><span>Featured episode</span></a>}
-          {project.characters && <a href="#characters"><span>Cast & characters</span></a>}
-          {project.episodes && <a href="#episodes"><span>Episodes & videos</span></a>}
-          {project.gallery && <a href="#gallery"><span>Screenshots & media</span></a>}
-          <a href="#capabilities"><span>How it works</span></a>
-          {project.workflowFiles && <a href="#workflow-files"><span>Files & commands</span></a>}
-          {project.productionNotes && <a href="#production-pipeline"><span>Pipeline & tech</span></a>}
-          <a href="#getting-started"><span>{isPokemon ? 'Recreate setup' : 'Get started'}</span></a>
-          {isPokemon && <a href="#documentation"><span>Documentation</span></a>}
-          <a href="#project-notes"><span>Project notes</span></a>
-        </nav></details>
-      </header>
-
-      {project.heroImage && (
-        <section class="hero-visual-section" aria-label={`${project.title} preview`}>
+        {project.heroImage && (
           <figure class:list={['hero-figure', { portrait: project.heroImage.aspect === 'portrait' }]}>
             <div class="hero-image-frame">
               <img
                 src={project.heroImage.src}
+                {...imageDimensions(project.heroImage.src)}
+                {...imageVariants(project.heroImage.src, '(max-width:900px) 92vw, 495px')}
                 alt={project.heroImage.alt}
                 loading="eager"
                 decoding="async"
@@ -108,8 +97,8 @@ const schema = {
               </figcaption>
             )}
           </figure>
-        </section>
-      )}
+        )}
+      </header>
 
       {project.featuredYoutubeId && (
         <section id="featured-video" class="content-section" aria-labelledby="featured-video-heading">
@@ -120,7 +109,7 @@ const schema = {
           <div class="video-embed-container">
             <div class="video-embed-frame">
               <iframe
-                src={`https://www.youtube.com/embed/${project.featuredYoutubeId}`}
+                src={`https://www.youtube-nocookie.com/embed/${project.featuredYoutubeId}`}
                 title={`Watch ${project.title}`}
                 loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -263,39 +252,11 @@ const schema = {
         </div>
       </section>
 
-      {project.workflowFiles && (
-        <section id="workflow-files" class="content-section" aria-labelledby="files-heading">
-          <div class="section-heading"><p class="section-label">The public entry points</p><h2 id="files-heading">One file for each workflow</h2></div>
-          <p class="section-intro">Run these commands from the repository in your Python environment. The examples preview workflow routing; <code>fleet.py status</code> checks readiness. Each entry file links to the public source.</p>
-          <div class="workflow-list">
-            {project.workflowFiles.map((workflow) => (
-              <article class="workflow" id={workflow.file.replace('.py', '')}>
-                <div class="workflow-description">
-                  <a class="file-link" href={sourceHref(workflow.file)} target="_blank" rel="noopener noreferrer"><code>{workflow.file}</code><span aria-hidden="true">↗</span></a>
-                  <h3>{workflow.title}</h3>
-                  <p>{workflow.description}</p>
-                </div>
-                <div class="workflow-source">
-                  <p class="code-label">{workflow.file === 'fleet.py' ? 'Readiness check' : 'Preview the plan'}</p>
-                  <pre><code>{workflow.command}</code></pre>
-                  {workflow.implementation.length > 0 && (
-                    <div class="implementation-links">
-                      <p>Implementation</p>
-                      {workflow.implementation.map((file) => <a href={sourceHref(file)} target="_blank" rel="noopener noreferrer"><code>{file}</code><span aria-hidden="true">↗</span></a>)}
-                    </div>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
       {project.productionNotes && (
         <section id="production-pipeline" class="content-section" aria-labelledby="pipeline-heading">
           <div class="section-heading">
             <p class="section-label">Behind the Scenes</p>
-            <h2 id="pipeline-heading">Production architecture & pipeline specs</h2>
+            <h2 id="pipeline-heading">How we built it</h2>
           </div>
           <div class="pipeline-grid">
             {project.productionNotes.map((note) => (
@@ -309,36 +270,13 @@ const schema = {
       )}
 
       <section id="getting-started" class="content-section" aria-labelledby="started-heading">
-        <div class="section-heading"><p class="section-label">A practical starting point</p><h2 id="started-heading">{isPokemon ? 'Recreate the setup on your hardware' : 'Get started'}</h2></div>
+        <div class="section-heading"><p class="section-label">A practical starting point</p><h2 id="started-heading">Get started</h2></div>
         <ol class="steps">
           {project.steps.map((step, index) => (
             <li><span class="step-number" aria-hidden="true">{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>
           ))}
         </ol>
-        {isPokemon && (
-          <aside class="config-note">
-            <h3>Public code. Your own private inventory.</h3>
-            <p>The default configuration directory is <code>~/.config/pokemon-go-automation</code>. Use <code>POGO_CONFIG_DIR</code> to point to another private directory. Your <code>pokemon-fleet.yaml</code> and per-device settings belong there. Runtime output uses <code>~/.local/state/pokemon-go-automation</code> by default, or your <code>POGO_STATE_DIR</code>. Keep real identifiers, machine addresses, trainer codes, screenshots, and run logs out of commits.</p>
-            <a href={sourceHref('docs/configuration.md')} target="_blank" rel="noopener noreferrer">Read the configuration guide <span aria-hidden="true">↗</span></a>
-          </aside>
-        )}
       </section>
-
-      {isPokemon && (
-        <section id="documentation" class="content-section" aria-labelledby="docs-heading">
-          <div class="section-heading"><p class="section-label">Build on the work</p><h2 id="docs-heading">Documentation for people and coding agents</h2></div>
-          <p class="section-intro">Start a new AI coding session with <code>AGENTS.md</code> and the AI handoff guide. Then supply your own environment details privately. The guides connect each command to its configuration, implementation, and verification steps.</p>
-          <div class="documentation-grid">
-            {documentation.map((document) => (
-              <a class="document-link" href={sourceHref(document.file)} target="_blank" rel="noopener noreferrer">
-                <h3>{document.label}<span aria-hidden="true">↗</span></h3>
-                <p>{document.description}</p>
-                <code>{document.file}</code>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section id="project-notes" class="content-section project-notes" aria-labelledby="notes-heading">
         <div class="section-heading"><p class="section-label">Current context</p><h2 id="notes-heading">Project notes</h2></div>
@@ -351,13 +289,17 @@ const schema = {
 </Layout>}
 
 <style>
-  .project-page { background: var(--color-neutral-950); color: var(--color-neutral-100); padding: 2.5rem 1.25rem 4rem; }
+  .project-page { background: var(--toft-ground); color: var(--toft-ink); font-family: var(--toft-sans); padding: 2rem 1.25rem 4rem; }
   .project-shell { max-width: 72rem; margin: 0 auto; }
   a { text-underline-offset: .25em; }
   a:focus-visible { outline: 2px solid var(--color-blue-300); outline-offset: 5px; border-radius: 3px; }
   .back-link { font-size: .9rem; color: var(--color-neutral-400); }
   .back-link:hover { color: var(--color-neutral-100); }
-  .project-hero { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 4rem; padding: 3.5rem 0 2.5rem; border-bottom: 1px solid var(--color-neutral-700); align-items: start; }
+  .project-hero {
+    display: grid; align-items: center; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem); padding: 2.2rem 0 3rem; border-bottom: 1px solid var(--toft-rule);
+  }
+  .hero-copy { min-width: 0; overflow-wrap: anywhere; }
   .eyebrow { display: flex; align-items: center; gap: .9rem; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-blue-300); }
   .status { border: 1px solid var(--color-neutral-700); border-radius: 99px; padding: .3rem .6rem; color: var(--color-neutral-300); font-size: .65rem; letter-spacing: .06em; }
   h1 { font-size: clamp(2.5rem, 5.5vw, 4.3rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 750; margin: 1.2rem 0 1.3rem; }
@@ -368,21 +310,16 @@ const schema = {
   .action-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.3rem; font-size: .9rem; font-weight: 650; border-radius: 5px; padding: .8rem 1rem; border: 1px solid var(--color-neutral-700); }
   .action-link:hover { background: var(--color-neutral-800); }
   .action-link.primary { color: #fff; background: #2563eb; border-color: #2563eb; }
-  .action-link.primary:hover { background: #3b82f6; }
-  .page-nav { border-left: 1px solid var(--color-neutral-700); padding-left: 1.5rem; margin-top: .3rem; }
-  .page-nav p { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-neutral-500); margin-bottom: 1rem; }
-  .page-nav a { display: flex; gap: .8rem; font-size: .75rem; line-height: 1.5; color: var(--color-neutral-500); padding: .45rem 0; }
-  .page-nav span { color: var(--color-neutral-300); font-size: .85rem; }
-  .page-nav a:hover span { color: var(--color-blue-300); }
-
-  /* Hero Visual */
-  .hero-visual-section { padding: 2.5rem 0; border-bottom: 1px solid var(--color-neutral-800); }
-  .hero-figure { margin: 0; }
+  .action-link.primary:hover { background: #1d4ed8; }
+  .page-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .9rem; }
+  .page-nav a { display: inline-flex; align-items: center; min-height: 42px; font-size: .9rem; color: var(--toft-accent); font-weight: 600; }
+  .page-nav a:hover { text-decoration: underline; }
+  .hero-figure { margin: 0; width: 100%; min-width: 0; }
   .hero-figure.portrait { max-width: 28rem; margin: 0 auto; }
   .hero-image-frame { border-radius: 12px; overflow: hidden; border: 1px solid var(--color-neutral-700); background: var(--color-neutral-900); box-shadow: 0 20px 40px -15px rgba(0,0,0,0.7); }
-  .hero-image-frame img { display: block; width: 100%; height: auto; object-fit: cover; }
+  .hero-image-frame img { display: block; width: 100%; height: auto; max-height: 27rem; object-fit: contain; }
   .hero-caption { display: flex; align-items: center; gap: .6rem; margin-top: .9rem; font-size: .85rem; color: var(--color-neutral-400); }
-  .caption-dot { width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; shrink: 0; }
+  .caption-dot { width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; flex-shrink: 0; }
 
   /* Video Embed */
   .video-embed-container { max-width: 54rem; margin-top: 1.2rem; }
@@ -411,17 +348,17 @@ const schema = {
   .episode-card.short { border-left: 3px solid var(--color-blue-400); }
   .episode-header { margin-bottom: .8rem; }
   .episode-title-group { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
-  .episode-badge { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: #1e3a8a; color: var(--color-blue-300); padding: .25rem .6rem; border-radius: 4px; }
+  .episode-badge { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: #1e3a8a; color: #bfdbfe; padding: .25rem .6rem; border-radius: 4px; }
   .episode-badge.short-badge { background: #312e81; color: #c7d2fe; }
   .episode-title-group h3 { font-size: 1.25rem; font-weight: 700; color: var(--color-neutral-100); margin: 0; }
-  .episode-subtitle { font-size: .85rem; color: #94a3b8; margin-top: .3rem; font-weight: 500; }
+  .episode-subtitle { font-size: .85rem; color: var(--toft-muted); margin-top: .3rem; font-weight: 500; }
   .episode-desc { font-size: .95rem; color: var(--color-neutral-300); line-height: 1.65; margin: .5rem 0 1rem; }
   .episode-highlights { background: var(--color-neutral-900); border-radius: 6px; padding: 1rem 1.2rem; margin-bottom: 1.2rem; border-left: 2px solid var(--color-neutral-700); }
-  .highlights-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-neutral-500); font-weight: 700; margin-bottom: .4rem; }
+  .highlights-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--toft-muted); font-weight: 700; margin-bottom: .4rem; }
   .episode-highlights ul { margin: 0; padding-left: 1.2rem; color: var(--color-neutral-400); font-size: .88rem; line-height: 1.6; }
   .episode-footer { display: flex; justify-content: flex-end; }
-  .watch-btn { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 650; color: var(--color-blue-300); background: #1e293b; border: 1px solid #334155; padding: .5rem 1rem; border-radius: 6px; }
-  .watch-btn:hover { background: #2563eb; color: var(--color-neutral-100); border-color: #2563eb; }
+  .watch-btn { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 650; color: #bfdbfe; background: #1e293b; border: 1px solid #334155; padding: .5rem 1rem; border-radius: 6px; }
+  .watch-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
 
   /* Gallery Grid */
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
@@ -441,7 +378,7 @@ const schema = {
   /* General Content Sections */
   .content-section { padding: 3rem 0; border-bottom: 1px solid var(--color-neutral-800); scroll-margin-top: 6rem; }
   .section-heading { margin-bottom: 1.6rem; }
-  .section-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .13em; color: var(--color-neutral-500); font-weight: 750; margin-bottom: .6rem; }
+  .section-label { font-size: .68rem; text-transform: uppercase; letter-spacing: .13em; color: var(--toft-muted); font-weight: 750; margin-bottom: .6rem; }
   h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.25; letter-spacing: -.025em; }
   h3 { font-size: 1.05rem; line-height: 1.5; font-weight: 650; }
   p { line-height: 1.75; }
@@ -457,20 +394,8 @@ const schema = {
   .section-intro { max-width: 50rem; margin: -.3rem 0 1.8rem; color: var(--color-neutral-400); }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; overflow-wrap: anywhere; font-size: .85em; }
   .section-intro code, .config-note code { color: var(--color-neutral-300); background: #222; border-radius: 3px; padding: .12rem .3rem; }
-  .workflow-list { border: 1px solid var(--color-neutral-700); border-radius: 8px; overflow: hidden; }
-  .workflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 2rem; padding: 1.6rem; scroll-margin-top: 6rem; }
-  .workflow + .workflow { border-top: 1px solid var(--color-neutral-700); }
-  .workflow:nth-child(odd) { background: var(--color-neutral-900); }
-  .file-link { display: inline-flex; gap: .75rem; align-items: center; color: var(--color-blue-300); font-size: 1.05rem; }
-  .file-link:hover { text-decoration: underline; }
-  .workflow h3 { margin: .65rem 0 .45rem; }
-  .workflow-description p { color: var(--color-neutral-400); font-size: .9rem; }
-  .code-label, .implementation-links p { font-size: .67rem; color: var(--color-neutral-500); text-transform: uppercase; letter-spacing: .07em; font-weight: 700; margin-bottom: .65rem; }
   pre { margin: 0; padding: .95rem; background: #070707; border: 1px solid var(--color-neutral-700); border-radius: 5px; color: #e5e5e5; font-size: .86rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
   pre code { font-size: 1em; }
-  .implementation-links { margin-top: 1.2rem; }
-  .implementation-links a { display: flex; align-items: center; gap: .7rem; width: fit-content; color: var(--color-neutral-400); font-size: .9rem; margin-top: .3rem; }
-  .implementation-links a:hover { color: var(--color-blue-300); }
   .updates-list { list-style: none; padding: 0; margin: 0; max-width: 55rem; }
   .update-item { display: grid; grid-template-columns: 7rem 1fr; gap: 1.2rem; padding: 1.3rem 0; border-top: 1px solid var(--color-neutral-800); }
   .update-item:last-child { border-bottom: 1px solid var(--color-neutral-800); }
@@ -482,37 +407,23 @@ const schema = {
   .step-number { width: 2rem; height: 2rem; display: grid; place-items: center; font-family: monospace; font-size: .8rem; border: 1px solid var(--color-neutral-700); border-radius: 50%; color: var(--color-blue-300); }
   .steps h3 { margin-bottom: .4rem; }
   .steps p { color: var(--color-neutral-400); font-size: .95rem; }
-  .config-note { margin-top: 2rem; border-left: 3px solid #3b82f6; background: #111820; padding: 1.3rem 1.5rem; max-width: 58rem; }
-  .config-note p { color: var(--color-neutral-400); margin: .6rem 0 1rem; font-size: .93rem; }
-  .config-note a { font-size: .85rem; color: var(--color-blue-300); }
-  .documentation-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
-  .document-link { padding: 1.2rem; background: #141414; border: 1px solid var(--color-neutral-700); border-radius: 5px; }
-  .document-link:hover { border-color: var(--color-blue-400); }
-  .document-link h3 { display: flex; justify-content: space-between; gap: .5rem; font-size: .95rem; }
-  .document-link h3 span { color: var(--color-neutral-500); }
-  .document-link p { font-size: .85rem; color: var(--color-neutral-400); margin: .65rem 0 1rem; }
-  .document-link code { color: var(--color-neutral-500); font-size: .7rem; }
   .project-notes p:last-child { max-width: 56rem; color: var(--color-neutral-400); font-size: .92rem; }
   .project-footer { display: flex; justify-content: space-between; gap: 2rem; padding-top: 2rem; font-size: .85rem; }
   .project-footer a { color: var(--color-blue-300); }
-  .project-footer span { color: #525252; }
+  .project-footer span { color: var(--toft-muted); }
   @media (max-width: 900px) {
     .project-hero { grid-template-columns: 1fr; gap: 2rem; padding: 2.2rem 0; }
-    .page-nav { display: flex; gap: .6rem 1.3rem; flex-wrap: wrap; border-left: 0; border-top: 1px solid var(--color-neutral-700); padding: 1rem 0 0; }
-    .page-nav p { width: 100%; margin-bottom: 0; }
-    .page-nav a { padding: 0; }
+    .project-hero .hero-figure { max-width: 38rem; margin: 0 auto; }
     .overview { grid-template-columns: 1fr; gap: 0; }
-    .documentation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .overview .tags { grid-row: auto; margin-top: 0; }
   }
   @media (max-width: 600px) {
     .project-page { padding: 1.75rem 1.15rem 3rem; }
     .summary { font-size: 1.03rem; }
     .content-section { padding: 2.2rem 0; }
-    .feature-grid, .workflow, .documentation-grid, .pipeline-grid, .gallery-grid, .character-grid { grid-template-columns: 1fr; }
+    .feature-grid, .pipeline-grid, .gallery-grid, .character-grid { grid-template-columns: 1fr; }
     .feature-grid { gap: .3rem; }
-    .workflow { padding: 1.2rem; gap: 1.3rem; }
     .project-actions { align-items: stretch; flex-direction: column; }
     .project-footer span { display: none; }
-    .config-note { padding: 1rem; }
   }
 </style>

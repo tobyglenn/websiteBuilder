@@ -212,6 +212,15 @@
     }
     return pathname || "/";
   };
+  // Search terms can contain private text. Keep content and route counts
+  // without forwarding a query, including in automatic URL properties.
+  const stripSearch = (value) => {
+    if (typeof value !== 'string' || !value.includes('?')) return value;
+    const parsed = toUrl(value);
+    if (!parsed || !parsed.searchParams.has('q')) return value;
+    parsed.searchParams.delete('q');
+    return parsed.href;
+  };
   const createAnalyticsId = () => (
     window.crypto?.randomUUID?.()
     || `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
@@ -310,6 +319,9 @@
     before_send: function (event) {
       if (!event) return event;
       event.properties = { ...event.properties, ...releaseProps() };
+      for (const key of ['$current_url', '$referrer', '$initial_referrer', '$initial_current_url', 'referrer_path', 'destination_url', '$entry_current_url']) {
+        if (key in event.properties) event.properties[key] = stripSearch(event.properties[key]);
+      }
       if (event.event === '$exception') Object.assign(event.properties, structuredDataDiagnostics(), {
         exception_context_version: exceptionContextVersion,
         exception_context_scope: 'no-browser-event-context',
@@ -461,20 +473,21 @@
     const label = cleanText(target.getAttribute("aria-label") || target.textContent);
     const destination = destinationType(href);
     const parsedUrl = toUrl(href);
-    const destinationUrl = parsedUrl && href ? parsedUrl.href : "";
+    const destinationUrl = parsedUrl && href ? stripSearch(parsedUrl.href) : "";
     const explicitEvent = target.getAttribute("data-analytics-event");
     if (explicitEvent) {
+      const footer = target.closest('[data-site-footer]');
       const explicitProperties = {
         cta_label: label,
-        content_type: target.getAttribute("data-analytics-content-type") || "",
+        content_type: target.getAttribute("data-analytics-content-type") || (footer ? "navigation" : ""),
         content_slug: target.getAttribute("data-analytics-content-slug") || (parsedUrl ? normalizedPath(parsedUrl.pathname) : ""),
-        content_title: cleanText(target.getAttribute("data-analytics-content-title") || "", 100),
-        content_position: target.getAttribute("data-analytics-position") || "",
+        content_title: cleanText(target.getAttribute("data-analytics-content-title") || (footer ? label : ""), 100),
+        content_position: target.getAttribute("data-analytics-position") || (footer ? "footer" : ""),
         next_step_topic: target.getAttribute("data-analytics-topic") || "",
         next_step_item_position: Number(target.getAttribute("data-analytics-item-position") || 0),
         destination,
         destination_url: destinationUrl,
-        navigation_surface: target.getAttribute("data-navigation-surface") || "",
+        navigation_surface: target.getAttribute("data-navigation-surface") || (footer ? "footer" : ""),
         navigation_group: target.getAttribute("data-navigation-group") || "",
         navigation_item_label: cleanText(target.getAttribute("data-navigation-label") || label, 100),
         navigation_item_position: Number(target.getAttribute("data-navigation-position") || 0),

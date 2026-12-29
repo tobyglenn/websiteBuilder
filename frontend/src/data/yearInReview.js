@@ -7,19 +7,6 @@ import speedianceRaw from './speediance_dashboard_data.json';
 import { EIGHT_SLEEP_RECORDS } from './eightsleep.js';
 import whoopSummary from './whoop-public-summary.json';
 
-// Helper to format numbers with commas
-function fmtNum(n) {
-  return n.toLocaleString();
-}
-
-// Helper to format duration
-function fmtDur(totalMin) {
-  if (!totalMin) return '0m';
-  const h = Math.floor(totalMin / 60);
-  const m = Math.round(totalMin % 60);
-  return h > 0 ? `${h}h ${m}m` : `${m}m`;
-}
-
 // Helper to format pace (decimal minutes per mile → m:ss)
 function fmtPace(paceMin) {
   if (!paceMin || !isFinite(paceMin)) return '0:00';

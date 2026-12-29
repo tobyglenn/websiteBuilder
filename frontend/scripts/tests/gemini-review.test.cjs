@@ -14,9 +14,19 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         let kitStatus = 503;
+        let kitAttempts = 0;
         await page.route('**/*', route => {
           const url = new URL(route.request().url());
-          if (url.hostname === 'app.kit.com') return route.fulfill({ status: kitStatus, contentType: 'application/json', body: kitStatus === 200 ? '{"success":true}' : '{"error":"unavailable"}' });
+          if (url.hostname === 'app.kit.com') {
+            const headers = {
+              'access-control-allow-origin': new URL(base).origin,
+              'access-control-allow-methods': 'POST, OPTIONS',
+              'access-control-allow-headers': 'Content-Type',
+            };
+            if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+            if (route.request().method() === 'POST') kitAttempts++;
+            return route.fulfill({ status: kitStatus, headers, json: kitStatus === 200 ? { success: true } : { error: 'unavailable' } });
+          }
           return url.origin === new URL(base).origin ? route.continue() : route.abort();
         });
         await page.addInitScript(() => {
@@ -44,7 +54,8 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
         await page.getByRole('button', { name: 'Switch to dark mode' }).filter({ visible: true }).click();
         await page.goto(`${base}/videos/?cat=bjj`);
         await page.locator('astro-island[component-url*="VideoGrid"]:not([ssr])').waitFor();
-        const speediance = page.getByRole('button', { name: /^Speediance \(/ });
+        const grid = page.locator('[data-video-grid]');
+        const speediance = grid.getByRole('button', { name: /^Speediance \(/ });
         let loads = await page.evaluate(() => window.reviewPageLoads);
         await speediance.click();
         await page.waitForFunction(before => window.reviewPageLoads > before, loads);
@@ -53,26 +64,37 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
         await page.goBack();
         await page.waitForFunction(before => window.reviewPageLoads > before, loads);
         assert.equal(new URL(page.url()).searchParams.get('cat'), 'bjj');
-        await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => /^BJJ/.test(b.textContent) && b.className.includes('bg-blue-600')));
+        await grid.getByRole('button', { name: /^BJJ \(/, pressed: true }).waitFor();
         await page.goto(`${base}/videos/?cat=shorts`);
         await page.locator('astro-island[component-url*="VideoGrid"]:not([ssr])').waitFor();
-        assert.ok(await page.locator('a[data-analytics-event="content_card_click"]').count() > 0);
+        await grid.getByRole('button', { name: /^Shorts \([1-9]\d*\)$/, pressed: true }).waitFor();
+        await grid.locator('a[data-analytics-event="content_card_click"]').first().waitFor();
         await page.goto(`${base}/projects/`);
         for (const slug of ['wild-rebellion', 'ironvane-chronicle', 'monstrum-world']) assert.ok(await page.locator(`a[href="/projects/${slug}/"]`).count());
         await page.goto(`${base}/`);
         await headerReady();
         await page.getByRole('button', { name: 'Switch to light mode' }).filter({ visible: true }).click();
-        assert.equal(await page.locator('.theme-image-overlay h3').evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)');
-        const email = page.getByRole('textbox', { name: 'Email address' });
+        const timestamp = page.locator('#youtube .yt-cover .yt-time');
+        await timestamp.waitFor();
+        assert.match(await timestamp.innerText(), /\d+:\d{2}|LIVE/);
+        assert.equal(await timestamp.evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)');
+        const form = page.locator('form[data-homepage-newsletter][data-form-location="homepage_newsletter"]');
+        const email = form.getByRole('textbox', { name: 'Email address' });
+        const subscribe = form.getByRole('button', { name: 'Subscribe', exact: true });
+        const success = page.locator('[data-native-newsletter] [data-newsletter-success][role="status"]')
+          .filter({ hasText: 'subscription request was received' });
         await email.scrollIntoViewIfNeeded();
-        await page.locator('astro-island[component-url*="NewsletterSignup"]:not([ssr])').waitFor();
         await email.fill('qa@example.invalid');
-        await page.getByRole('button', { name: 'Subscribe', exact: true }).click();
-        await page.getByRole('alert').filter({ hasText: 'could not confirm' }).waitFor();
-        assert.equal(await page.getByRole('status').filter({ hasText: 'subscription request was received' }).count(), 0);
+        await subscribe.click();
+        await form.getByRole('alert').filter({ hasText: 'could not confirm' }).waitFor();
+        assert.equal(kitAttempts, 1);
+        assert.equal(await success.isVisible(), false);
+        assert.equal(await email.inputValue(), 'qa@example.invalid');
         kitStatus = 200;
-        await page.getByRole('button', { name: 'Subscribe', exact: true }).click();
-        await page.getByRole('status').filter({ hasText: 'subscription request was received' }).waitFor();
+        await subscribe.click();
+        await success.waitFor();
+        assert.equal(kitAttempts, 2);
+        assert.equal(await form.isVisible(), false);
         const events = await page.evaluate(() => window.reviewEvents);
         assert.equal(events.filter(e => e.event === 'newsletter_signup').length, 1);
         assert.ok(!JSON.stringify(events).includes('qa@example.invalid'));

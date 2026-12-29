@@ -6,8 +6,9 @@ import { podcastTranslationLocales } from '../lib/podcastLocales';
 import { personSocialUrls, organizationSocialUrls } from '../data/socialProfiles.js';
 import '../styles/global.css';
 import '../styles/page-intro.css';
+import '../styles/field.css';
 import Header from '../components/Header.astro';
-import Footer from '../components/Footer.jsx';
+import Footer from '../components/Footer.astro';
 import { SEO } from 'astro-seo';
 import { ClientRouter } from 'astro:transitions';
 import LangDetect from '../components/LangDetect.astro';
@@ -549,7 +550,7 @@ const allSchemas: object[] = [personSchema, websiteSchema, organizationSchema, .
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
   </head>
-  <body class="bg-neutral-950 text-neutral-100 min-h-screen flex flex-col font-sans selection:bg-blue-500/30">
+  <body id="site-top" class="bg-neutral-950 text-neutral-100 min-h-screen flex flex-col font-sans selection:bg-blue-500/30">
     <div data-pagefind-ignore data-release-skip>
       <Header />
     </div>

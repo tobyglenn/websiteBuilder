@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1117">
+  <title>Play Gridbound Realms | Toby on Fitness Tech</title>
+  <meta name="robots" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="https://tobyonfitnesstech.com/gridbound-realms/">
+  <link rel="stylesheet" href="./game.css?v=9a7f8167fc81">
+</head>
+<body>
+  <div class="app-shell">
+<a class="site-return" href="/projects/gridbound-realms/"><span aria-hidden="true">‹</span> Game guide</a>
+    <header class="top-bar">
+      <div class="top-bar__zone">Zone 1-1</div>
+      <div class="top-bar__turn">Turn 1</div>
+      <button class="top-bar__menu" type="button" aria-label="How to play" aria-haspopup="dialog">?</button>
+    </header>
+    <section class="campaign-strip" aria-live="polite">
+      <div class="campaign-strip__item">
+        <span class="campaign-strip__label">Gold</span>
+        <span id="campaignGold">0</span>
+      </div>
+      <div class="campaign-strip__item">
+        <span class="campaign-strip__label">Objective</span>
+        <span id="campaignObjective">Clear the field</span>
+      </div>
+      <div class="campaign-strip__item">
+        <span class="campaign-strip__label">Battle</span>
+        <span id="campaignBattle">Map 1 of 3</span>
+      </div>
+    </section>
+    <section class="session-strip" aria-live="polite">
+      <div class="session-strip__modes">
+        <button id="modeSoloButton" class="session-strip__mode session-strip__mode--active" type="button">Solo</button>
+        <button id="modeCoopButton" class="session-strip__mode" type="button">Local Co-op</button>
+        <button id="modeVersusButton" class="session-strip__mode" type="button">Local Versus</button>
+      </div>
+      <div class="session-strip__status">
+        <div class="session-strip__readout">
+          <span class="session-strip__label">Mode</span>
+          <span id="sessionModeLabel">Solo Campaign</span>
+        </div>
+        <div class="session-strip__readout">
+          <span class="session-strip__label">Active</span>
+          <span id="sessionControllerLabel">P1 Squad</span>
+        </div>
+        <button id="restartBattleButton" class="session-strip__restart" type="button">Restart Battle</button>
+      </div>
+    </section>
+    <main class="game-layout">
+      <section class="board-panel">
+        <div id="battlefield" class="battlefield" aria-label="Battle grid">
+          <div class="battlefield__board">
+            <div id="grid" class="grid" role="grid" aria-label="8 by 10 tactical grid"></div>
+            <div id="unit-layer" class="unit-layer" aria-hidden="true"></div>
+            <div id="vfx-layer" class="vfx-layer" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+      <section class="unit-panel" aria-live="polite">
+        <div class="unit-panel__row">
+          <span id="unitName">No unit selected</span>
+          <span id="unitHp">HP: --/--</span>
+        </div>
+        <div class="unit-panel__row unit-panel__stats">
+          <span id="unitStats">ATK: -- DEF: -- SPD: -- MOV: --</span>
+          <span id="unitMp">MP: --/--</span>
+        </div>
+        <div class="unit-panel__row unit-panel__meta">
+          <span id="unitXp">XP: --</span>
+          <span id="unitEffect">Effect: None</span>
+        </div>
+        <div id="unitStatus" class="unit-panel__status">Select a unit to begin.</div>
+      </section>
+      <section class="actions-panel" aria-label="Action buttons">
+        <button class="action-button action-button--move" type="button" data-action="move" disabled>Move</button>
+        <button class="action-button action-button--attack" type="button" data-action="attack" disabled>Attack</button>
+        <button class="action-button action-button--wait" type="button" data-action="wait" disabled>Wait</button>
+        <button class="action-button action-button--special" type="button" data-action="special" disabled>Special</button>
+      </section>
+      <section class="log-panel" aria-live="polite" aria-label="Battle log">
+        <div class="log-panel__header">
+          <span>Battle Log</span><div class="version-badge">v0.0.3</div>
+          <button id="saveButton" class="log-panel__button" type="button">Save</button>
+        </div>
+        <div id="battleLog" class="battle-log"></div>
+      </section>
+    </main>
+  </div>
+<dialog id="how-to-play" aria-labelledby="how-to-title">
+        <h2 id="how-to-title" tabindex="-1" autofocus>How to play</h2>
+        <p>Choose a unit with a blue badge. Select Move and tap a highlighted tile. If an enemy is in range, choose Attack and select your target. Wait ends your unit’s turn.</p>
+        <p>On a keyboard, use the arrow keys to pick a tile and Enter to select it. Press M to move, A to attack, S for a special action, W to wait or Esc to cancel.</p>
+        <p>Solo and Local Co-op share a campaign save in this browser. Play Local Versus on the same screen without changing your campaign.</p>
+        <form method="dialog"><button>Back to the board</button></form>
+      </dialog><noscript>Turn on JavaScript to play Gridbound Realms.</noscript>
+  <script src="./game.js?v=cfc3ad8df77c"></script>
+</body>
+</html>

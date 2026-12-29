@@ -5,32 +5,48 @@
 <script>
   (function() {
     const STORAGE_KEY = 'site-lang';
-    const LEGACY_STORAGE_KEY = 'preferredLang';
+
     const SUPPORTED_LANGS = ['es', 'pt', 'hi', 'de'];
     const LOCALE_PATH_REGEX = /^\/(es|pt|hi|de)\//;
 
     function getStoredLang() {
-      return localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+      try {
+        const current = localStorage.getItem(STORAGE_KEY);
+        if (current) return current;
+        const stored = localStorage.getItem('preferredLang');
+        if (stored) persistLang(stored);
+        return stored;
+      } catch { return null; }
     }
 
-    function persistLang(langCode) {
-      localStorage.setItem(STORAGE_KEY, langCode);
-      localStorage.setItem(LEGACY_STORAGE_KEY, langCode);
+    function persistLang(langCode: string) {
+      try {
+        localStorage.setItem(STORAGE_KEY, langCode);
+        localStorage.removeItem('preferredLang');
+      } catch { /* The selected URL still works when storage is disabled. */ }
     }
     
-    async function redirectToLocalizedPage(langCode) {
-      persistLang(langCode);
-
+    async function redirectToLocalizedPage(langCode: string) {
+      const current = window.location.href;
       const targetUrl = new URL(window.location.href);
       targetUrl.pathname = `/${langCode}${window.location.pathname}`;
 
+      const known = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${langCode}"]`);
+      if (known) {
+        targetUrl.pathname = new URL(known.href).pathname;
+        persistLang(langCode);
+        window.location.replace(targetUrl.href);
+        return true;
+      }
+      if (/^\/(?:markdown-shelf|projects\/[^/]+|video\/[^/]+)\/?$/.test(window.location.pathname)) return false;
       try {
-        const response = await fetch(`${targetUrl.pathname}${targetUrl.search}`, {
+        const response = await fetch(targetUrl.pathname, {
           method: 'HEAD',
           cache: 'no-store',
           credentials: 'same-origin',
         });
-        if (!response.ok) return false;
+        if (!response.ok || window.location.href !== current) return false;
+        persistLang(langCode);
 
         window.location.replace(targetUrl.href);
         return true;

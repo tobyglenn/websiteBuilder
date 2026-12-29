@@ -6,6 +6,8 @@
 // chunks a query needs. If Pagefind is unavailable (dev server, blocked fetch),
 // articles still match on title, excerpt, category and tags.
 
+import { appLinkAttribute, searchDestinations, suggestedDestinations } from './searchDestinations.mjs';
+
 const PAGEFIND_RESULT_LIMIT = 40;
 
 let searchIndexPromise;
@@ -117,6 +119,9 @@ function mountStandaloneSearch() {
   const videoResults = document.getElementById('video-results');
   const blogResults = document.getElementById('blog-results');
   const resultsGrid = document.getElementById('results-grid');
+  const routes = document.getElementById('destination-results');
+  const routeHeading = document.getElementById('destination-heading');
+  const language = document.documentElement.lang;
 
   let lastSearchKey = '';
   let renderToken = 0;
@@ -129,8 +134,15 @@ function mountStandaloneSearch() {
 
   async function renderResults() {
     const token = ++renderToken;
-    const q = new URLSearchParams(window.location.search).get('q') || '';
+    const q = (new URLSearchParams(window.location.search).get('q') || '').slice(0, 120);
     input.value = q;
+    hideAll();
+    const destinations = q.trim() ? searchDestinations(q, language) : suggestedDestinations(language);
+    routes.parentElement.hidden = destinations.length === 0;
+    routeHeading.textContent = q.trim() ? form.dataset.copyDestinations : form.dataset.copyQuick;
+    routes.innerHTML = destinations.map(page =>
+      `<a href="${escapeHtml(page.url)}"${appLinkAttribute(page.url)} class="inline-flex items-center justify-between gap-3 rounded-lg border border-neutral-700 px-4 py-3 font-semibold text-blue-400 hover:underline">${escapeHtml(page.title)} <span aria-hidden="true">→</span></a>`
+    ).join('');
 
     if (!q.trim()) {
       lastSearchKey = '';
@@ -159,7 +171,7 @@ function mountStandaloneSearch() {
     const blog = (index.blogPosts || []).filter(
       (post) => post.searchText?.includes(lower) || contentSlugs.has(post.slug),
     );
-    const total = videos.length + blog.length;
+    const total = videos.length + blog.length + destinations.length;
 
     summary.textContent = formatTemplate(copy.found, { total, q });
 
@@ -169,6 +181,7 @@ function mountStandaloneSearch() {
       const properties = {
         search_query_length: q.trim().length,
         result_count: total,
+        page_result_count: destinations.length,
         blog_result_count: blog.length,
         video_result_count: videos.length,
       };
@@ -195,16 +208,16 @@ function mountStandaloneSearch() {
     const query = input.value.trim();
     if (query) url.searchParams.set('q', query);
     else url.searchParams.delete('q');
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url);
     renderResults();
   });
 
   resultsGrid.addEventListener('click', (event) => {
     const link = event.target instanceof Element ? event.target.closest('a') : null;
-    const section = link?.closest('#video-results, #blog-results');
+    const section = link?.closest('#video-results, #blog-results, #destination-results');
     if (!section) return;
     captureSearch('search_result_click', {
-      content_type: section.id === 'video-results' ? 'video' : 'blog',
+      content_type: section.id === 'destination-results' ? 'page' : section.id === 'video-results' ? 'video' : 'blog',
       content_slug: new URL(link.href).pathname,
       position: [...section.querySelectorAll('a')].indexOf(link) + 1,
       search_query_length: (new URLSearchParams(location.search).get('q') || '').trim().length,

@@ -31,6 +31,10 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
     assert.equal(events.length,2);assert.equal(events[1].outcome,'changed');
     assert.equal(events[1].selected_count,pair?2:3);
     if(pair){
+     for (const id of ['mobile-a','mobile-b']) {
+       const bounds=await page.locator('#'+id).boundingBox();
+       assert.ok(bounds?.height>=44 && bounds.x>=0 && bounds.x+bounds.width<=width, id+' must be tappable and fit the screen');
+     }
      await page.locator('#mobile-a').selectOption(events[1].selected_devices[1]);
      await page.waitForFunction(()=>window.selectionEvents.length===3);
      events=await page.evaluate(()=>window.selectionEvents);

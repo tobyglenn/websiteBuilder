@@ -94,14 +94,6 @@ function addDays(key, days) {
   return dateKeyFromDate(date);
 }
 
-function mondayForDateKey(key) {
-  const date = dateFromKey(key);
-  const weekday = date.getUTCDay();
-  const diff = weekday === 0 ? -6 : 1 - weekday;
-  date.setUTCDate(date.getUTCDate() + diff);
-  return dateKeyFromDate(date);
-}
-
 function differenceInDays(a, b) {
   return Math.round((dateFromKey(a) - dateFromKey(b)) / (24 * 60 * 60 * 1000));
 }

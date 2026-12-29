@@ -1,0 +1,160 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { episodes, familyFilms, lillyChannel, shorts } from '../../data/lilly';
+import type { Project } from '../../data/projects';
+import { imageVariants } from '../../lib/imageVariants.mjs';
+import '../../styles/lilly.css';
+const { project } = Astro.props as {project:Project};
+const latest = episodes[episodes.length-1];
+const still = (id:string) => '/images/projects/lilly/' + id + '.jpg';
+const watch = (id:string) => 'https://www.youtube.com/watch?v=' + id;
+const time = (duration:number) => Math.floor(duration/60)+':'+String(duration%60).padStart(2,'0');
+const racing = '/images/projects/wild-racing/take-on-the-loops.png';
+const click = (title:string, type='project_video_click') => ({
+  'data-analytics-event':type,
+  'data-analytics-content-type':'project',
+  'data-analytics-content-slug':'lilly',
+  'data-analytics-content-title':title,
+});
+---
+<article class="lilly-studio" data-lilly>
+  <div class="ls-wrap">
+    <a class="ls-back" href="/projects/#lilly"><ArrowLeft size={16} /> All projects</a>
+    <header class="ls-intro">
+      <div class="ls-copy">
+        <span class="ls-label">Lilly Axolotl</span>
+        <h1>Lilly Plays</h1>
+        <p>Lilly drew an axolotl named Axi. Now you can meet her friends in Wild Rebellion, see Lilly explain her sketches and race through their world in Roblox.</p>
+        <div class="ls-actions">
+          <a href="#episodes">Watch from the start <ArrowRight size={16} /></a>
+          <a href={lillyChannel} target="_blank" rel="noopener noreferrer" {...click('Lilly on YouTube','project_destination_click')}>Lilly on YouTube <ArrowUpRight size={16} /></a>
+        </div>
+      </div>
+      <figure id="featured-video">
+        <div class="ls-screen" data-player>
+          <a class="ls-poster" href={watch(latest.id)} target="_blank" rel="noopener noreferrer" data-film={latest.id} data-name={latest.title} {...click(latest.title)}>
+            <img src={still(latest.id)} {...imageVariants(still(latest.id),'(max-width: 830px) 95vw, 730px')} width="1280" height="720" alt={project.heroImage?.alt} fetchpriority="high" />
+            <span class="ls-play"><Play size={22} fill="currentColor" aria-hidden="true" /> Play episode</span>
+          </a>
+        </div>
+        <figcaption>
+          <div aria-live="polite">
+            <span class="ls-now" data-program>Wild Rebellion</span>
+            <strong data-film-title lang="en" data-release-skip>{latest.title}</strong>
+          </div>
+          <a data-external href={watch(latest.id)} target="_blank" rel="noopener noreferrer" {...click(latest.title)}>Watch on YouTube <ArrowUpRight size={16} /></a>
+        </figcaption>
+      </figure>
+    </header>
+    <section id="episodes" aria-labelledby="ls-episodes">
+      <div class="ls-heading"><h2 id="ls-episodes">Wild Rebellion</h2>
+        <p>Watch an episode, then open Lilly’s sketchbook to hear how she came up with the characters.</p></div>
+      <div class="ls-episodes">
+        {episodes.map((episode,i) =>
+          <article data-episode={i+1}>
+            <a class="ls-cover" href={watch(episode.id)} data-film={episode.id} data-name={episode.title} target="_blank" rel="noopener noreferrer" {...click(episode.title)}>
+              <div><img src={still(episode.id)} {...imageVariants(still(episode.id),'(max-width: 700px) 75vw, 260px')} alt="" width="480" height="270" loading="lazy" />
+                <span class="ls-duration">{time(episode.duration)}</span>
+              </div>
+              <span class="ls-label">Episode {i+1}</span>
+              <h3 lang="en" data-release-skip>{episode.title}</h3>
+            </a>
+            <a class="ls-sketch" href={watch(episode.sketch)} data-film={episode.sketch} data-sketch data-name={episode.title} target="_blank" rel="noopener noreferrer" {...click('Lilly Explains '+(i+1))}>
+              <img src={still(episode.sketch)} {...imageVariants(still(episode.sketch),'50px')} alt="" width="50" height="44" loading="lazy"/>
+              <span><b>Lilly explains</b> <small>{time(episode.sketchTime)}</small></span>
+              <Play size={15} aria-hidden="true" />
+            </a>
+          </article>
+        )}
+      </div>
+    </section>
+    <section id="overview" class="ls-race" aria-labelledby="ls-game">
+      <a href="/projects/wild-rebellion/" {...click('Wild Racing','project_card_click')}>
+        <img src={racing} {...imageVariants(racing,'(max-width: 800px) 90vw, 590px')} width="960" height="540" loading="lazy" alt="Wild Racing" />
+      </a>
+      <div>
+        <span class="ls-label">From paper to Roblox</span>
+        <h2 id="ls-game">Race with Axi</h2>
+        <p>Start with the drawings that became a Roblox world. Then try the kart tracks and boat races in Wild Racing, the game that began as Wild Rebellion.</p>
+        <div class="ls-actions">
+          <a href="/projects/wild-rebellion/" {...click('Wild Racing','project_card_click')}>Explore Wild Racing <ArrowRight size={16} /></a>
+          <a href="/games/journal/wild-rebellion-from-drawings-to-roblox/" {...click('Drawings to Roblox','project_card_click')}>Read the story <ArrowRight size={16} /></a>
+        </div>
+      </div>
+    </section>
+    <section id="family" aria-labelledby="ls-family">
+      <div class="ls-heading"><h2 id="ls-family">With the family</h2><p>Watch a story Lilly made with her mom, then join Lilly and Maggie in Minecraft and Roblox.</p></div>
+      <div class="ls-family">
+        {familyFilms.map(film =>
+          <a href={watch(film.id)} class="ls-cover" data-film={film.id} data-name={film.title} data-family target="_blank" rel="noopener noreferrer" {...click(film.title)}>
+            <div><img src={still(film.id)} {...imageVariants(still(film.id),'(max-width:700px) 73vw, 300px')} alt="" width="480" height="270" loading="lazy" /></div>
+            <h3 lang="en" data-release-skip>{film.title}</h3>
+          </a>
+        )}
+      </div>
+    </section>
+    <section class="ls-shorts" id="shorts" aria-labelledby="ls-shorts">
+      <div>
+        <h2 id="ls-shorts">Lilly’s Shorts</h2>
+        <p>Take a quick ride on the Doom Twister or find out what the cobra is guarding in the Snake Den.</p>
+        <div class="ls-actions"><a href={lillyChannel+'/shorts'} target="_blank" rel="noopener noreferrer" {...click('Shorts','project_destination_click')}>All Shorts <ArrowUpRight size={16} /></a>
+        <a href="https://www.tiktok.com/@lillyaxolotl" target="_blank" rel="noopener noreferrer" {...click('TikTok','project_destination_click')}>TikTok <ArrowUpRight size={16} /></a></div>
+      </div>
+      <div class="ls-shorts-row">
+        {shorts.map(film =>
+          <a href={'https://www.youtube.com/shorts/'+film.id} target="_blank" rel="noopener noreferrer" class="ls-cover" {...click(film.title)}>
+            <div><img src={still(film.id)} {...imageVariants(still(film.id),'220px')} alt="" width="330" height="586" loading="lazy" /></div>
+            <h3 lang="en" data-release-skip>{film.title}</h3>
+          </a>)}
+      </div>
+      <div class="ls-archive">
+        <h3>Minecraft Shorts</h3>
+        {project.episodes?.filter(e => e.isShort).map(film =>
+          <a lang="en" data-release-skip href={film.youtubeUrl} target="_blank" rel="noopener noreferrer" {...click(film.title)}>{film.title} <ArrowUpRight size={14} /></a>)}
+      </div>
+    </section>
+    <footer class="ls-base"><a href="/projects/#video"><ArrowLeft size={16}/> All projects</a><a href="/games/">All games <ArrowRight size={16}/></a></footer>
+  </div>
+</article>
+
+<script>
+  function installLillyPlayer() {
+    const root = document.querySelector<HTMLElement>('[data-lilly]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const slot = root.querySelector<HTMLElement>('[data-player]')!;
+    const fallback = root.querySelector<HTMLAnchorElement>('[data-external]')!;
+    const title = root.querySelector<HTMLElement>('[data-film-title]')!;
+    const label = root.querySelector<HTMLElement>('[data-program]')!;
+    const series = label.textContent;
+    const sketch = root.querySelector('.ls-sketch b')?.textContent;
+    const family = root.querySelector('#ls-family')?.textContent;
+    root.addEventListener('click', event => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[data-film]') : null;
+      if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+      const id = link.dataset.film || '';
+      if (!/^[a-zA-Z0-9_-]{11}$/.test(id)) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.title = link.dataset.name || 'Lilly Plays';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      fallback.href = link.href;
+      fallback.dataset.analyticsContentTitle = frame.title;
+      title.textContent = frame.title;
+      label.textContent = (link.hasAttribute('data-sketch') ? sketch : link.hasAttribute('data-family') ? family : series) || 'Lilly Plays';
+      slot.replaceChildren(frame);
+      root.querySelectorAll('a[data-film]').forEach(a => a.removeAttribute('aria-current'));
+      link.setAttribute('aria-current','true');
+      frame.focus({preventScroll:true});
+      const rect = slot.getBoundingClientRect();
+      if (rect.top < 68 || rect.bottom > innerHeight) {
+        slot.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      }
+    });
+  }
+  installLillyPlayer();
+  document.addEventListener('astro:page-load',installLillyPlayer);
+</script>

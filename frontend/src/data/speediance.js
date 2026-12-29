@@ -3,7 +3,6 @@
  * Imported at build time by speediance.astro (Node.js context only).
  */
 import fs from 'node:fs';
-import path from 'node:path';
 import rawData from './speediance_dashboard_data.json';
 import { cleanWorkoutTitle } from '../lib/fitnessMetrics.mjs';
 
@@ -139,7 +138,7 @@ export function getSpeedianceData() {
       const dates = tonalData.map(w => w.beginTime ? w.beginTime.slice(0, 10) : '').filter(d => d > '2010').sort();
       if (dates.length > 0) tonalDateStart = dates[0];
     }
-  } catch (e) {}
+  } catch { /* Older exports may have no Tonal history. */ }
 
   const tonalVolumeFmt = (tonalVolumeLbs / 1_000_000).toFixed(2) + 'M';
 

@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { imageVariants } from '../lib/imageVariants.mjs';
+import releases from '../data/projectReleases.json';
 import { issues, macDownload, privacyPolicy, repository, stores } from '../data/markdownShelf';
 
 const image = (name: string) => `/images/projects/markdown-shelf/${name}.webp`;
@@ -85,7 +86,7 @@ const schema = [
 
 <Layout
   title="Markdown Shelf: Mac Markdown Editor and Phone Reader"
-  description="A free Markdown editor for the Mac, and a reader that puts your recent documents on iPhone, iPad, Apple Vision Pro and Android. Coming soon to the app stores."
+  description="Download the free Markdown editor for Mac from GitHub. The Mac App Store edition is coming soon, with iOS and Android readers to follow."
   image="/images/projects/markdown-shelf/share.jpg"
   jsonLd={schema}
   breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Markdown Shelf', url: '/markdown-shelf/' }]}
@@ -95,10 +96,10 @@ const schema = [
       <div class="wrap intro">
         <p class="brand"><img src={image('icon')} alt="" width="48" height="48" /> Markdown Shelf</p>
         <h1 id="ms-title">Write Markdown on your Mac. <span>Read it away from your desk.</span></h1>
-        <p class="lead">Markdown Shelf is a free Mac editor that shows the finished page as you type. Markdown Shelf Reader puts your recent documents on your phone, iPad or Apple Vision Pro.</p>
-        {waiting.length > 0 && <p class="soon">Coming soon to {waiting.length === stores.length ? 'the App Store and Google Play' : new Intl.ListFormat('en').format(waiting.map((store) => store.store === 'Google Play' ? store.store : `the ${store.store}`))}.</p>}
+        <p class="lead">Markdown Shelf is a free Mac editor that shows the finished page as you type. The companion reader will bring those documents to your phone, iPad or Apple Vision Pro.</p>
+        {waiting.length > 0 && <p class="soon">{waiting.length === stores.length ? 'Coming soon to the Mac App Store. The iOS and Android readers will follow.' : `Coming soon to ${new Intl.ListFormat('en').format(waiting.map((store) => store.store === 'Google Play' ? store.store : `the ${store.store}`))}.`}</p>}
         <div class="actions">
-          <a class="button" href={macDownload} target="_blank" rel="noopener noreferrer" data-analytics-event="project_destination_click" data-analytics-content-type="project" data-analytics-content-slug="markdown-shelf" data-analytics-content-title="Mac download">Download the Mac app from GitHub</a>
+          <a class="button" href={releases['markdown-shelf'].mac} rel="noopener noreferrer" data-analytics-event="project_destination_click" data-analytics-content-type="project" data-analytics-content-slug="markdown-shelf" data-analytics-content-title="Mac download">Download Mac {releases['markdown-shelf'].version} from GitHub</a>
           <a class="text-link" href="#guide">Read the guide</a>
         </div>
       </div>
@@ -119,7 +120,7 @@ const schema = [
             <p>{store.app} for {store.devices}</p>
             {store.url
               ? <a href={store.url} target="_blank" rel="noopener noreferrer" data-analytics-event="project_destination_click" data-analytics-content-type="project" data-analytics-content-slug="markdown-shelf" data-analytics-content-title={store.store}>Get it on {store.store === 'Google Play' ? store.store : `the ${store.store}`}</a>
-              : <strong>Coming soon</strong>}
+              : <strong>{store.id === 'mac-app-store' || macStore.url ? 'Coming soon' : 'To follow'}</strong>}
           </li>
         ))}
       </ul>
@@ -218,7 +219,7 @@ const schema = [
 
             <article id="export"><h4>Export</h4>
               <p>Choose <b>File > Export</b>, then HTML, PDF or Word. To paste a finished page into another app, choose <b>Format > Copy HTML</b>. To start a new page in a PDF, put this line where you want the break:</p>
-              <pre class="block">{'<div style="page-break-after: always;"></div>'}</pre>
+              <pre class="block" tabindex="0">{'<div style="page-break-after: always;"></div>'}</pre>
             </article>
 
             <article id="shortcuts"><h4>Keyboard shortcuts</h4>
@@ -282,7 +283,7 @@ const schema = [
             <article id="requirements"><h4>Requirements</h4>
               <div class="scroll" tabindex="0" role="region" aria-label="Requirements">
                 <table><thead><tr><th scope="col">Store</th><th scope="col">Status</th><th scope="col">Needs</th><th scope="col">Listed as</th></tr></thead>
-                <tbody>{stores.map((store) => <tr><th scope="row">{store.store}</th><td>{store.url ? <a href={store.url} target="_blank" rel="noopener noreferrer">Available</a> : 'Coming soon'}</td><td>{store.requires}</td><td>{store.listedAs}</td></tr>)}</tbody></table>
+                <tbody>{stores.map((store) => <tr><th scope="row">{store.store}</th><td>{store.url ? <a href={store.url} target="_blank" rel="noopener noreferrer">Available</a> : store.id === 'mac-app-store' || macStore.url ? 'Coming soon' : 'To follow'}</td><td>{store.requires}</td><td>{store.listedAs}</td></tr>)}</tbody></table>
               </div>
             </article>
 
@@ -325,7 +326,7 @@ const schema = [
   :global(:root[data-theme="light"]) .ms { --accent: var(--teal); }
   .wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
   .ms :is(h1, h2, h3, h4, h5) { font-family: var(--rounded); text-wrap: balance; line-height: 1.15; }
-  .ms a:focus-visible, .ms summary:focus-visible, .scroll:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  .ms a:focus-visible, .ms summary:focus-visible, .scroll:focus-visible, .block:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
 
   .hero { background: linear-gradient(var(--teal), var(--deep)); color: #dfeae8; padding-top: 3.5rem; overflow: hidden; }
   .brand { display: flex; align-items: center; gap: .75rem; font: 700 1.15rem var(--rounded); color: #fff; }

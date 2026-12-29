@@ -1,77 +1,118 @@
 import { mountTraining } from './homeTraining.js';
+import { mountSpotlight } from './homeSpotlight.js';
 import { captureEvent } from '../lib/analytics.js';
 
 function mountHome() {
   const root = document.querySelector('.home-lab');
   if (!root || root.dataset.ready) return;
-  const header = root.querySelector('[data-home-tabs]');
-  if (!header) return;
   root.dataset.ready = 'true';
   const controller = new AbortController();
   const { signal } = controller;
-  const links = Array.from(header.querySelectorAll('[data-home-link]'));
-  const panels = root.querySelectorAll('[data-home-panel]');
-  const training = mountTraining(
-    root.querySelector('#training'),
-    document.documentElement.lang,
-    signal
-  );
-  function activate() {
-    const requested = location.hash.slice(1);
-    const mode =
-      links.find((link) => link.dataset.homeLink === requested)?.dataset.homeLink || 'youtube';
-    root.dataset.mode = mode;
+  mountSpotlight(document.querySelector('[data-spotlight]'), signal);
+  const tabs = root.querySelector('[data-home-tabs]');
+  const links = [...tabs.querySelectorAll('[data-home-link]')];
+  const panel = root.querySelector('#training');
+  const modes = [...root.querySelectorAll('[data-training-mode]')];
+  const render = mountTraining(panel, document.documentElement.lang, signal);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const sections = [...root.querySelectorAll('[data-home-panel]')];
+  let discipline;
+  let current;
+
+  function selectTraining(mode) {
+    if (mode === discipline) return;
+    discipline = mode;
+    panel.hidden = false;
+    panel.dataset.mode = mode;
+    for (const button of modes) {
+      button.setAttribute('aria-pressed', String(button.dataset.trainingMode === mode));
+    }
+    render(mode);
+  }
+  function mark(mode) {
+    if (mode === current) return;
+    current = mode;
     for (const link of links) {
-      link.dataset.navigationCurrent = String(link.dataset.homeLink === mode);
-      if (link.dataset.homeLink === mode) link.setAttribute('aria-current', 'page');
+      const active = link.dataset.homeLink === mode;
+      link.dataset.navigationCurrent = String(active);
+      if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    for (const panel of panels) {
-      panel.hidden =
-        panel.dataset.homePanel === 'training'
-          ? !['running', 'lifting'].includes(mode)
-          : panel.dataset.homePanel !== mode;
+    // Only move the narrow link strip. The page stays under the reader’s control.
+    const activeLink = links.find(link => link.dataset.homeLink === mode);
+    const strip = activeLink?.parentElement;
+    if (strip && strip.scrollWidth > strip.clientWidth) {
+      const box = activeLink.getBoundingClientRect();
+      const viewport = strip.getBoundingClientRect();
+      if (box.left < viewport.left || box.right > viewport.right) {
+        strip.scrollBy({
+          left: box.left + box.width / 2 - viewport.left - viewport.width / 2,
+          behavior: reduced.matches ? 'instant' : 'smooth',
+        });
+      }
     }
-    training(mode);
     document.dispatchEvent(new CustomEvent('home:section', { detail: { mode } }));
   }
-  for (const link of links) {
-    // Retain a normal link to the standalone page for visitors without JS.
-    link.href = '#' + link.dataset.homeLink;
-    link.addEventListener(
-      'click',
-      (event) => {
-        if (
-          event.defaultPrevented ||
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        )
-          return;
-        event.preventDefault();
-        const mode = link.dataset.homeLink;
-        if (location.hash !== link.hash) {
-          history.pushState(history.state, '', link.hash);
-          activate();
-        }
-        root.scrollIntoView({ behavior: 'instant', block: 'start' });
-        captureEvent('filter_changed', { filter_type: 'homepage_section', filter_value: mode });
-      },
-      { signal }
-    );
+  function go(mode, direct = false) {
+    const isTraining = mode === 'running' || mode === 'lifting';
+    const target = isTraining ? panel : sections.find(p => p.dataset.homePanel === mode);
+    if (!target) return;
+    if (isTraining) selectTraining(mode);
+    mark(mode);
+    target.scrollIntoView({behavior: direct || reduced.matches ? 'instant' : 'smooth', block:'start'});
+    if (!direct) target.focus({preventScroll:true});
   }
-  window.addEventListener('hashchange', activate, { signal });
-  document.addEventListener(
-    'astro:before-swap',
-    () => {
-      controller.abort();
-      delete root.dataset.ready;
-    },
-    { once: true }
-  );
-  activate();
+  function choose(mode) {
+    const hash = '#' + mode;
+    if (location.hash !== hash) history.pushState(history.state, '', hash);
+    go(mode);
+    captureEvent('filter_changed', {filter_type:'homepage_section', filter_value:mode});
+  }
+  for (const link of links) {
+    const mode = link.dataset.homeLink;
+    // The original destination remains usable before JavaScript loads.
+    link.href = '#' + mode;
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
+          event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choose(mode);
+    }, {signal});
+  }
+  for (const button of modes) button.addEventListener('click', () => {
+    const mode = button.dataset.trainingMode;
+    selectTraining(mode);
+    mark(mode);
+    history.replaceState(history.state, '', '#' + mode);
+    captureEvent('filter_changed', {filter_type:'homepage_section', filter_value:mode});
+  }, {signal});
+  selectTraining(location.hash === '#lifting' ? 'lifting' : 'running');
+  mark('youtube');
+  function restore() { if (location.hash) go(location.hash.slice(1), true); }
+  window.addEventListener('hashchange', restore, {signal});
+  if (location.hash) requestAnimationFrame(restore);
+
+  // A single reading line, measured from the viewport height, works in
+  // landscape and portrait. Scrolling and focus stay user-controlled.
+  let frame = 0;
+  function syncPosition() {
+    frame = 0;
+    const line = Math.max(145, window.innerHeight * .32);
+    const active = sections.findLast(section => section.getBoundingClientRect().top <= line);
+    if (!active) mark('youtube');
+    else mark(active === panel ? discipline : active.dataset.homePanel);
+  }
+  const update = () => { if (!frame) frame = requestAnimationFrame(syncPosition); };
+  const size = new ResizeObserver(update);
+  size.observe(root);
+  window.addEventListener('scroll', update, {passive:true,signal});
+  window.addEventListener('resize', update, {passive:true,signal});
+  document.addEventListener('astro:before-swap', () => {
+    if (frame) cancelAnimationFrame(frame);
+    size.disconnect();
+    controller.abort();
+    delete root.dataset.ready;
+  }, {once:true});
 }
 mountHome();
 document.addEventListener('astro:page-load', mountHome);

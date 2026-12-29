@@ -1,4 +1,5 @@
 ---
+import LaunchTrainingApp from '../../components/projects/LaunchTrainingApp.astro';
 import Layout from '../../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
@@ -158,7 +159,7 @@ const webPageSchema = {
   description="Sigue el recorrido de Toby en BJJ: comenzó en 2017, cinturón negro desde el verano de 2026, compitió en torneos regionales, entrenamiento en pausa por ahora. Filosofía de entrenamiento, lecciones aprendidas y progresión."
   jsonLd={webPageSchema}
 >
-  <main class="min-h-screen bg-neutral-950 text-white">
+  <div class="min-h-screen bg-neutral-950 text-white">
 
     {/* ── Hero Section ─────────────────────────────────────────────────────── */}
     <section data-page-intro class="pt-6 pb-6 md:pt-8 md:pb-8 relative overflow-hidden">
@@ -176,6 +177,7 @@ const webPageSchema = {
             El recorrido técnico de aprovechar la técnica por encima de la fuerza bruta, con enfoque en seguridad y longevidad.
           </p>
 
+          <div class="mb-6"><LaunchTrainingApp app="bjj-buddy" /></div>
           {/* Belt Display */}
           <div class="flex items-center gap-3 mb-8">
             <div class="text-4xl">🥋</div>
@@ -445,5 +447,5 @@ const webPageSchema = {
       </div>
     </section>
 
-  </main>
+  </div>
 </Layout>

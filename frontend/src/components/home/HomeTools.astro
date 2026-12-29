@@ -1,0 +1,95 @@
+---
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { imageVariants } from '../../lib/imageVariants.mjs';
+import { isAppPath } from '../../lib/projectRoutes.mjs';
+const { lang } = Astro.props as {lang:'en' | 'es' | 'de' | 'pt' | 'hi'};
+const prefix = lang === 'en' ? '' : '/' + lang;
+const [title, all, diary, journal, plan, world, reader, fleet, previous, next] = {
+  en: ['Tools & projects','All projects','Log a meal or build a recipe','Start a round or log a class','Plan your next Speediance workout','From Lilly’s drawings to Wild Racing','Write and preview Markdown on Mac','Manage your phones on Mac or Windows','Previous projects','More projects'],
+  es: ['Herramientas y proyectos','Todos los proyectos','Registra una comida o crea una receta','Inicia un asalto o registra una clase','Planifica tu próxima sesión de Speediance','De los dibujos de Lilly a Wild Racing','Escribe y previsualiza Markdown en Mac','Gestiona teléfonos en Mac o Windows','Proyectos anteriores','Más proyectos'],
+  pt: ['Ferramentas e projetos','Todos os projetos','Registre uma refeição ou crie uma receita','Comece um round ou registre uma aula','Planeje o próximo treino com Speediance','Dos desenhos da Lilly a Wild Racing','Escreva e visualize Markdown no Mac','Gerencie celulares no Mac ou Windows','Projetos anteriores','Mais projetos'],
+  de: ['Tools und Projekte','Alle Projekte','Mahlzeit eintragen oder Rezept erstellen','Runde starten oder Training eintragen','Dein nächstes Speediance-Training planen','Von Lillys Zeichnungen zu Wild Racing','Markdown auf dem Mac mit Live-Vorschau','Smartphones unter macOS oder Windows verwalten','Vorherige Projekte','Weitere Projekte'],
+  hi: ['ऐप और प्रोजेक्ट','सभी प्रोजेक्ट','खाना दर्ज करें या रेसिपी बनाएँ','राउंड शुरू करें या क्लास दर्ज करें','अगला Speediance वर्कआउट बनाएँ','लिली की ड्रॉइंग से Wild Racing तक','Mac पर Markdown लिखें और प्रीव्यू देखें','Mac या Windows पर फ़ोन मैनेज करें','पिछले प्रोजेक्ट','और प्रोजेक्ट'],
+}[lang];
+const cards = [
+  ['nutritrack','NutriTrack',diary,'/nutritrack/','/images/projects/nutritrack/hero.png'],
+  ['bjj-buddy','BJJ Buddy',journal,'/bjj-buddy/','/images/projects/bjj-buddy/hero.png'],
+  ['open-gm','Open GM',plan,'/open-gm/','/images/projects/open-gm/hero.png'],
+  ['lilly','Lilly Plays',world,prefix + '/projects/lilly/','/images/projects/lilly/hyCx56KkakE.jpg'],
+  ['markdown-shelf','Markdown Shelf',reader,'/markdown-shelf/','/images/projects/markdown-shelf/mac-editor.webp'],
+  ['pokemon-go-automation','PoGO Fleet',fleet,'/projects/pokemon-go-automation/','/images/blog/pogo-fleet-mac-98ce32a48e50.png'],
+];
+---
+<section id="tools" data-home-panel="tools" tabindex="-1" data-homepage-section="apps" data-homepage-title="Tools & projects" data-homepage-purpose="project-discovery">
+  <div class="wrap">
+    <div class="tools-title">
+      <h2>{title}</h2>
+      <a href={prefix+'/projects/'} data-analytics-event="project_category_click" data-analytics-content-type="project_category" data-analytics-content-slug="all">{all}<ArrowRight size={17} /></a>
+      <div class="tools-arrows" hidden>
+        <button type="button" aria-label={previous} data-step="-1"><ChevronLeft size={19} /></button>
+        <button type="button" aria-label={next} data-step="1"><ChevronRight size={19} /></button>
+      </div>
+    </div>
+    <div class="tools-strip">
+      {cards.map(([slug,name,subtitle,href,image],i) => (
+        <a href={href} data-astro-reload={isAppPath(href) || undefined} data-analytics-event="project_card_click" data-analytics-position="home_tools" data-analytics-item-position={i+1} data-analytics-content-type="project" data-analytics-content-title={name} data-analytics-content-slug={slug}>
+          <div><img src={image} {...imageVariants(image, '(max-width:700px) 74vw, 300px')} loading="lazy" decoding="async" alt="" width="600" height="338" /></div>
+          <h3>{name}<ArrowRight size={18} /></h3><p>{subtitle}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  #tools { background:var(--toft-ground);padding-block:clamp(1.75rem,4vw,3.75rem);color:var(--toft-ink);border-top:1px solid var(--toft-rule) }
+  .tools-title,.tools-arrows,button,h3,.tools-title a { display:flex; align-items:center; gap:.55rem; }
+  .tools-title { gap:1rem; margin-bottom:1rem; }
+  .tools-title h2 { font-size:clamp(1.45rem,2.5vw,2.1rem); font-weight:700; letter-spacing:-.025em; line-height:1.18; }
+  .tools-title a { margin-left:auto; min-height:44px; font-size:.94rem; font-weight:650; color:var(--toft-accent); }
+  .tools-title a:hover { text-decoration:underline; }
+  button { color:var(--toft-ink);border:1px solid var(--toft-rule);width:40px;height:40px;justify-content:center;border-radius:50%; }
+  button:disabled { opacity:.35;cursor:default; }
+  button:enabled:hover { border-color:var(--toft-accent); }
+  .tools-strip { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 60px)/4); gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:var(--toft-rule) transparent; padding:4px 4px .95rem; margin-inline:-4px; }
+  .tools-strip a { scroll-snap-align:start; padding-bottom:4px; }
+  .tools-strip a:focus-visible { outline-offset:1px; }
+  .tools-strip a>div { overflow:hidden; border:1px solid var(--toft-rule); border-radius:.65rem; aspect-ratio:16/9; background:var(--toft-raised); }
+  .tools-strip img { width:100%; height:100%; object-fit:cover; object-position:center top; transition:transform .35s ease; }
+  .tools-strip h3 { font-size:1.21rem; font-weight:700; line-height:1.3; margin:.9rem 0 .28rem; justify-content:space-between; letter-spacing:-.015em; }
+  .tools-strip p { color:var(--toft-muted); font-size:.97rem; line-height:1.42; }
+  .tools-strip a:hover img { transform:scale(1.035); }
+  .tools-strip a:hover h3 { color:var(--toft-accent); }
+  @media(max-width:1050px) { .tools-strip {grid-auto-columns:36%;} }
+  @media(max-width:720px) {
+    .tools-arrows { display:none; }
+    .tools-strip {grid-auto-columns:74%;gap:14px;}
+    .tools-title a {font-size:.86rem;}
+    .tools-title { gap:.5rem; }
+  }
+</style>
+<script>
+  function initTools() {
+    const strip = document.querySelector<HTMLElement>('#tools .tools-strip');
+    const controls = document.querySelector<HTMLElement>('#tools .tools-arrows');
+    if (!strip || !controls || strip.dataset.ready) return;
+    strip.dataset.ready = 'true';
+    const [back, next] = controls.querySelectorAll('button');
+    const update = () => {
+      const width = strip.scrollWidth - strip.clientWidth;
+      controls.hidden = width < 2;
+      back.disabled = strip.scrollLeft < 3;
+      next.disabled = strip.scrollLeft >= width - 3;
+    };
+    for (const button of [back, next]) button.addEventListener('click', () => {
+      const step = strip.children[1].getBoundingClientRect().left - strip.children[0].getBoundingClientRect().left;
+      strip.scrollBy({left: step * Number(button.dataset.step),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    });
+    const size = new ResizeObserver(update);
+    size.observe(strip);
+    strip.addEventListener('scroll',update,{passive:true});
+    document.addEventListener('astro:before-swap', () => size.disconnect(), {once:true});
+    update();
+  }
+  initTools();
+  document.addEventListener('astro:page-load', initTools);
+</script>

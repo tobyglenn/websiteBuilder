@@ -24,7 +24,16 @@ LOG_FILE="$LOG_DIR/site_health.cron.log"
 
 mkdir -p "$STATE_DIR" "$LOG_DIR"
 exec 9>"$STATE_DIR/lock"
-flock -n 9 || exit 0
+# Reserve a distinct exit code for contention so a broken lock tool cannot skip checks silently.
+lock_busy=42
+flock -n -E "$lock_busy" 9 || {
+  lock_status=$?
+  if ((lock_status == lock_busy)); then
+    exit 0
+  fi
+  printf 'ERROR: Site health checks could not run because flock failed (exit %d).\n' "$lock_status" >&2
+  exit "$lock_status"
+}
 exec > >(tee -a "$LOG_FILE") 2>&1
 
 in_quiet_hours() {

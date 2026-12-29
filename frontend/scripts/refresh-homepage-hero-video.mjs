@@ -1,3 +1,4 @@
+import { isLongFormVideo } from '../src/lib/videoMeta.js';
 import excludedVideoIds from '../src/data/excludedVideos.json' with {type:'json'};
 const excludedVideos = new Set(excludedVideoIds);
 import { readFile, writeFile } from 'node:fs/promises';
@@ -61,7 +62,9 @@ async function getFallbackFromVideosJson() {
     const raw = await readFile(VIDEOS_JSON, 'utf8');
     const data = JSON.parse(raw);
     const videos = (data.videos || []).filter(v => !excludedVideos.has(v.id));
-    const longForm = videos.find((v) => !v.is_short && !v.is_live);
+    const longForm = videos
+      .filter(v => isLongFormVideo(v) && Date.parse(v.publishedAt || v.published_at) <= Date.now())
+      .sort((a, b) => Date.parse(b.publishedAt || b.published_at) - Date.parse(a.publishedAt || a.published_at))[0];
     if (!longForm) return null;
     return {
       id: longForm.id,
@@ -131,7 +134,8 @@ async function main() {
     const feedXml = await response.text();
     const entries = parseFeedEntries(feedXml).filter(entry => !excludedVideos.has(entry.id));
     await updateVideosJson(entries);
-    featuredVideo = entries.find((entry) => !entry.is_short && !entry.is_live) ?? null;
+    featuredVideo = entries.filter((entry) => !entry.is_short && !entry.is_live && Date.parse(entry.publishedAt) <= Date.now())
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0] ?? null;
   } catch (error) {
     console.warn(
       `${error instanceof Error ? error.message : String(error)} — falling back to videos.json`

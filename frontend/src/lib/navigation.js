@@ -21,8 +21,7 @@ import {
 } from 'lucide-react';
 
 export const LOCALE_STORAGE_KEY = 'site-lang';
-export const LEGACY_LOCALE_STORAGE_KEY = 'preferredLang';
-export const NAVIGATION_SCHEMA_VERSION = 'nav-2026-08-18-comparisons-a';
+export const NAVIGATION_SCHEMA_VERSION = 'nav-2026-12-29-direct';
 export const NAVIGATION_TEST_ID = 'primary-slot-7-about-vs-comparisons';
 export const NAVIGATION_TEST_VARIANT = 'comparisons';
 export const SUPPORTED_LOCALES = ['en', 'de', 'es', 'pt', 'hi'];
@@ -40,40 +39,40 @@ export const NAV_TRANSLATIONS = {
     speediance: 'Speediance', wearables: 'Wearables', gear: 'Gear', compare: 'Compare Trackers', calculators: 'Calculators',
     trainingOverview: 'Training Overview', running: 'Running', recovery: 'Recovery', transformation: 'Transformation', bjj: 'BJJ', prs: 'PR Board',
     agentstack: 'AgentStack', fitnessPodcast: 'Fitness Tech Podcast', allPodcasts: 'All Projects', startHere: 'Start Here',
-    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Rebellion', robloxGames: 'Roblox Games',
-    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'Pokémon GO Automation', ironvane: 'IronVane', liminal: 'Liminal',
+    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Racing', robloxGames: 'Roblox Games',
+    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'PoGO Fleet', ironvane: 'IronVane', liminal: 'Liminal',
   },
   de: {
     reviews: 'Tests', training: 'Trainingsdaten', articles: 'Artikel', videos: 'Videos', podcasts: 'Projekte', about: 'Über mich', comparisons: 'Vergleiche',
     speediance: 'Speediance', wearables: 'Wearables', gear: 'Ausrüstung', compare: 'Tracker vergleichen', calculators: 'Rechner',
     trainingOverview: 'Training', running: 'Laufen', recovery: 'Erholung', transformation: 'Transformation', bjj: 'BJJ', prs: 'PR-Tafel',
     agentstack: 'AgentStack', fitnessPodcast: 'Fitness-Tech-Podcast', allPodcasts: 'Alle Projekte', startHere: 'Hier starten',
-    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Rebellion', robloxGames: 'Roblox-Spiele',
-    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'Pokémon GO Automation', ironvane: 'IronVane', liminal: 'Liminal',
+    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Racing', robloxGames: 'Roblox-Spiele',
+    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'PoGO Fleet', ironvane: 'IronVane', liminal: 'Liminal',
   },
   es: {
     reviews: 'Reseñas', training: 'Datos de entrenamiento', articles: 'Artículos', videos: 'Videos', podcasts: 'Proyectos', about: 'Acerca de', comparisons: 'Comparaciones',
     speediance: 'Speediance', wearables: 'Wearables', gear: 'Equipo', compare: 'Comparar trackers', calculators: 'Calculadoras',
     trainingOverview: 'Entrenamiento', running: 'Running', recovery: 'Recuperación', transformation: 'Transformación', bjj: 'BJJ', prs: 'Tabla PR',
     agentstack: 'AgentStack', fitnessPodcast: 'Podcast Fitness Tech', allPodcasts: 'Todos los proyectos', startHere: 'Empieza aquí',
-    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Rebellion', robloxGames: 'Juegos de Roblox',
-    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'Pokémon GO Automation', ironvane: 'IronVane', liminal: 'Liminal',
+    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Racing', robloxGames: 'Juegos de Roblox',
+    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'PoGO Fleet', ironvane: 'IronVane', liminal: 'Liminal',
   },
   pt: {
     reviews: 'Análises', training: 'Dados de treino', articles: 'Artigos', videos: 'Vídeos', podcasts: 'Projetos', about: 'Sobre', comparisons: 'Comparações',
     speediance: 'Speediance', wearables: 'Wearables', gear: 'Equipamento', compare: 'Comparar trackers', calculators: 'Calculadoras',
     trainingOverview: 'Treino', running: 'Corrida', recovery: 'Recuperação', transformation: 'Transformação', bjj: 'BJJ', prs: 'Quadro de PR',
     agentstack: 'AgentStack', fitnessPodcast: 'Podcast Fitness Tech', allPodcasts: 'Todos os projetos', startHere: 'Comece aqui',
-    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Rebellion', robloxGames: 'Jogos no Roblox',
-    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'Pokémon GO Automation', ironvane: 'IronVane', liminal: 'Liminal',
+    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Racing', robloxGames: 'Jogos no Roblox',
+    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'PoGO Fleet', ironvane: 'IronVane', liminal: 'Liminal',
   },
   hi: {
     reviews: 'समीक्षाएँ', training: 'ट्रेनिंग डेटा', articles: 'लेख', videos: 'वीडियो', podcasts: 'प्रोजेक्ट', about: 'परिचय', comparisons: 'तुलनाएँ',
     speediance: 'Speediance', wearables: 'Wearables', gear: 'गियर', compare: 'Tracker तुलना', calculators: 'कैलकुलेटर',
     trainingOverview: 'ट्रेनिंग', running: 'दौड़', recovery: 'रिकवरी', transformation: 'परिवर्तन', bjj: 'BJJ', prs: 'PR बोर्ड',
     agentstack: 'AgentStack', fitnessPodcast: 'फिटनेस टेक पॉडकास्ट', allPodcasts: 'सभी प्रोजेक्ट', startHere: 'यहाँ से शुरू करें',
-    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Rebellion', robloxGames: 'Roblox गेम्स',
-    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'Pokémon GO Automation', ironvane: 'IronVane', liminal: 'Liminal',
+    markdownShelf: 'Markdown Shelf', wildRebellion: 'Wild Racing', robloxGames: 'Roblox गेम्स',
+    bjjBuddy: 'BJJ Buddy', nutriTrack: 'NutriTrack', churchSite: '1 Peter Memory Trainer', lilly: 'Lilly Plays', pokemonGo: 'PoGO Fleet', ironvane: 'IronVane', liminal: 'Liminal',
   },
 };
 
@@ -89,7 +88,7 @@ export function navigationFor(pathname = '/') {
   const t = NAV_TRANSLATIONS[locale] || NAV_TRANSLATIONS.en;
   const reviewItems = [
     { name: t.speediance, href: localizedHref(locale, '/speediance/'), icon: Dumbbell },
-    { name: t.wearables, href: '/wearables/', icon: Watch },
+    { name: t.wearables, href: localizedHref(locale, '/wearables/'), icon: Watch },
     { name: t.gear, href: localizedHref(locale, '/gear/'), icon: PackageSearch },
     { name: t.compare, href: localizedHref(locale, '/compare-trackers/'), icon: Scale },
     { name: t.calculators, href: localizedHref(locale, '/calculators/'), icon: Calculator },
@@ -110,15 +109,16 @@ export function navigationFor(pathname = '/') {
     { name: t.lilly, href: localizedHref(locale, '/projects/lilly/'), icon: PlaySquare },
     { name: t.robloxGames, href: localizedHref(locale, '/projects/#games'), icon: Gamepad2 },
     { name: t.churchSite, href: '/projects/one-peter-memory/', icon: BookOpen },
-    { name: t.nutriTrack, href: '/projects/nutritrack/', icon: Activity },
-    { name: t.bjjBuddy, href: '/projects/bjj-buddy/', icon: Shield },
+    { name: t.nutriTrack, href: '/nutritrack/', icon: Activity },
+    { name: t.bjjBuddy, href: '/bjj-buddy/', icon: Shield },
+    { name: 'Open GM', href: '/open-gm/', icon: Dumbbell },
     { name: t.ironvane, href: '/projects/ironvane/', icon: Clapperboard },
     { name: t.liminal, href: '/projects/liminal/', icon: PlaySquare },
   ];
   const primaryItems = [
     { name: t.articles, href: localizedHref(locale, '/blog/'), icon: FileText },
     { name: t.videos, href: localizedHref(locale, '/videos/'), icon: PlaySquare },
-    { name: t.agentstack, href: '/agentstack/', icon: Cpu },
+    { name: t.agentstack, href: localizedHref(locale, '/agentstack/'), icon: Cpu },
     {
       name: t.comparisons,
       href: localizedHref(locale, '/compare/'),

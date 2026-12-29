@@ -1,4 +1,5 @@
 ---
+import LaunchTrainingApp from '../components/projects/LaunchTrainingApp.astro';
 import Layout from '../layouts/Layout.astro';
 import { CANONICAL_BLOG_POSTS } from '../lib/blogPosts';
 import { ArrowRight } from 'lucide-react';
@@ -162,7 +163,7 @@ const webPageSchema = {
   description="Follow Toby's BJJ journey: started in 2017, black belt since summer 2026, competed at regional tournaments, training paused for now. Training philosophy, lessons learned, and progression."
   jsonLd={webPageSchema}
 >
-  <main class="min-h-screen bg-neutral-950 text-white">
+  <div class="min-h-screen bg-neutral-950 text-white">
 
     {/* ── Hero Section ─────────────────────────────────────────────────────── */}
     <section data-page-intro class="pt-6 pb-6 md:pt-8 md:pb-8 relative overflow-hidden">
@@ -180,6 +181,7 @@ const webPageSchema = {
             The technical journey of leveraging technique over raw strength, with a focus on safety and longevity.
           </p>
 
+          <div class="mb-6"><LaunchTrainingApp app="bjj-buddy" /></div>
           {/* Belt Display */}
           <div class="flex items-center gap-3 mb-8">
             <div class="text-4xl">🥋</div>
@@ -458,5 +460,5 @@ const webPageSchema = {
       </div>
     </section>
 
-  </main>
+  </div>
 </Layout>

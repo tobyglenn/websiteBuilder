@@ -1,4 +1,5 @@
 ---
+import releases from '../../data/projectReleases.json';
 import { pokemonRepository, type Project } from '../../data/projects';
 import { imageVariants } from '../../lib/imageVariants.mjs';
 
@@ -8,7 +9,8 @@ interface Props {
 
 const { project } = Astro.props;
 const source = (path: string) => `${pokemonRepository}/blob/main/${path}`;
-const hero = project.heroImage!;
+const fleetRelease = releases['pokemon-go-automation'];
+const hero = {src:'/images/blog/pogo-fleet-mac-98ce32a48e50.png',alt:'PoGO Fleet showing connected phones, the daily starter and its planning controls'};
 const gallery = [
   { file: 'battle_party', width: 1224, height: 2992, title: 'Choose a party', alt: 'Pokémon GO Competitors Cup party selection' },
   { file: 'battle_shield', width: 1316, height: 2560, title: 'Respond to a charged attack', alt: 'A purple Protect Shield blocks an incoming move in Pokémon GO' },
@@ -16,6 +18,7 @@ const gallery = [
 ];
 const imageRoot = '/images/projects/pokemon-go-automation';
 const shortcuts = [
+  { href: '#downloads', label: 'Downloads' },
   { href: '#overview', label: 'Daily routine' },
   { href: '#workflow-files', label: 'Workflows' },
   { href: '#capabilities', label: 'Architecture' },
@@ -70,17 +73,18 @@ const analytics = {
 
     <header class="hero" data-page-intro>
       <div class="hero-copy">
-        <p class="project-type">Open-source Python project</p>
+        <p class="project-type">Pokémon GO automation · Mac &amp; Windows</p>
         <h1 data-page-title>{project.title}</h1>
-        <p class="hero-summary">Run repeatable Pokémon GO routines on connected Android phones and iPhones. Start with one device, preview a command, and check the result on the phone.</p>
+        <p class="hero-summary">{project.description}</p>
         <div class="actions">
-          <a class="primary" href="#getting-started">Set up a phone</a>
+          <a class="primary" href="#downloads">Get PoGO Fleet {fleetRelease.version}</a>
+          <a class="secondary" href="#getting-started">Set up a phone</a>
           <a class="secondary" href={pokemonRepository} {...analytics}>View the source on GitHub</a>
         </div>
       </div>
       <figure class="hero-media">
-        <img src={hero.src} {...imageVariants(hero.src, '(max-width: 700px) 136px, 208px')} alt={hero.alt} width="1316" height="2560" fetchpriority="high" decoding="async" />
-        <figcaption>GO Battle League on a physical phone</figcaption>
+        <img src={hero.src} {...imageVariants(hero.src, '(max-width: 700px) 90vw, 460px')} alt={hero.alt} width="1440" height="1220" fetchpriority="high" decoding="async" />
+        <figcaption>Daily routines on the Mac</figcaption>
       </figure>
     </header>
 
@@ -88,6 +92,19 @@ const analytics = {
       {shortcuts.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
 
+    <section id="downloads" class="section" aria-labelledby="fleet-heading">
+      <div class="section-heading">
+        <h2 id="fleet-heading">Download PoGO Fleet</h2>
+        <p>Choose the disk image for Mac or the ZIP for Windows x64. Both versions put the phone list, daily jobs and run history in one window. Keep the phone connected while a job runs.</p>
+      </div>
+      <div class="fleet-download">
+        <p>GitHub release {fleetRelease.version} · <time datetime={fleetRelease.published}>{fleetRelease.published}</time></p>
+        <a href={fleetRelease.mac} {...analytics} data-analytics-position="mac" rel="noopener noreferrer">Download for Mac (.dmg) ↓</a>
+        <a href={fleetRelease.windows} {...analytics} data-analytics-position="windows" rel="noopener noreferrer">Download for Windows x64 (.zip) ↓</a>
+        <a href={pokemonRepository+'/releases/latest'} {...analytics} target="_blank" rel="noopener noreferrer">Release notes and checksums on GitHub ↗</a>
+        <a href="/blog/pogo-fleet-pokemon-go-automation-mac-windows/" {...analytics}>See both desktop apps →</a>
+      </div>
+    </section>
     <section id="overview" class="section routine" aria-labelledby="routine-heading">
       <div class="section-heading">
         <h2 id="routine-heading">What the daily starter runs</h2>
@@ -323,4 +340,9 @@ const analytics = {
     .workflow-list summary code { grid-column: 2; }
     .workflow-body { padding-left: 2rem; }
   }
+  .fleet-download {padding:1.4rem;border:1px solid var(--rule);border-radius:1rem;}
+  .fleet-download a {display:flex;align-items:center;min-height:44px;font-weight:650;text-decoration:underline;text-underline-offset:.3rem;}
+  .hero .hero-media {border-radius:.9rem;padding:.6rem;background:#ffffff0d;}
+  .hero .hero-media img {width:100%;border:0;border-radius:.6rem;}
+  @media(min-width:800px){ .hero {grid-template-columns:1.1fr 1fr;} }
 </style>

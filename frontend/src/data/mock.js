@@ -6,12 +6,6 @@ function extractTags(description = '') {
   return (description.match(/#(\w+)/g) || []).map(t => t.slice(1)).slice(0, 5);
 }
 
-function estimateReadTime(content = '') {
-  const wordCount = content.split(/\s+/).filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(wordCount / 200));
-  return `${minutes} min read`;
-}
-
 // Every catalog row, including Shorts that live on their parent video's page.
 export const ALL_VIDEOS = (videosData.videos || []).map(v => ({
   id: v.id,

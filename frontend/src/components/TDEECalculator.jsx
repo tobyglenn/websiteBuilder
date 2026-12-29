@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { captureEvent } from '../lib/analytics.js';
 
 const activityLevels = [

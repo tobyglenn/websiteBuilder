@@ -52,8 +52,9 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await page.waitForFunction(() => window.searchEvents.some(x => x.event === 'search_result_click'));
         await page.waitForURL(/\/blog\//);
         await page.locator('header[data-header-ready]').waitFor({ state: 'attached' });
-        if (width < 1280) await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
-        await page.getByRole('button', { name: 'Open search', exact: true }).filter({ visible: true }).click();
+        // The search button is always in the masthead, including on phones.
+        assert.equal(await page.locator('[data-mobile-menu]').isVisible(), false);
+        await page.getByRole('button', { name: 'Search', exact: true }).filter({ visible: true }).click();
         await page.locator('input[type="text"]').filter({ visible: true }).last().fill('zzqnovalidmatch20260928');
         await page.waitForFunction(() => window.searchEvents.some(x => x.event === 'search_no_results'));
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);

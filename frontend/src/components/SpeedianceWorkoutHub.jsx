@@ -1,12 +1,10 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  ArrowDownToLine,
   ArrowUpFromLine,
   Check,
   ChevronDown,
   ChevronRight,
   CloudDownload,
-  Copy,
   Database,
   Dumbbell,
   ExternalLink,
@@ -387,7 +385,6 @@ const writeToClipboard = async (value) => {
 // backend/scripts/fetch_sam_workouts.py, so weights, sets and volumes are the
 // real template values rather than a bare share code.
 const samWorkoutCount = samWorkouts.length;
-const samResolvedCount = samWorkouts.filter((item) => !item.unavailable).length;
 
 const formatDate = (value) =>
   value
@@ -1033,7 +1030,7 @@ export default function SpeedianceWorkoutHub() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0c0e] font-sans text-neutral-100 antialiased">
+    <div data-dark-panel className="min-h-screen bg-[#0b0c0e] font-sans text-neutral-100 antialiased">
       <section className="relative border-b border-white/[0.08] bg-gradient-to-b from-orange-500/10 via-transparent to-transparent py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -1072,6 +1069,7 @@ export default function SpeedianceWorkoutHub() {
               <button
                 key={id}
                 type="button"
+                aria-pressed={id === "__disconnect" ? undefined : activeTab === id}
                 onClick={() => (id === "__disconnect" ? disconnect() : setActiveTab(id))}
                 className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition ${activeTab === id ? "bg-white/[0.09] text-white" : "text-neutral-400 hover:bg-white/[0.04] hover:text-white"}`}
               >
@@ -1141,11 +1139,12 @@ export default function SpeedianceWorkoutHub() {
               <div className="flex-shrink-0 border-b border-white/[0.06] p-4">
                 <label className="flex items-center gap-2 rounded-md border border-white/[0.08] bg-black/20 px-3 py-2 text-neutral-400 focus-within:border-orange-400/50">
                   <Search size={16} />
+                  <span className="sr-only">Search workouts, batches, or codes</span>
                   <input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search workouts, batches, or codes"
-                    className="w-full bg-transparent text-sm text-white outline-none placeholder:text-neutral-600"
+                    className="w-full bg-transparent text-sm text-white outline-none placeholder:text-neutral-400"
                   />
                 </label>
               </div>
@@ -1154,43 +1153,47 @@ export default function SpeedianceWorkoutHub() {
 
                 {/* Toby Accordion Section */}
                 <div className="border-b border-white/[0.06]">
-                  <button
-                    type="button"
-                    onClick={() => setAccordionOpen((prev) => ({ ...prev, toby: !prev.toby }))}
-                    className="flex w-full items-center justify-between bg-white/[0.04] px-4 py-3.5 text-left font-semibold text-white hover:bg-white/[0.07] transition"
-                  >
-                    <span className="flex items-center gap-2 text-sm font-semibold tracking-wide">
-                      <UserRoundCheck size={16} className="text-orange-400" />
-                      Toby ({filteredToby.length})
-                    </span>
-                    {accordionOpen.toby ? <ChevronDown size={16} className="text-neutral-400" /> : <ChevronRight size={16} className="text-neutral-400" />}
-                  </button>
+                  <h2>
+                    <button
+                      type="button"
+                      aria-expanded={accordionOpen.toby}
+                      onClick={() => setAccordionOpen((prev) => ({ ...prev, toby: !prev.toby }))}
+                      className="flex w-full items-center justify-between bg-white/[0.04] px-4 py-3.5 text-left font-semibold text-white hover:bg-white/[0.07] transition"
+                    >
+                      <span className="flex items-center gap-2 text-sm font-semibold tracking-wide">
+                        <UserRoundCheck size={16} className="text-orange-400" />
+                        Toby ({filteredToby.length})
+                      </span>
+                      {accordionOpen.toby ? <ChevronDown size={16} className="text-neutral-400" /> : <ChevronRight size={16} className="text-neutral-400" />}
+                    </button>
+                  </h2>
                   {accordionOpen.toby && (
                     <div className="divide-y divide-white/[0.04]">
                       {filteredToby.map((workout) => (
                         <button
                           key={workout.id}
                           type="button"
+                          aria-pressed={selectedId === workout.id}
                           onClick={() => setSelectedId(workout.id)}
                           className={`w-full p-4 text-left transition ${selectedId === workout.id ? "bg-orange-500/[0.09]" : "hover:bg-white/[0.035]"}`}
                         >
-                          <div className="flex items-start justify-between gap-3">
-                            <div>
-                              <h3 className="font-medium text-white">{workout.name}</h3>
-                              <p className="mt-1 line-clamp-2 text-sm leading-5 text-neutral-500">
+                          <span className="flex items-start justify-between gap-3">
+                            <span>
+                              <span className="block font-medium text-white">{workout.name}</span>
+                              <span className="mt-1 line-clamp-2 text-sm leading-5 text-neutral-500">
                                 {workout.description || "Community custom workout"}
-                              </p>
-                            </div>
+                              </span>
+                            </span>
                             <ChevronRight
                               size={17}
                               className={selectedId === workout.id ? "text-orange-400" : "text-neutral-700"}
                             />
-                          </div>
-                          <div className="mt-3 flex items-center gap-3 text-xs text-neutral-500">
+                          </span>
+                          <span className="mt-3 flex items-center gap-3 text-xs text-neutral-500">
                             <span>{workout.exercises ? workout.exercises.length : 0} exercises</span>
                             <span>·</span>
                             <span>{workout.athlete_count || 0} completed</span>
-                          </div>
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -1199,29 +1202,32 @@ export default function SpeedianceWorkoutHub() {
 
                 {/* Sam Accordion Section with Nested Sub-Accordions per Batch */}
                 <div className="border-b border-white/[0.06]">
-                  <button
-                    type="button"
-                    onClick={() => setAccordionOpen((prev) => ({ ...prev, sam: !prev.sam }))}
-                    className="flex w-full items-center justify-between bg-white/[0.04] px-4 py-3.5 text-left font-semibold text-white hover:bg-white/[0.07] transition"
-                  >
-                    <span className="flex items-center gap-2 text-sm font-semibold tracking-wide">
-                      <Users size={16} className="text-orange-400" />
-                      <span>Sam ({samWorkoutCount})</span>
-                      <a
-                        href="https://www.youtube.com/@SpeedyHomeGains"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        title="Sam on YouTube — @SpeedyHomeGains"
-                        aria-label="Sam on YouTube — @SpeedyHomeGains"
-                        className="ml-1 inline-flex items-center gap-1 rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-300 transition hover:bg-red-500/20 hover:text-red-200 hover:border-red-500/50"
+                  <div className="flex flex-wrap items-center gap-x-2 bg-white/[0.04] pr-3">
+                    <h2 className="grow">
+                      <button
+                        type="button"
+                        aria-expanded={accordionOpen.sam}
+                        onClick={() => setAccordionOpen((prev) => ({ ...prev, sam: !prev.sam }))}
+                        className="flex w-full items-center justify-between gap-2 px-4 py-3.5 text-left font-semibold text-white hover:bg-white/[0.07] transition"
                       >
-                        <Play size={12} className="fill-current" />
-                        <span>Speedy Home Gains</span>
-                      </a>
-                    </span>
-                    {accordionOpen.sam ? <ChevronDown size={16} className="text-neutral-400" /> : <ChevronRight size={16} className="text-neutral-400" />}
-                  </button>
+                        <span className="flex items-center gap-2 text-sm font-semibold tracking-wide">
+                          <Users size={16} className="text-orange-400" />
+                          Sam ({samWorkoutCount})
+                        </span>
+                        {accordionOpen.sam ? <ChevronDown size={16} className="text-neutral-400" /> : <ChevronRight size={16} className="text-neutral-400" />}
+                      </button>
+                    </h2>
+                    <a
+                      href="https://www.youtube.com/@SpeedyHomeGains"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title="Sam on YouTube — @SpeedyHomeGains"
+                      className="inline-flex min-h-10 items-center gap-1 rounded-full border border-red-500/30 bg-red-500/10 px-3 text-xs font-medium text-red-300 transition hover:bg-red-500/20 hover:text-red-200 hover:border-red-500/50"
+                    >
+                      <Play size={12} className="fill-current" />
+                      <span>Speedy Home Gains<span className="sr-only"> on YouTube (opens in a new tab)</span></span>
+                    </a>
+                  </div>
                   {accordionOpen.sam && (
                     <div className="divide-y divide-white/[0.04]">
                       {filteredSamBatches.map((batch) => {
@@ -1230,6 +1236,7 @@ export default function SpeedianceWorkoutHub() {
                           <div key={batch.name} className="bg-black/20">
                             <button
                               type="button"
+                              aria-expanded={isOpen}
                               onClick={() =>
                                 setSamSubAccordions((prev) => ({
                                   ...prev,
@@ -1250,26 +1257,27 @@ export default function SpeedianceWorkoutHub() {
                                   <button
                                     key={workout.id}
                                     type="button"
+                                    aria-pressed={selectedId === workout.id}
                                     onClick={() => setSelectedId(workout.id)}
                                     className={`w-full p-3.5 text-left transition ${selectedId === workout.id ? "bg-orange-500/[0.09]" : "hover:bg-white/[0.035]"}`}
                                   >
-                                    <div className="flex items-start justify-between gap-3">
-                                      <div className="min-w-0">
-                                        <h4 className="truncate text-sm font-medium text-white">
+                                    <span className="flex items-start justify-between gap-3">
+                                      <span className="min-w-0">
+                                        <span className="block truncate text-sm font-medium text-white">
                                           {workout.name}
-                                        </h4>
-                                        <p className="mt-0.5 text-xs text-neutral-500">
+                                        </span>
+                                        <span className="mt-0.5 block text-xs text-neutral-500">
                                           #{workout.index} ·{" "}
                                           {workout.unavailable
                                             ? "no longer shared"
                                             : `${workout.exercises.length} exercises · ${formatVolume(workout.total_volume_lb)}`}
-                                        </p>
-                                      </div>
+                                        </span>
+                                      </span>
                                       <ChevronRight
                                         size={15}
                                         className={`shrink-0 ${selectedId === workout.id ? "text-orange-400" : "text-neutral-700"}`}
                                       />
-                                    </div>
+                                    </span>
                                   </button>
                                 ))}
                               </div>
@@ -1286,8 +1294,6 @@ export default function SpeedianceWorkoutHub() {
               workout={selected}
               busy={busy}
               connected={Boolean(me)}
-              copiedCode={copiedCode}
-              onCopyCode={copyText}
               onInstall={install}
               onExport={exportJson}
               onLeaderboard={(id) => {
@@ -1311,6 +1317,7 @@ export default function SpeedianceWorkoutHub() {
                 </h2>
               </div>
               <select
+                aria-label="Leaderboard workout"
                 value={selectedId || ""}
                 onChange={(event) => setSelectedId(event.target.value)}
                 className="hub-input w-auto min-w-[220px]"
@@ -1820,8 +1827,6 @@ function WorkoutDetail({
   workout,
   busy,
   connected,
-  copiedCode,
-  onCopyCode,
   onInstall,
   onExport,
   onLeaderboard,
@@ -1873,11 +1878,13 @@ function WorkoutDetail({
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 title="Sam on YouTube — @SpeedyHomeGains"
-                aria-label={`Sam on YouTube — @SpeedyHomeGains (${workout.name})`}
                 className="inline-flex items-center gap-2 rounded-md border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-xs font-semibold text-red-300 transition hover:bg-red-500/20 hover:text-red-200 hover:border-red-500/50"
               >
                 <Play size={12} className="fill-current" />
-                <span>Watch on YouTube — @SpeedyHomeGains</span>
+                <span>
+                  Watch on YouTube — @SpeedyHomeGains
+                  <span className="sr-only"> ({workout.name}, opens in a new tab)</span>
+                </span>
               </a>
             </div>
           )}
@@ -2023,11 +2030,11 @@ function WorkoutDetail({
               <Sparkles size={20} />
             </div>
             <div>
-              <h4 className="font-semibold text-white">
+              <h3 className="font-semibold text-white">
                 {workout.unavailable
                   ? "This program is no longer shared"
                   : "Program redirect & mobile app sync"}
-              </h4>
+              </h3>
               <p className="mt-1 text-sm text-neutral-400 leading-relaxed">
                 {workout.unavailable
                   ? "This program is no longer shared on Speediance's cloud registry, so it can't be installed until the owner re-shares it."

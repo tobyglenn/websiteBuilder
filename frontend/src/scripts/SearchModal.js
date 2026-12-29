@@ -2,8 +2,9 @@
 // at deploy time, which loads only the small index chunks a query needs, in the
 // language of the current page. Article and video pages carry
 // data-pagefind-filter="type:…" plus title/image/date/duration metadata.
-import { captureEvent, cleanAnalyticsText } from '../lib/analytics.js';
-import { searchDestinations } from '../lib/searchDestinations.mjs';
+import { captureEvent } from '../lib/analytics.js';
+import { searchCopy } from '../lib/searchCopy.mjs';
+import { searchDestinations, suggestedDestinations, appLinkAttribute } from '../lib/searchDestinations.mjs';
 
 const RESULTS_PER_TYPE = 5;
 const SETTLE_MS = 300;
@@ -17,6 +18,9 @@ const ICONS = {
 
 const escapeHtml = (value) =>
   String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+
+// Excerpts only need the indexer's highlight marks.
+const safeExcerpt = text => escapeHtml(text).replaceAll('&lt;mark&gt;', '<mark>').replaceAll('&lt;/mark&gt;', '</mark>');
 
 let pagefindPromise;
 function loadPagefind() {
@@ -47,8 +51,8 @@ function renderPost(page, index) {
   return `<a href="${escapeHtml(page.url)}" data-result-type="blog" data-result-slug="${escapeHtml(slugFromUrl(page.url, 'blog'))}" data-result-position="${index + 1}" class="flex items-start gap-3 p-3 rounded-md hover:bg-neutral-800 transition-colors group">
     <div class="flex-1 min-w-0">
       <h4 class="text-sm font-medium text-white truncate group-hover:text-blue-400 transition-colors">${escapeHtml(meta.title)}</h4>
-      <p class="text-xs text-neutral-500 mt-1 line-clamp-2">${page.excerpt || ''}</p>
-      <div class="flex items-center gap-2 mt-2 text-xs text-neutral-600">
+      <p class="text-xs text-neutral-400 mt-1 line-clamp-2">${safeExcerpt(page.excerpt)}</p>
+      <div class="flex items-center gap-2 mt-2 text-xs text-neutral-400">
         ${meta.category ? `<span class="bg-neutral-800 px-2 py-0.5 rounded">${escapeHtml(meta.category)}</span><span>•</span>` : ''}
         <span>${escapeHtml(meta.date || 'Undated')}</span>
       </div>
@@ -57,20 +61,20 @@ function renderPost(page, index) {
 }
 
 function renderDestination(page, index) {
-  return `<a href="${escapeHtml(page.url)}" data-result-type="page" data-result-slug="${escapeHtml(page.slug)}" data-result-position="${index + 1}" class="block p-3 rounded-md text-sm font-medium text-blue-400 hover:bg-neutral-800">${escapeHtml(page.title)}</a>`;
+  return `<a href="${escapeHtml(page.url)}" ${appLinkAttribute(page.url)} data-result-type="page" data-result-slug="${escapeHtml(page.slug)}" data-result-position="${index + 1}" class="block p-3 rounded-md text-sm font-medium text-blue-400 hover:bg-neutral-800">${escapeHtml(page.title)}</a>`;
 }
 
 function renderVideo(page, index, offset) {
   const meta = page.meta || {};
   const thumb = meta.image
     ? `<img src="${escapeHtml(meta.image)}" alt="" loading="lazy" decoding="async" class="w-full h-full object-cover" />`
-    : `<div class="w-full h-full flex items-center justify-center text-neutral-600">${ICONS.video}</div>`;
+    : `<div class="w-full h-full flex items-center justify-center text-neutral-400">${ICONS.video}</div>`;
   return `<a href="${escapeHtml(page.url)}" data-result-type="video" data-result-slug="${escapeHtml(slugFromUrl(page.url, 'video'))}" data-result-position="${offset + index + 1}" class="flex items-start gap-3 p-3 rounded-md hover:bg-neutral-800 transition-colors group">
     <div class="w-24 h-16 bg-neutral-800 rounded-md overflow-hidden flex-shrink-0">${thumb}</div>
     <div class="flex-1 min-w-0">
       <h4 class="text-sm font-medium text-white truncate group-hover:text-blue-400 transition-colors">${escapeHtml(meta.title)}</h4>
-      <p class="text-xs text-neutral-500 mt-1 line-clamp-1">${page.excerpt || ''}</p>
-      <div class="flex items-center gap-2 mt-2 text-xs text-neutral-600">
+      <p class="text-xs text-neutral-400 mt-1 line-clamp-1">${safeExcerpt(page.excerpt)}</p>
+      <div class="flex items-center gap-2 mt-2 text-xs text-neutral-400">
         ${meta.duration ? `<span class="flex items-center gap-1">${ICONS.clock}${escapeHtml(meta.duration)}</span><span>•</span>` : ''}
         <span class="bg-neutral-800 px-2 py-0.5 rounded">${escapeHtml(meta.kind || 'Video')}</span>
       </div>
@@ -79,172 +83,175 @@ function renderVideo(page, index, offset) {
 }
 
 const message = (title, detail = '') =>
-  `<div class="p-8 text-center text-neutral-500"><p>${title}</p>${detail ? `<p class="text-sm mt-2">${detail}</p>` : ''}</div>`;
+  `<div class="p-6 text-center text-neutral-300"><p>${title}</p>${detail ? `<p class="text-sm mt-2">${detail}</p>` : ''}</div>`;
 
 export function openSearchModal({ onClose }) {
-  const searchPage = document.documentElement.lang && document.documentElement.lang !== 'en'
-    ? `/${document.documentElement.lang}/search/`
-    : '/search/';
+  const locale = document.documentElement.lang;
+  const t = searchCopy(locale);
   const overlay = document.createElement('div');
-  overlay.className = 'fixed inset-0 z-[100] flex items-start justify-center pt-20 px-4';
+  overlay.className = 'fixed';
   overlay.innerHTML = `
-    <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" data-backdrop></div>
-    <div role="dialog" aria-modal="true" aria-label="Search" class="relative w-full max-w-2xl bg-neutral-900 border border-neutral-700 rounded-lg shadow-2xl overflow-hidden z-10">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-neutral-800">
-        <span class="text-sm font-semibold text-neutral-400 uppercase tracking-wider">Search</span>
-        <button type="button" data-close class="text-neutral-500 hover:text-white transition-colors p-1 rounded-lg hover:bg-neutral-800" aria-label="Close search">${ICONS.close}</button>
+    <dialog data-search-dialog aria-label="${t.title}" class="max-w-2xl bg-neutral-900 border border-neutral-700 rounded-xl shadow-2xl text-white">
+      <div class="flex items-center justify-between px-4 py-2 border-b border-neutral-800">
+        <span class="text-sm font-semibold text-neutral-300 uppercase tracking-wider">${t.title}</span>
+        <button type="button" data-close class="text-neutral-300 p-3 rounded-lg hover:bg-neutral-800" aria-label="${t.close}">${ICONS.close}</button>
       </div>
       <div class="p-4 border-b border-neutral-800">
         <div class="relative">
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500">${ICONS.search}</span>
-          <input type="text" data-query autocomplete="off" aria-label="Search pages, blog posts and videos" placeholder="Search pages, blog posts and videos..." class="w-full bg-neutral-800 border border-neutral-700 rounded-md py-3 pl-10 pr-10 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all" />
-          <button type="button" data-clear hidden class="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white" aria-label="Clear search">${ICONS.close}</button>
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400">${ICONS.search}</span>
+          <input type="text" data-query autofocus autocomplete="off" maxlength="120" enterkeyhint="search" aria-label="${t.label}" placeholder="${t.label}" class="w-full bg-neutral-800 border border-neutral-700 rounded-lg py-3 pl-10 pr-10 text-base text-white placeholder-neutral-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" />
+          <button type="button" data-clear hidden class="absolute right-0 top-1/2 -translate-y-1/2 p-3 text-neutral-300 hover:text-white" aria-label="${t.clear}">${ICONS.close}</button>
         </div>
       </div>
-      <div class="max-h-[60vh] overflow-y-auto" data-results aria-live="polite"></div>
-    </div>`;
-
-  const input = overlay.querySelector('[data-query]');
-  const clear = overlay.querySelector('[data-clear]');
-  const resultsEl = overlay.querySelector('[data-results]');
+      <div class="overflow-y-auto p-2" data-results>
+        <div data-direct></div>
+        <div data-full aria-live="polite"></div>
+      </div>
+    </dialog>`;
+  const dialog = overlay.querySelector('dialog');
+  const input = dialog.querySelector('[data-query]');
+  const clear = dialog.querySelector('[data-clear]');
+  const direct = dialog.querySelector('[data-direct]');
+  const full = dialog.querySelector('[data-full]');
+  const results = dialog.querySelector('[data-results]');
+  const previousOverflow = document.body.style.overflow;
   let timer;
   let token = 0;
-  let lastSearchKey = '';
   let lastResultCount = 0;
   let resultClicked = false;
+  let closed = false;
+  let reported = false;
 
-  const showIdle = () => {
-    resultsEl.innerHTML = `<div class="p-8 text-center text-neutral-500"><span class="inline-block mb-3 opacity-50">${ICONS.search.replace(/18/g, '32')}</span><p>Start typing to search...</p><p class="text-sm mt-2">Pages, blog posts and videos</p></div>`;
-  };
-
-  async function runSearch() {
+  function recordSearch(blog, videos) {
     const query = input.value.trim();
-    const current = ++token;
-    if (query.length < 2) {
-      lastResultCount = 0;
-      if (!query) {
-        lastSearchKey = '';
-        showIdle();
-      }
-      return;
-    }
-    resultsEl.innerHTML = '<div class="p-8 text-center text-neutral-500"><div class="animate-pulse">Searching...</div></div>';
-    const destinations = searchDestinations(query, document.documentElement.lang);
+    if (reported || query.length < 2) return;
+    reported = true;
+    const pages = direct.querySelectorAll('a').length;
+    lastResultCount = pages + (blog?.pages.length || 0) + (videos?.pages.length || 0);
+    const base = { search_surface: 'site_modal', search_query_length: query.length, search_settle_ms: SETTLE_MS, content_type: 'site' };
+    captureEvent('search_performed', {
+      ...base, result_count: lastResultCount, page_result_count: pages,
+      blog_result_count: blog?.pages.length || 0, video_result_count: videos?.pages.length || 0,
+      blog_total_count: blog?.total || 0, video_total_count: videos?.total || 0,
+      search_engine: blog ? 'pagefind' : 'direct',
+    });
+    if (lastResultCount === 0 && blog) captureEvent('search_no_results', base);
+  }
+
+  const heading = title => `<h3 class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">${title}</h3>`;
+  async function searchContent(query, offset, current) {
+    const href = `${t.page}?q=${encodeURIComponent(query)}`;
     try {
       const pagefind = await loadPagefind();
       const [blog, videos] = await Promise.all([
-        searchType(pagefind, query, 'article'),
-        searchType(pagefind, query, 'video'),
+        searchType(pagefind, query, 'article'), searchType(pagefind, query, 'video'),
       ]);
       if (current !== token) return;
-      const resultCount = destinations.length + blog.pages.length + videos.pages.length;
-      lastResultCount = resultCount;
-      const searchKey = `${query}:${resultCount}`;
-      if (searchKey !== lastSearchKey) {
-        lastSearchKey = searchKey;
-        const base = { search_surface: 'site_modal', search_query: cleanAnalyticsText(query, 80), search_settle_ms: SETTLE_MS, content_type: 'site' };
-        captureEvent('search_performed', {
-          ...base,
-          result_count: resultCount,
-          page_result_count: destinations.length,
-          blog_result_count: blog.pages.length,
-          video_result_count: videos.pages.length,
-          blog_total_count: blog.total,
-          video_total_count: videos.total,
-          search_engine: 'pagefind',
-        });
-        if (resultCount === 0) captureEvent('search_no_results', base);
-      }
-      if (resultCount === 0) {
-        resultsEl.innerHTML = message(`No results found for "${escapeHtml(query)}"`, 'Try different keywords');
+      recordSearch(blog, videos);
+      if (lastResultCount === 0) {
+        full.innerHTML = message(`${t.empty} “${escapeHtml(query)}”`, t.retry);
         return;
       }
-      const allLink = `<a href="${searchPage}?q=${encodeURIComponent(query)}" class="block px-3 py-3 text-sm font-medium text-blue-400 hover:text-blue-300">See all results →</a>`;
-      resultsEl.innerHTML = `<div class="p-2">
-        ${destinations.map(renderDestination).join('')}
-        ${blog.pages.length ? `<div class="mb-4"><div class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">${ICONS.file} Blog Posts</div><div class="space-y-1">${blog.pages.map((page, index) => renderPost(page, index + destinations.length)).join('')}</div></div>` : ''}
-        ${videos.pages.length ? `<div><div class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-neutral-400 uppercase tracking-wider">${ICONS.video} Videos</div><div class="space-y-1">${videos.pages.map((page, index) => renderVideo(page, index, destinations.length + blog.pages.length)).join('')}</div></div>` : ''}
-        ${allLink}
-      </div>`;
+      full.innerHTML = `
+        ${blog.pages.length ? heading(ICONS.file + t.articles) + blog.pages.map((page, index) => renderPost(page, index + offset)).join('') : ''}
+        ${videos.pages.length ? heading(ICONS.video + t.videos) + videos.pages.map((page, index) => renderVideo(page, index, offset + blog.pages.length)).join('') : ''}
+        <a href="${href}" class="block px-3 py-3 text-sm font-medium text-blue-400 hover:text-blue-300">${t.all} →</a>`;
     } catch {
       if (current !== token) return;
-      lastResultCount = 0;
-      resultsEl.innerHTML = message('Search is unavailable right now.', `Try again in a moment, or <a class="underline" href="${searchPage}?q=${encodeURIComponent(query)}">open the search page</a>.`);
+      if (offset) recordSearch();
+      full.innerHTML = message(t.error, `<a class="underline" href="${href}">${t.more}</a>`);
       captureEvent('search_error', { search_surface: 'site_modal', content_type: 'site' });
     }
   }
 
-  let closed = false;
+  function refresh() {
+    const query = input.value.trim();
+    const current = ++token;
+    clearTimeout(timer);
+    clear.hidden = !input.value;
+    reported = false;
+    resultClicked = false;
+    results.scrollTop = 0;
+    const idle = query.length < 2;
+    const pages = idle ? suggestedDestinations(locale) : searchDestinations(query, locale);
+    lastResultCount = idle ? 0 : pages.length;
+    direct.innerHTML = pages.length ? heading(idle ? t.quick : t.destinations) + pages.map(renderDestination).join('') : '';
+    full.innerHTML = idle ? '' : message(t.loading);
+    if (!idle) timer = setTimeout(() => searchContent(query, pages.length, current), SETTLE_MS);
+  }
+
   function close(reason) {
     if (closed) return;
     closed = true;
     const query = input.value.trim();
     if (query && !resultClicked) {
       captureEvent('search_abandoned', {
-        search_surface: 'site_modal',
-        search_query: cleanAnalyticsText(query, 80),
-        result_count: lastResultCount,
-        close_reason: reason,
-        content_type: 'site',
+        search_surface: 'site_modal', search_query_length: query.length, result_count: lastResultCount,
+        close_reason: reason, content_type: 'site',
       });
     }
     clearTimeout(timer);
     token += 1;
     document.removeEventListener('keydown', onKeyDown, true);
     document.removeEventListener('astro:before-swap', onSwap);
-    document.body.style.overflow = '';
+    document.body.style.overflow = previousOverflow;
+    dialog.close();
     overlay.remove();
     onClose?.();
   }
 
-  const onKeyDown = (event) => {
-    if (event.key === 'Escape') {
-      event.stopPropagation();
-      close('escape');
-    } else if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+  function onKeyDown(event) {
+    if (event.isComposing) return;
+    if (event.key === 'Escape' || ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k')) {
       event.preventDefault();
       event.stopPropagation();
-      close('shortcut');
+      close(event.key === 'Escape' ? 'escape' : 'shortcut');
+    } else if (event.target === input && event.key === 'ArrowDown') {
+      event.preventDefault();
+      results.querySelector('a')?.focus();
+    } else if (event.target === input && event.key === 'Enter' && input.value.trim().length >= 2) {
+      event.preventDefault();
+      const first = direct.querySelector('a');
+      if (first) first.click();
+      else {
+        resultClicked = true;
+        window.location.assign(t.page + '?q=' + encodeURIComponent(input.value.trim()));
+      }
     }
-  };
-  const onSwap = () => close('navigation');
+  }
 
-  input.addEventListener('input', () => {
-    clear.hidden = !input.value;
-    clearTimeout(timer);
-    timer = setTimeout(runSearch, SETTLE_MS);
-  });
+  const onSwap = () => close('navigation');
+  input.addEventListener('input', refresh);
   clear.addEventListener('click', () => {
     captureEvent('search_cleared', { search_surface: 'site_modal', content_type: 'site' });
     input.value = '';
-    clear.hidden = true;
-    runSearch();
+    refresh();
     input.focus();
   });
-  overlay.querySelector('[data-close]').addEventListener('click', () => close('close_button'));
-  overlay.querySelector('[data-backdrop]').addEventListener('click', () => close('backdrop'));
-  overlay.addEventListener('click', (event) => {
-    if (event.target === overlay) close('overlay');
-    const link = event.target instanceof Element ? event.target.closest('a[data-result-type]') : null;
+  dialog.querySelector('[data-close]').addEventListener('click', () => close('close_button'));
+  dialog.addEventListener('cancel', () => close('escape'));
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) close('backdrop');
+    }
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link) return;
     resultClicked = true;
+    if (!link.dataset.resultType) return;
+    recordSearch();
     captureEvent('search_result_click', {
-      search_surface: 'site_modal',
-      search_query: cleanAnalyticsText(input.value, 80),
-      content_type: link.dataset.resultType,
-      content_slug: link.dataset.resultSlug,
+      search_surface: 'site_modal', search_query_length: input.value.trim().length,
+      content_type: link.dataset.resultType, content_slug: link.dataset.resultSlug,
       position: Number(link.dataset.resultPosition),
     });
-    // Let the router handle the click first; the modal closes right after.
     setTimeout(() => close('result'), 0);
   });
   document.addEventListener('keydown', onKeyDown, true);
   document.addEventListener('astro:before-swap', onSwap);
-
-  showIdle();
+  refresh();
   document.body.style.overflow = 'hidden';
   document.body.append(overlay);
-  setTimeout(() => input.focus(), 30);
-  // Warm the index while the visitor types.
+  dialog.showModal();
   loadPagefind().catch(() => {});
 }

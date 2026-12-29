@@ -212,6 +212,10 @@ function ShowNotes({ episode, content }) {
 }
 
 function FullTranscript({ episode, content }) {
+  // The RSS fallback can point to the episode itself or a release page.
+  const transcriptUrl = episode.mdUrl?.trim();
+  const canDownload = /\.(?:md|txt)(?:[?#].*)?$/i.test(transcriptUrl || '');
+
   return (
     <div id="transcript">
       {content}
@@ -223,10 +227,12 @@ function FullTranscript({ episode, content }) {
         >
           ↑ Back to top
         </button>
-        <a href={episode.mdUrl} download
-           className="px-4 py-2 rounded-lg text-sm bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-neutral-100 hover:border-neutral-600 transition-all">
-          ⬇ Download Transcript
-        </a>
+        {canDownload && (
+          <a href={transcriptUrl} download
+             className="px-4 py-2 rounded-lg text-sm bg-neutral-900 border border-neutral-800 text-neutral-400 hover:text-neutral-100 hover:border-neutral-600 transition-all">
+            ⬇ Download Transcript
+          </a>
+        )}
       </div>
     </div>
   );

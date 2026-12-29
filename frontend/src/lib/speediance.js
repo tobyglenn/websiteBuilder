@@ -123,7 +123,7 @@ export const login = async ({ email, password, region = "Global" }) => {
     payload = await request(region, "POST", "/api/app/v2/login/byPass", {
       body: { userIdentity: email, password, type: 2 },
     });
-  } catch (error) {
+  } catch {
     // Wrong-password responses come back as a provider business error; do not
     // leak the raw provider wording for a credential failure.
     throw new SpeedianceError("Invalid Speediance email or password.");

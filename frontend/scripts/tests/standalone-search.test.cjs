@@ -42,8 +42,8 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await page.close();
         page = await createPage();
         await page.goto(`${base}/search/`);
-        await page.getByRole('searchbox', { name: 'Search videos and articles' }).fill('zzqa-not-a-real-topic-782193');
-        await page.getByRole('button', { name: 'Search videos and articles', exact: true }).click();
+        await page.getByRole('searchbox', { name: 'Search apps, pages, posts and videos' }).fill('zzqa-not-a-real-topic-782193');
+        await page.getByRole('button', { name: 'Search apps, pages, posts and videos', exact: true }).click();
         await page.locator('#no-results:not(.hidden)').waitFor();
         const empty = await page.evaluate(() => window.searchSignals.filter(x => x.event === 'search_no_results'));
         assert.equal(empty.length, 1);
@@ -52,6 +52,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         for (const locale of ['de', 'es', 'hi', 'pt']) {
           const query = '<img src=x onerror="window.searchInjectionExecuted=true">';
           await page.goto(`${base}/${locale}/search/?q=${encodeURIComponent(query)}`);
+          await page.waitForFunction(() => document.querySelector('#search-summary')?.textContent.includes('<img src=x'));
           assert.match(await page.locator('#search-summary').innerText(), /<img src=x/);
           assert.equal(await page.locator('#search-summary img').count(), 0);
           assert.equal(await page.evaluate(() => window.searchInjectionExecuted === true), false);

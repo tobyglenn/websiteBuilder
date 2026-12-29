@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Exercise DNS provider changes and real outage detection without network or notifications."""
+import fcntl
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 MONITOR = Path(__file__).resolve().parents[1] / 'monitor-site-health.sh'
 DIG = '''#!/usr/bin/env python3
@@ -52,6 +55,31 @@ class MonitorTests(unittest.TestCase):
   env={**os.environ,'PATH':str(self.bin)+os.pathsep+os.environ['PATH'],'SCENARIO':scenario,'SITE_HEALTH_NOTIFY':'0','SITE_HEALTH_STATE_DIR':str(self.root/'state'),'SITE_HEALTH_LOG_DIR':str(self.root/'logs')}
   for key in ['SITE_HEALTH_AUTHORITATIVE_NS','SITE_HEALTH_DNS_MODE']: env.pop(key,None)
   return subprocess.run(['bash',str(MONITOR)],env=env,capture_output=True,text=True)
+ def test_missing_flock_reports_error(self):
+  for tool in ('bash', 'mkdir'):
+   (self.bin / tool).symlink_to(shutil.which(tool))
+  with patch.dict(os.environ, PATH=str(self.bin)):
+   result = self.run_check('cloudflare')
+  self.assertEqual(result.returncode, 127, result.stderr)
+  self.assertRegex(result.stderr, r'ERROR: .*flock')
+  self.assertFalse((self.root / 'state' / 'state').exists())
+ def test_broken_flock_reports_error(self):
+  broken = self.bin / 'flock'
+  broken.write_text('#!/bin/sh\nexit 1\n')
+  broken.chmod(0o755)
+  result = self.run_check('cloudflare')
+  self.assertEqual(result.returncode, 1, result.stderr)
+  self.assertRegex(result.stderr, r'ERROR: .*flock')
+  self.assertFalse((self.root / 'state' / 'state').exists())
+ def test_busy_lock_skips_silently(self):
+  state = self.root / 'state'
+  state.mkdir()
+  with (state / 'lock').open('w') as lock:
+   fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+   result = self.run_check('https-failure')
+  self.assertEqual(result.returncode, 0, result.stderr)
+  self.assertEqual(result.stdout + result.stderr, '')
+  self.assertFalse((state / 'consecutive_failures').exists())
  def test_cloudflare_proxy_and_ipv6_pass(self):
   r=self.run_check('cloudflare');self.assertEqual(r.returncode,0,r.stdout+r.stderr);self.assertIn('mode=proxied',r.stdout)
  def test_direct_github_records_pass(self):

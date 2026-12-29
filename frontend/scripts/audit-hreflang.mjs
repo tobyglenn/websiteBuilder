@@ -1,7 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 const dist = resolve(process.argv[2] || 'dist');
-const origin = 'https://tobyonfitnesstech.com';
 const urls = new Set(readdirSync(dist).filter(name => /^sitemap.*\.xml$/.test(name)).flatMap(name =>
   [...readFileSync(join(dist, name), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
 ).filter(url => !new URL(url).pathname.endsWith('.xml')));

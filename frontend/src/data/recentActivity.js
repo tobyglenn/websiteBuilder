@@ -90,7 +90,7 @@ export function getRecentActivity() {
   return items
     .sort((a, b) => b.dateValue - a.dateValue)
     .slice(0, 5)
-    .map(({ dateValue, ...item }) => item);
+    .map(({ dateValue: _sortKey, ...item }) => item);
 }
 
 export const recentActivity = getRecentActivity();

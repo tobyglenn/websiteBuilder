@@ -7,7 +7,7 @@ if (!release) {
   try { release = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); }
   catch { release = 'unknown'; }
 }
-const analyticsVersion = '20261102-hydration-context';
+const analyticsVersion = '20261229-direct-navigation';
 const analyticsLoaderSrc = `/js/posthog-analytics.js?v=${analyticsVersion}`;
 ---
 

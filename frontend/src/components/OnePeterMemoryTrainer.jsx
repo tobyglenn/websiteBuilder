@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   CheckCircle2,
@@ -412,10 +412,6 @@ export default function OnePeterMemoryTrainer({ lang = 'en' }) {
     toggleUnitAudio('film');
   };
 
-  const toggleHideAudio = () => {
-    toggleUnitAudio('hide');
-  };
-
   const advanceFilm = (direction) => {
     setActiveVerseIndex((current) => {
       const next = Math.min(unitVerses.length - 1, Math.max(0, current + direction));
@@ -438,8 +434,8 @@ export default function OnePeterMemoryTrainer({ lang = 'en' }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#f7f4ea] text-[#18201b]">
-      <section className="border-b-4 border-amber-500 bg-[#233127] px-4 py-8 text-white md:px-8">
+    <div className="min-h-screen bg-[#f7f4ea] text-[#18201b]">
+      <section data-dark-panel className="border-b-4 border-amber-500 bg-[#233127] px-4 py-8 text-white md:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-200">{t.alertPrep}</p>
@@ -463,6 +459,8 @@ export default function OnePeterMemoryTrainer({ lang = 'en' }) {
               <button
                 key={chapter.chapter}
                 type="button"
+                aria-pressed={selectedChapter === chapter.chapter}
+                data-dark-panel={selectedChapter === chapter.chapter || undefined}
                 onClick={() => {
                   const firstUnit = onePeterData.units.find((unit) => unit.chapter === chapter.chapter);
                   setSelectedChapter(chapter.chapter);
@@ -484,6 +482,7 @@ export default function OnePeterMemoryTrainer({ lang = 'en' }) {
               <button
                 key={unit.id}
                 type="button"
+                aria-pressed={unit.id === selectedUnitId}
                 onClick={() => selectUnit(unit)}
                 className={`grid w-full grid-cols-[1fr_auto] items-center gap-3 border-b border-stone-200 px-4 py-3 text-left last:border-b-0 ${
                   unit.id === selectedUnitId ? 'bg-stone-100' : 'bg-white hover:bg-stone-50'
@@ -553,6 +552,8 @@ export default function OnePeterMemoryTrainer({ lang = 'en' }) {
                   <button
                     key={id}
                     type="button"
+                    aria-pressed={mode === id}
+                    data-dark-panel={mode === id || undefined}
                     onClick={() => {
                       setMode(id);
                       setLastScore(null);
@@ -596,7 +597,6 @@ export default function OnePeterMemoryTrainer({ lang = 'en' }) {
                   <RoutePanel
                     t={t}
                     chapter={selectedUnit.chapter}
-                    learning={selectedLearning}
                     review={getChapterReview(selectedUnit.chapter, unitProgress, chapterProgress)}
                     dueChapters={dueChapters}
                     chapterLearned={isChapterLearned(selectedUnit.chapter, unitProgress)}
@@ -669,7 +669,7 @@ export default function OnePeterMemoryTrainer({ lang = 'en' }) {
           </div>
         </section>
       </section>
-    </main>
+    </div>
   );
 }
 
@@ -697,13 +697,15 @@ function ActionButton({ icon: Icon, label, onClick }) {
 
 function VoicePicker({ t, voices, selectedVoiceId, setSelectedVoiceId, onPreview, previewPlaying }) {
   const PreviewIcon = previewPlaying ? Pause : Play;
+  const voiceId = useId();
   return (
     <div className="flex flex-wrap items-center gap-2 rounded-md border border-stone-300 bg-stone-50 px-2 py-2">
-      <label className="inline-flex items-center gap-2 text-sm font-black text-stone-700">
+      <label htmlFor={voiceId} className="inline-flex items-center gap-2 text-sm font-black text-stone-700">
         <Volume2 size={16} />
         {t.voice}
       </label>
       <select
+        id={voiceId}
         value={selectedVoiceId}
         onChange={(event) => setSelectedVoiceId(event.target.value)}
         className="min-h-9 max-w-[220px] rounded-md border border-stone-300 bg-white px-2 text-sm font-bold text-[#18201b]"
@@ -727,22 +729,7 @@ function VoicePicker({ t, voices, selectedVoiceId, setSelectedVoiceId, onPreview
   );
 }
 
-function ChecklistPill({ label, completed, muted = false }) {
-  return (
-    <span className={`inline-flex min-h-10 items-center gap-2 rounded-md border px-3 py-2 text-sm font-black ${
-      completed
-        ? 'border-teal-800 bg-teal-800 text-white'
-        : muted
-          ? 'border-stone-200 bg-white text-stone-400'
-          : 'border-stone-300 bg-white text-[#18201b]'
-    }`}>
-      <CheckCircle2 size={16} />
-      {label}
-    </span>
-  );
-}
-
-function RoutePanel({ t, chapter, learning, review, dueChapters, chapterLearned, onEnterReview }) {
+function RoutePanel({ t, chapter, review, dueChapters, chapterLearned, onEnterReview }) {
   return (
     <div className="space-y-4">
       <section className="rounded-lg border border-stone-300 bg-stone-50 p-4">
@@ -773,12 +760,13 @@ function RoutePanel({ t, chapter, learning, review, dueChapters, chapterLearned,
           {review.reviews.map((r) => (
             <div
               key={r.id}
+              data-dark-panel={r.completed || undefined}
               className={`rounded-lg border p-3 text-left ${
                 r.completed
                   ? 'border-teal-800 bg-teal-800 text-white'
                 : r.available
                     ? 'border-red-800 bg-red-50 text-[#18201b]'
-                    : 'border-stone-300 bg-white text-stone-400'
+                    : 'border-stone-300 bg-white text-stone-600'
               }`}
             >
               <b className="block">{t[`cp_${r.id}`]}</b>
@@ -827,6 +815,8 @@ function ChapterReviewView({ t, chapter, verses, review, reviewTab, setReviewTab
             <button
               key={id}
               type="button"
+              aria-pressed={reviewTab === id}
+              data-dark-panel={reviewTab === id || undefined}
               onClick={() => setReviewTab(id)}
               className={`inline-flex items-center gap-2 rounded-md border px-3 py-2 text-sm font-black ${
                 reviewTab === id ? 'border-[#233127] bg-[#233127] text-white' : 'border-stone-300 bg-white text-[#18201b] hover:bg-stone-50'
@@ -861,16 +851,6 @@ function ChapterReviewView({ t, chapter, verses, review, reviewTab, setReviewTab
   );
 }
 
-function StatusDot({ completed }) {
-  return (
-    <span className={`mt-1 grid h-6 w-6 place-items-center rounded-full border ${
-      completed ? 'border-teal-800 bg-teal-800 text-white' : 'border-stone-300 bg-stone-100 text-stone-400'
-    }`}>
-      <CheckCircle2 size={16} />
-    </span>
-  );
-}
-
 function ReadPanel({ t, verses, onPlayAudio, completed, audioMessage, playing }) {
   const PlayIcon = playing ? Pause : Play;
   return (
@@ -883,7 +863,7 @@ function ReadPanel({ t, verses, onPlayAudio, completed, audioMessage, playing })
           </div>
           <ActionButton icon={PlayIcon} label={playing ? t.pause : completed ? t.playAgain : t.playKjv} onClick={onPlayAudio} />
         </div>
-        {completed && <p className="mt-3 rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.readChecked}</p>}
+        {completed && <p data-dark-panel className="mt-3 rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.readChecked}</p>}
         {audioMessage && <p className="mt-3 text-sm font-bold text-amber-800">{audioMessage}</p>}
       </div>
       {verses.map((verse) => (
@@ -901,7 +881,7 @@ function FilmPanel({ t, verse, unit, completed, progress, onPrev, onNext, onSpea
   const PlayIcon = playing ? Pause : Play;
   return (
     <div className="grid overflow-hidden rounded-lg border border-stone-300 bg-[#233127] lg:grid-cols-[1.15fr_0.85fr]">
-      <section className="relative min-h-[480px] bg-[linear-gradient(135deg,#236b68,#233127_55%,#7f352d)] p-6 text-white md:p-8">
+      <section data-dark-panel className="relative min-h-[480px] bg-[linear-gradient(135deg,#236b68,#233127_55%,#7f352d)] p-6 text-white md:p-8">
         <div className="absolute inset-5 rounded-lg border border-white/30" />
         <div className="relative flex h-full flex-col justify-end">
           <span className="w-fit rounded bg-amber-300 px-3 py-2 text-sm font-black text-[#233127]">{verse.reference}</span>
@@ -917,7 +897,7 @@ function FilmPanel({ t, verse, unit, completed, progress, onPrev, onNext, onSpea
         <div className="space-y-3">
           {cues.map((cue) => (
             <div key={cue.label} className="grid grid-cols-[52px_1fr] items-center gap-3 rounded-lg border border-stone-300 bg-stone-50 p-3">
-              <div className="grid h-12 w-12 place-items-center rounded-lg bg-teal-800 font-black text-white">{cue.label.slice(0, 1)}</div>
+              <div data-dark-panel className="grid h-12 w-12 place-items-center rounded-lg bg-teal-800 font-black text-white">{cue.label.slice(0, 1)}</div>
               <div>
                 <b className="block">{cue.label}</b>
                 <span className="text-sm text-stone-600">{cue.note}</span>
@@ -933,7 +913,7 @@ function FilmPanel({ t, verse, unit, completed, progress, onPrev, onNext, onSpea
           <ActionButton icon={PlayIcon} label={playing ? t.pause : t.play} onClick={onSpeak} />
           <ActionButton icon={ChevronRight} label={t.next} onClick={onNext} />
         </div>
-        {completed && <p className="rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.filmChecked}</p>}
+        {completed && <p data-dark-panel className="rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.filmChecked}</p>}
         <div className="rounded-lg border border-dashed border-stone-300 bg-stone-50 p-3 text-sm text-stone-600">
           {t.youtubeSlot}
         </div>
@@ -964,7 +944,7 @@ function EchoPanel({ t, phrases, completed, audioState, activeIndex, progress, r
                 index === activeIndex
                   ? 'bg-amber-200 text-[#18201b]'
                   : index < activeIndex
-                    ? 'bg-stone-100 text-stone-500'
+                    ? 'bg-stone-100 text-stone-600'
                     : 'text-[#18201b]'
               }`}
             >
@@ -979,13 +959,23 @@ function EchoPanel({ t, phrases, completed, audioState, activeIndex, progress, r
       <aside className="rounded-lg border border-stone-300 bg-stone-50 p-4">
         <h3 className="font-black">{t.cadence}</h3>
         <div className="mt-3 flex flex-wrap gap-2">
-          {cadenceSteps.map((label) => <span key={label} className="rounded-full bg-[#5d5579] px-3 py-1 text-xs font-black text-white">{label}</span>)}
+          {cadenceSteps.map((label) => <span key={label} data-dark-panel className="rounded-full bg-[#5d5579] px-3 py-1 text-xs font-black text-white">{label}</span>)}
         </div>
         <div className="mt-4 grid gap-2">
-          <button className={`rounded-md border px-3 py-2 font-bold ${rate === 0.72 ? 'border-[#233127] bg-[#233127] text-white' : 'border-stone-300 bg-white'}`} onClick={() => onRateChange(0.72)}>{t.slow}</button>
-          <button className={`rounded-md border px-3 py-2 font-bold ${rate === 0.82 ? 'border-[#233127] bg-[#233127] text-white' : 'border-stone-300 bg-white'}`} onClick={() => onRateChange(0.82)}>{t.steady}</button>
+          {[[0.72, t.slow], [0.82, t.steady]].map(([speed, label]) => (
+            <button
+              key={speed}
+              type="button"
+              aria-pressed={rate === speed}
+              data-dark-panel={rate === speed || undefined}
+              className={`rounded-md border px-3 py-2 font-bold ${rate === speed ? 'border-[#233127] bg-[#233127] text-white' : 'border-stone-300 bg-white'}`}
+              onClick={() => onRateChange(speed)}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-        {completed && <p className="mt-4 rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.echoChecked}</p>}
+        {completed && <p data-dark-panel className="mt-4 rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.echoChecked}</p>}
       </aside>
     </div>
   );
@@ -1038,6 +1028,8 @@ function HidePanel({ t, verses, completed, onComplete }) {
             <button
               key={label}
               type="button"
+                aria-pressed={level === index}
+                data-dark-panel={level === index || undefined}
               onClick={() => setLevel(index)}
               className={`rounded-md border px-3 py-2 text-sm font-black ${level === index ? 'border-[#233127] bg-[#233127] text-white' : 'border-stone-300 bg-white'}`}
             >
@@ -1049,7 +1041,7 @@ function HidePanel({ t, verses, completed, onComplete }) {
             <strong className="ml-2 text-lg">{level + 1}/4</strong>
           </span>
         </div>
-        {finished && <p className="mt-3 rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.blanksComplete}</p>}
+        {finished && <p data-dark-panel className="mt-3 rounded-md bg-teal-800 px-3 py-2 text-sm font-black text-white">{t.blanksComplete}</p>}
       </div>
       <div className="space-y-3">
         {blocks.map((block) => (
@@ -1073,7 +1065,7 @@ function HidePanel({ t, verses, completed, onComplete }) {
                         aria-label="missing word"
                         placeholder={token.hint ? token.core.slice(0, 1) : ''}
                         style={{ width: `${Math.max(token.core.length, 3) + 1}ch` }}
-                        className={`mx-0.5 rounded border-b-2 bg-white/70 px-1 text-center font-serif text-lg outline-none placeholder:text-stone-400 ${
+                        className={`mx-0.5 rounded border-b-2 bg-white/70 px-1 text-center font-serif text-lg focus-visible:outline-2 focus-visible:outline-teal-700 placeholder:text-stone-600 ${
                           ok
                             ? 'border-teal-700 bg-teal-50 text-teal-900'
                             : filled
@@ -1101,7 +1093,7 @@ function RecitePanel({ t, attempt, setAttempt, scope, setScope, label, score, on
       <section className="rounded-lg border border-stone-300 bg-stone-50 p-4">
         <div className="mb-4 flex flex-wrap gap-2">
           {!lockScope && (
-            <select value={scope} onChange={(event) => setScope(event.target.value)} className="rounded-md border border-stone-300 bg-white px-3 py-2">
+            <select aria-label={t.mode_recite} value={scope} onChange={(event) => setScope(event.target.value)} className="rounded-md border border-stone-300 bg-white px-3 py-2">
               <option value="unit">{t.currentUnit}</option>
               <option value="chapter">{t.wholeChapter}</option>
             </select>
@@ -1110,6 +1102,7 @@ function RecitePanel({ t, attempt, setAttempt, scope, setScope, label, score, on
           <ActionButton icon={RotateCcw} label={t.clear} onClick={onClear} />
         </div>
         <textarea
+          aria-label={label}
           value={attempt}
           onChange={(event) => setAttempt(event.target.value)}
           spellCheck="false"
@@ -1129,8 +1122,8 @@ function RecitePanel({ t, attempt, setAttempt, scope, setScope, label, score, on
               <p className="mt-3">{fillTemplate(t.wordsAligned, { matches: score.matches, targetLength: score.targetLength })}</p>
             </div>
             <div className="flex flex-wrap gap-2">
-              {score.missing.slice(0, 12).map((word) => <span key={word} className="rounded-full bg-[#5d5579] px-3 py-1 text-xs font-black text-white">{word}</span>)}
-              {!score.missing.length && <span className="rounded-full bg-teal-800 px-3 py-1 text-xs font-black text-white">{t.cleanPass}</span>}
+              {score.missing.slice(0, 12).map((word) => <span key={word} data-dark-panel className="rounded-full bg-[#5d5579] px-3 py-1 text-xs font-black text-white">{word}</span>)}
+              {!score.missing.length && <span data-dark-panel className="rounded-full bg-teal-800 px-3 py-1 text-xs font-black text-white">{t.cleanPass}</span>}
             </div>
           </div>
         ) : (
@@ -1201,25 +1194,6 @@ function getCues(verse, t) {
       const clean = word.replace(/[^A-Za-z]/g, '');
       return { label: clean, note: t.keywordAnchor };
     });
-}
-
-function maskText(text, level) {
-  if (level === 0) return escapeHtml(text);
-  if (level === 4) return text.split('\n\n').map(() => '<span class="inline-block min-w-[18ch] border-b-2 border-red-800 text-transparent">blank</span>').join('<br><br>');
-
-  let wordIndex = 0;
-  return text.split(/(\b[A-Za-z']+\b)/).map((token) => {
-    if (!/^[A-Za-z']+$/.test(token)) return escapeHtml(token);
-    wordIndex += 1;
-    const clean = token.replace(/[^A-Za-z]/g, '');
-    const shouldMask =
-      (level === 1 && wordIndex % 4 === 0) ||
-      (level === 2 && (clean.length >= 7 || /hope|faith|grace|holy|christ|god|lord|spirit/i.test(clean))) ||
-      level === 3;
-    if (!shouldMask) return escapeHtml(token);
-    if (level === 3) return `<span class="font-black text-red-800">${escapeHtml(token[0])}</span>${'_'.repeat(Math.max(1, token.length - 1))}`;
-    return `<span class="mx-0.5 inline-block min-w-[4.5ch] border-b-2 border-red-800 text-transparent">${escapeHtml(token)}</span>`;
-  }).join('');
 }
 
 function compareText(target, attempt) {
@@ -1358,13 +1332,4 @@ function addDaysKey(dateKey, days) {
 
 function todayKey() {
   return new Date().toISOString().slice(0, 10);
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }

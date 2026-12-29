@@ -167,14 +167,20 @@ const description = "Independent reviews, training data and buying advice.";
       <div class="max-w-md mx-auto mb-4">
         <div class="relative">
           <input
-            type="text"
+            type="search"
             id="blog-search"
+            data-blog-search
+            aria-label="Search posts"
+            autocomplete="off"
             placeholder="Search posts..."
-            class="w-full bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 px-4 py-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+            class="w-full bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 pl-4 pr-12 py-2.5 [&::-webkit-search-cancel-button]:hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
           />
           <button
+            type="button"
             id="clear-search"
-            class="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white p-1 hidden"
+            data-blog-clear
+            hidden
+            class="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500 hover:text-white p-1"
             aria-label="Clear search"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -183,13 +189,14 @@ const description = "Independent reviews, training data and buying advice.";
           </button>
         </div>
       </div>
-      <div class="flex flex-wrap gap-2 justify-center" id="category-filters">
+      <div class="flex flex-wrap gap-2 justify-center" id="category-filters" role="group" aria-label="Filter articles by category">
         {CATEGORIES.map(cat => {
           const isActive = activeCategory === cat;
           return (
             <button
               type="button"
               data-cat-btn={cat}
+              aria-pressed={isActive}
               class={[
                 'px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap',
                 isActive
@@ -205,11 +212,11 @@ const description = "Independent reviews, training data and buying advice.";
     </div>
   </section>
 
-  <div class="container mx-auto px-4 py-12">
+  <div class="container mx-auto px-4 py-12" data-blog-index>
 
     <!-- ░░ LEAD STORY LAYOUT ░░ -->
     {featuredPost ? (
-      <div id="lead-section" class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+      <div id="lead-section" data-lead-section data-blog-group class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
 
         <!-- Featured Post -->
         <article class="lg:col-span-2 bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden hover:border-blue-800 hover:shadow-2xl hover:shadow-blue-950/30 transition-all duration-300 group border-l-4 border-l-blue-500 flex flex-col"
@@ -360,7 +367,7 @@ const description = "Independent reviews, training data and buying advice.";
     )}
 
     <!-- ░░ FULL GRID ░░ -->
-    <div id="all-grid-section">
+    <div id="all-grid-section" data-blog-group>
       {gridPosts.length > 0 && (
       <div>
         <div class="flex items-center gap-4 mb-8">
@@ -447,149 +454,19 @@ const description = "Independent reviews, training data and buying advice.";
     )}
     </div>
 
+    <div id="no-results-message" data-no-results role="status" hidden class="text-center py-16">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-neutral-800 mb-4">
+        <svg class="w-8 h-8 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-white mb-2">No results found</h2>
+      <p class="text-neutral-400">Try adjusting your search or category filter</p>
+    </div>
   </div>
 
   <script>
     import '../../scripts/blogArchiveImages.js';
-    import { BLOG_CATEGORIES, normalizeBlogCategory } from '../../lib/blogEditorial.mjs';
-    function updateCategoryUrl(category) {
-      const nextCategory = categories.includes(category) ? category : 'All';
-      const nextUrl = nextCategory === 'All'
-        ? window.location.pathname
-        : `${window.location.pathname}#${encodeURIComponent(nextCategory)}`;
-      window.history.replaceState({}, '', nextUrl);
-    }
-
-    function applyFilter(activeCategory = 'All') {
-      const searchTerm = (document.getElementById('blog-search')?.value || '').toLowerCase().trim();
-
-      const leadSection = document.getElementById('lead-section');
-      const allGridSection = document.getElementById('all-grid-section');
-      const noResultsMsg = document.getElementById('no-results-message');
-
-      const showLead = activeCategory === 'All' && !searchTerm;
-      allGridSection?.querySelectorAll('[data-lead-copy]').forEach(card => {
-        card.toggleAttribute('hidden', showLead);
-      });
-      if (showLead) {
-        if (leadSection) leadSection.style.display = '';
-        if (allGridSection) allGridSection.style.display = '';
-        if (noResultsMsg) noResultsMsg.style.display = 'none';
-        document.querySelectorAll('[data-post-card]').forEach(c => c.style.display = '');
-      } else {
-        if (leadSection) leadSection.style.display = 'none';
-        if (allGridSection) allGridSection.style.display = '';
-
-        let visibleCount = 0;
-        document.querySelectorAll('[data-post-card]').forEach(card => {
-          const categoryMatch = activeCategory === 'All' || card.getAttribute('data-category') === activeCategory;
-          const title = card.getAttribute('data-title') || '';
-          const excerpt = card.getAttribute('data-excerpt') || '';
-          const tags = card.getAttribute('data-tags') || '';
-          const searchMatch = !searchTerm || title.includes(searchTerm) || excerpt.includes(searchTerm) || tags.includes(searchTerm);
-
-          if (categoryMatch && searchMatch) {
-            card.style.display = '';
-            visibleCount++;
-          } else {
-            card.style.display = 'none';
-          }
-        });
-
-        if (noResultsMsg) {
-          noResultsMsg.style.display = visibleCount === 0 ? '' : 'none';
-        }
-      }
-
-      document.querySelectorAll('[data-cat-btn]').forEach(btn => {
-        const cat = btn.getAttribute('data-cat-btn');
-        if (cat === activeCategory) {
-          btn.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-900/40');
-          btn.classList.remove('bg-neutral-800', 'text-neutral-400', 'hover:bg-neutral-700', 'hover:text-white', 'border', 'border-neutral-700');
-        } else {
-          btn.classList.remove('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-900/40');
-          btn.classList.add('bg-neutral-800', 'text-neutral-400', 'hover:bg-neutral-700', 'hover:text-white', 'border', 'border-neutral-700');
-        }
-      });
-    }
-
-    // Add no-results message element
-    const noResultsHtml = `
-      <div id="no-results-message" class="hidden text-center py-16">
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-neutral-800 mb-4">
-          <svg class="w-8 h-8 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-        <h3 class="text-xl font-bold text-white mb-2">No results found</h3>
-        <p class="text-neutral-400">Try adjusting your search or category filter</p>
-      </div>
-    `;
-
-    const gridSection = document.getElementById('all-grid-section');
-    if (gridSection) {
-      gridSection.insertAdjacentHTML('afterend', noResultsHtml);
-    }
-
-    const categories = ['All', ...BLOG_CATEGORIES];
-    const initialUrl = new URL(window.location.href);
-    const hashCategory = decodeURIComponent(initialUrl.hash.replace(/^#/, ''));
-    const legacyCategory = initialUrl.searchParams.get('category');
-    const selectedCategory = hashCategory || legacyCategory;
-    const initialCategory = selectedCategory && selectedCategory !== 'All' ? normalizeBlogCategory(selectedCategory) : 'All';
-    let activeCategory = categories.includes(initialCategory) ? initialCategory : 'All';
-
-    const queryParam = initialUrl.searchParams.get('q');
-    if (queryParam) {
-      const searchInput = document.getElementById('blog-search');
-      if (searchInput) searchInput.value = queryParam;
-    }
-
-    if (legacyCategory) {
-      updateCategoryUrl(activeCategory);
-    }
-
-    applyFilter(activeCategory);
-
-    document.querySelectorAll('[data-cat-btn]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const selected = btn.getAttribute('data-cat-btn') || 'All';
-        activeCategory = categories.includes(selected) ? selected : 'All';
-        updateCategoryUrl(activeCategory);
-        applyFilter(activeCategory);
-      });
-    });
-
-    const searchInput = document.getElementById('blog-search');
-    const clearBtn = document.getElementById('clear-search');
-
-    if (searchInput) {
-      let debounceTimer;
-    const debounce = (func, delay) => {
-      return (...args) => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => func.apply(this, args), delay);
-      };
-    };
-    searchInput.addEventListener('input', debounce(() => {
-        const hasValue = searchInput.value.length > 0;
-        if (clearBtn) clearBtn.classList.toggle('hidden', !hasValue);
-        applyFilter(activeCategory);
-      }, 300));
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        if (searchInput) {
-          searchInput.value = '';
-          clearBtn.classList.add('hidden');
-          searchInput.focus();
-          applyFilter(activeCategory);
-        }
-      });
-    }
-
-    updateCategoryUrl(activeCategory);
-    applyFilter(activeCategory);
+    import '../../scripts/blogFilter.js';
   </script>
 </Layout>

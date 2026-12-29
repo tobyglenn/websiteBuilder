@@ -2,14 +2,14 @@ import { captureEvent } from '../lib/analytics.js';
 
 const started = new WeakSet();
 const submitting = new WeakSet();
-const properties = { form_location: 'homepage_newsletter' };
+const locationOf = form => ({ form_location: form.dataset?.formLocation === 'footer' ? 'footer' : 'homepage_newsletter' });
 
 // Delegation survives Astro navigation without re-binding or hydrating form markup.
 document.addEventListener('focusin', (event) => {
   const form = event.target.closest?.('form[data-homepage-newsletter]');
   if (!form || started.has(form)) return;
   started.add(form);
-  captureEvent('newsletter_form_started', properties);
+  captureEvent('newsletter_form_started', locationOf(form));
 });
 
 document.addEventListener('submit', async (event) => {
@@ -17,6 +17,7 @@ document.addEventListener('submit', async (event) => {
   if (!(form instanceof HTMLFormElement) || !form.matches('[data-homepage-newsletter]')) return;
   event.preventDefault();
   if (submitting.has(form) || !form.reportValidity()) return;
+  const properties = locationOf(form);
   const email = form.elements.namedItem('email_address').value.trim();
   if (!email) return;
   const button = form.querySelector('button[type="submit"]');
@@ -37,6 +38,7 @@ document.addEventListener('submit', async (event) => {
       signal: controller.signal,
     });
     if (!response.ok) throw new Error('response');
+    form.reset?.();
     form.hidden = true;
     form.closest('[data-native-newsletter]').querySelector('[data-newsletter-success]').hidden = false;
     captureEvent('newsletter_signup', properties);

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://bjj-buddy-toft.firebaseapp.com; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://firestore.googleapis.com https://bjj-buddy-toft.firebaseapp.com" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#11172b" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Log jiu-jitsu sessions, plan drills, time rounds and revisit techniques. Use a guest journal or sign in to sync your sessions."
+    />
+    <title>BJJ Buddy | Training journal</title>
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="stylesheet" href="./journal-8f55e526715fa3df.css" />
+    <script type="module" src="./account-CRH3747P.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to training</a>
+    <header id="auth-bar">
+      <div class="bar-inner">
+        <a href="#home" class="brand" aria-label="BJJ Buddy home">
+          <img src="./mark.svg" alt="" width="44" height="44" />
+          BJJ Buddy
+        </a>
+        <a class="return" href="/projects/bjj-buddy/">About the app</a>
+        <span id="session" role="status"></span>
+        <button id="account" type="button" disabled>Loading…</button>
+      </div>
+    </header>
+    <div id="root">
+      <div class="loading">
+        <noscript>Enable JavaScript to open your journal.</noscript>
+        <p>Opening your journal…</p>
+        <p class="slow">If this takes a while, check your connection and reload the page.</p>
+      </div>
+    </div>
+    <section hidden class="loading" id="open-error" role="alert">
+      <h1>Your journal could not open.</h1>
+      <p>
+        Allow storage for this site and reload the page. If the problem continues, keep your browser data
+        and <a href="mailto:toby@tobyonfitnesstech.com?subject=BJJ%20Buddy%20journal">contact support</a>.
+        Your saved journal has not been replaced.
+      </p>
+    </section>
+  </body>
+</html>

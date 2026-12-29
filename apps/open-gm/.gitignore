@@ -1,0 +1,10 @@
+.upstream/
+node_modules/
+qa/
+.wrangler/
+.worker-build/
+.dev.vars*
+.env*
+*.log
+
+/public/

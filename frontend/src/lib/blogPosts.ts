@@ -342,7 +342,9 @@ export const BLOG_REDIRECTS: Record<string, string> = Object.fromEntries(
     if (!canonical || canonical.slug === post.slug) {
       return [];
     }
-    return [[post.slug, canonical.slug] as const];
+    // An automatically selected duplicate can itself be a retired article.
+    // Send the old address straight to the final published guide.
+    return [[post.slug, MANUAL_REDIRECTS[canonical.slug] || canonical.slug] as const];
   })
 );
 // Merge hardcoded redirects

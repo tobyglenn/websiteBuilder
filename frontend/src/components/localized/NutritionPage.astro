@@ -1,4 +1,5 @@
 ---
+import LaunchTrainingApp from '../projects/LaunchTrainingApp.astro';
 import Layout from '../../layouts/Layout.astro';
 import {
   NUTRITION_STATS,
@@ -255,7 +256,7 @@ const jsonLd = {
 };
 ---
 
-<Layout title={t.pageTitle} description={t.pageDescription}>
+<Layout title={t.pageTitle} description={t.pageDescription} lang={lang}>
 
   <div class="min-h-screen bg-neutral-950 text-white">
     <!-- Hero -->
@@ -268,6 +269,7 @@ const jsonLd = {
         <p class="text-neutral-400 text-lg max-w-2xl mx-auto">
           {t.s9}
         </p>
+        <div class="my-4"><LaunchTrainingApp app="nutritrack" /></div>
         {LAST_SYNCED && (
           <p class="text-neutral-600 text-sm mt-3">{t.s10}: {LAST_SYNCED}</p>
         )}
@@ -317,7 +319,7 @@ const jsonLd = {
       <section id="monthly-avg-calories" class="px-4 pb-12">
         <div class="max-w-5xl mx-auto">
           <h2 class="text-xl font-semibold mb-4">{t.s23}</h2>
-          <div class="bg-neutral-900 rounded-xl border border-neutral-800 p-6 overflow-x-auto">
+          <div class="bg-neutral-900 rounded-xl border border-neutral-800 p-6 overflow-x-auto" tabindex="0" role="region" aria-label={t.s23}>
             <svg
               viewBox={`0 0 ${chartWidth} ${chartHeight}`}
               class="w-full"
@@ -390,7 +392,7 @@ const jsonLd = {
       <section id="recent-entries" class="px-4 pb-16">
         <div class="max-w-5xl mx-auto">
           <h2 class="text-xl font-semibold mb-4">{t.s24}</h2>
-          <div class="bg-neutral-900 rounded-xl border border-neutral-800 overflow-x-auto">
+          <div class="bg-neutral-900 rounded-xl border border-neutral-800 overflow-x-auto" tabindex="0" role="region" aria-label={t.s24}>
             <table class="w-full text-sm">
               <thead>
                 <tr class="border-b border-neutral-800">

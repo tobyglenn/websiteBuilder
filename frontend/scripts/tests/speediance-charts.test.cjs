@@ -28,22 +28,18 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
               return capture(event, properties);
             };
           });
-          if (width < 1280) {
-            const reviewsLabel = await page.locator('nav[aria-label="Primary navigation"] button').first().textContent();
-            await page.getByRole('button', { name: 'Open navigation', exact: true }).click();
-            await page.getByRole('button', { name: reviewsLabel, exact: true }).last().click();
-          } else {
-            const menu = page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('button').first();
-            await menu.click();
-            assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'first pointer click must preserve a hover-open menu');
-            assert.equal(await page.evaluate(() => window.__menuEvents.filter(event => event.menu_name === 'reviews').length), 1, 'hover and first click must not double-count a menu open');
-            await menu.click();
-            assert.equal(await menu.getAttribute('aria-expanded'), 'false', 'second click closes the menu');
-            await menu.press('Enter');
-            assert.equal(await menu.getAttribute('aria-expanded'), 'true', 'keyboard opens the menu');
-            assert.equal(await page.evaluate(() => window.__menuEvents.filter(event => event.menu_name === 'reviews').length), 2);
-          }
-          await page.locator(`a[href="/${locale}/speediance/"]`).first().click();
+          const menu = page.locator('[data-mobile-menu-open]');
+          await menu.click();
+          assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+          assert.equal(await page.evaluate(() => window.__menuEvents.filter(event => event.menu_name === 'primary').length), 1);
+          await page.keyboard.press('Escape');
+          assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+          await menu.press('Enter');
+          assert.equal(await menu.getAttribute('aria-expanded'), 'true');
+          assert.equal(await page.evaluate(() => window.__menuEvents.filter(event => event.menu_name === 'primary').length), 2);
+          const destination = page.locator(`[data-mobile-menu] a[href="/${locale}/speediance/"]`);
+          assert.equal(await destination.isVisible(), true, 'one menu exposes the review link directly');
+          await destination.click();
           await page.waitForURL(`${base}/${locale}/speediance/`);
           assert.equal(await page.evaluate(() => window.__chartNavigationSentinel), true, 'must exercise Astro client navigation');
           await page.waitForFunction(() => [...document.querySelectorAll('#volumeChart, #donutChart')].length === 2 && [...document.querySelectorAll('#volumeChart, #donutChart')].every(canvas => {

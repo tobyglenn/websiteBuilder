@@ -1,4 +1,5 @@
 ---
+import LaunchTrainingApp from '../components/projects/LaunchTrainingApp.astro';
 import Layout from '../layouts/Layout.astro';
 import { getSpeedianceData } from '../data/speediance.js';
 import { weightFacts } from '../data/personalFacts.js';
@@ -170,6 +171,7 @@ import DisclosureNote from '../components/DisclosureNote.astro';
             {stats.totalWorkouts} workouts and {stats.totalVolumeFmt} lbs lifted on Speediance since {stats.dateStart} ({stats.tonalWorkouts} workouts and {stats.tonalVolumeFmt} lbs on Tonal since {stats.tonalDateStart}).
           </p>
           <div class="flex flex-wrap gap-4">
+            <LaunchTrainingApp app="open-gm" />
             <a
               href="#comparison-guide"
               class="inline-flex items-center gap-2 rounded-md bg-orange-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-500"
@@ -387,7 +389,7 @@ import DisclosureNote from '../components/DisclosureNote.astro';
       <div class="container mx-auto px-4">
         <div class="flex items-center justify-between mb-6">
           <div>
-            <h2 class="text-2xl font-bold mb-1">Recent Workouts</h2>
+            <h2 id="speediance-workouts-title" class="text-2xl font-bold mb-1">Recent Workouts</h2>
             <p class="text-neutral-400 text-sm">Last 20 sessions from Speediance</p>
           </div>
           <a
@@ -400,7 +402,7 @@ import DisclosureNote from '../components/DisclosureNote.astro';
         </div>
 
         {/* Desktop table */}
-        <div class="hidden md:block overflow-x-auto">
+        <div class="hidden md:block overflow-x-auto" tabindex="0" role="region" aria-labelledby="speediance-workouts-title">
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-neutral-800 text-left">
@@ -466,7 +468,7 @@ import DisclosureNote from '../components/DisclosureNote.astro';
       <div class="container mx-auto px-4 max-w-5xl">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <h2 class="text-2xl font-bold text-white">Workout Frequency</h2>
+            <h2 id="speediance-frequency-title" class="text-2xl font-bold text-white">Workout Frequency</h2>
             <p class="text-neutral-400 text-sm mt-1">Last 52 weeks</p>
           </div>
           <div class="flex gap-6 text-sm">
@@ -482,7 +484,7 @@ import DisclosureNote from '../components/DisclosureNote.astro';
         </div>
 
         {/* Month labels */}
-        <div class="overflow-x-auto pb-2">
+        <div class="overflow-x-auto pb-2" tabindex="0" role="region" aria-labelledby="speediance-frequency-title">
           <div style={`display:grid;grid-template-columns:repeat(${weeks.length},minmax(0,1fr));min-width:${weeks.length * 14}px`} class="mb-1">
             {weeks.map((_, colIdx) => {
               const label = monthLabels.find(m => m.col === colIdx);

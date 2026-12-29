@@ -1,32 +1,17 @@
-#!/bin/bash
-
-# Start Backend
-echo "Starting Backend..."
-cd backend
-if [ ! -d "venv" ]; then
-    python3 -m venv venv
-    source venv/bin/activate
-    pip install -r requirements.txt
-else
-    source venv/bin/activate
+#!/usr/bin/env bash
+# The public site and the web apps run without a local Python server.
+set -euo pipefail
+cd "$(dirname "$0")/frontend"
+if ! node -e '
+  const actual = process.versions.node.split(".").map(Number);
+  const minimum = require("./package.json").engines.node.replace(/^>=/, "").split(".").map(Number);
+  const part = minimum.findIndex((n, i) => actual[i] !== n);
+  process.exit(part !== -1 && actual[part] < minimum[part] ? 1 : 0);
+'; then
+  printf '%s\n' 'Update the Node.js LTS release in .nvmrc to meet the frontend package requirement.' >&2
+  exit 1
 fi
-
-# Run in background
-uvicorn main:app --host 0.0.0.0 --port 8000 &
-BACKEND_PID=$!
-
-# Start Frontend
-echo "Starting Frontend..."
-cd ../frontend
-npm install
-npm run dev &
-FRONTEND_PID=$!
-
-echo "Site running!"
-echo "Backend: http://localhost:8000"
-echo "Frontend: http://localhost:4321"
-echo "Press CTRL+C to stop both."
-
-# Handle shutdown
-trap "kill $BACKEND_PID $FRONTEND_PID; exit" INT
-wait
+if [ ! -x node_modules/.bin/astro ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+  npm ci
+fi
+exec npm run dev -- "$@"

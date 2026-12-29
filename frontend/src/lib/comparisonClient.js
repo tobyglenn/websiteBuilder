@@ -1,5 +1,5 @@
 import {translateComparison} from './releaseLocale.js';
-import {data,esc,money,gymRows,wearRows,total,buyin,prefix,monthly,cellValue,costQualifier,cell,verdict,photo,buildMatrix,detailsMarkup} from './comparisonModel.js';
+import {data,esc,money,gymRows,wearRows,total,buyin,prefix,costQualifier,verdict,photo,buildMatrix,detailsMarkup} from './comparisonModel.js';
 import {captureEvent} from './analytics.js';
 let dispose;
 export function initComparison(){

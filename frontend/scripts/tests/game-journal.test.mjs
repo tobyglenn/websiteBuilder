@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { games, entries, gameMedia, validateGameContent, releasesFor } from '../../src/lib/gameJournal.mjs';
 import { normalizeReceipt, mergeRelease } from '../import-game-release.mjs';

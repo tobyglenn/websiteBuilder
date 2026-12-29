@@ -78,7 +78,7 @@
     margin-left: -0.045em;
     font-variant-numeric: tabular-nums;
   }
-  [data-mode='lifting'] & .number b {
+  &[data-mode='lifting'] .number b {
     font-size: clamp(68px, 8.3vw, 125px);
   }
   #units {
@@ -156,7 +156,7 @@
   .art a:hover {
     border-color: var(--ink);
   }
-  [data-mode='lifting'] & #device {
+  &[data-mode='lifting'] #device {
     border-radius: 100%;
     transform: none;
     filter: none;
@@ -363,7 +363,7 @@
       margin-top: 25px;
     }
     .number,
-    [data-mode='lifting'] & .number {
+    &[data-mode='lifting'] .number {
       flex-direction: column;
       gap: 1px;
       margin: 7px 0 9px;
@@ -372,7 +372,7 @@
     .number b {
       font-size: 14.3vw;
     }
-    [data-mode='lifting'] & .number b {
+    &[data-mode='lifting'] .number b {
       font-size: 10.5vw;
     }
     #units {
@@ -723,3 +723,7 @@ html[data-theme='light'] #training .editorial {
   color: var(--ink);
   border-top: 1px solid var(--rule);
 }
+
+#training .discipline { display:flex; gap:.8rem; padding-top:2rem; }
+#training .discipline button { font-size:.98rem; padding:.55rem 1rem; border:1px solid var(--rule); border-radius:.5rem; color:var(--ink); min-height:44px; }
+#training .discipline button[aria-pressed="true"] { color:var(--paper); background:var(--accent); border-color:var(--accent); font-weight:650; }

@@ -1,118 +1,65 @@
-# Toby On Fitness Tech (`websiteBuilder`)
+# Toby On Fitness Tech
 
-Official codebase for **[tobyonfitnesstech.com](https://tobyonfitnesstech.com)** — dedicated to real-world fitness technology reviews, data-driven strength training, Speediance home gym programming, and athletic longevity.
+[The public site](https://tobyonfitnesstech.com) combines first-hand gear reviews, training data, guides, videos, games and apps. Astro generates the site. The five standalone browser apps use their own entry pages on the same domain.
 
----
+## Local development
 
-## 🚀 Quick Start
+Use the current Node 26 LTS patch (at least 26.15.1) and npm. Both `.nvmrc` files and GitHub Actions use Node 26. From the repository root, `./start-dev.sh` installs locked dependencies when needed and starts Astro. For a fresh environment, use the following commands.
 
-### Prerequisites
-- **Node.js**: v24 (managed via `.nvmrc` and `frontend/.nvmrc`)
-- **Package Manager**: `npm`
-
-### Setup & Development
-
-```bash
-# Clone the repository
-git clone https://github.com/tobyglenn/websiteBuilder.git
-cd websiteBuilder
-
-# Switch to frontend and install dependencies
+```sh
 cd frontend
-npm install
-
-# Generate / update the 494-video catalog from YouTube & transcripts
+npm ci
 node ../scripts/generate_videos_data.mjs
-
-# Start local Astro development server
-npm run dev
+npx astro sync
+PUBLIC_WORKOUT_HUB_ENABLED=true npm run dev
 ```
 
-### Production Build & Preview
+The public routine catalog works from static files. The Python service and optional Supabase tools are separate. A local Open GM preview runs in sample or guest mode.
 
-```bash
-# In frontend directory:
-npm run test:workout-hub    # Run test suite
-npm run build               # Builds Astro site, generates Pagefind index & audits indexability
-npm run preview             # Preview static build locally
+## Build and check
+
+Run these commands in `frontend/`. Use a local test configuration for analytics-dependent tests. Keep credentials and personal records out of source, test fixtures and the static artifact.
+
+```sh
+npm run lint -- --max-warnings=0
+npm test
+PUBLIC_WORKOUT_HUB_ENABLED=true npm run build
+npm run preview -- --host 127.0.0.1 --port 4321
 ```
 
----
+In another terminal, run the browser suite against the preview from `frontend/`.
 
-## 🌟 Key Features
-
-1. **Complete Video & Transcript Library (494 Videos / 101 Transcripts)**:
-   - Full catalog generated from `yt_videos_full.json` and `transcript_index.json`.
-   - Dedicated `/video/[id]/` pages with interactive YouTube player, click-to-jump chapters, key takeaways, and full transcript.
-   - Comprehensive `VideoObject` Schema.org JSON-LD with Google `speakable` markup for enhanced search visibility.
-2. **Data-Driven Categorization & URL State**:
-   - Explicit categories (`speediance`, `bjj`, `wearables`, `transformation`, `training`, `coding`, `shorts`) and tags in data files.
-   - URL synchronization (`/videos?cat=bjj`) with browser history support for shareable and crawlable filter views.
-3. **Speediance Workout Hub (`/workout-hub/`)**:
-   - Localized guide directory linking to the existing 53 shared routines, training approach, and transformation timeline.
-   - One-click client-side JSON export compatible with Speediance Manager.
-4. **Lead Generation & Conversion Funnels**:
-   - Measured guide links on `/start-here` leading to the published Speediance and transformation guides.
-   - Kit newsletter capture with retryable failure feedback and success events only after an accepted response.
-5. **Interactive Projects & Games**:
-   - Showcase on `/projects/` featuring Roblox titles (*Ironvane Chronicle*, *Monstrum World*, *Wild Rebellion*) and web tools.
-6. **Modern Design & Theming**:
-   - Opt-in Light and Dark themes with zero flash of unstyled content (anti-FOUC).
-   - High-contrast toggle in header with keyboard navigation and mobile drawer support.
-
----
-
-## 🏗️ Architecture & Tech Stack
-
-- **Framework**: [Astro 7](https://astro.build/) (`astro@^7.1.6`)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/) with `@tailwindcss/vite`
-- **Islands**: [React 19](https://react.dev/) (`react@^19.2.8`)
-- **Data Collections**: Astro Content Layer API (`frontend/src/content.config.ts`)
-- **Search**: [Pagefind](https://pagefind.app/) static search engine
-- **Analytics**: [PostHog](https://posthog.com/) with YouTube milestone telemetry, card clicks, and conversion tracking
-- **Database / Backend**: [Supabase](https://supabase.com/) for optional workout hub sessions and leaderboards
-
----
-
-## 📁 Repository Layout
-
-```
-websiteBuilder/
-├── .github/workflows/deploy.yml # Automated GitHub Actions deployment to GitHub Pages
-├── .nvmrc                      # Node 24 version specification
-├── .prettierrc                 # Code formatting standards
-├── AGENTS.md                   # System architecture notes for AI agents
-├── scripts/
-│   └── generate_videos_data.mjs# Generates frontend/src/data/videos.json
-├── supabase/
-│   ├── migrations/             # Postgres schemas (workout hub, email leads)
-│   └── functions/              # Edge functions (hub-connect, sync-completions)
-└── frontend/
-    ├── AGENTS.md               # Frontend developer and AI agent guide
-    ├── astro.config.mjs        # Astro configuration & Vite plugins
-    ├── eslint.config.mjs       # Modern ESLint flat configuration
-    ├── package.json
-    └── src/
-        ├── content.config.ts   # Astro Content Layer (videos collection)
-        ├── components/         # React islands and UI components
-        ├── data/               # Canonical datasets (videos, projects, gear)
-        ├── layouts/            # Global layouts (Layout.astro)
-        ├── pages/              # Site routes (/videos, /video/[id], /workout-hub, etc.)
-        └── styles/             # Global CSS and theme tokens
+```sh
+npx playwright install chromium webkit
+SITE_TEST_URL=http://127.0.0.1:4321 npm run test:browser
 ```
 
----
+The build refreshes public fitness metrics, local image variants and the fitness podcast snapshot. It generates the HTML and Pagefind index, then checks search metadata, localized links, translations, page budgets and podcast assets. Browser tests cover filtering, navigation, motion settings, keyboard use, workout export, search recovery and media interactions. A small set of production checks requires a deployed URL.
 
-## 🚀 Automated Deployment (CI/CD)
+## Website structure
 
-The site deploys automatically to **GitHub Pages** via GitHub Actions upon any push to `main`:
+- `frontend/src/layouts/Layout.astro` owns the header, main landmark and footer. `frontend/src/components/home/Homepage.astro` renders a compact introduction and a continuous feed. Direct section links track scrolling. Visitors can swipe or pause highlights. Reduced-motion settings disable automatic rotation.
+- `frontend/src/data/projects.ts` owns category and project order. The directory searches names, aliases, platforms and tags. The GitHub filter uses the public repository list in `frontend/src/lib/projectRoutes.mjs`. Run `npm run refresh:project-releases` to verify public release assets and review changes to `src/data/projectReleases.json`. The Markdown Shelf GitHub download and store listings have independent release states.
+- `scripts/generate_videos_data.mjs` builds the source catalog from YouTube metadata and transcripts. The published catalog at `/videos/all.json` is filtered. Inspect each inventory separately when reporting counts. Video pages include chapter links and verified transcripts where available.
+- `frontend/src/components/` contains Astro components and React islands. Tailwind v4 and site theme variables live in `frontend/src/styles/`. Search uses Pagefind and a small list of direct destinations. Preserve analytics events without capturing raw searches, email addresses or app records.
+- `frontend/src/data/locales/` contains the public interface translations. The build checks Spanish, German, Portuguese and Hindi. Use `node scripts/collect-release-messages.mjs --from-dist` in `frontend/` to collect messages from a fresh build. Review the resulting strings and translations before release.
+- `backend/` contains the optional local Python catalog and Workout Hub service. `supabase/` contains database migrations and edge functions. The public site does not require those services to read shared routines.
 
-- **Workflow**: `.github/workflows/deploy.yml`
-- **Trigger**: Push to `main` branch or manual `workflow_dispatch`
-- **Build Steps**:
-  1. Checks out repository and sets up Node 24.
-  2. Runs `npm ci` in `frontend/`.
-  3. Generates canonical video data via `node scripts/generate_videos_data.mjs`.
-  4. Builds static assets using `npm run build` (including podcast snapshots, Astro build, Pagefind indexing, and indexability audits).
-  5. Submits sitemaps to Bing IndexNow.
-  6. Deploys static build artifact `frontend/dist/` to the `gh-pages` branch.
+## Apps on the main domain
+
+| Route | Release and storage |
+| --- | --- |
+| [/bjj-buddy/](https://tobyonfitnesstech.com/bjj-buddy/) | The BJJ Buddy web build in `frontend/public/bjj-buddy/` supports a local journal and optional account sync. Existing users should export a backup in the original browser before importing here. |
+| [/nutritrack/](https://tobyonfitnesstech.com/nutritrack/) | The NutriTrack web build in `frontend/public/nutritrack/` keeps diary data on the device. Use the [original export tool](https://tobyglenn.github.io/nutritrack/export.html) from the browser that holds the diary. Open [Backups](https://tobyonfitnesstech.com/nutritrack/#backups) to import the file. |
+| [/open-gm/](https://tobyonfitnesstech.com/open-gm/) | A scoped Cloudflare Worker serves the account interface and read-only gateway. The static fallback offers planning and sample data. See [Open GM setup and release checks](apps/open-gm/README.md). |
+| [/mma-rpg/](https://tobyonfitnesstech.com/mma-rpg/) and [/gridbound-realms/](https://tobyonfitnesstech.com/gridbound-realms/) | Run `npm run games:package -- /path/to/game-parent` in `frontend/` to refresh the games from matching Git checkouts at the pinned revisions. The locked Phaser runtime and license are copied before development, tests and builds. |
+
+Use ordinary document navigation with `data-astro-reload` for app links. Each app must keep its own storage keys, scope offline behavior to its path and leave other apps' data intact. Different paths on this domain share a browser origin. A move from another domain requires an explicit data transfer. Treat exported JSON as private. Keep mobile installation files, signing material and test evidence outside the site.
+
+To update Open GM, build and test `apps/open-gm/` separately. Keep its six static files in sync with `frontend/public/open-gm/`. The Pages deploy does not update the Worker. After a Worker release, run `npm run verify:live` in `apps/open-gm/` to check the HTTPS route, security headers, file hashes and unauthenticated responses without signing in.
+
+## Production
+
+[The Pages workflow](.github/workflows/deploy.yml) runs on pushes to `main`, a manual run, and the scheduled Monday feature refresh. It checks the public data boundary, installs dependencies from the lockfile, tests content generation, builds the site and validates the standalone apps. It preserves recently used hashed browser assets for 30 days, checks the finished artifact, uploads `frontend/dist/` and deploys through GitHub Pages. IndexNow runs after publication.
+
+Use the deployed commit, the `toft-release` metadata on the public site and live route checks to confirm a release. Keep the public site, the Open GM Worker, GitHub app downloads and app stores as independent release records.

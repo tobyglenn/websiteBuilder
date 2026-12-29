@@ -16,11 +16,39 @@ const topics = {
   wearables: 'Dispositivos वियरेबल्स',
 };
 
+function chooseFeature(root) {
+  const feature = root.querySelector('[data-features]');
+  if (!feature) return;
+  const videos = JSON.parse(feature.dataset.features);
+  if (videos.length < 2) return;
+  let item = videos[0];
+  try {
+    const key = 'toft-home-feature';
+    const previous = localStorage.getItem(key);
+    const next = videos.findIndex(v => v.id === previous) + 1;
+    item = videos[next % videos.length];
+    localStorage.setItem(key, item.id);
+  } catch { /* The latest feature works without storage. */ }
+  const cover = feature.querySelector('.yt-cover');
+  if (cover.dataset.analyticsContentSlug === item.id) return;
+  feature.querySelector('.yt-title').textContent = item.title;
+  feature.querySelector('.yt-copy p').textContent = item.description;
+  cover.querySelector('.yt-time').textContent = item.duration;
+  cover.querySelector('img').src = item.image;
+  cover.setAttribute('aria-label', cover.dataset.watchLabel + ' · ' + item.title + ' · ' + item.duration);
+  for (const link of feature.querySelectorAll('a')) {
+    link.href = link.classList.contains('yt-source') ? 'https://www.youtube.com/watch?v=' + item.id : '/video/' + item.id + '/';
+    link.dataset.analyticsContentSlug = item.id;
+    link.dataset.analyticsContentTitle = item.title;
+  }
+}
+
 function mountYouTube() {
   const root = document.querySelector('#youtube[data-home-panel]');
   if (!root || root.dataset.ready) return;
   root.dataset.ready = 'true';
   const get = (selector) => root.querySelector(selector);
+  chooseFeature(root);
   const grid = get('.yt-grid');
   const template = grid.firstElementChild.cloneNode(true);
   template.querySelector('img').removeAttribute('src');
@@ -76,7 +104,15 @@ function mountYouTube() {
 
   function cardFor(video) {
     const card = template.cloneNode(true);
-    card.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(video.id);
+    const id = encodeURIComponent(video.id);
+    card.href = video.is_short ? 'https://www.youtube.com/shorts/' + id : '/video/' + id + '/';
+    if (video.is_short) {
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+    } else {
+      card.removeAttribute('target');
+      card.removeAttribute('rel');
+    }
     card.dataset.analyticsContentSlug = video.id;
     card.dataset.analyticsContentTitle = video.title;
     const image = card.querySelector('img');

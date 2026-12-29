@@ -112,15 +112,9 @@
 @media (max-width: 767px) {
   .site-content [data-page-intro] img[src^='/progress/'] { max-height: 120px; }
   .site-content .project-hero .page-nav { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
-  .site-content .project-hero .page-nav > p { flex-basis: 100%; margin: 0; }
   .site-content .game-world .gw-overview-art img { max-height: 200px; }
   .site-content .podcast-intro-grid > img { width: 64px; height: 64px; }
 }
-.site-content .project-hero[data-page-intro] { display: block; }
-.project-page-menu { margin-top: 1rem; }
-.project-page-menu > summary { cursor: pointer; min-height: 44px; padding-block: .6rem; color: var(--color-blue-400); font-size: .875rem; font-weight: 650; }
-.site-content .project-page-menu .page-nav { border: 0; padding: .5rem 0; display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
-.site-content .project-page-menu .page-nav a { min-height: 36px; }
 .site-content .game-world .gw-journal-title .gw-eyebrow { margin-bottom: .6rem; }
 
 .podcast-description { overflow-wrap: anywhere; }

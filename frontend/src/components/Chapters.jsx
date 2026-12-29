@@ -1,14 +1,9 @@
-import React, { useState } from 'react';
-
 export default function Chapters({ chapters, onChapterClick }) {
-  const [activeChapter, setActiveChapter] = useState(null);
-
   if (!chapters || chapters.length === 0) {
     return null;
   }
 
   const handleChapterClick = (chapter) => {
-    setActiveChapter(chapter.seconds);
     if (onChapterClick) {
       onChapterClick(chapter);
     }

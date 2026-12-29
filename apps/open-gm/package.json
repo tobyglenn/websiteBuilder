@@ -1,0 +1,32 @@
+{
+  "name": "@toft/open-gm-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "npm run build && node --experimental-strip-types tests/browser.mjs",
+    "worker:check": "wrangler deploy --dry-run --outdir .worker-build && node --experimental-strip-types tests/workerd.mjs",
+    "qa": "npm run check && npm test && npm run test:browser && npm run worker:check",
+    "test:upstream": "node --experimental-strip-types tests/upstream.mjs",
+    "verify:live": "node tools/verify-live.mjs"
+  },
+  "dependencies": {
+    "jose": "6.3.1",
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/plus-jakarta-sans": "6.0.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
+  }
+}

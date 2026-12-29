@@ -65,3 +65,18 @@ test('duplicate submission sends one request', async () => {
   assert.equal(count, 1);
   resolve({ ok: true }); await first;
 });
+
+test('footer signups use the same retry-safe form and preserve the footer attribution', async () => {
+  let attempts = 0;
+  const f = fixture(async () => ({ok: ++attempts === 2}));
+  f.form.dataset = {formLocation:'footer'};
+  f.listeners.focusin({target:{closest:() => f.form}});
+  await f.submit();
+  assert.equal(f.error.hidden, false);
+  assert.equal(f.success.hidden, true);
+  await f.submit();
+  assert.equal(f.success.hidden, false);
+  assert.equal(f.events.filter(([event]) => event === 'newsletter_signup').length, 1);
+  assert.ok(f.events.every(([, props]) => props.form_location === 'footer'));
+  assert.doesNotMatch(JSON.stringify(f.events), /private@example/);
+});

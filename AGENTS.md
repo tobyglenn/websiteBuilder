@@ -14,7 +14,7 @@ websiteBuilder/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml          # Automated GitHub Actions CI/CD to GitHub Pages
-├── .nvmrc                      # Node 24 runtime specification
+├── .nvmrc                      # Node 26 runtime specification
 ├── .prettierrc                 # Code formatting rules
 ├── frontend/                   # Astro 7 + Tailwind v4 + React application
 │   ├── .nvmrc
@@ -47,7 +47,7 @@ websiteBuilder/
 ## 2. Key Systems & Features
 
 1. **Video Catalog & SEO**:
-   - 494 YouTube videos indexed with 101 full transcripts, key takeaways, and jump-to-timestamp chapters.
+   - The generated source inventory includes transcripts, key takeaways and timestamped chapters where available. The public video grid uses the filtered catalog at `/videos/all.json`.
    - Built on Astro Content Collections (`src/content.config.ts`) with VideoObject schema and `speakable` definitions for Google search indexing.
    - Shareable and crawlable category filter state via `?cat=<category>` URLs.
 2. **Speediance Workout Hub**:
@@ -57,7 +57,8 @@ websiteBuilder/
    - Guide links on `/start-here` connecting hardware reviews to the published transformation timeline.
    - Kit newsletter signup with verified HTTP success, retryable errors, and no form values in analytics. The email_leads migration is an undeployed draft.
 4. **Interactive Projects & Roblox Games**:
-   - Showcase on `/projects/` featuring *Ironvane Chronicle*, *Monstrum World*, and *Wild Rebellion*, alongside fitness tools.
+   - The directory at `/projects/` preserves the category and project order in `projects.ts`. The GitHub filter, Lilly’s projects and direct app launches use that same order.
+   - BJJ Buddy, NutriTrack, Open GM, MMA RPG and Gridbound Realms use their own document entry points on the main domain. See the README for builds and data transfers.
 5. **Theme Engine**:
    - Persistent light and dark mode toggles; dark remains the default.
 
@@ -67,19 +68,19 @@ websiteBuilder/
 
 ```bash
 # Install dependencies
-cd frontend && npm install
+cd frontend && npm ci
 
 # Regenerate videos.json from raw transcripts and YouTube metadata
-node scripts/generate_videos_data.mjs
+node ../scripts/generate_videos_data.mjs
 
 # Run frontend tests
-cd frontend && npm run test:workout-hub
+npm run test:workout-hub
 
 # Build production bundle (includes feed snapshot, Astro build, Pagefind indexing, indexability audit)
-cd frontend && npm run build
+PUBLIC_WORKOUT_HUB_ENABLED=true npm run build
 
 # Preview production build locally
-cd frontend && npm run preview
+npm run preview
 ```
 
 ---
@@ -89,7 +90,7 @@ cd frontend && npm run preview
 - **Production URL**: [https://tobyonfitnesstech.com](https://tobyonfitnesstech.com)
 - **GitHub Actions Pipeline**: Configured in `.github/workflows/deploy.yml`.
   - Automatically runs on pushes to `main` branch.
-  - Installs dependencies using Node 24.
+  - Installs dependencies using Node 26.
   - Generates video data and builds the static site into `frontend/dist/`.
   - Uploads a Pages artifact and deploys it directly from `main`. The `gh-pages` output branch is retired; do not recreate it. Recently used hashed browser assets are retained from the live site for 30 days.
 

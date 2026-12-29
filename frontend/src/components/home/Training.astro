@@ -6,8 +6,9 @@ import copy from './trainingCopy.json';
 import '../../styles/home-training.css';
 interface Props {
   lang: keyof typeof copy;
+  modeLabels: string[];
 }
-const { lang } = Astro.props;
+const { lang, modeLabels } = Astro.props;
 const { labels, cards } = copy[lang];
 const topics = {
   running: /\b(running|treadmill|garmin|sprints?|5k|runner|running shoes)\b/i,
@@ -31,9 +32,12 @@ const archive = Object.fromEntries(
   data-homepage-section="training-proof"
   data-homepage-title="Training log"
   data-homepage-purpose="proof"
-  hidden
+  hidden tabindex="-1" data-mode="running"
 >
   <div class="wrap">
+    <div class="discipline">
+      {['running','lifting'].map((mode,i) => <button type="button" data-training-mode={mode} aria-pressed={i===0?'true':'false'}>{modeLabels[i]}</button>)}
+    </div>
     <div class="stage">
       <div class="measure">
         <div class="over">

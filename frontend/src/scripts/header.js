@@ -2,9 +2,9 @@
 // Runs once per full page load; per-page wiring re-runs on astro:page-load
 // because the ClientRouter swaps in a fresh header on every navigation.
 import { captureEvent } from '../lib/analytics.js';
+import { searchCopy } from '../lib/searchCopy.mjs';
 
 const LOCALE_STORAGE_KEY = 'site-lang';
-const LEGACY_LOCALE_STORAGE_KEY = 'preferredLang';
 const SUPPORTED_LOCALES = ['en', 'de', 'es', 'pt', 'hi'];
 
 const header = () => document.querySelector('[data-site-header]');
@@ -62,12 +62,16 @@ function chooseLanguage(code) {
   captureEvent('language_switch', { previous_language: locale, next_language: code });
   try {
     localStorage.setItem(LOCALE_STORAGE_KEY, code);
-    localStorage.setItem(LEGACY_LOCALE_STORAGE_KEY, code);
+    localStorage.removeItem('preferredLang');
   } catch {}
   const basePath = window.location.pathname.replace(/^\/(en|de|es|pt|hi)(\/|$)/, '/');
   if (/^\/video\/[^/]+\/?$/.test(basePath)) {
     const alternate = document.querySelector(`link[rel="alternate"][hreflang="${code}"]`);
     window.location.href = alternate ? new URL(alternate.href).pathname : code === 'en' ? basePath : `/${code}/videos/`;
+    return;
+  }
+  if (code !== 'en' && basePath === '/markdown-shelf/') {
+    window.location.href = '/' + code + '/projects/#markdown-shelf';
     return;
   }
   // Keep translated showcase routes; other guides return to the translated index.
@@ -79,7 +83,7 @@ function chooseLanguage(code) {
     window.location.href = destination + location.search + location.hash;
     return;
   }
-  window.location.href = destination;
+  window.location.href = destination + (localePath === basePath ? location.search + location.hash : '');
 }
 
 // ---- Disclosure helpers ------------------------------------------------------
@@ -88,69 +92,30 @@ function setOpen(button, panel, open) {
   panel.hidden = !open;
 }
 
-function closeDesktopMenus(except) {
-  document.querySelectorAll('[data-desktop-menu]').forEach((menu) => {
-    if (menu === except) return;
-    setOpen(menu.querySelector('[data-desktop-menu-button]'), menu.querySelector('[data-desktop-menu-panel]'), false);
-  });
+function closeLanguage() {
+  const panel = document.querySelector('[data-language-panel]');
+  const button = document.querySelector('[data-language-button]');
+  if (button && panel && !panel.hidden) setOpen(button, panel, false);
 }
 
-const SECTION_BUTTON_CLASS = 'group flex w-full items-center justify-between px-1 py-4 text-left font-semibold text-white';
-
-// The drawer reuses the desktop links, re-labelled for the mobile surface.
-function mobileLink(link, position) {
-  const copy = link.cloneNode(true);
-  copy.dataset.navigationSurface = 'mobile';
-  copy.dataset.navigationPosition = String(position);
-  return copy;
-}
-
-function buildMobileNav(drawer) {
-  if (drawer.dataset.built) return;
-  const nav = document.querySelector('nav[aria-label="Primary navigation"]');
-  if (!nav) return;
-  const primary = drawer.querySelector('[data-mobile-primary]');
-  [...nav.querySelectorAll(':scope > a[data-navigation-item]')].forEach((link, index) => primary.append(mobileLink(link, index + 1)));
-  const sections = drawer.querySelector('[data-mobile-sections]');
-  nav.querySelectorAll('[data-desktop-menu]').forEach((menu) => {
-    const desktopButton = menu.querySelector('[data-desktop-menu-button]');
-    const section = document.createElement('div');
-    section.className = 'border-b border-neutral-800';
-    section.dataset.mobileSection = menu.dataset.desktopMenu;
-    section.dataset.itemCount = menu.dataset.itemCount;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = SECTION_BUTTON_CLASS;
-    button.setAttribute('aria-expanded', 'false');
-    button.dataset.mobileSectionButton = '';
-    button.append(desktopButton.textContent.trim());
-    const chevron = desktopButton.querySelector('span')?.cloneNode(true);
-    if (chevron) button.append(chevron);
-    const panel = document.createElement('div');
-    panel.className = 'grid gap-1 pb-4 sm:grid-cols-2';
-    panel.dataset.mobileSectionPanel = '';
-    panel.hidden = true;
-    menu.querySelectorAll('a[data-navigation-item]').forEach((link, index) => panel.append(mobileLink(link, index + 1)));
-    section.append(button, panel);
-    sections.append(section);
-  });
-  drawer.dataset.built = 'true';
-}
-
+// A single, flat site directory on both desktop and mobile. The native
+// dialog keeps the rest of the page inert and handles keyboard focus.
 function setMobileMenu(open, { track = true } = {}) {
   const drawer = mobileMenu();
-  if (open && drawer) buildMobileNav(drawer);
   const toggle = document.querySelector('[data-mobile-menu-open]');
-  if (!drawer || !toggle) return;
-  const wasOpen = !drawer.hidden;
-  drawer.hidden = !open;
+  if (!drawer || !toggle || open === drawer.open) return;
+  if (open) {
+    closeLanguage();
+    const surface = matchMedia('(min-width: 1280px)').matches ? 'desktop' : 'mobile';
+    const links = drawer.querySelectorAll('[data-navigation-item]');
+    for (const link of links) link.dataset.navigationSurface = surface;
+    drawer.showModal();
+    if (track) menuOpened('primary', surface, 'click', links.length);
+  } else {
+    drawer.close();
+  }
   toggle.setAttribute('aria-expanded', String(open));
   document.body.style.overflow = open ? 'hidden' : '';
-  if (open && !wasOpen && track) {
-    menuOpened('primary', 'mobile', 'click', Number(header()?.dataset.primaryCount || 0));
-  }
-  if (open) drawer.querySelector('[data-mobile-menu-close]')?.focus();
-  else if (wasOpen) toggle.focus();
 }
 
 // ---- Search ------------------------------------------------------------------
@@ -160,6 +125,7 @@ let searchOpen = false;
 async function openSearch(trigger) {
   if (searchOpen) return;
   searchOpen = true;
+  closeLanguage();
   setMobileMenu(false, { track: false });
   captureEvent('search_opened', { search_surface: 'site_modal', trigger });
   const returnFocus = document.activeElement;
@@ -183,30 +149,29 @@ async function openSearch(trigger) {
 }
 
 function showSearchUnavailable(onClose) {
-  const overlay = document.createElement('div');
-  overlay.className = 'fixed inset-0 z-[100] flex items-start justify-center bg-black/70 pt-20 px-4';
-  overlay.innerHTML = `
-    <div role="dialog" aria-modal="true" aria-label="Search unavailable" class="w-full max-w-2xl bg-neutral-900 border border-neutral-700 rounded-lg p-6 text-white">
-      <p role="alert">Search could not load.</p>
-      <div class="mt-4 flex flex-wrap gap-4">
-        <a href="/search/" class="underline">Open search page</a>
-        <button type="button" data-reload class="underline">Reload</button>
-        <button type="button" data-close class="underline">Close search</button>
-      </div>
+  const t = searchCopy(header()?.dataset.locale);
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-label', t.unavailable);
+  dialog.className = 'm-auto w-[min(90%,42rem)] rounded-lg border border-neutral-700 bg-neutral-900 p-6 text-white backdrop:bg-black/70';
+  dialog.innerHTML = `
+    <p role="alert">${t.error}</p>
+    <div class="mt-4 flex flex-wrap gap-4">
+      <a href="${t.page}" class="underline">${t.more}</a>
+      <button type="button" data-reload class="underline">${t.reload}</button>
+      <button type="button" data-close autofocus class="underline">${t.close}</button>
     </div>`;
   const close = () => {
-    overlay.remove();
-    document.removeEventListener('keydown', onKey);
+    dialog.close();
+    dialog.remove();
+    document.removeEventListener('astro:before-swap', close);
     onClose();
   };
-  const onKey = (event) => {
-    if (event.key === 'Escape') close();
-  };
-  overlay.querySelector('[data-reload]').addEventListener('click', () => window.location.reload());
-  overlay.querySelector('[data-close]').addEventListener('click', close);
-  document.addEventListener('keydown', onKey);
-  document.body.append(overlay);
-  overlay.querySelector('[data-close]').focus();
+  dialog.querySelector('[data-reload]').addEventListener('click', () => window.location.reload());
+  dialog.querySelector('[data-close]').addEventListener('click', close);
+  dialog.addEventListener('cancel', close);
+  document.addEventListener('astro:before-swap', close, { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
 }
 
 // ---- Global listeners (attached once) ----------------------------------------
@@ -216,7 +181,7 @@ document.addEventListener('click', (event) => {
 
   if (target.closest('[data-theme-toggle]')) return toggleTheme();
   if (target.closest('[data-search-open]')) return void openSearch('button');
-  if (target.closest('[data-mobile-menu-open]')) return setMobileMenu(mobileMenu()?.hidden ?? false);
+  if (target.closest('[data-mobile-menu-open]')) return setMobileMenu(!mobileMenu()?.open);
   if (target.closest('[data-mobile-menu-close]')) return setMobileMenu(false);
 
   const choice = target.closest('[data-language-choice]');
@@ -228,50 +193,23 @@ document.addEventListener('click', (event) => {
     return setOpen(languageButton, panel, panel.hidden);
   }
 
-  const desktopButton = target.closest('[data-desktop-menu-button]');
-  if (desktopButton) {
-    const menu = desktopButton.closest('[data-desktop-menu]');
-    const panel = menu.querySelector('[data-desktop-menu-panel]');
-    // Pointer entry already opened the menu; the first click must not undo it.
-    if (menu.dataset.openedByHover === 'true' && !panel.hidden && event.detail > 0) {
-      menu.dataset.openedByHover = 'false';
-      return;
-    }
-    menu.dataset.openedByHover = 'false';
-    const open = panel.hidden;
-    closeDesktopMenus(menu);
-    setOpen(desktopButton, panel, open);
-    if (open) menuOpened(menu.dataset.desktopMenu, 'desktop', 'click', Number(menu.dataset.itemCount));
-    return;
-  }
-
-  const sectionButton = target.closest('[data-mobile-section-button]');
-  if (sectionButton) {
-    const section = sectionButton.closest('[data-mobile-section]');
-    const panel = section.querySelector('[data-mobile-section-panel]');
-    const open = panel.hidden;
-    setOpen(sectionButton, panel, open);
-    if (open) menuOpened(section.dataset.mobileSection, 'mobile', 'click', Number(section.dataset.itemCount));
-    return;
-  }
-
   if (target.closest('[data-nav-close]')) {
-    closeDesktopMenus();
-    if (!mobileMenu()?.hidden) setMobileMenu(false, { track: false });
+    closeLanguage();
+    setMobileMenu(false, { track: false });
+  }
+  if (target === mobileMenu()) {
+    const rect = target.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) setMobileMenu(false);
   }
 });
 
 document.addEventListener('pointerdown', (event) => {
-  const target = event.target instanceof Element ? event.target : null;
-  closeDesktopMenus(target?.closest('[data-desktop-menu]') || undefined);
-  const language = document.querySelector('[data-language-menu]');
-  if (language && (!target || !language.contains(target))) {
-    const button = language.querySelector('[data-language-button]');
-    const panel = language.querySelector('[data-language-panel]');
-    if (!panel.hidden) setOpen(button, panel, false);
-  }
+  if (!event.target.closest?.('[data-language-button],[data-language-panel]')) closeLanguage();
 });
-
+document.addEventListener('focusin', (event) => {
+  if (!event.target.closest?.('[data-language-button],[data-language-panel]')) closeLanguage();
+});
 document.addEventListener('keydown', (event) => {
   const target = event.target instanceof HTMLElement ? event.target : null;
   const typing = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
@@ -286,8 +224,13 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (event.key === 'Escape') {
-    if (mobileMenu() && !mobileMenu().hidden) setMobileMenu(false);
-    closeDesktopMenus();
+    if (mobileMenu()?.open) {
+      event.preventDefault();
+      setMobileMenu(false);
+    } else if (document.querySelector('[data-language-button][aria-expanded="true"]')) {
+      closeLanguage();
+      document.querySelector('[data-language-button]')?.focus();
+    }
   }
 });
 
@@ -295,7 +238,6 @@ let scrolled = null;
 function syncScrolled() {
   const el = header();
   if (!el) return;
-  if (el.hasAttribute('data-home-header')) return;
   const next = window.scrollY > 20;
   if (next === scrolled && el.dataset.scrollState) return;
   scrolled = next;
@@ -315,27 +257,20 @@ function setupHeader() {
   if (!el || el.dataset.headerReady) return;
   scrolled = null;
   syncScrolled();
-  el.querySelector('[data-home-language]')?.addEventListener('change', event => chooseLanguage(event.target.value));
   syncThemeButtons();
   document.body.style.overflow = '';
 
-  el.querySelectorAll('[data-desktop-menu]').forEach((menu) => {
-    const button = menu.querySelector('[data-desktop-menu-button]');
-    const panel = menu.querySelector('[data-desktop-menu-panel]');
-    menu.addEventListener('mouseenter', () => {
-      if (!panel.hidden) return;
-      menu.dataset.openedByHover = 'true';
-      closeDesktopMenus(menu);
-      setOpen(button, panel, true);
-      menuOpened(menu.dataset.desktopMenu, 'desktop', 'hover', Number(menu.dataset.itemCount));
-    });
-    menu.addEventListener('mouseleave', () => setOpen(button, panel, false));
+  mobileMenu()?.addEventListener('close', (event) => {
+    // Native close events are queued. A quick reopen must keep the page locked.
+    if (event.currentTarget.open || !el.isConnected) return;
+    el.querySelector('[data-mobile-menu-open]')?.setAttribute('aria-expanded', 'false');
+    if (!searchOpen) document.body.style.overflow = '';
   });
 
   const locale = el.dataset.locale || 'en';
   let storedLocale = null;
   try {
-    storedLocale = localStorage.getItem(LOCALE_STORAGE_KEY) || localStorage.getItem(LEGACY_LOCALE_STORAGE_KEY);
+    storedLocale = localStorage.getItem(LOCALE_STORAGE_KEY);
   } catch {}
   if (window.location.pathname === '/' && storedLocale && storedLocale !== 'en' && SUPPORTED_LOCALES.includes(storedLocale)) {
     window.location.replace(`/${storedLocale}/${location.search}${location.hash}`);
@@ -345,7 +280,7 @@ function setupHeader() {
   captureEvent('navigation_header_viewed', {
     navigation_surface: window.matchMedia('(min-width: 1280px)').matches ? 'desktop' : 'mobile',
     navigation_schema_version: versionOf(el),
-    navigation_top_level_items: el.hasAttribute('data-home-header') ? 4 : 7,
+    navigation_top_level_items: 7,
     navigation_menu_groups: 3,
     navigation_language: locale,
     navigation_test_id: el.dataset.navigationTestId || '',

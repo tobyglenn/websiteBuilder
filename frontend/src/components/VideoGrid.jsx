@@ -1,8 +1,36 @@
 import { navigate } from 'astro:transitions/client';
-import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Play, Filter, Clock, SortDesc, Eye } from 'lucide-react';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { Play, Filter, Clock, SortDesc, Eye, LoaderCircle, RefreshCw } from 'lucide-react';
 import { isLikelyShortVideo, isLiveVideo as isLiveVideoMeta, parseVideoDurationSeconds } from '../lib/videoMeta.js';
-import { captureEvent, cleanAnalyticsText } from '../lib/analytics.js';
+import { captureEvent } from '../lib/analytics.js';
+
+const CATALOG_MESSAGES = {
+  en: {
+    loading: 'Loading the full video library…',
+    error: 'The full video library couldn’t load. Some videos may be missing.',
+    retry: 'Try again',
+  },
+  de: {
+    loading: 'Die vollständige Videothek wird geladen…',
+    error: 'Die Videothek konnte nicht vollständig geladen werden. Einige Videos fehlen möglicherweise.',
+    retry: 'Erneut versuchen',
+  },
+  es: {
+    loading: 'Cargando la videoteca completa…',
+    error: 'No se pudo cargar la videoteca completa. Es posible que falten algunos vídeos.',
+    retry: 'Volver a intentar',
+  },
+  pt: {
+    loading: 'Carregando a videoteca completa…',
+    error: 'Não foi possível carregar a videoteca completa. Alguns vídeos podem estar faltando.',
+    retry: 'Tentar novamente',
+  },
+  hi: {
+    loading: 'पूरी वीडियो लाइब्रेरी लोड हो रही है…',
+    error: 'पूरी वीडियो लाइब्रेरी लोड नहीं हो सकी। कुछ वीडियो शायद दिखाई न दें।',
+    retry: 'फिर कोशिश करें',
+  },
+};
 
 const CATEGORIES = [
   { id: 'all', name: 'All' },
@@ -19,15 +47,15 @@ const CATEGORIES = [
 
 const CATEGORY_BADGE_STYLES = {
   speediance: 'bg-blue-600 text-white',
-  bjj: 'bg-emerald-600 text-white',
-  wearables: 'bg-cyan-600 text-white',
-  transformation: 'bg-green-600 text-white',
-  training: 'bg-orange-600 text-white',
+  bjj: 'bg-emerald-700 text-white',
+  wearables: 'bg-cyan-700 text-white',
+  transformation: 'bg-green-700 text-white',
+  training: 'bg-orange-700 text-white',
   coding: 'bg-indigo-600 text-white',
   games: 'bg-purple-700 text-white',
   finance: 'bg-teal-700 text-white',
-  shorts: 'bg-sky-600 text-white',
-  all: 'bg-neutral-800 text-neutral-300',
+  shorts: 'bg-sky-700 text-white',
+  all: 'bg-black/75 text-white',
 };
 
 const SORT_OPTIONS = [
@@ -131,10 +159,11 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
   // as a prop so the initial HTML stays small; the rest loads from videosJsonUrl.
   const isPaginated = !limit && Boolean(videosJsonUrl);
   const [extraVideos, setExtraVideos] = useState([]);
-  const [hasLoadedAllVideos, setHasLoadedAllVideos] = useState(false);
-  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [catalogStatus, setCatalogStatus] = useState('loading');
+  const catalogReady = !isPaginated || catalogStatus === 'ready';
+  const locale = hydrated ? document.documentElement.lang.split('-')[0] : 'en';
+  const messages = CATALOG_MESSAGES[locale] ?? CATALOG_MESSAGES.en;
   const [visibleCount, setVisibleCount] = useState(pageSize);
-  const loadAllAttempted = useRef(false);
   const baseVideos = videos;
   const sourceVideos = useMemo(() => {
     if (extraVideos.length === 0) return baseVideos;
@@ -150,40 +179,49 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
   const [includeShorts, setIncludeShorts] = useState(!hideShortsByDefault);
   const lastSearchEvent = useRef('');
 
-  const ensureAllVideos = async () => {
-    if (hasLoadedAllVideos || loadAllAttempted.current || !videosJsonUrl) return hasLoadedAllVideos;
-    loadAllAttempted.current = true;
-    setIsLoadingMore(true);
-    try {
-      const response = await fetch(videosJsonUrl);
-      if (!response.ok) throw new Error(`videos data request failed: ${response.status}`);
-      const data = await response.json();
-      setExtraVideos(Array.isArray(data) ? data : data.videos || []);
-      setHasLoadedAllVideos(true);
-      return true;
-    } catch {
-      loadAllAttempted.current = false;
-      return false;
-    } finally {
-      setIsLoadingMore(false);
-    }
-  };
-
-  // Paginated grids fetch the remaining videos in the background so filters
-  // and counts stay correct without bloating the initial HTML payload.
+  // The first page contains only full videos. Keep it usable while fetching the
+  // complete catalog, but don't report counts or empty results from a partial list.
   useEffect(() => {
-    if (isPaginated) {
-      ensureAllVideos();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isPaginated]);
+    if (!isPaginated || !['loading', 'retrying'].includes(catalogStatus)) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
+    let cancelled = false;
 
-  const handleLoadMore = async () => {
-    if (isLoadingMore) return;
-    if (isPaginated) {
-      const loaded = await ensureAllVideos();
-      if (!loaded) return;
+    async function loadCatalog() {
+      try {
+        const response = await fetch(videosJsonUrl, {
+          signal: controller.signal,
+          cache: catalogStatus === 'retrying' ? 'reload' : 'default',
+        });
+        if (!response.ok) throw new Error('Video catalog unavailable');
+        const data = await response.json();
+        const rows = Array.isArray(data) ? data : data?.videos;
+        if (
+          !Array.isArray(rows) ||
+          !rows.length ||
+          rows.some(row => !row?.id || typeof row.title !== 'string' || typeof (row.description ?? '') !== 'string')
+        ) {
+          throw new Error('Invalid video catalog');
+        }
+        if (cancelled) return;
+        setExtraVideos(rows);
+        setCatalogStatus('ready');
+      } catch {
+        if (!cancelled) setCatalogStatus('error');
+      } finally {
+        window.clearTimeout(timer);
+      }
     }
+
+    void loadCatalog();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [isPaginated, videosJsonUrl, catalogStatus]);
+
+  const handleLoadMore = () => {
     const next = visibleCount + pageSize;
     setVisibleCount(next);
     captureEvent('videos_load_more', {
@@ -202,7 +240,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
     setVisibleCount(pageSize);
   }, [selectedCategory, sortBy, durationFilter, searchQuery, includeShorts, pageSize]);
 
-  const handleCategorySelect = (catId) => {
+  const applyCategory = (catId) => {
     setSelectedCategory(catId);
     if (typeof window !== 'undefined') {
       const url = new URL(window.location.href);
@@ -217,6 +255,10 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
       // Let Astro own history entries so Back/Forward completes before the next navigation.
       void navigate(url.pathname + url.search, { history: 'push' });
     }
+  };
+
+  const handleCategorySelect = (catId) => {
+    applyCategory(catId);
     captureEvent('filter_changed', {
       filter_type: 'video_category',
       filter_value: catId,
@@ -225,11 +267,12 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
 
   // Sync with URL state (?cat=bjj or #bjj) and listen to popstate
   useEffect(() => {
-    const initialCat = getCategoryFromLocation();
-    if (initialCat && CATEGORIES.some(c => c.id === initialCat)) {
-      setSelectedCategory(initialCat);
-      if (initialCat === 'shorts') setIncludeShorts(true);
-    }
+    const syncCategory = () => {
+      const currentCat = getCategoryFromLocation();
+      setSelectedCategory(currentCat);
+      if (currentCat === 'shorts') setIncludeShorts(true);
+    };
+    syncCategory();
 
     const params = new URLSearchParams(window.location.search);
     const legacySearch = params.get('q')?.trim() || '';
@@ -238,12 +281,8 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
       setSearchQuery(legacySearch);
     }
 
-    const onPopState = () => {
-      const currentCat = getCategoryFromLocation();
-      setSelectedCategory(currentCat);
-    };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('popstate', syncCategory);
+    return () => window.removeEventListener('popstate', syncCategory);
   }, []);
 
   // Debounce search input for smoother client-side filtering
@@ -254,12 +293,6 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
 
     return () => clearTimeout(timer);
   }, [searchInput]);
-
-  useEffect(() => {
-    if (!includeShorts && selectedCategory === 'shorts') {
-      setSelectedCategory('all');
-    }
-  }, [includeShorts, selectedCategory]);
 
   const processedVideos = useMemo(() => {
     return sourceVideos.map(v => {
@@ -374,7 +407,12 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
 
   useEffect(() => {
     const settledQuery = debouncedSearchQuery.trim();
-    if (settledQuery.length < 2 || searchQuery.trim() !== settledQuery) {
+    if (
+      !catalogReady ||
+      settledQuery.length < 2 ||
+      searchQuery !== settledQuery ||
+      searchInput.trim() !== settledQuery
+    ) {
       if (!settledQuery) lastSearchEvent.current = '';
       return;
     }
@@ -383,7 +421,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
     lastSearchEvent.current = searchKey;
     captureEvent('search_performed', {
       search_surface: 'video_grid',
-      search_query: cleanAnalyticsText(settledQuery, 80),
+      search_query_length: settledQuery.length,
       result_count: filteredVideos.length,
       search_settle_ms: 700,
       content_type: 'video',
@@ -391,12 +429,12 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
     if (filteredVideos.length === 0) {
       captureEvent('search_no_results', {
         search_surface: 'video_grid',
-        search_query: cleanAnalyticsText(settledQuery, 80),
+        search_query_length: settledQuery.length,
         search_settle_ms: 700,
         content_type: 'video',
       });
     }
-  }, [debouncedSearchQuery, searchQuery, filteredVideos.length]);
+  }, [catalogReady, debouncedSearchQuery, searchInput, searchQuery, filteredVideos.length]);
 
   return (
     <div className="space-y-6" data-video-grid translate={hydrated ? undefined : 'no'}>
@@ -407,6 +445,8 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
             {visibleCategories.map(cat => (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={selectedCategory === cat.id}
                 onClick={() => handleCategorySelect(cat.id)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   selectedCategory === cat.id
@@ -414,15 +454,16 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                     : 'bg-neutral-800 text-neutral-400 border border-neutral-800 hover:border-neutral-600 hover:text-white'
                 }`}
               >
-                {cat.name} ({categoryCounts[cat.id] ?? 0})
+                {cat.name}{catalogReady ? ` (${categoryCounts[cat.id] ?? 0})` : ''}
               </button>
             ))}
-            {hideShortsByDefault && shortsCount > 0 && (
+            {hideShortsByDefault && (!catalogReady || shortsCount > 0 || includeShorts) && (
               <button
                 type="button"
                 onClick={() => {
                   const nextValue = !includeShorts;
                   setIncludeShorts(nextValue);
+                  if (!nextValue && selectedCategory === 'shorts') applyCategory('all');
                   captureEvent('filter_changed', {
                     filter_type: 'include_shorts',
                     filter_value: nextValue ? 'show' : 'hide',
@@ -430,11 +471,11 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                 }}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
                   includeShorts
-                    ? 'bg-sky-600 text-white border-sky-500'
+                    ? 'bg-blue-600 text-white border-blue-600'
                     : 'bg-neutral-900 text-neutral-300 border-neutral-700 hover:text-white hover:border-sky-500/60'
                 }`}
               >
-                {includeShorts ? `Hide Shorts (${shortsCount})` : `Show Shorts (${shortsCount})`}
+                {includeShorts ? 'Hide Shorts' : 'Show Shorts'}{catalogReady ? ` (${shortsCount})` : ''}
               </button>
             )}
           </div>
@@ -446,21 +487,22 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
               <div className="relative">
                 <input
                   type="text"
+                  aria-label="Search video titles or descriptions"
                   value={searchInput}
                   onChange={e => setSearchInput(e.target.value)}
                   placeholder="Search title or description..."
-                  className="w-72 max-w-[80vw] bg-neutral-900 border border-neutral-800 text-white placeholder:text-neutral-500 py-2 pl-4 pr-20 rounded-lg text-sm focus:outline-none focus:border-blue-500"
+                  className="w-72 max-w-[80vw] bg-neutral-900 border border-neutral-800 text-white placeholder:text-neutral-400 py-2 pl-4 pr-20 rounded-lg text-sm focus:outline-none focus:border-blue-500"
                 />
                 {searchInput && (
                   <button
                     type="button"
-                  onClick={() => {
-                    setSearchInput('');
-                    setSearchQuery('');
-                    captureEvent('search_cleared', {
-                      content_type: 'video',
-                    });
-                  }}
+                    onClick={() => {
+                      setSearchInput('');
+                      setSearchQuery('');
+                      captureEvent('search_cleared', {
+                        content_type: 'video',
+                      });
+                    }}
                     className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs rounded-md bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-600"
                   >
                     Clear
@@ -471,6 +513,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
               {/* Sort Dropdown */}
               <div className="relative group">
                 <select
+                  aria-label="Sort videos"
                   value={sortBy}
                   onChange={e => {
                     setSortBy(e.target.value);
@@ -487,7 +530,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                     </option>
                   ))}
                 </select>
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-500">
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-neutral-400">
                   <SortDesc size={14} />
                 </div>
               </div>
@@ -498,6 +541,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                 <button
                   key={filter.id}
                   type="button"
+                  aria-pressed={durationFilter === filter.id}
                   onClick={() => {
                     setDurationFilter(filter.id);
                     captureEvent('filter_changed', {
@@ -507,7 +551,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                   }}
                   className={`px-3 py-2 rounded-lg text-sm border transition-colors ${
                     durationFilter === filter.id
-                      ? 'bg-[#3b82f6] border-[#3b82f6] text-white'
+                      ? 'bg-blue-600 border-blue-600 text-white'
                       : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600'
                   }`}
                 >
@@ -516,33 +560,53 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
               ))}
             </div>
 
-            <div className="text-xs text-neutral-500 text-right">
-            </div>
-
-            <div className="text-xs text-neutral-500 text-right">
-              {searchQuery ? (
-                <>
-                  Searching for <span className="text-blue-400">“{searchQuery}”</span> • {filteredVideos.length} result{filteredVideos.length === 1 ? '' : 's'}
-                </>
-              ) : (
-                <>
-                  {isPaginated ? (
-                    <>Showing {pagedVideos.length} of {filteredVideos.length} videos</>
-                  ) : (
-                    <>Showing {filteredVideos.length} videos</>
-                  )}
-                  {hideShortsByDefault && !includeShorts && shortsCount > 0 ? ` • ${shortsCount} shorts hidden` : ''}
-                </>
-              )}
-            </div>
+            {catalogReady && (
+              <div role="status" className="min-w-0 text-sm text-neutral-400 text-right wrap-anywhere">
+                {searchQuery ? (
+                  <>
+                    Searching for <span className="text-blue-400">“{searchQuery}”</span> • {filteredVideos.length} result{filteredVideos.length === 1 ? '' : 's'}
+                  </>
+                ) : (
+                  <>
+                    {isPaginated ? (
+                      <>Showing {pagedVideos.length} of {filteredVideos.length} videos</>
+                    ) : (
+                      <>Showing {filteredVideos.length} videos</>
+                    )}
+                    {hideShortsByDefault && !includeShorts && shortsCount > 0 ? ` • ${shortsCount} shorts hidden` : ''}
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}
 
-      {filteredVideos.length === 0 ? (
+      {!catalogReady && hydrated && (
+        catalogStatus === 'error' ? (
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-700 bg-neutral-900 p-4">
+            <p role="alert" className="text-sm text-neutral-300">{messages.error}</p>
+            <button
+              type="button"
+              onClick={() => setCatalogStatus('retrying')}
+              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+            >
+              <RefreshCw size={16} aria-hidden="true" />
+              {messages.retry}
+            </button>
+          </div>
+        ) : (
+          <div role="status" className="flex items-center gap-2 text-sm text-neutral-300">
+            <LoaderCircle size={16} className="motion-safe:animate-spin" aria-hidden="true" />
+            {messages.loading}
+          </div>
+        )
+      )}
+
+      {filteredVideos.length === 0 ? catalogReady && (
         <div className="text-center py-16 bg-neutral-900/30 rounded-xl border border-neutral-800 border-dashed">
           <Filter className="w-12 h-12 text-neutral-600 mx-auto mb-4" />
-          <h3 className="text-xl font-bold text-white mb-2">No videos found</h3>
+          <h2 className="text-xl font-bold text-white mb-2">No videos found</h2>
           <p className="text-neutral-400">Try adjusting filters or categories.</p>
           {selectedCategory !== 'all' && (
             <button
@@ -558,7 +622,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {pagedVideos.map((video, index) => {
             const primaryCategory = video.categories?.[0];
-            const categoryStyle = CATEGORY_BADGE_STYLES[primaryCategory] || 'bg-neutral-800 text-white';
+            const categoryStyle = CATEGORY_BADGE_STYLES[primaryCategory] || CATEGORY_BADGE_STYLES.all;
             const isLive = Boolean(video.is_live);
 
             return (
@@ -568,7 +632,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                 onClick={() => {
                   if (searchQuery) {
                     captureEvent('search_result_click', {
-                      search_query: cleanAnalyticsText(searchQuery, 80),
+                      search_query_length: searchQuery.length,
                       content_type: 'video',
                       content_slug: video.id,
                       position: index + 1,
@@ -584,7 +648,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                 className="group block bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden transition-all hover:-translate-y-1 hover:shadow-xl hover:border-neutral-700"
               >
                 {/* Thumbnail Container */}
-                <div className="aspect-video relative overflow-hidden bg-neutral-950">
+                <div className="theme-image-overlay aspect-video relative overflow-hidden bg-neutral-950">
                   {video.thumbnail ? (
                     <img
                       src={video.thumbnail}
@@ -614,7 +678,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                     <div
                       className={`absolute bottom-2 right-2 rounded px-2 py-1 text-[11px] font-semibold tracking-wide flex items-center gap-1.5 ${
                         isLive
-                          ? 'bg-red-500/90 text-white border border-red-400/60'
+                          ? 'bg-red-700 text-white border border-red-400/60'
                           : 'bg-black/75 text-white border border-white/10'
                       }`}
                     >
@@ -651,10 +715,10 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
 
                 {/* Content */}
                 <div className="p-4">
-                  <h3 className="text-base font-bold text-white line-clamp-2 leading-snug group-hover:text-blue-400 transition-colors mb-2">
+                  <h2 className="text-base font-bold text-white line-clamp-2 leading-snug group-hover:text-blue-400 transition-colors mb-2">
                     {video.title}
-                  </h3>
-                  <div className="flex items-center justify-between text-xs text-neutral-500">
+                  </h2>
+                  <div className="flex items-center justify-between text-xs text-neutral-400">
                     <span>{video.published_at}</span>
                     <div className="flex items-center space-x-1 text-neutral-400 text-xs">
                       <Eye size={12} className="stroke-current" />
@@ -666,17 +730,14 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
             );
           })}
         </div>
-          {isPaginated && filteredVideos.length > pagedVideos.length && (
+          {isPaginated && catalogReady && filteredVideos.length > pagedVideos.length && (
             <div className="flex justify-center pt-2">
               <button
                 type="button"
                 onClick={handleLoadMore}
-                disabled={isLoadingMore}
-                className="px-8 py-3 rounded-full text-sm font-semibold transition-all bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-8 py-3 rounded-full text-sm font-semibold transition-all bg-blue-600 text-white hover:bg-blue-700"
               >
-                {isLoadingMore
-                  ? 'Loading videos…'
-                  : `Load more videos (${filteredVideos.length - pagedVideos.length} remaining)`}
+                Load more videos ({filteredVideos.length - pagedVideos.length} remaining)
               </button>
             </div>
           )}

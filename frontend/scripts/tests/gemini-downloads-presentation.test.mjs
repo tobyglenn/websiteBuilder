@@ -144,18 +144,24 @@ for (const lang of locales) {
 test('all English and localized blog card positions opt in without changing other artwork', () => {
   const english = readSource('pages/blog/index.astro');
   assert.equal((english.match(/style=\{geminiDownloadsImageStyle\(/g) || []).length, 3);
-  assert.equal((english.match(/style=\{usesGeminiDownloadsImage\(/g) || []).length, 3);
+  // The featured card checks reviewedArtwork before the individual artwork rules.
+  assert.match(english, /style=\{[^}\n]*usesGeminiDownloadsImage\(featuredPost\)/);
+  assert.equal((english.match(/style=\{[^}\n]*usesGeminiDownloadsImage\(post\)/g) || []).length, 2);
+
   const localized = readSource('components/LocalizedBlogIndex.astro');
+  assert.match(localized, /const usesFullWidthArtwork\b[^;]*usesGeminiDownloadsImage\(post\)/);
+  assert.match(localized, /const usesIndexArtwork\b[^;]*usesFullWidthArtwork\(post\)/);
+  assert.match(localized, /style=\{usesFullWidthArtwork\(featuredPost\)[^}]*aspect-ratio: 16 \/ 9/);
   assert.match(localized, /style=\{geminiDownloadsImageStyle\(featuredPost\)/);
-  assert.equal((localized.match(/\{\(usesGeminiDownloadsImage\(post\) \|\|/g) || []).length, 2);
-  assert.equal(
-    (localized.match(/width=\{usesGeminiDownloadsImage\(post\) \? 1672/g) || []).length,
-    2
-  );
-  assert.equal(
-    (localized.match(/height=\{usesGeminiDownloadsImage\(post\) \? 941/g) || []).length,
-    2
-  );
+  const dimensions = localized.match(/function indexArtworkDimensions\b[\s\S]*?\n\}/)?.[0];
+  assert.match(dimensions, /if \(usesGeminiDownloadsImage\(post\)[^;]*return \{ width: 1672, height: 941 \}/);
+  const cards = [...localized.matchAll(/\{usesIndexArtwork\(post\) && \([\s\S]*?<\/a>\s*\)\}/g)];
+  assert.equal(cards.length, 2, 'Both sidebar and grid must show approved artwork');
+  for (const [card] of cards) {
+    assert.match(card, /\{\.\.\.indexArtworkDimensions\(post\)\}/);
+    assert.match(card, /imageVariants\(post\.image,/);
+    assert.match(card, /class="block h-auto w-full object-contain"/);
+  }
   for (const locale of ['de', 'es', 'pt', 'hi']) {
     assert.ok(
       readSource(`pages/${locale}/blog/index.astro`).includes(

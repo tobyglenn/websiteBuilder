@@ -37,9 +37,14 @@ async function renderMarkup(markup, source, props) {
       )
     )
     .join('\n');
+  // Include the component's own TypeScript artwork predicates and dimension lookup.
+  const helpers = source === localizedIndexSource
+    ? source.match(/const usesMuseArtwork\b[\s\S]*?(?=const UI =)/)?.[0]
+    : '';
+  assert.notEqual(helpers, undefined, 'Localized artwork helpers are missing from the fixture');
   const result = transform(`---\n${imports}\nconst { post, featuredPost, lang } = Astro.props;
 const articleUrl = (slug) => '/' + lang + '/blog/' + slug + '/';
-const usesMuseArtwork = (post) => post.slug === 'what-changed-my-mind-about-muse' && post.image === '/images/blog/what-changed-my-mind-about-muse-aria-review.jpg';\n---\n${markup}`, {
+${helpers}\n---\n${markup}`, {
     internalURL: 'astro/compiler-runtime',
     inlineComponentAssets: true,
     resultScopedSlot: true,
@@ -48,7 +53,7 @@ const usesMuseArtwork = (post) => post.slug === 'what-changed-my-mind-about-muse
   assert.deepEqual(result.diagnostics.filter((item) => item.severity === 'error'), []);
   const directory = mkdtempSync(new URL('.pokemon-starter-test-', import.meta.url));
   try {
-    const file = join(directory, 'fixture.mjs');
+    const file = join(directory, 'fixture.mts');
     writeFileSync(file, result.code);
     const { default: Fixture } = await import(pathToFileURL(file));
     const container = await AstroContainer.create();
@@ -171,6 +176,8 @@ for (const lang of ['de', 'es', 'pt', 'hi']) {
     const img = localizedIndexSource.match(/<img \{\.\.\.\{ src: featuredPost.image[^\n]+\/>/)?.[0];
     assert.ok(anchor && img);
     const featured = await renderMarkup(`${anchor}${img}</a>`, localizedIndexSource, { featuredPost: post, lang });
+    assert.ok(featured.includes(`src="${post.image}"`));
+    assert.match(img, /imageVariants\(/);
     assert.match(featured, /object-fit: contain; object-position: center; transform: none/);
     assert.match(featured, /aspect-ratio: 16 \/ 9/);
     assert.ok(featured.includes(`href="/${lang}/blog/${post.slug}/"`));
@@ -178,11 +185,12 @@ for (const lang of ['de', 'es', 'pt', 'hi']) {
       const fallback = await renderMarkup(`${anchor}${img}</a>`, localizedIndexSource, { featuredPost: other, lang });
       assert.doesNotMatch(fallback, /object-fit: contain|transform: none|aspect-ratio/);
     }
-    const cards = [...localizedIndexSource.matchAll(/\{\(usesGeminiDownloadsImage\(post\)[^\n]+&& \([\s\S]*?<\/a>\s*\)\}/g)];
+    const cards = [...localizedIndexSource.matchAll(/\{usesIndexArtwork\(post\) && \([\s\S]*?<\/a>\s*\)\}/g)];
     assert.equal(cards.length, 2);
     for (const [markup] of cards) {
       const html = await renderMarkup(markup, localizedIndexSource, { post, lang });
       assert.ok(html.includes(`src="${post.image}"`));
+      assert.ok(html.includes(`href="/${lang}/blog/${post.slug}/"`));
       assert.match(html, /width="1672" height="941"/);
       assert.match(html, /class="block h-auto w-full object-contain"/);
       assert.doesNotMatch(html, /scale|object-cover/);

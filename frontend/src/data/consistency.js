@@ -41,7 +41,6 @@ garminActivities.forEach(a => {
 const sortedDates = Array.from(trainingDates).sort();
 
 // Calculate streaks
-let currentStreak = 0;
 let longestStreak = 0;
 let tempStreak = 0;
 let lastDate = null;

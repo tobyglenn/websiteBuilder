@@ -1,12 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { Play, Calendar, Clock } from 'lucide-react';
+import { Calendar, Clock } from 'lucide-react';
 
 export default function LiveStatus() {
-  const [status, setStatus] = useState({ isLive: false, nextScheduled: null });
-
-  // Placeholder for fetching live status from Backend
-  // useEffect(() => { fetch('http://localhost:8000/videos/live')... }, []);
-
   // Mock data for display
   const mockStatus = {
     isLive: false,

@@ -81,7 +81,7 @@ const profilePageSchema = {
   breadcrumbs={[{ name: "Home", url: "/" }, { name: "PR Board", url: "/prs" }]}
   jsonLd={profilePageSchema}
 >
-  <main class="min-h-screen bg-neutral-950 text-white">
+  <div class="min-h-screen bg-neutral-950 text-white">
     {/* Hero */}
     <section data-page-intro class="pt-6 pb-6 md:pt-8 md:pb-8 relative overflow-hidden">
       <div class="absolute inset-0 bg-gradient-to-b from-blue-900/10 to-transparent pointer-events-none" />
@@ -236,5 +236,5 @@ const profilePageSchema = {
         </div>
       </div>
     </section>
-  </main>
+  </div>
 </Layout>

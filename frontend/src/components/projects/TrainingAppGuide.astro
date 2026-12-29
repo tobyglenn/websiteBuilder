@@ -1,0 +1,164 @@
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight, Download, LockKeyhole } from 'lucide-react';
+import { imageVariants } from '../../lib/imageVariants.mjs';
+import { projectLaunch } from '../../lib/projectRoutes.mjs';
+import releases from '../../data/projectReleases.json';
+import type { Project } from '../../data/projects';
+
+const { project } = Astro.props as {project:Project};
+const { slug, title, heroImage, links } = project;
+const gm = slug === 'open-gm';
+const bjj = slug === 'bjj-buddy';
+const launch = projectLaunch(slug)!;
+const linkAttrs = {
+  'data-analytics-event':'project_destination_click',
+  'data-analytics-content-type':'project',
+  'data-analytics-content-slug':slug,
+  'data-analytics-content-title':title,
+};
+const context = gm ? 'Speediance companion' : bjj ? 'Jiu-jitsu journal' : 'Food diary';
+const related = gm ? ['/speediance/workouts/','Shared Speediance workouts'] : bjj ? ['/bjj/','My BJJ training'] : ['/nutrition/','My nutrition log'];
+const release = releases['open-gm'];
+---
+<article class="training-guide" data-training-guide={slug}>
+  <div class="tg-wrap">
+    <a href="/projects/#apps" class="tg-return"><ArrowLeft size={16} /> All training tools</a>
+    <header>
+      <div>
+        <p class="tg-label">{context}</p>
+        <h1>{title}</h1>
+        <p class="tg-summary">{project.description}</p>
+        <div class="tg-actions">
+          <a class="tg-launch" href={launch} data-astro-reload {...linkAttrs}>
+            {gm ? 'Open GM on the web' : 'Open '+title} <ArrowRight size={19}/>
+          </a>
+          {gm && <a href={release.mac} rel="noopener noreferrer" {...linkAttrs}><Download size={16} /> Mac app {release.version}</a>}
+          {bjj && <a href="/bjj-buddy/#timer" data-astro-reload {...linkAttrs}>Start the timer <ArrowRight size={16}/></a>}
+          {!gm && !bjj && <a href="#transfer">Move my diary <ArrowRight size={16}/></a>}
+        </div>
+        <div class="tg-note"><LockKeyhole size={16}/>{gm?'Explore sample data or sign in with Speediance.':bjj?'Start as a guest. Account sync is optional.':'Your diary stays on this device. No account needed.'}</div>
+      </div>
+      {heroImage && <figure>
+        <a href={launch} data-astro-reload {...linkAttrs}>
+          <img src={heroImage.src} {...imageVariants(heroImage.src,'(max-width: 850px) 92vw, 650px')} width="1440" height={gm?1143:bjj?1296:925} fetchpriority="high" alt={heroImage.alt} />
+        </a>
+        <figcaption>{heroImage.caption}</figcaption>
+      </figure>}
+    </header>
+    <section id="overview" class="tg-overview">
+      <div>
+        <h2>{gm?'What works in your browser':bjj?'From class to your next drill':'From the first bite to a weekly view'}</h2>
+        <p>{project.overview[0]}</p>
+      </div>
+      <div class="tg-lines" id="capabilities">
+        {project.features.map(feature => <div><h3>{feature.title}</h3><p>{feature.description}</p></div>)}
+      </div>
+    </section>
+
+    {gm && <section class="tg-platform" id="updates">
+      <div>
+        <p class="tg-label">Web</p>
+        <h2>Your account and plans</h2>
+        <p>Use the email and password for your Global or EU Speediance account. Check workouts and bookings, browse courses and programs, or copy a session into your own plan. Export it as a file or calendar event. The site never changes your Speediance records.</p>
+        <p>With no account, you can still start a blank plan or try the sample week. Save your plan before closing the tab.</p>
+        <a href="/open-gm/" data-astro-reload {...linkAttrs}>Sign in or try the sample <ArrowRight size={17}/></a>
+      </div>
+      <div>
+        <p class="tg-label">Mac · {release.version}</p>
+        <h2>Control your Gym Monster</h2>
+        <p>{project.overview[1]}</p>
+        <p>Check the release notes for hardware requirements and setup instructions before pairing.</p>
+        <a href={links[1].href} {...linkAttrs} target="_blank" rel="noopener noreferrer">Get the Mac release <ArrowUpRight size={17}/></a>
+      </div>
+    </section>}
+    <section id="getting-started" class="tg-overview">
+      <div><h2>Get started</h2><a class="tg-launch" href={launch} data-astro-reload {...linkAttrs}>Open {gm?'the web app':title} <ArrowRight size={17}/></a></div>
+      <ol class="tg-lines">
+        {project.steps.map((step,i) => <li><span>{i+1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}
+      </ol>
+    </section>
+    {!gm && <section id="transfer" class="tg-transfer">
+      <h2>Already using {title}?</h2>
+      {bjj ? <>
+        <p>In the browser you used before, go to Profile and choose Export Data. In BJJ Buddy here, preview the backup before you merge it. If you already sync sessions, sign in with your verified email first.</p>
+        <div class="tg-actions">
+          <a href="https://bjj-buddy.pages.dev/" target="_blank" rel="noopener noreferrer" {...linkAttrs}>Open my previous journal <ArrowUpRight size={16}/></a>
+          <a href="/bjj-buddy/#transfer" data-astro-reload {...linkAttrs}>Import my journal <ArrowRight size={16}/></a>
+        </div>
+      </> : <>
+        <p>Use the same browser and profile you used to log meals. Download your original diary, then open Backups in the new app to import the file. Your entries on the previous site stay in place. Keep the file private.</p>
+        <div class="tg-actions">
+          <a href="https://tobyglenn.github.io/nutritrack/export.html" target="_blank" rel="noopener noreferrer" {...linkAttrs}>Download my original diary <ArrowUpRight size={16}/></a>
+          <a href="/nutritrack/#backups" data-astro-reload {...linkAttrs}>Import my diary <ArrowRight size={16}/></a>
+        </div>
+      </>}
+    </section>}
+    <footer id="project-notes">
+      <div><h2>About your data</h2><p>{project.notes}</p><a href="/privacy/#apps">How the apps handle data <ArrowRight size={16}/></a></div>
+      <div>
+        <h2>Related links</h2>
+        <a href={related[0]} {...linkAttrs}>{related[1]} <ArrowRight size={16}/></a>
+        {links.slice(gm?2:1).map(link => <a href={link.href} {...linkAttrs}
+          target={link.href.startsWith('https:')?'_blank':undefined} rel={link.href.startsWith('https:')?'noopener noreferrer':undefined}>
+          {link.label} {link.href.startsWith('https:')?<ArrowUpRight size={16}/>:<ArrowRight size={16}/>}
+        </a>)}
+      </div>
+    </footer>
+  </div>
+</article>
+<style>
+  .training-guide { --tone:#87ebbf; --button:#87ebbf; background:var(--toft-ground); color:var(--toft-ink); font-family:var(--toft-sans); min-height:90vh; }
+  [data-training-guide='bjj-buddy'] {--tone:#ff94ae;--button:#ff99ae;}
+  [data-training-guide='nutritrack'] {--tone:#ffbd8c;--button:#ffc293;}
+  :global(html[data-theme='light']) .training-guide { --tone:#006a49; }
+  :global(html[data-theme='light']) [data-training-guide='bjj-buddy'] { --tone:#a4144b; }
+  :global(html[data-theme='light']) [data-training-guide='nutritrack'] { --tone:#a13e05; }
+  .tg-wrap { width:var(--toft-width); margin-inline:auto; max-width:1180px; padding:1rem 0 3rem; }
+  .training-guide :is(a, section) { scroll-margin-top:5.25rem; }
+  a { color:var(--tone); display:inline-flex; align-items:center; gap:.5rem; font-weight:650; font-size:.95rem; min-height:43px; line-height:1.28; }
+  a:focus-visible { outline:3px solid var(--tone); outline-offset:3px; }
+  a:hover { text-decoration:underline; text-underline-offset:4px; }
+  a.tg-return { color:var(--toft-muted); }
+  header,.tg-overview,footer { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); align-items:center; gap:clamp(1.5rem,5vw,5rem); }
+  header { padding:1.75rem 0 clamp(2.1rem,4vw,4.75rem); }
+  .tg-label { color:var(--tone); font-size:.79rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; }
+  h1,h2,h3 { font-weight:700; line-height:1.1; text-wrap:balance; }
+  h1 { font-size:clamp(2.9rem,5.4vw,5rem); letter-spacing:-.045em; margin:.65rem 0 1rem; }
+  h2 { font-size:clamp(1.6rem,2.85vw,2.45rem); letter-spacing:-.032em; margin-bottom:1rem; }
+  h3 { font-size:1.25rem; margin:0 0 .5rem; }
+  p { font-size:1.04rem; line-height:1.6; color:var(--toft-muted); text-wrap:pretty; }
+  .tg-summary { font-size:clamp(1.09rem,1.5vw,1.25rem); max-width:46ch; }
+  .tg-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.25rem; margin:1.45rem 0 .9rem; }
+  .tg-launch { padding:.85rem 1.1rem; border-radius:.6rem; color:#101922; background:var(--button); }
+  .tg-launch:hover { background:#c7edff; text-decoration:none; }
+  .tg-note { display:flex; gap:.5rem; align-items:center; color:var(--toft-muted); font-size:.87rem; line-height:1.45; }
+  .tg-note :global(svg) { flex-shrink:0; }
+  figure a { display:block; overflow:hidden; border:1px solid var(--toft-rule); border-radius:1rem; box-shadow:0 15px 50px #050a141a; }
+  figure img { width:100%; height:auto; max-height:490px; object-fit:cover; object-position:top; }
+  figcaption { color:var(--toft-muted); font-size:.86rem; margin:.75rem 0 0; }
+  .tg-overview,footer { align-items:start; border-top:1px solid var(--toft-rule); padding:clamp(2.5rem,4.25vw,4.6rem) 0; }
+  .tg-lines { display:grid; gap:1.3rem; }
+  .tg-lines > :is(div,li):not(:first-child) { padding-top:1.4rem;border-top:1px solid var(--toft-rule); }
+  .tg-lines li { display:flex; gap:1rem; }
+  .tg-lines li>span { display:grid; place-items:center; border-radius:50%; font-weight:650; width:34px; height:34px; flex-shrink:0; color:var(--tone); background:var(--toft-raised); }
+  .tg-platform, .tg-transfer { border:1px solid var(--toft-rule); border-radius:1.15rem; background:var(--toft-raised); padding:clamp(1.25rem,3vw,2.7rem); margin-bottom:2rem; }
+  .tg-platform { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.65rem,5vw,4rem); }
+  .tg-platform h2 { font-size:clamp(1.4rem,2.25vw,2rem); margin:.65rem 0; }
+  .tg-platform p+p { margin-top:.6rem; }
+  .tg-platform a { margin-top:.6rem; }
+  .tg-transfer h2,footer h2 { font-size:1.55rem; }
+  .tg-transfer p { max-width:77ch; }
+  .tg-transfer .tg-actions { margin:.85rem 0 0; }
+  footer { grid-template-columns:1.1fr .9fr; padding-bottom:0; }
+  footer div { display:flex; flex-direction:column; align-items:start; }
+  footer h2 { margin-bottom:.65rem; }
+  @media(max-width:835px) {
+    header,.tg-overview,footer,.tg-platform {grid-template-columns:1fr;gap:1.55rem;}
+    header {padding-top:1rem;}
+    p { font-size:1rem; }
+    .tg-summary {font-size:1.05rem;}
+    .tg-actions {margin:1.05rem 0 .55rem;}
+    .tg-platform>div+div {border-top:1px solid var(--toft-rule);padding-top:1.45rem;}
+    .tg-overview { padding:2.15rem 0; }
+  }
+</style>

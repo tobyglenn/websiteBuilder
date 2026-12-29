@@ -64,7 +64,7 @@ export function getExercises() {
   // Extract all exercises from all workout types
   const exerciseMap = new Map();
   
-  for (const [workoutName, workout] of Object.entries(workoutTypes)) {
+  for (const workout of Object.values(workoutTypes)) {
     if (!workout.exercises || !Array.isArray(workout.exercises)) continue;
     
     for (const exercise of workout.exercises) {

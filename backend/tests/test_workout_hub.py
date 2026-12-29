@@ -1,5 +1,6 @@
 import base64
 import os
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -95,7 +96,7 @@ class WorkoutHubServiceTests(unittest.TestCase):
         self.assertNotIn(b"provider-secret-token", db_bytes)
         self.assertNotIn(b"toby@example.com", db_bytes)
 
-        with sqlite3.connect(self.db_path) as connection:
+        with closing(sqlite3.connect(self.db_path)) as connection, connection:
             encrypted = connection.execute(
                 "SELECT encrypted_auth FROM speediance_connections WHERE user_id = ?",
                 (connected["user_id"],),

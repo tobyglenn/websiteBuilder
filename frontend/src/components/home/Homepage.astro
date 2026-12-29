@@ -1,5 +1,7 @@
 ---
+import { PlaySquare, Blocks, Gamepad2, Footprints, Dumbbell } from 'lucide-react';
 import Layout from '../../layouts/Layout.astro';
+import HomeTools from './HomeTools.astro';
 import YouTube from './YouTube.astro';
 import Games from './Games.astro';
 import Training from './Training.astro';
@@ -19,7 +21,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const prefix = lang === 'en' ? '' : '/' + lang;
-// Section tabs, moved here from the header so the homepage uses the standard header.
+// These are in-page links, with full-page fallbacks before hydration.
 const tabLabels = {
   en: ['Games', 'Running', 'Strength', 'Language', 'Sections'],
   es: ['Juegos', 'Carrera', 'Fuerza', 'Idioma', 'Secciones'],
@@ -27,8 +29,11 @@ const tabLabels = {
   pt: ['Jogos', 'Corrida', 'Força', 'Idioma', 'Seções'],
   hi: ['गेम्स', 'दौड़', 'शक्ति', 'भाषा', 'अनुभाग'],
 }[lang];
-const homeModes = ['youtube', 'games', 'running', 'lifting'];
-const homeDestinations = ['videos', 'games', 'running', 'speediance'];
+const modeIcons = [PlaySquare, Blocks, Gamepad2, Footprints, Dumbbell];
+const toolsLabel = {en:'Projects',es:'Proyectos',pt:'Projetos',de:'Projekte',hi:'प्रोजेक्ट'}[lang];
+const homeModes = ['youtube', 'tools', 'games', 'running', 'lifting'];
+const homeLabels = ['YouTube',toolsLabel,...tabLabels];
+const homeDestinations = ['videos', 'projects', 'games', 'running', 'speediance'];
 const [title, description] = {
   en: [
     'Toby on Fitness Tech | Fitness Tech Reviews and Real Data',
@@ -36,19 +41,19 @@ const [title, description] = {
   ],
   es: [
     'Toby on Fitness Tech | Análisis fitness y datos reales',
-    'Mira los videos de Toby, descubre Wild Rebellion y explora los datos de Garmin y Speediance que respaldan sus análisis.',
+    'Mira los videos de Toby, descubre Wild Racing y explora los datos de Garmin y Speediance que respaldan sus análisis.',
   ],
   de: [
     'Toby on Fitness Tech | Fitness-Tech-Tests und echte Daten',
-    'Entdecke Tobys Videos, Wild Rebellion und die Lauf- und Trainingsdaten von Garmin und Speediance hinter seinen Tests.',
+    'Entdecke Tobys Videos, Wild Racing und die Lauf- und Trainingsdaten von Garmin und Speediance hinter seinen Tests.',
   ],
   pt: [
     'Toby on Fitness Tech | Análises fitness e dados reais',
-    'Assista aos vídeos do Toby, explore Wild Rebellion e veja as corridas com Garmin e os treinos com Speediance por trás das análises.',
+    'Assista aos vídeos do Toby, explore Wild Racing e veja as corridas com Garmin e os treinos com Speediance por trás das análises.',
   ],
   hi: [
     'Toby on Fitness Tech | फिटनेस तकनीक समीक्षाएँ, असली डेटा',
-    'टोबी के वीडियो देखें, Wild Rebellion खेलें और उनकी समीक्षाओं के पीछे Garmin की दौड़ और Speediance की ट्रेनिंग के आँकड़े जानें।',
+    'टोबी के वीडियो देखें, Wild Racing खेलें और उनकी समीक्षाओं के पीछे Garmin की दौड़ और Speediance की ट्रेनिंग के आँकड़े जानें।',
   ],
 }[lang];
 const url = 'https://tobyonfitnesstech.com' + prefix + '/';
@@ -81,14 +86,15 @@ const recentPosts = selectDiverseBlogPosts(
   <Hero lang={lang} {...getHomepageFeature(lang)} />
   <div
     class="home-lab"
-    data-mode="youtube"
-    data-homepage-layout-version="interactive-2026-12-22"
+    data-homepage-layout-version="interactive-2026-12-29"
     data-homepage-test-id="interactive-home"
-    data-homepage-test-variant="four-sections"
+    data-homepage-test-variant="scroll-through"
   >
     <nav class="home-tabbar" aria-label={tabLabels[4]} data-home-tabs>
       <div class="wrap home-sections">
-        {homeModes.map((mode, i) => (
+        {homeModes.map((mode, i) => {
+          const Icon = modeIcons[i];
+          return (
           <a data-home-link={mode} href={`${prefix}/${homeDestinations[i]}/`}
             aria-current={i === 0 ? 'page' : undefined}
             data-analytics-event="navigation_click" data-analytics-content-type="navigation"
@@ -96,16 +102,17 @@ const recentPosts = selectDiverseBlogPosts(
             data-navigation-group="homepage" data-navigation-position={i + 1}
             data-navigation-item="true" data-navigation-surface="homepage"
             data-navigation-version={NAVIGATION_SCHEMA_VERSION}
-            data-navigation-label={i === 0 ? 'YouTube' : tabLabels[i - 1]}
+            data-navigation-label={homeLabels[i]}
             data-navigation-current={i === 0 ? 'true' : 'false'}>
-            {i === 0 ? 'YouTube' : tabLabels[i - 1]}
+            <Icon size={18} aria-hidden="true" />{homeLabels[i]}
           </a>
-        ))}
+        )})}
       </div>
     </nav>
     <YouTube lang={lang} />
+    <HomeTools lang={lang} />
     <Games lang={lang} />
-    <Training lang={lang} />
+    <Training lang={lang} modeLabels={[tabLabels[1], tabLabels[2]]} />
   </div>
   <section
     id="blog"

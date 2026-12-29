@@ -35,7 +35,7 @@ export default function PodcastSubscribeButtons({
           href={spotifyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#1DB954]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-black transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#1DB954]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(29,185,84,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -52,7 +52,7 @@ export default function PodcastSubscribeButtons({
           href={appleUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#872EC4]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-[#fff] transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#872EC4]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(135,46,196,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -69,7 +69,7 @@ export default function PodcastSubscribeButtons({
           href={pocketcastsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#F43E37]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-black transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#F43E37]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(244,62,55,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -88,7 +88,7 @@ export default function PodcastSubscribeButtons({
           href={overcastUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#FC7E0F]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-black transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#FC7E0F]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(252,126,15,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -109,7 +109,7 @@ export default function PodcastSubscribeButtons({
           href={iheartUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#C6002B]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-[#fff] transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#C6002B]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(198,0,43,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -126,7 +126,7 @@ export default function PodcastSubscribeButtons({
           href={youtubeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#FF0000]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-black transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#FF0000]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(255,0,0,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -143,7 +143,7 @@ export default function PodcastSubscribeButtons({
           href={amazonUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#232F3E]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-[#fff] transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#232F3E]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(35,47,62,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -160,7 +160,7 @@ export default function PodcastSubscribeButtons({
           href={jiosaavnUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#2BC5B4]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-black transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#2BC5B4]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(43,197,180,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >
@@ -177,7 +177,7 @@ export default function PodcastSubscribeButtons({
           href={rssUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-white transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#EE802F]"
+          className="flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-sm text-black transition-all duration-200 hover:scale-105 hover:shadow-lg bg-[#EE802F]"
           onMouseEnter={e => e.currentTarget.style.boxShadow = '0 10px 25px -3px rgba(238,128,47,0.30)'}
           onMouseLeave={e => e.currentTarget.style.boxShadow = ''}
         >

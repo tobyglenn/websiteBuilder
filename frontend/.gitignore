@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Rebuilt from the locked Phaser package for dev and production.
+/public/mma-rpg/phaser.min.js
+/public/mma-rpg/phaser-LICENSE.txt

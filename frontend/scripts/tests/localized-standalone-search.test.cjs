@@ -66,13 +66,13 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await page.locator('.home-lab[data-ready]').waitFor();
         const sections = page.locator('[data-home-link]');
         assert.deepEqual(await sections.allTextContents().then(labels => labels.map(s => s.trim())),
-          ['YouTube', 'Games', 'Running', 'Strength']);
-        const theme = page.locator('.home-actions [data-theme-toggle]');
+          ['YouTube', 'Projects', 'Games', 'Running', 'Strength']);
+        const theme = page.locator('[data-site-header] [data-theme-toggle]');
         assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
         await theme.click();
         await sections.last().click();
         await page.reload();
-        await page.locator('.home-lab[data-mode="lifting"]').waitFor();
+        await page.locator('#training[data-mode="lifting"]').waitFor();
         assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
         await theme.click();
         assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');

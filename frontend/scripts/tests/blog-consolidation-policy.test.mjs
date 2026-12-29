@@ -1,8 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {selectDiverseBlogPosts, articleTopic} from '../../src/lib/blogEditorial.mjs';
-import {canonicalBlogHref} from '../canonicalize-blog-links.mjs';
+import {canonicalBlogHref, directArticleLinks} from '../canonicalize-blog-links.mjs';
 const post = (slug,title,published_at,category='Reviews') => ({slug,title,published_at,category});
+test('article links skip generated redirects while preserving language metadata and fragments', () => {
+  const routes = new Map([['/es/blog/guide/', '/blog/guide/'], ['/video/short/', '/video/full/']]);
+  const markup = [
+    '<link rel="alternate" hreflang="es" href="/es/blog/guide/">',
+    '<a lang="en" href="/es/blog/guide/?from=home#week">Read</a>',
+    '<a href="https://tobyonfitnesstech.com/video/short#t=10s">Watch</a>',
+    '<a href="https://example.com/video/short/">Other site</a>',
+    '<a href="/pt/blog/guide/">Translated guide</a>',
+  ];
+  assert.equal(directArticleLinks(markup.join(''), routes), [
+    markup[0], '<a lang="en" href="/blog/guide/?from=home#week">Read</a>',
+    '<a href="https://tobyonfitnesstech.com/video/full/#t=10s">Watch</a>', markup[3], markup[4],
+  ].join(''));
+});
 test('three adjacent gym posts do not crowd out different reader topics', () => {
  const posts=[post('tonal','Tonal review','2026-10-13'),post('clicker','Tonal clicker','2026-10-12'),post('comparison','Speediance vs Tonal','2026-10-11'),post('whoop','WHOOP review','2026-10-10'),post('bjj','BJJ coaching','2026-10-09')];
  const before=JSON.stringify(posts);const selected=selectDiverseBlogPosts(posts);

@@ -4,7 +4,8 @@ import {data,buildMatrix,detailsMarkup} from '../src/lib/comparisonModel.js';
 import {entries} from '../src/lib/gameJournal.mjs';
 const messages = new Set();
 const check = process.argv.includes('--check');
-const readPage = async route => check ? readFileSync(`dist${route}index.html`,'utf8') : await (await fetch('http://127.0.0.1:4325'+route)).text();
+const fromDist = check || process.argv.includes('--from-dist');
+const readPage = async route => fromDist ? readFileSync(`dist${route}index.html`,'utf8') : await (await fetch('http://127.0.0.1:4325'+route)).text();
 const collect = html => transformReleaseHtml(/<tr[ >]/.test(html) ? `<table>${html}</table>` : html,{collect:messages});
 const outputs = [];
 const elements = new Map();
@@ -33,6 +34,30 @@ for(const tab of ['gym','wearables']){
  collect(buildMatrix([data[tab][0],data[tab][0]],tab,'All features',true).body);
 }
 for(const output of outputs)collect(output);
+// The comparison widget redraws its table in the browser. Capture only
+// those strings before adding the server-rendered games and projects.
+const comparisonKeys = [...messages].filter(key => key && !/^https?:/.test(key)).sort();
+const keyFile = 'src/data/locales/comparison-keys.json';
+if (process.argv.includes('--comparison-only')) {
+  writeFileSync(keyFile, JSON.stringify(comparisonKeys, null, 2) + '\n');
+  console.log(`Saved ${comparisonKeys.length} client comparison keys`);
+  process.exit(0);
+}
+if (check) {
+  const defined = new Set(JSON.parse(readFileSync(keyFile, 'utf8')));
+  if (comparisonKeys.some(key => !defined.has(key))) {
+    throw new Error('New comparison text detected. Run npm run refresh:comparison-keys.');
+  }
+  for (const locale of ['es','de','pt','hi']) {
+    const page = await readPage('/' + locale + '/compare/');
+    const json = page.match(/<script id="comparison-locale" type="application\/json">([\s\S]*?)<\/script>/);
+    if (!json) throw new Error('Missing comparison translations on ' + locale);
+    const sent = JSON.parse(json[1]);
+    const catalog = JSON.parse(readFileSync(`src/data/locales/release-${locale}.json`, 'utf8'));
+    const absent = comparisonKeys.filter(key => !Object.hasOwn(sent, key) || sent[key] !== catalog[key]);
+    if (absent.length) throw new Error(`${locale}: missing comparison messages: ${absent.slice(0, 3).join(', ')}`);
+  }
+}
 const routes=['/compare/','/games/','/games/journal/','/projects/','/projects/wild-rebellion/','/projects/monstrum-world/','/projects/ironvane-chronicle/','/projects/lilly/',...entries.map(e=>`/games/journal/${e.slug}/`)];
 // Wild Racing is an English editorial update. Preserve the prior locale pages until
 // reviewed translations are ready; their visible English notice links to the new guide.

@@ -1,0 +1,24 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { getLocaleFromPath } from '../../lib/navigation.js';
+interface Props { app: 'nutritrack' | 'bjj-buddy' | 'open-gm'; }
+const { app } = Astro.props;
+const locale = getLocaleFromPath(Astro.url.pathname) as 'en' | 'es' | 'de' | 'pt' | 'hi';
+const labels = {
+  en: ['Log a meal in NutriTrack', 'Log a class in BJJ Buddy', 'Plan a workout in Open GM'],
+  es: ['Registra una comida en NutriTrack', 'Registra una clase en BJJ Buddy', 'Planifica un entrenamiento en Open GM'],
+  pt: ['Registre uma refeição no NutriTrack', 'Registre uma aula no BJJ Buddy', 'Planeje um treino no Open GM'],
+  de: ['Mahlzeit in NutriTrack eintragen', 'Training in BJJ Buddy eintragen', 'Training mit Open GM planen'],
+  hi: ['NutriTrack में खाना दर्ज करें', 'BJJ Buddy में क्लास दर्ज करें', 'Open GM में वर्कआउट बनाएँ'],
+};
+const title = labels[locale][['nutritrack','bjj-buddy','open-gm'].indexOf(app)];
+---
+<a class="training-launch" data-astro-reload href={'/'+app+'/'} data-analytics-event="project_destination_click"
+  data-analytics-content-type="project" data-analytics-content-slug={app} data-analytics-content-title={title} data-analytics-position="training_page">
+  {title} <ArrowRight size={17} aria-hidden="true"/>
+</a>
+<style>
+  .training-launch { display:inline-flex; align-items:center; gap:.7rem; min-height:44px; padding:.7rem 1rem; border-radius:.6rem; background:#235bc7; color:#fff; font-size:.91rem; font-weight:650; line-height:1.32; }
+  .training-launch:hover {background:#1749a9;}
+  .training-launch:focus-visible {outline:3px solid var(--toft-accent);outline-offset:3px;}
+</style>

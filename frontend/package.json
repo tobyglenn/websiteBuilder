@@ -4,6 +4,9 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
+    "lint": "eslint src scripts",
+    "test": "node --test src/lib/*.test.mjs scripts/tests/*.test.mjs",
+    "test:browser": "node --test --test-concurrency=3 scripts/tests/*.test.cjs",
     "test:workout-hub": "node --test src/lib/workoutHub.test.mjs",
     "snapshot:fitness-podcast-feed": "node ./scripts/snapshot-fitness-podcast-feed.mjs",
     "refresh:homepage-hero-video": "node ./scripts/refresh-homepage-hero-video.mjs",
@@ -36,28 +39,49 @@
     "audit:page-budget": "node scripts/audit-page-budget.mjs",
     "export:seo-redirects": "node ./scripts/generate-seo-redirects.mjs",
     "build:site-metrics": "node ./scripts/build-site-metrics.mjs",
-    "build:image-variants": "node ./scripts/build-image-variants.mjs"
+    "build:image-variants": "node ./scripts/build-image-variants.mjs",
+    "games:package": "node scripts/package-browser-games.mjs",
+    "games:runtime": "node scripts/copy-game-engine.mjs",
+    "predev": "npm run games:runtime",
+    "pretest": "npm run games:runtime",
+    "prebuild": "npm run games:runtime",
+    "refresh:project-releases": "node scripts/refresh-project-releases.mjs",
+    "refresh:comparison-keys": "node scripts/collect-release-messages.mjs --comparison-only"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.2",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.3",
-    "@supabase/supabase-js": "^2.111.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "astro": "^7.1.6",
-    "astro-seo": "^1.1.0",
-    "chart.js": "^4.5.1",
-    "lucide-react": "^1.27.0",
-    "marked": "^18.0.7",
-    "parse5": "8.0.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "tailwindcss": "^4.3.3"
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@supabase/supabase-js": "^2.121.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.4",
+    "astro-seo": "^1.2.0",
+    "chart.js": "^4.6.4",
+    "lucide-react": "^1.96.0",
+    "marked": "^18.4.4",
+    "parse5": "^8.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "pagefind": "^1.5.2",
-    "sharp": "^0.35.5"
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "pagefind": "^1.6.0",
+    "phaser": "^4.3.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=26.15.1"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0",
+      "domutils": "4.1.2"
+    }
   }
 }

@@ -71,15 +71,16 @@ function setupGames() {
   function activate() {
     if (!player.hasAttribute('src')) select(selected);
   }
-  function switchSection(event) {
-    if (event.detail.mode === 'games') activate();
-    else unload();
-  }
-  document.addEventListener('home:section', switchSection);
+  // Keep playing while the trailer is in view, even at a section boundary.
+  const visibility = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) activate();
+    else if (document.pictureInPictureElement !== player && document.fullscreenElement !== player) player.pause();
+  });
+  visibility.observe(player);
   document.addEventListener(
     'astro:before-swap',
     () => {
-      document.removeEventListener('home:section', switchSection);
+      visibility.disconnect();
       unload();
     },
     { once: true }
@@ -93,11 +94,13 @@ function setupGames() {
       player.scrollIntoView({ block: 'center' });
     };
   });
-  start.onclick = () =>
+  start.onclick = () => {
+    activate();
     player.play().catch(() => {
       // If playback is blocked, leave the browser's own controls available.
       start.hidden = true;
     });
+  };
   player.onplay = () => {
     start.hidden = true;
   };
@@ -120,7 +123,7 @@ function setupGames() {
       });
     });
   }
-  if (!root.hidden || location.hash === '#games') activate();
+  if (location.hash === '#games') activate();
 }
 
 document.addEventListener('astro:page-load', setupGames);

@@ -1,0 +1,97 @@
+---
+import { ArrowUp, Mail } from 'lucide-react';
+import SocialIcon from './SocialIcon.jsx';
+import HomepageNewsletter from './HomepageNewsletter.astro';
+import { socialProfiles } from '../data/socialProfiles.js';
+import { localizedHref, navigationFor } from '../lib/navigation.js';
+import { isAppPath } from '../lib/projectRoutes.mjs';
+
+interface Props { showNewsletter: boolean }
+const { showNewsletter } = Astro.props;
+const { locale, t } = navigationFor(Astro.url.pathname);
+const labels = {
+  en: ['I test smart gyms and wearables in my own training. Here are the numbers, the tools I build and the games I make with Lilly.', 'Explore', 'Training log', 'Sleep', 'Fitness age', 'Nutrition', 'Games', 'Apps & projects', 'Contact', 'FAQ', 'Disclosure', 'Privacy', 'Terms', 'Email Toby', 'Back to top'],
+  es: ['Pruebo gimnasios inteligentes y dispositivos en mis entrenamientos. Aquí comparto datos, herramientas y los juegos que creo con Lilly.', 'Explorar', 'Registro de entrenamiento', 'Sueño', 'Edad física', 'Nutrición', 'Juegos', 'Apps y proyectos', 'Contacto', 'Preguntas frecuentes', 'Transparencia', 'Privacidad', 'Condiciones', 'Escribir a Toby', 'Volver arriba'],
+  pt: ['Testo academias inteligentes e dispositivos nos meus treinos. Compartilho os dados, as ferramentas que desenvolvo e os jogos que crio com Lilly.', 'Explorar', 'Diário de treinos', 'Sono', 'Idade física', 'Nutrição', 'Jogos', 'Apps e projetos', 'Contato', 'Dúvidas frequentes', 'Transparência', 'Privacidade', 'Termos', 'Enviar e-mail para Toby', 'Voltar ao topo'],
+  de: ['Ich teste smarte Heimstudios und Wearables beim Training. Hier findest du meine Daten, meine Tools und die Spiele, die ich mit Lilly entwickle.', 'Entdecken', 'Trainingstagebuch', 'Schlaf', 'Fitnessalter', 'Ernährung', 'Spiele', 'Apps und Projekte', 'Kontakt', 'Häufige Fragen', 'Offenlegung', 'Datenschutz', 'Nutzungsbedingungen', 'E-Mail an Toby', 'Nach oben'],
+  hi: ['मैं अपनी ट्रेनिंग में स्मार्ट जिम और वियरेबल परखता हूँ। यहाँ मेरे आँकड़े, मेरे बनाए टूल और वे गेम हैं जो मैं लिली के साथ बनाता हूँ।', 'देखें', 'ट्रेनिंग लॉग', 'नींद', 'फ़िटनेस आयु', 'पोषण', 'गेम', 'ऐप और प्रोजेक्ट', 'संपर्क', 'आम सवाल', 'प्रकटीकरण', 'गोपनीयता', 'शर्तें', 'टोबी को ईमेल करें', 'ऊपर जाएँ'],
+};
+const [intro, explore, log, sleep, age, nutrition, games, apps, contact, faq, disclosure, privacy, terms, email, top] =
+  labels[locale as keyof typeof labels];
+const link = (slug: string, label: string) => ({ href:localizedHref(locale, '/' + slug + '/'), label });
+const groups = [
+  { title: explore, items: [
+    link('start-here', t.startHere), link('blog', t.articles), link('videos', t.videos), link('speediance', t.speediance),
+    link('wearables', t.wearables), link('gear', t.gear), link('compare', t.comparisons), link('agentstack', t.agentstack),
+  ] },
+  { title: t.training, items: [
+    link('training', t.trainingOverview), link('training-log', log), link('running', t.running), link('bjj', t.bjj),
+    link('prs', t.prs), link('whoop', t.recovery), link('sleep', sleep), link('fitness-age', age), link('nutrition', nutrition), link('transformation', t.transformation),
+  ] },
+  { title: apps, items: [
+    link('projects', t.allPodcasts), {href:'/open-gm/',label:'Open GM'}, {href:'/bjj-buddy/',label:'BJJ Buddy'},
+    {href:'/nutritrack/',label:'NutriTrack'}, link('projects/lilly', 'Lilly Plays'), link('games', games),
+    {href:'/markdown-shelf/',label:'Markdown Shelf'}, {href:'/projects/pokemon-go-automation/',label:'PoGO Fleet'},
+    {href:localizedHref(locale,'/projects/?q=github'),label:'GitHub'},
+  ] },
+  { title: t.about, items: [link('about', t.about), link('contact',contact), link('faq',faq), link('disclosure',disclosure), link('privacy',privacy), link('terms',terms)] },
+];
+---
+<footer data-release-skip data-site-footer>
+  {showNewsletter && <HomepageNewsletter lang={locale} location="footer" />}
+  <div class="footer-wrap">
+    <div class="footer-brand">
+      <div>
+        <a href={localizedHref(locale, '/')} class="footer-name">TobyOnFitnessTech</a>
+        <p>{intro}</p>
+      </div>
+      <div class="social">
+        {socialProfiles.map(profile => <a href={profile.href} target="_blank" rel="noopener noreferrer" aria-label={profile.label} title={profile.label}>
+          <SocialIcon platform={profile.id} size={19} />
+        </a>)}
+        <a href="mailto:admin@tobyonfitnesstech.com" aria-label={email} title={email}><Mail size={19}/></a>
+      </div>
+    </div>
+    <div class="footer-links">
+      {groups.map(group => <section>
+        <h2>{group.title}</h2>
+        <ul>
+          {group.items.map(item => <li>
+            <a href={item.href} data-astro-reload={isAppPath(item.href) || undefined}
+              data-analytics-event="navigation_click">{item.label}</a>
+          </li>)}
+        </ul>
+      </section>)}
+    </div>
+    <div class="footer-end">
+      <span>© {new Date().getFullYear()} Toby on Fitness Tech</span>
+      <a href="#site-top">{top} <ArrowUp size={16} /></a>
+    </div>
+  </div>
+</footer>
+<style is:global>
+  [data-site-footer] { background:var(--toft-ground); color:var(--toft-muted); border-top:1px solid var(--toft-rule); font:400 .94rem/1.44 var(--toft-sans); }
+  [data-site-footer] .footer-wrap {
+  & { width:var(--toft-width); margin:auto; }
+  .footer-brand, .footer-end, .social { display:flex; align-items:center; gap:1rem; justify-content:space-between; flex-wrap:wrap; }
+  .footer-brand, .footer-links { padding-block:clamp(1.6rem,3vw,2.8rem); border-bottom:1px solid var(--toft-rule); }
+  .footer-name { font-weight:700; font-size:1.4rem; letter-spacing:-.03em; color:var(--toft-ink); }
+  p { max-width:56ch; margin:.5rem 0 0; }
+  .social { gap:.3rem; justify-content:start; }
+  .social a { width:42px; height:42px; justify-content:center; border-radius:50%; background:var(--toft-raised); }
+  .footer-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2rem; overflow-wrap:anywhere; }
+  h2 { color:var(--toft-ink); font-size:1.04rem; font-weight:700; margin:0 0 .65rem; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { margin:0; }
+  a { display:inline-flex; align-items:center; min-height:32px; gap:.4rem; }
+  a:hover { text-decoration:underline; text-underline-offset:.23em; color:var(--toft-accent); }
+  a:focus-visible { outline:2px solid var(--toft-accent); outline-offset:3px; }
+  .footer-end { font-size:.86rem; padding:1.12rem 0; gap:.45rem; }
+  @media(max-width:760px) {
+    .footer-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem .9rem; }
+    a { min-height:38px; }
+    .social a { width:38px; height:38px; }
+    .footer-links { font-size:.9rem; }
+  }
+  }
+</style>

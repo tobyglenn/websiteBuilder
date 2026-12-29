@@ -1,15 +1,9 @@
 import { gameBySlug, releasesFor } from '../lib/gameJournal.mjs';
-import { macDownload, stores } from './markdownShelf';
+import { macDownload, repository as shelfRepository, stores } from './markdownShelf';
+import { projectGuide } from '../lib/projectRoutes.mjs';
+import releases from './projectReleases.json';
 export type ProjectLink = { label: string; href: string };
 export type ProjectFeature = { title: string; description: string };
-export type WorkflowFile = {
-  file: string;
-  title: string;
-  description: string;
-  command: string;
-  implementation: string[];
-};
-
 export type ProjectImage = {
   src: string;
   alt: string;
@@ -61,7 +55,6 @@ export type Project = {
   steps: ProjectFeature[];
   notes: string;
   links: ProjectLink[];
-  workflowFiles?: WorkflowFile[];
   heroImage?: ProjectImage;
   featuredYoutubeId?: string;
   episodes?: ProjectEpisode[];
@@ -77,7 +70,7 @@ export const pokemonRepository = 'https://github.com/tobyglenn/pokemon-go-automa
 // Projects with a page of their own. Their cards link there, and no
 // /projects/<slug>/ guide is generated for them.
 export const standalonePages: Record<string, string> = { 'markdown-shelf': '/markdown-shelf/' };
-export const projectHref = (slug: string) => standalonePages[slug] || `/projects/${slug}/`;
+export const projectHref = projectGuide;
 
 // All catalog surfaces consume the same editorial records as the game pages.
 function gameProject(slug: string): Project {
@@ -102,25 +95,25 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
     projects: [
       {
         // The full guide is src/pages/markdown-shelf.astro.
-        slug: 'markdown-shelf', title: 'Markdown Shelf', status: stores.some((store) => store.url) ? 'Live' : 'Coming soon',
-        description: 'A free Markdown editor for the Mac that shows the finished page as you type, and a reader that puts your recent documents on iPhone, iPad, Apple Vision Pro and Android.',
-        tags: ['Markdown', 'Mac + iPhone + Android', 'MIT license'],
+        slug: 'markdown-shelf', title: 'Markdown Shelf', status: stores.find((s) => s.id === 'mac-app-store')?.url ? 'On the Mac App Store' : 'Mac App Store coming soon',
+        description: 'Download the free Mac editor from GitHub and see the finished page as you type. The iOS and Android readers will follow.',
+        tags: ['Markdown', 'macOS', 'MIT license'],
         heroImage: {
           src: '/images/projects/markdown-shelf/mac-editor.webp',
           alt: 'Markdown Shelf on a Mac, with Markdown on the left and the finished page on the right',
         },
         overview: [], features: [], steps: [], notes: '',
-        links: [{ label: 'Download for Mac', href: macDownload }],
+        links: [{ label: 'Download for Mac from GitHub', href: macDownload }, { label: 'GitHub', href: shelfRepository }],
       },
     ],
   },
   {
-    id: 'automation', eyebrow: 'Automation', title: 'Pokémon GO automation',
-    description: 'Reusable Python workflows for connected phones, with personal device configuration kept outside the source code.',
+    id: 'automation', eyebrow: 'Automation', title: 'Connected devices',
+    description: 'Desktop apps and Python workflows for connected phones.',
     projects: [{
-      slug: 'pokemon-go-automation', title: 'Pokémon GO Automation', status: 'Open source',
-      description: 'Gift sending, friend requests, GO Battle League, trades, transfers, and berry feeding in one documented toolkit for Android and iOS devices.',
-      tags: ['Python', 'Android + iOS', 'Device automation', 'ADB', 'Computer Vision'],
+      slug: 'pokemon-go-automation', title: 'PoGO Fleet', status: 'Open source',
+      description: 'Run Pokémon GO routines on connected phones from a Mac or Windows PC. Preview a daily routine, choose devices and follow each run from one screen.',
+      tags: ['PoGO Fleet', 'Python', 'Mac', 'Windows', 'Android', 'iOS'],
       heroImage: {
         src: '/images/projects/pokemon-go-automation/hero.png',
         alt: 'Physical device running automated Pokémon GO Battle League combat sequence',
@@ -169,15 +162,6 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
       ],
       notes: 'These workflows interact directly with the Pokémon GO interface on physical hardware. Screen layouts, game updates, and network lag can alter timing. Always review proposed trades and transfers with --plan prior to live runs.',
       links: [{ label: 'Browse the source on GitHub', href: pokemonRepository }],
-      workflowFiles: [
-        { file: 'send_gifts.py', title: 'Send gifts', description: 'Send gifts using the platform-specific friends-list workflow and the selected fleet.', command: 'python send_gifts.py --count 1 --plan', implementation: ['sources/gift_android.py', 'sources/gift_ios.py'] },
-        { file: 'add_friends.py', title: 'Add friends', description: 'Run the friend-request workflow with trainer codes supplied in your private configuration. Keep real codes and queue files out of version control.', command: 'python add_friends.py --plan', implementation: [] },
-        { file: 'battle_league.py', title: 'GO Battle League', description: 'Route to the Android or iOS GBL implementation. Consult the workflow options and verify the starting game screen before executing battles.', command: 'python battle_league.py --count 1 --plan', implementation: ['sources/gbl_android.py', 'sources/gbl_ios.py'] },
-        { file: 'trade_pokemon.py', title: 'Trade Pokémon', description: 'Coordinate a selected pair of devices for the trading workflow. Select two devices on the same host. Pair names come from your private inventory; these names are examples.', command: 'python trade_pokemon.py --pair android-one android-two --count 1 --plan', implementation: ['sources/pokemon_fleet.py'] },
-        { file: 'transfer_pokemon.py', title: 'Transfer Pokémon', description: 'Use the platform-specific transfer workflow for collection cleanup. Review the search, selection, and protection behavior before a live run.', command: 'python transfer_pokemon.py --count 1 --plan', implementation: ['sources/luckytrash_android.py', 'sources/luckytrash_ios.py'] },
-        { file: 'feed_berries.py', title: 'Feed berries', description: 'Run the berry-feeding workflow through the same device-selection and planning conventions.', command: 'python feed_berries.py --spend 1 --plan', implementation: ['sources/berry_android.py', 'sources/berry_ios.py'] },
-        { file: 'fleet.py', title: 'Inspect the fleet', description: 'Read the configured inventory and report readiness before launching a workflow. Use the fleet documentation when adding remote machines.', command: 'python fleet.py status', implementation: ['sources/pokemon_fleet.py'] },
-      ],
     }],
   },
   {
@@ -254,65 +238,71 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
     projects: [
       {
         slug: 'mma-rpg', title: 'MMA RPG', status: 'Live',
-        description: 'A browser fighting RPG with an arena, training room, and stand-up and ground-game controls.',
-        tags: ['Fighting', 'RPG', 'Browser game', 'JavaScript', 'HTML5 Canvas'],
+        description: 'Fight through a back alley in real time. Use a jab to make space, time a takedown and look for a submission.',
+        tags: ['Fighting', 'RPG', 'Solo', 'Phaser', 'Browser game'],
         heroImage: {
           src: '/images/projects/mma-rpg/hero.png',
-          alt: 'MMA RPG title screen and fighter archetype selection',
-          caption: 'Turn-based mixed martial arts RPG interface with Brawler and Featherweight fighter archetypes.',
+          alt: 'A blue fighter in the middle of the arena faces three opponents.',
+          caption: 'You control the fighter in blue. Circle toward one opponent so the other two have farther to travel.',
           aspect: 'wide',
         },
         overview: [
-          'MMA RPG brings the tactical tension of mixed martial arts into a responsive browser-based game. Built collaboratively with Digi, the game translates striking, clinch fighting, takedowns, ground-and-pound, and submission transitions into clean turn-based decisions.',
-          'The project solves the challenge of making a sport with dynamic positional shifts readable on screens of any size. Players navigate a full career loop: training in the weight room to build stamina and power, managing camp fatigue, and stepping into the cage under the roar of the crowd hype meter.',
+          'The first fight starts in Alley Entrance. Everyone moves at once, so the space behind you matters as much as the opponent in front. Leave yourself a way out before you throw the first punch.',
+          'A jab is a quick way to test your reach. For a longer exchange, close the gap and try a takedown. If it lands, the controls change to ground strikes, position changes and submissions.',
         ],
         features: [
-          { title: 'Stand-up & Ground State Machines', description: 'Fights transition smoothly between orthodox striking range, Thai clinch knees, double-leg takedown shots, half guard scrambles, and full mount.' },
-          { title: 'Stamina & Crowd Hype Systems', description: 'Throwing high-damage hooks drains stamina quickly; maintaining pressure builds crowd hype, unlocking signature fight-ending combinations.' },
-          { title: 'Weight Room Progression', description: 'Between bouts, train bench press, heavy bag endurance, and mat drills to level up core attributes and prepare for ranked contenders.' },
-          { title: 'Local & Networked Play', description: 'Play solo against responsive AI fighters or challenge a peer via direct browser room hosting.' },
+          { title: 'Choose a fighting style', description: 'The Aggressor trades defense for power. The Guardian favors counters, the Technician rewards combinations and the Hybrid gives a small bonus across the board.' },
+          { title: 'Watch the stamina bar', description: 'The STA bar shows how much effort you have left. Back out of range between attacks so you have enough stamina for the next exchange.' },
+          { title: 'Read the ground position', description: 'Check the position and timer after a takedown. A better position can open up a new submission before time runs out.' },
+          { title: 'Explore the exits', description: 'Clear the room to open the doors. From Alley Entrance, head right to the Side Alley or up toward the Storage Area.' },
         ],
         steps: [
-          { title: 'Choose your fighter archetype', description: 'Select between high-power Brawlers or lightning-fast Featherweights with distinct move pools.' },
-          { title: 'Master the combat wheel', description: 'Use directional arena controls to time jabs, parries, feints, and takedown entries.' },
-          { title: 'Advance through the rankings', description: 'Win bouts by decision, knockout, or submission to climb the circuit and unlock championship belts.' },
+          { title: 'Start a solo run', description: 'Tap Play or press Enter. When Choose Your Creed appears, pick The Hybrid for a balanced first attempt.' },
+          { title: 'Land one jab', description: 'Move with WASD or the on-screen D-pad. Approach one opponent, press J or tap Jab, then step back.' },
+          { title: 'Try a takedown', description: 'Get close again and press L or tap Takedown. On the ground, follow the new action labels. If the opponent stops your shot, make space and try again.' },
         ],
         productionNotes: [
-          { title: 'Pure Canvas & Vanilla DOM Architecture', content: 'Engineered with zero bulky game engine dependencies, running at 60 FPS on both mobile touch screens and desktop keyboards.' },
+          { title: 'Phaser and touch controls', content: 'Phaser runs the fight and draws the arena. The mobile D-pad and action buttons sit over the game and change with your position.' },
         ],
-        notes: 'MMA RPG is an actively updated playable prototype. You can play directly in your browser without installs or accounts.',
-        links: [{ label: 'Play MMA RPG Live', href: 'https://clawdassistant85-netizen.github.io/mma-rpg/' }],
+        notes: 'This browser edition is single-player. Your choices and saved progress stay in this browser on this device. Clearing site data removes them.',
+        links: [
+          { label: 'Play MMA RPG', href: '/mma-rpg/' },
+          { label: 'Source on GitHub', href: 'https://github.com/clawdassistant85-netizen/mma-rpg/tree/371e009c4b25926e8b27e3379fdb9772c1659270' },
+        ],
       },
       {
         slug: 'gridbound-realms', title: 'Gridbound Realms', status: 'Live',
-        description: 'A tactical browser game with a grid-based battlefield, unit actions, and solo or local multiplayer modes.',
-        tags: ['Strategy', 'Tactics', 'Grid', 'Turn-based', 'Multiplayer'],
+        description: 'Lead a small squad across an 8-by-10 board. Play the campaign alone, share it with a friend or face off on one screen.',
+        tags: ['Strategy', 'Tactics', 'Turn-based', 'Local multiplayer', 'Browser game'],
         heroImage: {
           src: '/images/projects/gridbound-realms/hero.png',
-          alt: 'Gridbound Realms tactical grid battlefield and turn controls',
-          caption: 'Turn-based grid tactics battlefield showing unit positions, combat action panels, and zone objectives.',
+          alt: 'Blue outlines show where Shadow can move in the first battle, with the action buttons to the right.',
+          caption: 'Shadow can reach any tile outlined in blue this turn. The solid blue squares are water, so plan a route around them.',
           aspect: 'wide',
         },
         overview: [
-          'Gridbound Realms is a turn-based tactical strategy game built for players who love spatial puzzles and unit positioning. Command a squad across a terrain grid, carefully balancing movement range, action points, line of sight, and special abilities.',
-          'The game features a multi-map solo campaign alongside hotseat Local Co-op and Local Versus modes. Every decision is transparent: selected units display attack reach, defensive cover bonuses, and a chronological battle log recapping every engagement.',
+          'First Steps gives you one swordsman, Shadow, and one enemy, the Grunt. Shadow can move five squares but can only attack from a neighboring tile. Your first decision is where to end the move.',
+          'The Grunt stays put. Use that to line up an approach through the trees, then move next to the Grunt and attack on the same turn. A win unlocks the Ranger for the next battle.',
         ],
         features: [
-          { title: 'Readable Tactical Battlefield', description: 'Inspect friendly and enemy units on the grid to review health pools, attack values, defense modifiers, and movement radius.' },
-          { title: 'Distinct Unit Action Economy', description: 'Move, Attack, Wait, and Special action menus organize each turn around clear tactical trade-offs.' },
-          { title: 'Campaign & Hotseat Modes', description: 'Progress through zone campaigns or play alongside a friend on the same machine with hotseat co-op and versus rules.' },
-          { title: 'In-Game State Persistence', description: 'Full battle log, turn history, and save-state capabilities allow pausing and resuming skirmishes seamlessly.' },
+          { title: 'Plan a turn', description: 'Move highlights reachable tiles. Attack lights up when a target is in range. Wait takes a defensive stance and ends the turn.' },
+          { title: 'Follow the campaign', description: 'First Steps teaches movement. Ambush asks you to defeat every enemy. In the third battle, the Brute is your target.' },
+          { title: 'Share a squad', description: 'Local Co-op uses the campaign on one device. The first map has one player unit. As the squad grows, pass control according to the P1 and P2 badges.' },
+          { title: 'Play head-to-head', description: 'Local Versus opens Mirror Clash with three units per side. Both players use the same screen and the match leaves your campaign save alone.' },
         ],
         steps: [
-          { title: 'Select your battle mode', description: 'Start the Solo Campaign to learn mechanics or boot into Local Versus to test squad compositions.' },
-          { title: 'Position your squad', description: 'Navigate high-ground terrain and obstacle choke-points to protect vulnerable support units.' },
-          { title: 'Complete zone objectives', description: 'Eliminate enemy grunts or secure capture points before turn timers expire.' },
+          { title: 'Find Shadow', description: 'Start in Solo. Look for the blue P1 badge near the top left. On a phone, scroll below the board to find Move, Attack, Wait and Special.' },
+          { title: 'Line up with the Grunt', description: 'Choose Move, then select the sixth tile from the left in the third row from the top. Choose Wait to finish the turn.' },
+          { title: 'Attack from the forest', description: 'On your next turn, move to the dark green tile directly above the Grunt. Choose Attack and select the Grunt. The Battle Log shows each hit and counterattack.' },
         ],
         productionNotes: [
-          { title: 'Lightweight Grid Engine', content: 'Built with modular ES6 classes managing pathfinding, tile occupancy, and turn queues with zero framework bloat.' },
+          { title: 'A board built for touch and keyboard', content: 'Each tile is a button. Tap a tile or use the arrow keys and Enter. Keyboard shortcuts are M for Move, A for Attack, W for Wait and S for Special. Esc cancels a selection.' },
         ],
-        notes: 'The game is live at v0.0.3. New map zones, enemy archetypes, and tactical mechanics are added incrementally.',
-        links: [{ label: 'Play Gridbound Realms Live', href: 'https://clawdassistant85-netizen.github.io/gridbound-realms/' }],
+        notes: 'Solo and Local Co-op share one campaign save in this browser. Save keeps your squad and campaign progress. Reopening the game starts the current battle from its starting positions.',
+        links: [
+          { label: 'Play Gridbound Realms', href: '/gridbound-realms/' },
+          { label: 'Source on GitHub', href: 'https://github.com/clawdassistant85-netizen/gridbound-realms/tree/dd1a7870182fc5e298a83f948d791bcdfd9b7539' },
+        ],
       },
     ],
   },
@@ -322,15 +312,15 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
     projects: [
       {
         slug: 'lilly', title: 'Lilly Plays', status: 'Active',
-        description: 'Gaming and family-adventure videos led by Lilly, with editing, captions, full episodes, and Shorts prepared behind the scenes.',
+        description: 'Lilly drew Axi, an axolotl with a whole world of friends. Watch her explain the characters, see them in Wild Rebellion and race them in Wild Racing.',
         tags: ['YouTube', 'Gaming', 'Family Adventures', 'Minecraft', 'Roblox', 'Shorts'],
         heroImage: {
-          src: '/images/projects/lilly/hero.jpg',
-          alt: 'Lilly Plays Minecraft Sister Chaos with Maggie YouTube Thumbnail',
-          caption: 'Official thumbnail for "Minecraft Building Chaos with My Little Sister!" on the @LillyAxolotl channel.',
+          src: '/images/projects/lilly/hyCx56KkakE.jpg',
+          alt: 'Axi and friends face a cobra in the glowing caves of the Snake Den',
+          caption: 'Shadows in the Snake Den, the fifth episode of Wild Rebellion.',
           aspect: 'wide',
         },
-        featuredYoutubeId: 'E3wFSxmlb4I',
+        featuredYoutubeId: 'hyCx56KkakE',
         episodes: [
           {
             number: 'Full Episode',
@@ -415,30 +405,13 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
           },
         ],
         overview: [
-          'Lilly Plays is Lilly’s gaming and creative video channel (@LillyAxolotl), covering Minecraft, Roblox, AEW, and real-life family adventures. Lilly leads the show with her genuine reactions, comedic commentary, and creative imagination; my role is editing and packaging behind the scenes.',
-          'Behind the scenes, I turn each recording session into a finished video: picking the funniest moments, balancing the sound, adding captions and chapter titles, and cutting short vertical clips for YouTube Shorts and TikTok.',
+          'Lilly’s drawings became the characters in Wild Rebellion. Follow her ideas from a sketch to an episode, then take the wheel in Wild Racing.',
         ],
-        features: [
-          { title: 'Lilly Leads the Story', description: 'Pacing and editing always serve Lilly’s natural voice, keeping gaming sessions spontaneous rather than over-scripted.' },
-          { title: 'Full Episodes & Vertical Shorts', description: 'Long-form videos provide relaxed storytelling, while targeted 9:16 Shorts highlight punchy, laugh-out-loud moments.' },
-          { title: 'Captions on Every Video', description: 'Easy-to-read captions help younger viewers follow along.' },
-          { title: 'Shorts Link to the Full Episode', description: 'Each Short links to the full episode it came from, so it is easy to watch the whole story.' },
-        ],
-        steps: [
-          { title: 'Record the game and Lilly together', description: 'Gameplay and Lilly’s camera and microphone are recorded at the same time.' },
-          { title: 'Edit the story and balance the sound', description: 'Cut the slow parts, keep the funny moments with Maggie, and make sure voices are clear over the game.' },
-          { title: 'Make the Shorts', description: 'Pick the best moments and turn them into short vertical clips with captions.' },
-          { title: 'Check before publishing', description: 'Make sure each video has its end screen, its link to the full episode, and the made-for-kids setting before it goes live.' },
-        ],
-        updates: [
-          { date: 'Oct 2026', title: 'YouTube Kids eligibility complete', description: 'The channel default is now made-for-kids and all 37 public videos are marked, so the full catalog is eligible for the YouTube Kids app.' },
-          { date: 'Oct 2026', title: 'End screens on all 44 videos', description: 'Every video now carries subscribe and watch-next end cards — 35 added in one pass.' },
-          { date: 'Oct 2026', title: 'Wild Rebellion, Vol. 1 album in distribution', description: '17 original tracks from Lilly\u2019s world submitted through RouteNote for 35+ streaming stores; the in-game album button will point to Spotify on release.' },
-        ],
-        notes: 'Lilly Plays is active with ongoing releases. Published videos live on YouTube at @LillyAxolotl and TikTok at @lillyaxolotl.',
+        features: [], steps: [],
+        notes: 'Lilly Plays also follows Lilly and Maggie through Minecraft builds, Roblox adventures and life with their axolotls.',
         links: [
           { label: "Watch Lilly's Channel on YouTube", href: 'https://www.youtube.com/channel/UC7ZfdS-b0zU-cE8Ie6NZVlQ' },
-          { label: 'Play Wild Rebellion on Roblox', href: 'https://www.roblox.com/games/137414447181099/Wild-Rebellion' },
+          { label: 'Explore Wild Racing', href: '/projects/wild-rebellion/' },
           { label: 'Follow on TikTok', href: 'https://www.tiktok.com/@lillyaxolotl' },
         ],
       },
@@ -719,123 +692,96 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
     description: 'Fitness utilities for remembering what happened in training and keeping everyday habits visible.',
     projects: [
       {
-        slug: 'nutritrack', title: 'NutriTrack', status: 'Live',
-        description: 'A nutrition-tracking project for recording meals and keeping calorie and macro intake connected to training goals.',
-        tags: ['Nutrition', 'React Native', 'Macros', 'Strength Training', 'BJJ Sync'],
+        slug: 'nutritrack', title: 'NutriTrack', status: 'Web app',
+        description: 'Log a meal by portion, save recipes and compare your calories, protein and hydration across the week.',
+        tags: ['Food diary', 'Recipes', 'Nutrition'],
         heroImage: {
           src: '/images/projects/nutritrack/hero.png',
-          alt: 'NutriTrack mobile UI showing daily calorie ring, macro distribution, and BJJ Buddy sync',
-          caption: 'Daily nutrition dashboard designed for strength athletes, integrating macro goals and BJJ energy expenditure.',
-          aspect: 'portrait',
+          alt: 'NutriTrack food diary with daily energy and nutrient totals',
+          caption: 'The food diary shows how each serving changes the day’s totals.',
         },
         overview: [
-          'NutriTrack is an athlete-centric nutrition tracker engineered to keep daily caloric and macronutrient targets tightly aligned with heavy lifting and grappling demands. Instead of generic calorie counters designed purely for weight loss, NutriTrack emphasizes protein pacing and training recovery.',
-          'The application features dynamic daily targets that adapt based on energy expenditure from Speediance workouts and BJJ mat time, providing immediate feedback on whether you have fueled adequately for recovery.',
+          'Start with what you actually ate. Look up a food, choose a portion or enter grams, and see the calories and nutrients change before you save it.',
+          'For a batch of soup or a regular breakfast, save the ingredients as a recipe. Divide the batch into servings once, then log your portion next time.',
         ],
         features: [
-          { title: 'Visual Calorie & Macro Rings', description: 'Clear concentric rings and progress bars displaying real-time protein, carbohydrate, and healthy fat intake against personalized targets.' },
-          { title: 'Strength & Grappling Sync', description: 'Automatically factors in heavy digital weight volume and high-intensity sparring sessions to adjust daily calorie burn.' },
-          { title: 'Meal Pacing Breakdown', description: 'Organizes nutrition into breakfast, lunch, pre-workout fuel, dinner, and post-workout recovery shakes.' },
-          { title: 'Water & Hydration Tracking', description: 'Monitors daily fluid intake against target hydration levels essential for intense training days.' },
+          { title: 'Search without a connection', description: 'Search 5,795 USDA foods offline. When online, search Open Food Facts for packaged products and compare the result with the label.' },
+          { title: 'Keep your usual meals close', description: 'Create recipes for the dishes you cook regularly and adjust the number of servings for each meal.' },
+          { title: 'Review a week', description: 'Check daily totals against the goals you set. A day you did not log is a gap in your records.' },
         ],
         steps: [
-          { title: 'Establish your training baseline', description: 'Configure your body composition targets, daily lifting schedule, and grappling days.' },
-          { title: 'Log meals with instant macro math', description: 'Input daily foods or select saved athlete meal templates to track protein grams effortlessly.' },
-          { title: 'Review weekly recovery adherence', description: 'Correlate nutrition adherence with strength gains and recovery metrics to optimize performance.' },
+          { title: 'Set your targets', description: 'Choose your daily goals. The targets are yours to change as your needs change.' },
+          { title: 'Add the first meal', description: 'Select the day and meal, find a food and check its portion size. Add the amount you ate.' },
+          { title: 'Keep a copy', description: 'Export a private backup before clearing storage or moving to another browser or phone. Import it on the new device.' },
         ],
-        productionNotes: [
-          { title: 'Dynamic Energy Balancing Engine', content: 'Integrates telemetry algorithms that dynamically scale carbohydrate recommendations based on eccentric load from strength sessions.' },
+        notes: 'NutriTrack stores your diary on this device. Online food searches contact the product database. Food composition values are estimates and may differ from the label on your package.',
+        links: [
+          { label: 'Open NutriTrack', href: '/nutritrack/' },
+          { label: 'USDA food database', href: 'https://fdc.nal.usda.gov/' },
+          { label: 'Open Food Facts', href: 'https://world.openfoodfacts.org/' },
         ],
-        notes: 'NutriTrack was developed as part of the broader fitness telemetry suite. Its core data structures power our automated daily fitness rollups.',
-        links: [{ label: 'Open NutriTrack Live', href: 'https://tobyglenn.github.io/nutritrack/' }],
       },
       {
-        slug: 'bjj-buddy', title: 'BJJ Buddy', status: 'Live',
-        description: 'A Brazilian Jiu-Jitsu companion for logging rolls, organizing techniques, and following grappling progress. It runs in your browser today, and an app is on the way.',
-        tags: ['BJJ', 'React Native', 'Expo', 'Training log', 'Grappling'],
+        slug: 'bjj-buddy', title: 'BJJ Buddy', status: 'Web app',
+        description: 'Log rounds while the details are fresh. Pick a technique to drill, set the timer and review your time on the mat.',
+        tags: ['Jiu-jitsu', 'Training log', 'Drills'],
         heroImage: {
           src: '/images/projects/bjj-buddy/hero.png',
-          alt: 'BJJ Buddy training dashboard with a demo White Belt profile showing belt progress and training streaks',
-          caption: 'Demo profile: the grappling companion dashboard tracking belt progress, streak consistency, and roll histories.',
-          aspect: 'wide',
+          alt: 'BJJ Buddy training journal with mat time and recent sessions',
+          caption: 'A private training journal for classes, drills and sparring.',
         },
         overview: [
-          'BJJ Buddy is a specialized training companion built to solve a problem every grappler faces: technique amnesia on the drive home from the academy. By providing structured logging immediately after training, key adjustments, submissions, and sweeps stay fresh.',
-          'Built with React Native and Expo, the app pairs a detailed roll log with a positional technique library. Grapplers can record sparring partners, gi vs. no-gi sessions, submissions landed or conceded, and attach video references for future drill sessions.',
+          'Which sweep worked today? What kept going wrong in half guard? Write the answer before you leave the academy and turn it into a specific goal for the next round.',
         ],
         features: [
-          { title: 'Comprehensive Roll Logging', description: 'Capture rounds rolled, sparring intensity, partner rank, and specific submissions caught or conceded.' },
-          { title: 'Positional Technique Library', description: 'Filter moves by position (Closed Guard, Half Guard, Side Control, Mount, Back Control) and submission type.' },
-          { title: 'Belt & Stripe Milestones', description: 'Track mat hours, continuous training streaks, and promotions from White Belt through advanced ranks.' },
-          { title: 'Video Timestamp Integration', description: 'Attach instructional timestamps from YouTube or competition footage directly to your technique notes.' },
+          { title: 'A useful session log', description: 'Record time, partners, techniques and notes. Go back to a session to correct a detail or review what worked.' },
+          { title: 'A library for drilling', description: 'Browse 150 techniques by name or position. Revisit an instructional video, plan a drill and use the round timer on the mat.' },
+          { title: 'Optional session sync', description: 'Use a local guest journal or verify your email and switch on sync on each device. Only training sessions sync, including partner names and notes.' },
         ],
         steps: [
-          { title: 'Open the app after training', description: 'Log today’s rounds, note what guards were tested, and record where sweeps were stopped.' },
-          { title: 'Tag focus techniques', description: 'Pin positions you struggled with to review instructional breakdowns before your next open mat.' },
-          { title: 'Review longitudinal progress', description: 'Look at submission defense patterns over 30, 60, and 90 days to guide deliberate practice.' },
+          { title: 'Start as a guest', description: 'Log a class without creating an account. Keep a note of one position that gave you trouble.' },
+          { title: 'Choose your next drill', description: 'Search for that position in the library. Bring one technique into your next practice.' },
+          { title: 'Move an existing journal', description: 'Export your data from the old journal and import the file here. For cloud sessions, sign in to the same verified account and enable sync.' },
         ],
-        productionNotes: [
-          { title: 'Cross-Platform React Native Architecture', content: 'Built with Expo, TypeScript, and Zustand for snappy state management, syncing seamlessly with local SQLite storage for offline mat access.' },
-        ],
-        notes: 'The companion app is deployed to Cloudflare Pages. A deep architectural review was featured on Toby’s main channel.',
+        notes: 'Guest journals stay in the browser. Keep a private export before clearing site data. Deleting a synced session affects the other devices using that account.',
         links: [
-          { label: 'Open BJJ Buddy Live', href: 'https://bjj-buddy.pages.dev/' },
-          { label: 'Watch the Development Walkthrough', href: '/video/MsdQU6uuHaE/' },
+          { label: 'Open BJJ Buddy', href: '/bjj-buddy/' },
+          { label: 'Watch the build', href: '/video/MsdQU6uuHaE/' },
         ],
       },
       {
         slug: 'open-gm', title: 'Open GM', status: 'Open source',
-        description: 'Hands-free voice control for the Speediance Gym Monster, plus a workout manager in your browser. Free, open source, and no USB dongle.',
-        tags: ['Speediance', 'Voice control', 'Mac + iPhone + Android', 'Workout planning', 'MIT license'],
+        description: 'Sign in to review Speediance workouts, check your calendar and plan your next session. Machine controls stay in the installed apps.',
+        tags: ['Speediance', 'Gym Monster', 'Workout history'],
         heroImage: {
           src: '/images/projects/open-gm/hero.png',
-          alt: 'Open Manager progress page with weekly volume bars, next to the Open GM phone remote showing 25 lbs with the weight off',
-          caption: 'Open Manager on the left, the Open GM phone remote on the right. Both are showing demo data.',
-          aspect: 'wide',
+          alt: 'Open GM workout history and progress dashboard',
+          caption: 'Explore the dashboard with sample workouts before you sign in.',
         },
         overview: [
-          'With both hands on the bar, the last thing you want is to reach for a touchscreen. Open GM lets you say “Fred, turn on” or “Fred, add 10 pounds” and the Gym Monster does it. Your phone recognizes the words itself, so your voice is not sent to a server.',
-          'The second half is Open Manager, a website that runs on your own Mac. Build workouts from the Speediance exercise library, drag them onto a calendar, and see your history set by set with charts and personal records.',
-          'It is unofficial: Speediance does not make or support it. The code is public under the MIT license and builds on work other Gym Monster owners shared, credited in the repository.',
+          'Open GM is an independent companion for Speediance Gym Monster owners. The web edition brings your workout records together so you can check what you lifted last time and plan what to do next.',
+          'For voice commands, phone controls and Gym Monster pairing, install the Mac app and follow its local setup. No browser action on this site can engage the machine or change the resistance.',
         ],
         features: [
-          { title: 'Say it the way you would say it', description: 'Turn the weight on or off, add, remove or set weight, switch between barbell and dumbbell, change modes, pause, skip, or go to the next screen. “Stop” turns the weight off, and one sentence can hold two commands.' },
-          { title: 'A remote on your phone', description: 'Every command also has a button. You can mirror the Gym Monster screen to your phone and tap it from there.' },
-          { title: 'Exercise details on the machine', description: 'Optional cards on the Gym Monster show the current exercise, your last sets, your progress, and any note you wrote for that movement.' },
-          { title: 'Plan the month', description: 'Build workouts, drag them onto the calendar, and compare what you planned with what you finished.' },
-          { title: 'A coach that remembers', description: 'Get a weekly plan from your history, your free days and your time. Tell it you skipped a day or a shoulder hurts and it changes the plan.' },
-          { title: 'Open to your own tools', description: 'Connect an AI assistant such as Claude, or subscribe to your workouts in your calendar app. You create the access and can switch it off at any time.' },
-        ],
-        gallery: [
-          {
-            src: '/images/projects/open-gm/progress.png',
-            alt: 'Open Manager progress page with sessions, time, volume and calories, weekly volume bars and a training heatmap',
-            title: 'Progress',
-            description: 'Volume, time and calories by week, a training heatmap, and sets per muscle. Demo data.',
-          },
-          {
-            src: '/images/projects/open-gm/calendar.png',
-            alt: 'Open Manager training calendar for a month with push, pull and leg days marked as finished, missed or planned',
-            title: 'Calendar',
-            description: 'Finished, missed and planned workouts together in one month. Demo data.',
-          },
+          { title: 'Workout history', description: 'Review dates, exercises and individual sets. Check progress over time and look back at the details behind a busy week.' },
+          { title: 'Calendar and library', description: 'Look up a training day, browse saved workouts, courses and programs, then check which exercises to repeat.' },
+          { title: 'Plan before you lift', description: 'Put together a session in the browser. Web access to the Speediance account is read-only.' },
         ],
         steps: [
-          { title: 'Check what you need', description: 'An Apple silicon Mac with macOS 14 or later, and a Gym Monster on the same Wi-Fi.' },
-          { title: 'Download the Mac app', description: 'Get OpenGM for Mac from the release page, open the zip, and move the app to Applications. It is signed and has been checked by Apple.' },
-          { title: 'Follow Wi-Fi Pairing', description: 'The app walks you through each step, including installing a small helper on the Gym Monster. Allow time for one slow restart of the machine.' },
-          { title: 'Add your phone', description: 'Plug in an Android phone and the Mac app installs Open GM on it. The iPhone app is not in the App Store yet; for now it has to be built from the source code.' },
-          { title: 'Start light', description: 'Try it with the weight off first, then at the lightest setting, with the machine’s own off control in reach.' },
+          { title: 'Try the sample', description: 'Open the web app to explore a sample training history without using an account.' },
+          { title: 'Sign in for your data', description: 'Choose your region and use your Speediance credentials. Sign out when you finish, especially on a shared device.' },
+          { title: 'Install for machine control', description: 'For local control, choose the Mac download. The release notes cover setup and pairing on the same Wi-Fi network.' },
         ],
         updates: [
-          { date: 'Dec 25, 2026', title: 'Open GM 1.2.0 for Mac', description: 'The first ready-made download. Setup, Open Manager and the Android app are all inside.' },
+          { date: releases['open-gm'].published, title: `Open GM ${releases['open-gm'].version} for Mac`, description: 'See the public release notes for installation instructions, system requirements and the latest changes.' },
         ],
-        notes: 'Voice commands change real resistance, so keep the machine’s own off control in reach. The controls have been tried on one Gym Monster 2S with Speediance 3.17. Spoken commands in a real workout and Open Manager with a real Speediance account still need testing. Speediance has no public API, so an update on their side can break things.',
+        notes: 'The website uses a dedicated account service to request your data from Speediance. It has no access to the local Gym Monster controls. Open GM is an independent project.',
         links: [
+          { label: 'Open the web app', href: '/open-gm/' },
           { label: 'Download for Mac', href: 'https://github.com/tobyglenn/open-gm/releases/latest' },
           { label: 'View the source code', href: 'https://github.com/tobyglenn/open-gm' },
-          { label: 'All voice commands', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
-          { label: 'Privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
+          { label: 'Installed voice commands', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
+          { label: 'App privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
         ],
       },
     ],
@@ -843,149 +789,3 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
 ];
 
 export const projects = projectGroups.flatMap((group) => group.projects.map((project) => ({ ...project, group: group.eyebrow })));
-
-type LocalizedGroupData = {
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-};
-
-type LocalizedProjectData = {
-  title?: string;
-  status?: string;
-  description?: string;
-  tags?: string[];
-};
-
-const PROJECT_TRANSLATIONS: Record<string, {
-  groups: Record<string, LocalizedGroupData>;
-  projects: Record<string, LocalizedProjectData>;
-}> = {
-  de: {
-    groups: {
-      automation: { eyebrow: 'Automatisierung', title: 'Pokémon GO-Automatisierung', description: 'Wiederverwendbare Python-Workflows für verbundene Geräte, mit persönlicher Gerätekonfiguration außerhalb des Quellcodes.' },
-      'opus-games': { eyebrow: 'Opus 4.x', title: 'Opus 4.x Spiele', description: 'Browsergames rund um Kampf, Taktik und die Entscheidungen, die eine Runde spannend machen.' },
-      games: { eyebrow: 'Roblox', title: 'Roblox-Spiele & -Welten', description: 'Mehrspieler-3D-Spiele, entwickelt in nativem Luau mit Rojo und Open Cloud – von Open-World-Familienabenteuern bis hin zu Dark-Fantasy-Action-RPGs und Monsterzucht.' },
-      apps: { eyebrow: 'Apps', title: 'Trainings- und Ernährungstools', description: 'Fitness-Tools, um Trainingserfolge festzuhalten und tägliche Gewohnheiten im Blick zu behalten.' },
-      church: { eyebrow: 'Bibel', title: 'Bibelverse & Memorierung', description: 'Tools zum Einprägen von Bibeltexten, Überprüfen des Gedächtnisses und regelmäßigen Wiederholen.' },
-      video: { eyebrow: 'Video', title: 'Videokanäle und kreative Projekte', description: 'Familienvideos und Story-Serien mit individuellem Format, Videoschnitt und Veröffentlichungsrhythmus.' },
-    },
-    projects: {
-      'pokemon-go-automation': { title: 'Pokémon GO Automatisierung', status: 'Open Source', description: 'Geschenke versenden, Freundesanfragen, GO Battle League, Tauschen, Verschicken und Beerenfütterung in einem dokumentierten Toolkit für Android und iOS.', tags: ['Python', 'Android + iOS', 'Geräte-Automatisierung', 'ADB', 'Computer Vision'] },
-      'mma-rpg': { title: 'MMA RPG', status: 'Live', description: 'Ein Browser-Kampf-RPG mit Arena, Trainingsraum sowie Stand-up- und Bodenkampf-Steuerung.', tags: ['Kampfsport', 'RPG', 'Browsergame', 'JavaScript', 'HTML5 Canvas'] },
-      'gridbound-realms': { title: 'Gridbound Realms', status: 'Live', description: 'Ein taktisches Rundenstrategiespiel im Browser mit gitterbasiertem Schlachtfeld und Solo- sowie lokalem Mehrspielermodus.', tags: ['Strategie', 'Taktik', 'Rundenbasiert', 'Mehrspieler'] },
-      'wild-rebellion': { title: 'Wild Rebellion', status: 'Live', description: 'Tauche ein in Lilly Axolotls Welt: ein verborgenes Dorf, freundliche Drachen, betretbare Häuser, Kristalltürme und Bobcat Island am Himmel – gebaut für Koop-Spaß auf Roblox.', tags: ['Roblox', 'Luau', 'Abenteuer', 'Open World', 'Koop-RPG', 'Familienspiel'] },
-      'ironvane-chronicle': { title: 'Ironvane: The Iron Chronicle', status: 'Live', description: 'Ein packendes Dark-Fantasy-Action-RPG auf Roblox mit 15-teiliger Kampagne, 15-Wellen-Überlebensarena, Festungseroberung und präzisem Parierkampf.', tags: ['Roblox', 'Luau', 'Dark Fantasy', 'Action-RPG', 'Kampf', 'Kampagne'] },
-      'monstrum-world': { title: 'Monstrum World: Battle Academy', status: 'Auf Roblox', description: 'Ein Monsterzucht-RPG auf Roblox, das Ranch-Pflege im Monster-Rancher-Stil mit verzweigten Evolutionen, Fangen im Kampf und Active-Time-Battles (ATB) verbindet.', tags: ['Roblox', 'Luau', 'Monstersammeln', 'Ranch-RPG', 'ATB-Kampf', 'Rundenbasiert'] },
-      'bjj-buddy': { title: 'BJJ Buddy', status: 'Projekt', description: 'Ein Brazilian Jiu-Jitsu Begleiter zum Protokollieren von Sparringsrunden, Organisieren von Techniken und Verfolgen des Grappling-Fortschritts.', tags: ['BJJ', 'React Native', 'Expo', 'Trainingslog', 'Grappling'] },
-      'nutritrack': { title: 'NutriTrack', status: 'Projekt', description: 'Ein Ernährungstracker, der Mahlzeiten erfasst und Kalorien- sowie Makronährstoffziele direkt mit Trainingsleistungen verknüpft.', tags: ['Ernährung', 'React Native', 'Makros', 'Krafttraining', 'BJJ-Sync'] },
-      'one-peter-memory': { title: '1. Petrus Memorierungstrainer', status: 'Live', description: 'Ein KJV-Bibeltrainer mit Audioausgabe, verschwindendem Text, Rezitationsprüfungen und geplanter Wiederholung.', tags: ['Bibel', 'Auswendiglernen', 'KJV', 'Web-App', 'Edge-TTS'] },
-      'lilly': { title: 'Lilly Plays', status: 'Aktiv', description: 'Gaming- und Familienabenteuervideos von Lilly, mit professionellem Schnitt, Untertiteln, ganzen Episoden und Shorts.', tags: ['YouTube', 'Gaming', 'Familienabenteuer', 'Minecraft', 'Roblox', 'Shorts'] },
-      'liminal': { title: 'Liminal', status: 'Archiviert', description: 'Eine übernatürliche Anime-Comedy-Serie über ein traditionelles Küsten-Ryokan an der Schwelle zwischen Menschen- und Geisterwelt.', tags: ['Anime-Serie', 'KI-Generiert', 'FLUX LoRA', 'Comedy', 'Storytelling'] },
-    },
-  },
-  es: {
-    groups: {
-      automation: { eyebrow: 'Automatización', title: 'Automatización de Pokémon GO', description: 'Flujos de trabajo reutilizables en Python para teléfonos conectados, con configuración de dispositivos mantenida fuera del código fuente.' },
-      'opus-games': { eyebrow: 'Opus 4.x', title: 'Juegos de Opus 4.x', description: 'Juegos de navegador basados en combate, táctica y decisiones estratégicas en cada ronda.' },
-      games: { eyebrow: 'Roblox', title: 'Juegos y mundos en Roblox', description: 'Juegos multijugador 3D desarrollados en Luau nativo con Rojo y Open Cloud: desde aventuras familiares en mundo abierto hasta RPGs de acción y crianza de criaturas.' },
-      apps: { eyebrow: 'Apps', title: 'Herramientas de entrenamiento y nutrición', description: 'Utilidades de fitness para registrar entrenamientos y mantener visibles los hábitos diarios.' },
-      church: { eyebrow: 'Escrituras', title: 'Memorización de las Escrituras', description: 'Herramientas interactivas para practicar pasajes bíblicos, comprobar la memoria y repasarlos con el tiempo.' },
-      video: { eyebrow: 'Vídeo', title: 'Canales de vídeo y proyectos creativos', description: 'Vídeos familiares y series de historias con formatos únicos, edición cuidada y ritmo de publicación constante.' },
-    },
-    projects: {
-      'pokemon-go-automation': { title: 'Automatización de Pokémon GO', status: 'Código abierto', description: 'Envío de regalos, solicitudes de amistad, Liga Combates GO, intercambios, transferencias y alimentación de bayas en un kit documentado para Android e iOS.', tags: ['Python', 'Android + iOS', 'Automatización', 'ADB', 'Visión por ordenador'] },
-      'mma-rpg': { title: 'MMA RPG', status: 'En vivo', description: 'Un RPG de lucha para navegador con arena, sala de pesas y controles tanto de golpeo como de sumisiones en el suelo.', tags: ['Lucha', 'RPG', 'Juego de navegador', 'JavaScript', 'HTML5 Canvas'] },
-      'gridbound-realms': { title: 'Gridbound Realms', status: 'En vivo', description: 'Un juego táctico por turnos en navegador con tablero de casillas, acciones de escuadrón y modos individual y multijugador local.', tags: ['Estrategia', 'Táctica', 'Casillas', 'Por turnos', 'Multijugador'] },
-      'wild-rebellion': { title: 'Wild Rebellion', status: 'En vivo', description: 'Adéntrate en el mundo de Lilly Axolotl: una aldea oculta, dragones amigables, casas explorables, torres de cristal y la Isla Bobcat en el cielo, creado para jugar en cooperativo en Roblox.', tags: ['Roblox', 'Luau', 'Aventura', 'Mundo abierto', 'RPG cooperativo', 'Juego familiar'] },
-      'ironvane-chronicle': { title: 'Ironvane: The Iron Chronicle', status: 'En vivo', description: 'Un inmersivo RPG de acción y fantasía oscura en Roblox con campaña de 15 capítulos, arena de supervivencia de 15 oleadas, asedio a fortalezas y combate con bloqueos cronometrados.', tags: ['Roblox', 'Luau', 'Fantasía oscura', 'RPG de acción', 'Combate', 'Campaña'] },
-      'monstrum-world': { title: 'Monstrum World: Battle Academy', status: 'En Roblox', description: 'Un RPG de crianza de monstruos en Roblox que combina el cuidado en ranchos tipo Monster Rancher con evoluciones ramificadas estilo Digimon, captura en combate y batallas Active-Time (ATB).', tags: ['Roblox', 'Luau', 'Domar criaturas', 'RPG de rancho', 'Combate ATB', 'Por turnos'] },
-      'bjj-buddy': { title: 'BJJ Buddy', status: 'Proyecto', description: 'Un compañero de Brazilian Jiu-Jitsu para registrar combates, organizar técnicas y seguir tu evolución en el tatami.', tags: ['BJJ', 'React Native', 'Expo', 'Registro de entreno', 'Grappling'] },
-      'nutritrack': { title: 'NutriTrack', status: 'Proyecto', description: 'Seguimiento nutricional para registrar comidas y conectar los objetivos de calorías y macronutrientes con el rendimiento deportivo.', tags: ['Nutrición', 'React Native', 'Macronutrientes', 'Fuerza', 'Sincronización BJJ'] },
-      'one-peter-memory': { title: 'Entrenador de Memoria de 1 Pedro', status: 'En vivo', description: 'Entrenador de memorización de las Escrituras (versión KJV) con audio, palabras que desaparecen y comprobación de recitación.', tags: ['Escrituras', 'Memorización', 'KJV', 'App Web', 'Edge-TTS'] },
-      'lilly': { title: 'Lilly Plays', status: 'Activo', description: 'Vídeos de gaming y aventuras familiares presentados por Lilly, con edición, subtítulos, episodios completos y Shorts producidos entre bastidores.', tags: ['YouTube', 'Gaming', 'Aventuras familiares', 'Minecraft', 'Roblox', 'Shorts'] },
-      'liminal': { title: 'Liminal', status: 'Archivado', description: 'Serie de comedia inspirada en el anime sobrenatural ambientada en una posada costera en el umbral entre el mundo humano y el espiritual.', tags: ['Serie Anime', 'Generado por IA', 'FLUX LoRA', 'Comedia', 'Narrativa'] },
-    },
-  },
-  hi: {
-    groups: {
-      automation: { eyebrow: 'ऑटोमेशन', title: 'पोकेमॉन गो ऑटोमेशन', description: 'कनेक्टेड फोन के लिए पुन: प्रयोज्य पायथन वर्कफ़्लो, व्यक्तिगत डिवाइस सेटिंग्स को कोड से अलग रखा गया है।' },
-      'opus-games': { eyebrow: 'Opus 4.x', title: 'Opus 4.x गेम्स', description: 'लड़ाई, रणनीति और दिलचस्प निर्णयों के इर्द-गिर्द बने ब्राउज़र गेम्स।' },
-      games: { eyebrow: 'रोब्लॉक्स', title: 'रोब्लॉक्स गेम्स और संसार', description: 'Rojo और Open Cloud के साथ मूल Luau में तैयार किए गए मल्टीप्लेयर 3D गेम्स — ओपन-वर्ल्ड एडवेंचर्स, डार्क फैंटेसी एक्शन-RPG और जीव पालन।' },
-      apps: { eyebrow: 'ऐप्स', title: 'ट्रेनिंग और पोषण टूल्स', description: 'ट्रेनिंग की प्रोग्रेस रिकॉर्ड करने और दैनिक आदतों को ट्रैक करने के लिए फिटनेस यूटिलिटीज।' },
-      church: { eyebrow: 'धर्मग्रंथ', title: 'धर्मग्रंथ और याद करने के टूल्स', description: 'धर्मग्रंथों को याद करने, स्मरण शक्ति की जांच करने और नियमित अभ्यास के लिए इंटरैक्टिव टूल्स।' },
-      video: { eyebrow: 'वीडियो', title: 'वीडियो चैनल और रचनात्मक प्रोजेक्ट्स', description: 'पारिवारिक वीडियो और कहानी श्रृंखला, प्रत्येक का अपना प्रारूप, संपादन और रिलीज शेड्यूल।' },
-    },
-    projects: {
-      'pokemon-go-automation': { title: 'पोकेमॉन गो ऑटोमेशन', status: 'ओपन सोर्स', description: 'एंड्रॉइड और आईओएस दोनों के लिए गिफ्ट भेजने, दोस्त जोड़ने, गो बैटल लीग, ट्रेड और ट्रांसफर का संपूर्ण ऑटोमेशन टूलकिट।', tags: ['पायथन', 'एंड्रॉइड + आईओएस', 'डिवाइस ऑटोमेशन', 'ADB', 'कंप्यूटर विजन'] },
-      'mma-rpg': { title: 'MMA RPG', status: 'लाइव', description: 'एरीना, ट्रेनिंग रूम और स्टैंड-अप व ग्राउंड कंट्रोल के साथ एक ब्राउज़र-आधारित फाइटिंग RPG।', tags: ['फाइटिंग', 'RPG', 'ब्राउज़र गेम', 'जावास्क्रिप्ट', 'HTML5 कैनवास'] },
-      'gridbound-realms': { title: 'ग्रिडबाउंड रियल्म्स', status: 'लाइव', description: 'ग्रिड युद्धक्षेत्र, यूनिट एक्शन और सोलो या लोकल मल्टीप्लेयर मोड के साथ एक रणनीतिक टर्न-बेस्ड ब्राउज़र गेम।', tags: ['रणनीति', 'टैक्टिक्स', 'ग्रिड', 'टर्न-बेस्ड', 'मल्टीप्लेयर'] },
-      'wild-rebellion': { title: 'वाइल्ड रिबेलियन (Wild Rebellion)', status: 'लाइव', description: 'लिली एक्सोलोटल की दुनिया में कदम रखें: एक छिपा हुआ गांव, प्यारे ड्रैगन, प्रवेश योग्य घर, क्रिस्टल टावर और आसमान में बॉबकैट द्वीप — रोब्लॉक्स पर को-ऑप एडवेंचर।', tags: ['रोब्लॉक्स', 'Luau', 'एडवेंचर', 'ओपन वर्ल्ड', 'को-ऑप RPG', 'पारिवारिक गेम'] },
-      'ironvane-chronicle': { title: 'आयरनवेन: द आयरन क्रॉनिकल', status: 'लाइव', description: '15-अध्यायों के अभियान, 15-लहर सर्वाइवल एरीना, किले की घेराबंदी और सटीक पैरी कॉम्बैट के साथ रोब्लॉक्स पर डार्क फैंटेसी एक्शन-RPG।', tags: ['रोब्लॉक्स', 'Luau', 'डार्क फैंटेसी', 'एक्शन RPG', 'कॉम्बैट', 'अभियान'] },
-      'monstrum-world': { title: 'मॉन्स्ट्रम वर्ल्ड: बैटल एकेडमी', status: 'Roblox पर', description: 'मॉन्स्टर रैंचर केयर, डिजीमोन जैसी शाखाओं वाले विकास, लड़ाई में कैप्चर और एक्टिव-टाइम बैटल्स (ATB) का रोब्लॉक्स मॉन्स्टर आरपीजी।', tags: ['रोब्लॉक्स', 'Luau', 'मॉन्स्टर ट्रेनिंग', 'रैंच RPG', 'ATB कॉम्बैट', 'टर्न-बेस्ड'] },
-      'bjj-buddy': { title: 'BJJ बडी', status: 'प्रोजेक्ट', description: 'ब्राज़ीलियन जिउ-जित्सु मैट रोल लॉग करने, तकनीकों को व्यवस्थित करने और ग्रैपलिंग प्रगति ट्रैक करने का साथी ऐप।', tags: ['BJJ', 'रिएक्ट नेटिव', 'एक्सपो', 'ट्रेनिंग लॉग', 'ग्रैपलिंग'] },
-      'nutritrack': { title: 'न्यूट्रिट्रैक (NutriTrack)', status: 'प्रोजेक्ट', description: 'भोजन रिकॉर्ड करने और कैलोरी व मैक्रोज़ को ट्रेनिंग लक्ष्यों से सीधे जोड़ने वाला न्यूट्रिशन ट्रैकर।', tags: ['पोषण', 'रिएक्ट नेटिव', 'मैक्रोज़', 'स्ट्रेंथ ट्रेनिंग', 'BJJ सिंक'] },
-      'one-peter-memory': { title: '1 पीटर मेमोरी ट्रेनर', status: 'लाइव', description: 'ऑडियो, गायब होने वाले शब्दों, पाठ जांच और शेड्यूल समीक्षा के साथ KJV धर्मग्रंथ याद करने का टूल।', tags: ['धर्मग्रंथ', 'याद करना', 'KJV', 'वेब ऐप', 'Edge-TTS'] },
-      'lilly': { title: 'लिली प्लेज़ (Lilly Plays)', status: 'सक्रिय', description: 'लिली द्वारा प्रस्तुत गेमिंग और पारिवारिक रोमांचक वीडियो, संपादन, सबटाइटल और शॉर्ट्स के साथ।', tags: ['यूट्यूब', 'गेमिंग', 'पारिवारिक एडवेंचर', 'माइनक्राफ्ट', 'रोब्लॉक्स', 'शॉर्ट्स'] },
-      'liminal': { title: 'लिमिनल (Liminal)', status: 'संग्रहीत', description: 'मानव दुनिया और आत्मा लोक की सीमा पर स्थित एक तटीय इन पर आधारित अलौकिक एनीमे-कॉमेडी श्रृंखला।', tags: ['एनीमे श्रृंखला', 'AI निर्मित', 'FLUX LoRA', 'कॉमेडी', 'कहानी'] },
-    },
-  },
-  pt: {
-    groups: {
-      automation: { eyebrow: 'Automação', title: 'Automação do Pokémon GO', description: 'Fluxos de trabalho reutilizáveis em Python para celulares conectados, com configurações particulares de dispositivos fora do código-fonte.' },
-      'opus-games': { eyebrow: 'Opus 4.x', title: 'Jogos do Opus 4.x', description: 'Jogos de navegador focados em combate, táticas e escolhas dinâmicas a cada rodada.' },
-      games: { eyebrow: 'Roblox', title: 'Jogos e mundos no Roblox', description: 'Jogos 3D multijogador desenvolvidos em Luau nativo com Rojo e Open Cloud — de aventuras familiares em mundo aberto a RPGs de ação e criação de criaturas.' },
-      apps: { eyebrow: 'Aplicativos', title: 'Ferramentas de treino e nutrição', description: 'Utilitários fitness para registrar treinos e manter hábitos diários em evidência.' },
-      church: { eyebrow: 'Escrituras', title: 'Memorização das Escrituras', description: 'Ferramentas para praticar passagens bíblicas, testar a memória e revisar periodicamente.' },
-      video: { eyebrow: 'Vídeo', title: 'Canais de vídeo e projetos criativos', description: 'Vídeos em família e séries com narrativa própria, edição refinada e cronograma constante.' },
-    },
-    projects: {
-      'pokemon-go-automation': { title: 'Automação Pokémon GO', status: 'Código aberto', description: 'Envio de presentes, pedidos de amizade, Liga de Batalha GO, trocas, transferências e alimentação de frutas em um kit documentado para Android e iOS.', tags: ['Python', 'Android + iOS', 'Automação', 'ADB', 'Visão Computacional'] },
-      'mma-rpg': { title: 'MMA RPG', status: 'Disponível', description: 'RPG de luta no navegador com arena, sala de musculação e controles para combate em pé e no chão.', tags: ['Luta', 'RPG', 'Jogo de navegador', 'JavaScript', 'HTML5 Canvas'] },
-      'gridbound-realms': { title: 'Gridbound Realms', status: 'Disponível', description: 'Jogo tático por turnos em tabuleiro de grade, com ações de esquadrão e modos solo ou multijogador local.', tags: ['Estratégia', 'Tática', 'Grade', 'Por turnos', 'Multijogador'] },
-      'wild-rebellion': { title: 'Wild Rebellion', status: 'Disponível', description: 'Entre no mundo de Lilly Axolotl: uma vila secreta, dragões amigáveis, casas exploráveis, torres de cristal e a Ilha Bobcat no céu — feito para jogar em equipe no Roblox.', tags: ['Roblox', 'Luau', 'Aventura', 'Mundo aberto', 'RPG cooperativo', 'Jogos em família'] },
-      'ironvane-chronicle': { title: 'Ironvane: The Iron Chronicle', status: 'Disponível', description: 'Um RPG de ação e fantasia sombria no Roblox com campanha em 15 capítulos, arena de sobrevivência em 15 ondas, cerco a fortalezas e combate com parry preciso.', tags: ['Roblox', 'Luau', 'Dark Fantasy', 'RPG de ação', 'Combate', 'Campanha'] },
-      'monstrum-world': { title: 'Monstrum World: Battle Academy', status: 'No Roblox', description: 'RPG de criação de monstros no Roblox combinando cuidados estilo Monster Rancher com evoluções ramificadas estilo Digimon, captura em batalha e combate Active-Time (ATB).', tags: ['Roblox', 'Luau', 'Doma de monstros', 'RPG de rancho', 'Combate ATB', 'Por turnos'] },
-      'bjj-buddy': { title: 'BJJ Buddy', status: 'Projeto', description: 'Companheiro de Brazilian Jiu-Jitsu para registrar rolas, organizar técnicas e acompanhar o progresso no tatame.', tags: ['BJJ', 'React Native', 'Expo', 'Diário de treino', 'Grappling'] },
-      'nutritrack': { title: 'NutriTrack', status: 'Projeto', description: 'Monitor nutricional para registrar refeições e alinhar ingestão de calorias e macros aos objetivos de treino de força e jiu-jitsu.', tags: ['Nutrição', 'React Native', 'Macros', 'Musculação', 'Sincronização BJJ'] },
-      'one-peter-memory': { title: 'Treinador de Memória de 1 Pedro', status: 'Disponível', description: 'Treinador de memorização bíblica KJV com narração em áudio, palavras que somem e verificação automática de recitação.', tags: ['Escrituras', 'Memorização', 'KJV', 'Web App', 'Edge-TTS'] },
-      'lilly': { title: 'Lilly Plays', status: 'Ativo', description: 'Vídeos de jogos e aventuras em família apresentados por Lilly, com edição, legendas, episódios completos e Shorts dos bastidores.', tags: ['YouTube', 'Jogos', 'Aventuras em família', 'Minecraft', 'Roblox', 'Shorts'] },
-      'liminal': { title: 'Liminal', status: 'Arquivado', description: 'Série de comédia sobrenatural inspirada em anime ambientada em uma pousada costeira no limiar entre o mundo humano e espiritual.', tags: ['Série Anime', 'Gerado por IA', 'FLUX LoRA', 'Comédia', 'Narrativa'] },
-    },
-  },
-};
-
-export function getLocalizedProjectGroups(lang = 'en') {
-  if (lang === 'en' || !PROJECT_TRANSLATIONS[lang]) {
-    return projectGroups;
-  }
-
-  const localeData = PROJECT_TRANSLATIONS[lang];
-  return projectGroups.map((group) => {
-    const groupTrans = localeData.groups[group.id] || {};
-    const translatedProjects = group.projects.map((project) => {
-      const projTrans = localeData.projects[project.slug] || {};
-      return {
-        ...project,
-        title: projTrans.title || project.title,
-        status: projTrans.status || project.status,
-        description: projTrans.description || project.description,
-        tags: projTrans.tags || project.tags,
-      };
-    });
-
-    return {
-      ...group,
-      eyebrow: groupTrans.eyebrow || group.eyebrow,
-      title: groupTrans.title || group.title,
-      description: groupTrans.description || group.description,
-      projects: translatedProjects,
-    };
-  });
-}
-
-export function getLocalizedProjects(lang = 'en') {
-  return getLocalizedProjectGroups(lang).flatMap((group) =>
-    group.projects.map((project) => ({ ...project, group: group.eyebrow }))
-  );
-}

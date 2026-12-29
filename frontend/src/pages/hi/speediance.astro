@@ -1,4 +1,5 @@
 ---
+import LaunchTrainingApp from '../../components/projects/LaunchTrainingApp.astro';
 import Layout from '../../layouts/Layout.astro';
 import { getSpeedianceData } from '../../data/speediance.js';
 import { weightFacts } from '../../data/personalFacts.js';
@@ -105,7 +106,7 @@ const donutJSON = JSON.stringify(donutData);
     "url": "https://tobyonfitnesstech.com/speediance"
   }}
 >
-  <main class="min-h-screen bg-neutral-950 text-white">
+  <div class="min-h-screen bg-neutral-950 text-white">
 
     {/* ── Hero ──────────────────────────────────────────────────────────────── */}
     <section data-page-intro id="hero" class="pt-6 pb-6 md:pt-8 md:pb-8 relative overflow-hidden">
@@ -126,6 +127,7 @@ const donutJSON = JSON.stringify(donutData);
             188 lbs से लिफ्टिंग करते हुए फिर {latestWeightRounded} lbs तक पहुँचा (आख़िरी माप, {latestWeightDate})। हर सेशन लॉग किया गया, हर PR ट्रैक किया गया।
           </p>
           <div class="flex flex-wrap gap-4">
+            <LaunchTrainingApp app="open-gm" />
             <a
               href="https://www.speediance.com"
               target="_blank"
@@ -261,7 +263,7 @@ const donutJSON = JSON.stringify(donutData);
       <div class="container mx-auto px-4">
         <div class="flex items-center justify-between mb-6">
           <div>
-            <h2 class="text-2xl font-bold mb-1">हाल के वर्कआउट</h2>
+            <h2 id="speediance-workouts-title" class="text-2xl font-bold mb-1">हाल के वर्कआउट</h2>
             <p class="text-neutral-400 text-sm">स्पीडिएंस के पिछले 20 सेशन</p>
           </div>
           <a
@@ -274,7 +276,7 @@ const donutJSON = JSON.stringify(donutData);
         </div>
 
         {/* Desktop table */}
-        <div class="hidden md:block overflow-x-auto">
+        <div class="hidden md:block overflow-x-auto" tabindex="0" role="region" aria-labelledby="speediance-workouts-title">
           <table class="w-full text-sm">
             <thead>
               <tr class="border-b border-neutral-800 text-left">
@@ -340,7 +342,7 @@ const donutJSON = JSON.stringify(donutData);
       <div class="container mx-auto px-4 max-w-5xl">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <h2 class="text-2xl font-bold text-white">वर्कआउट आवृत्ति</h2>
+            <h2 id="speediance-frequency-title" class="text-2xl font-bold text-white">वर्कआउट आवृत्ति</h2>
             <p class="text-neutral-400 text-sm mt-1">पिछले 52 सप्ताह</p>
           </div>
           <div class="flex gap-6 text-sm">
@@ -356,7 +358,7 @@ const donutJSON = JSON.stringify(donutData);
         </div>
 
         {/* Month labels */}
-        <div class="overflow-x-auto pb-2">
+        <div class="overflow-x-auto pb-2" tabindex="0" role="region" aria-labelledby="speediance-frequency-title">
           <div style={`display:grid;grid-template-columns:repeat(${weeks.length},minmax(0,1fr));min-width:${weeks.length * 14}px`} class="mb-1">
             {weeks.map((_, colIdx) => {
               const label = monthLabels.find(m => m.col === colIdx);
@@ -422,7 +424,7 @@ const donutJSON = JSON.stringify(donutData);
       </div>
     </section>
 
-  </main>
+  </div>
 </Layout>
 
 {/* ── Pass data to client ───────────────────────────────────────────────────── */}

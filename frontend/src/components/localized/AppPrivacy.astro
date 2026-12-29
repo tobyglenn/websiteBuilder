@@ -1,0 +1,162 @@
+---
+type Lang = 'en' | 'de' | 'es' | 'hi' | 'pt';
+interface Props {
+  lang: Lang;
+}
+
+const COPY = {
+  en: {
+    heading: 'Apps and browser games',
+    intro: 'The three web apps below do not load analytics or session replay scripts. Project guides and other pages on this site may use them. Hosting providers receive your IP address and basic request details when they deliver a page.',
+    bjj: [
+      'This browser keeps a separate journal for guests and for each account. Sign-in is optional. Firebase Authentication processes your email, account ID, sign-in method and technical data such as your IP address.',
+      'After verifying your email, you can enable sync on each device. Only training sessions sync to Google Cloud Firestore. They can include dates, duration, partner names, notes, techniques and submissions. Measurements, goals and reflections stay local.',
+      'Turning off sync leaves cloud copies in place. To delete a session across devices, remove it with sync on and wait for “Synced”. A deletion marker prevents older copies from coming back.',
+      'The technique library loads thumbnails from i.ytimg.com. Pressing play loads the YouTube player from youtube-nocookie.com. YouTube receives technical details about these requests.',
+    ],
+    nutrition: [
+      'NutriTrack keeps your diary, recipes and goals on your device using IndexedDB in the browser or SQLite on iOS and Android. It has no cloud sync. You can export or restore a backup and import a BJJ Buddy training summary locally.',
+      'When you request a branded food or barcode lookup, Open Food Facts receives your search terms or barcode and connection details. Camera images stay on your device.',
+    ],
+    gym: [
+      'Sample workouts and the planner work without an account. If you sign in, this site’s Cloudflare Worker receives your Speediance email and password, selected region and time zone over HTTPS. It forwards the sign-in to Speediance’s Global or EU service. Cloudflare uses your IP address to limit requests. The Worker does not store passwords or training history.',
+      'On request, the web app reads your workout history, calendar, saved workouts, exercises, courses and programs. It cannot change your account or control your Gym Monster. Speediance applies its own retention policies.',
+      'The tab holds your encrypted session token, training data and draft in memory. The token expires within 30 minutes. Signing out, reloading or closing the tab clears its copy. Download a draft before leaving if you want to keep it.',
+    ],
+    games: 'Browser games',
+    saves: 'MMA RPG and Gridbound Realms save progress in this browser profile on this device. These saves do not automatically follow you to a different browser or device.',
+    cleanup: 'Before clearing site data',
+    caution: 'Back up any records you want to keep. Clearing data for this domain can erase local journals and game saves together. Remove cloud records, downloaded files and imported calendar events separately. On a shared device, use your own browser profile and sign out when you finish.',
+  },
+  de: {
+    heading: 'Apps und Browserspiele',
+    intro: 'Die drei folgenden Web-Apps laden keine Skripte zur Nutzungsanalyse oder Sitzungsaufzeichnung. Projektanleitungen und andere Seiten dieser Website können solche Skripte verwenden. Beim Abruf einer Seite erhalten die Hostinganbieter deine IP-Adresse und grundlegende Angaben zur Anfrage.',
+    bjj: [
+      'Dieser Browser führt getrennte Tagebücher für Gäste und für jedes Konto. Die Anmeldung ist freiwillig. Firebase Authentication verarbeitet dabei deine E-Mail-Adresse, deine Konto-ID, die Anmeldemethode und technische Daten wie deine IP-Adresse.',
+      'Nach der Bestätigung deiner E-Mail-Adresse kannst du die Synchronisierung auf jedem Gerät einzeln aktivieren. Nur Trainingseinheiten werden mit Google Cloud Firestore synchronisiert. Dazu können Datum, Dauer, Namen von Trainingspartnern, Notizen, Techniken und Aufgabegriffe gehören. Messwerte, Ziele und persönliche Rückblicke bleiben lokal.',
+      'Beim Abschalten der Synchronisierung bleiben die Kopien in der Cloud erhalten. Um eine Einheit auf allen Geräten zu löschen, lösche sie bei aktiver Synchronisierung und warte auf die Anzeige „Synced“. Eine Löschmarkierung verhindert, dass alte Kopien wiederhergestellt werden.',
+      'Die Technikbibliothek lädt Vorschaubilder von i.ytimg.com. Erst wenn du die Wiedergabe startest, lädt der YouTube-Player von youtube-nocookie.com. YouTube erhält technische Angaben zu diesen Anfragen.',
+    ],
+    nutrition: [
+      'NutriTrack speichert dein Tagebuch, deine Rezepte und deine Ziele auf dem Gerät. Im Browser nutzt die App dafür IndexedDB, unter iOS und Android SQLite. Es gibt keine Cloud-Synchronisierung. Du kannst lokal Sicherungskopien exportieren oder wiederherstellen und eine Trainingsübersicht aus BJJ Buddy importieren.',
+      'Wenn du eine Suche nach einem Markenprodukt oder Barcode startest, erhält Open Food Facts deine Suchbegriffe oder den Barcode sowie Verbindungsdaten. Die Kamerabilder bleiben auf deinem Gerät.',
+    ],
+    gym: [
+      'Beispieltrainings und den Planer kannst du ohne Konto nutzen. Bei der Anmeldung erhält der Cloudflare Worker dieser Website über HTTPS deine Speediance-E-Mail-Adresse, dein Passwort, die gewählte Region und deine Zeitzone. Er leitet die Anmeldung an den globalen oder europäischen Dienst von Speediance weiter. Cloudflare nutzt deine IP-Adresse, um die Anzahl der Anfragen zu begrenzen. Der Worker speichert weder Passwörter noch Trainingsverläufe.',
+      'Auf Wunsch ruft die Web-App deinen Trainingsverlauf, deinen Kalender, gespeicherte Trainingseinheiten, Übungen, Kurse und Programme ab. Sie kann dein Konto nicht ändern und deinen Gym Monster nicht steuern. Für Speediance gelten die eigenen Aufbewahrungsregeln des Anbieters.',
+      'Der Tab hält das verschlüsselte Sitzungstoken, deine Trainingsdaten und deinen Entwurf im Arbeitsspeicher. Das Token läuft spätestens nach 30 Minuten ab. Beim Abmelden, Neuladen oder Schließen des Tabs wird die Kopie im Tab gelöscht. Lade deinen Entwurf vorher herunter, wenn du ihn behalten möchtest.',
+    ],
+    games: 'Browserspiele',
+    saves: 'MMA RPG und Gridbound Realms speichern deinen Fortschritt im aktuellen Browserprofil auf diesem Gerät. Die Spielstände werden nicht automatisch auf andere Browser oder Geräte übertragen.',
+    cleanup: 'Bevor du Websitedaten löschst',
+    caution: 'Sichere zuerst alle Einträge, die du behalten möchtest. Wenn du die Daten dieser Domain löschst, können lokale Tagebücher und Spielstände gemeinsam verloren gehen. Lösche Cloud-Einträge, heruntergeladene Dateien und importierte Kalendereinträge separat. Verwende auf gemeinsam genutzten Geräten dein eigenes Browserprofil und melde dich anschließend ab.',
+  },
+  es: {
+    heading: 'Aplicaciones y juegos de navegador',
+    intro: 'Las tres aplicaciones web que se describen aquí no cargan scripts de análisis ni de grabación de sesiones. Las guías de los proyectos y otras páginas del sitio pueden utilizarlos. Los proveedores de alojamiento reciben tu dirección IP y datos básicos de la solicitud al servir una página.',
+    bjj: [
+      'Este navegador guarda un diario de invitado y un diario independiente para cada cuenta. Iniciar sesión es opcional. Firebase Authentication procesa tu correo electrónico, el identificador de tu cuenta, el método de inicio de sesión y datos técnicos como tu dirección IP.',
+      'Tras verificar tu correo, puedes activar la sincronización en cada dispositivo. Solo se sincronizan con Google Cloud Firestore las sesiones de entrenamiento. Pueden incluir fechas, duración, nombres de compañeros, notas, técnicas y sumisiones. Las mediciones, los objetivos y las reflexiones se guardan en el dispositivo.',
+      'Desactivar la sincronización conserva las copias en la nube. Para eliminar una sesión de todos los dispositivos, bórrala con la sincronización activa y espera a que aparezca «Synced». Una marca de eliminación evita que se recuperen copias antiguas.',
+      'La biblioteca de técnicas carga miniaturas desde i.ytimg.com. Al pulsar el botón de reproducción, se carga el reproductor de YouTube desde youtube-nocookie.com. YouTube recibe datos técnicos sobre estas solicitudes.',
+    ],
+    nutrition: [
+      'NutriTrack guarda tu diario, tus recetas y tus objetivos en el dispositivo. Usa IndexedDB en el navegador y SQLite en iOS y Android. No hay sincronización en la nube. Puedes exportar o restaurar copias de seguridad e importar un resumen de entrenamientos de BJJ Buddy de forma local.',
+      'Cuando solicitas una búsqueda de alimentos de marca o de un código de barras, Open Food Facts recibe los términos de búsqueda o el código y los datos de conexión. Las imágenes de la cámara se quedan en tu dispositivo.',
+    ],
+    gym: [
+      'Puedes consultar los entrenamientos de ejemplo y usar el planificador sin una cuenta. Si inicias sesión, el Worker de Cloudflare de este sitio recibe por HTTPS tu correo y contraseña de Speediance, la región elegida y tu zona horaria. Envía la solicitud de acceso al servicio global o europeo de Speediance. Cloudflare usa tu dirección IP para limitar el número de solicitudes. El Worker no guarda contraseñas ni historiales de entrenamiento.',
+      'Cuando lo solicitas, la aplicación web consulta tu historial, calendario, entrenamientos guardados, ejercicios, cursos y programas. No puede modificar tu cuenta ni controlar tu Gym Monster. Speediance aplica sus propias políticas de conservación de datos.',
+      'La pestaña mantiene en memoria el token de sesión cifrado, los datos de entrenamiento y el borrador. El token caduca en un máximo de 30 minutos. La copia de la pestaña se borra al cerrar la sesión, recargar la página o cerrar la pestaña. Descarga el borrador antes de salir si quieres conservarlo.',
+    ],
+    games: 'Juegos de navegador',
+    saves: 'MMA RPG y Gridbound Realms guardan tu progreso en el perfil de este navegador y en este dispositivo. Las partidas no se transfieren automáticamente a otro navegador o dispositivo.',
+    cleanup: 'Antes de borrar los datos del sitio',
+    caution: 'Haz una copia de los registros que quieras conservar. Borrar los datos de este dominio puede eliminar a la vez los diarios locales y las partidas guardadas. Elimina por separado los registros en la nube, los archivos descargados y los eventos importados al calendario. Si compartes el dispositivo, usa tu propio perfil de navegador y cierra la sesión al terminar.',
+  },
+  hi: {
+    heading: 'ऐप और ब्राउज़र गेम',
+    intro: 'नीचे दिए गए तीनों वेब ऐप में उपयोग का विश्लेषण करने या सत्र रिकॉर्ड करने वाली स्क्रिप्ट लोड नहीं होतीं। प्रोजेक्ट गाइड और साइट के दूसरे पन्नों पर इनका इस्तेमाल हो सकता है। पन्ना लोड करते समय होस्टिंग कंपनियों को आपका आईपी पता और अनुरोध की बुनियादी जानकारी मिलती है।',
+    bjj: [
+      'इस ब्राउज़र में मेहमानों के लिए एक डायरी और हर खाते के लिए अलग डायरी होती है। साइन इन करना आपकी इच्छा पर निर्भर है। साइन इन करने पर Firebase Authentication आपके ईमेल पते, खाता आईडी, साइन इन करने के तरीके और आईपी पते जैसी तकनीकी जानकारी का इस्तेमाल करता है।',
+      'ईमेल की पुष्टि करने के बाद आप हर डिवाइस पर सिंक चालू कर सकते हैं। Google Cloud Firestore के साथ सिर्फ़ ट्रेनिंग सत्र सिंक होते हैं। इनमें तारीख, अवधि, ट्रेनिंग साथियों के नाम, नोट्स, तकनीकें और सबमिशन शामिल हो सकते हैं। आपके माप, लक्ष्य और निजी विचार डिवाइस पर ही रहते हैं।',
+      'सिंक बंद करने पर क्लाउड में रखी प्रतियाँ नहीं मिटतीं। किसी सत्र को सभी डिवाइस से हटाने के लिए सिंक चालू रखते हुए उसे मिटाएँ और “Synced” दिखने तक इंतज़ार करें। सत्र मिटाने का संकेत सहेजा जाता है ताकि पुरानी प्रतियाँ वापस न आ जाएँ।',
+      'तकनीकों की लाइब्रेरी में छोटे पूर्वावलोकन चित्र i.ytimg.com से लोड होते हैं। वीडियो चलाने पर ही youtube-nocookie.com से YouTube प्लेयर लोड होता है। इन अनुरोधों की तकनीकी जानकारी YouTube को मिलती है।',
+    ],
+    nutrition: [
+      'NutriTrack आपकी डायरी, रेसिपी और लक्ष्य आपके डिवाइस पर सहेजता है। इसके लिए ब्राउज़र में IndexedDB और iOS व Android पर SQLite का इस्तेमाल होता है। क्लाउड सिंक की सुविधा नहीं है। आप अपने डिवाइस पर बैकअप बना सकते हैं, उससे डेटा वापस ला सकते हैं और BJJ Buddy से ट्रेनिंग का सारांश इम्पोर्ट कर सकते हैं।',
+      'जब आप किसी ब्रांड के खाद्य उत्पाद या बारकोड की ऑनलाइन खोज करते हैं, तो Open Food Facts को आपके खोज शब्द या बारकोड के साथ कनेक्शन की जानकारी मिलती है। कैमरे की तस्वीरें आपके डिवाइस पर ही रहती हैं।',
+    ],
+    gym: [
+      'आप बिना खाते के नमूना वर्कआउट देख सकते हैं और ट्रेनिंग की योजना बना सकते हैं। साइन इन करने पर इस साइट के Cloudflare Worker को HTTPS के ज़रिए आपका Speediance ईमेल पता और पासवर्ड, चुना हुआ क्षेत्र और समय क्षेत्र मिलता है। वह साइन इन का अनुरोध Speediance की ग्लोबल या यूरोपीय सेवा को भेजता है। Cloudflare अनुरोधों की संख्या सीमित करने के लिए आपका आईपी पता इस्तेमाल करता है। Worker पासवर्ड या ट्रेनिंग का इतिहास सहेजकर नहीं रखता।',
+      'आपके अनुरोध पर वेब ऐप आपकी ट्रेनिंग का इतिहास, कैलेंडर, सहेजे गए वर्कआउट, व्यायाम, कोर्स और प्रोग्राम पढ़ता है। यह आपके खाते में बदलाव नहीं कर सकता और न ही Gym Monster को नियंत्रित कर सकता है। डेटा रखने की अवधि के लिए Speediance की अपनी नीतियाँ लागू होती हैं।',
+      'इस टैब की मेमोरी में आपका एन्क्रिप्ट किया हुआ सत्र टोकन, ट्रेनिंग का डेटा और योजना का मसौदा रहता है। टोकन अधिकतम 30 मिनट तक मान्य रहता है। साइन आउट करने, पन्ना फिर से लोड करने या टैब बंद करने पर टैब में रखी प्रति मिट जाती है। मसौदा रखना हो तो पहले उसे डाउनलोड कर लें।',
+    ],
+    games: 'ब्राउज़र गेम',
+    saves: 'MMA RPG और Gridbound Realms में आपकी प्रगति इसी डिवाइस पर इस ब्राउज़र की प्रोफ़ाइल में सहेजी जाती है। यह अपने आप किसी दूसरे ब्राउज़र या डिवाइस पर नहीं पहुँचती।',
+    cleanup: 'साइट का डेटा मिटाने से पहले',
+    caution: 'जो रिकॉर्ड आप रखना चाहते हैं उनका बैकअप बना लें। इस डोमेन का डेटा मिटाने पर डिवाइस पर सहेजी गई डायरियाँ और गेम की प्रगति एक साथ मिट सकती हैं। क्लाउड के रिकॉर्ड, डाउनलोड की गई फ़ाइलें और कैलेंडर में इम्पोर्ट किए गए इवेंट अलग से हटाएँ। साझा डिवाइस पर अपनी ब्राउज़र प्रोफ़ाइल इस्तेमाल करें और काम पूरा होने पर साइन आउट करें।',
+  },
+  pt: {
+    heading: 'Aplicativos e jogos de navegador',
+    intro: 'Os três aplicativos web abaixo não carregam scripts de análise de uso ou gravação de sessões. Os guias dos projetos e outras páginas do site podem usá-los. Ao exibir uma página, os provedores de hospedagem recebem seu endereço IP e informações básicas sobre a solicitação.',
+    bjj: [
+      'Este navegador mantém um diário de visitante e um diário separado para cada conta. O login é opcional. O Firebase Authentication processa seu e-mail, o identificador da conta, o método de login e dados técnicos como o endereço IP.',
+      'Depois de verificar seu e-mail, você pode ativar a sincronização em cada dispositivo. Apenas as sessões de treino são sincronizadas com o Google Cloud Firestore. Elas podem incluir datas, duração, nomes dos parceiros, anotações, técnicas e finalizações. Medidas, metas e reflexões ficam no dispositivo.',
+      'Desativar a sincronização mantém as cópias na nuvem. Para excluir uma sessão de todos os dispositivos, apague-a com a sincronização ativa e aguarde a indicação “Synced”. Um marcador de exclusão impede que cópias antigas sejam restauradas.',
+      'A biblioteca de técnicas carrega miniaturas de i.ytimg.com. O player do YouTube só é carregado de youtube-nocookie.com quando você inicia a reprodução. O YouTube recebe informações técnicas sobre essas solicitações.',
+    ],
+    nutrition: [
+      'O NutriTrack guarda seu diário, suas receitas e suas metas no dispositivo. Ele usa IndexedDB no navegador e SQLite no iOS e no Android. Não há sincronização na nuvem. Você pode exportar ou restaurar um backup e importar um resumo de treinos do BJJ Buddy no próprio dispositivo.',
+      'Quando você solicita uma busca por um alimento de marca ou código de barras, o Open Food Facts recebe os termos da busca ou o código e os dados da conexão. As imagens da câmera ficam no seu dispositivo.',
+    ],
+    gym: [
+      'Você pode ver treinos de exemplo e usar o planejador sem uma conta. Quando você faz login, o Worker da Cloudflare deste site recebe por HTTPS seu e-mail e senha da Speediance, a região escolhida e seu fuso horário. Ele encaminha a solicitação de login ao serviço global ou europeu da Speediance. A Cloudflare usa seu endereço IP para limitar o número de solicitações. O Worker não guarda senhas nem históricos de treino.',
+      'A seu pedido, o aplicativo web consulta seu histórico de treinos, calendário, treinos salvos, exercícios, cursos e programas. Ele não pode modificar sua conta nem controlar o Gym Monster. A Speediance aplica suas próprias políticas de retenção de dados.',
+      'A aba mantém na memória o token de sessão criptografado, os dados de treino e o rascunho. O token expira em até 30 minutos. Sair da conta, recarregar a página ou fechar a aba apaga a cópia da aba. Baixe o rascunho antes de sair se quiser guardá-lo.',
+    ],
+    games: 'Jogos de navegador',
+    saves: 'MMA RPG e Gridbound Realms salvam seu progresso no perfil deste navegador, neste dispositivo. Os dados salvos não são transferidos automaticamente para outro navegador ou dispositivo.',
+    cleanup: 'Antes de limpar os dados do site',
+    caution: 'Faça uma cópia dos registros que deseja manter. Limpar os dados deste domínio pode apagar de uma vez os diários locais e o progresso nos jogos. Remova separadamente os registros na nuvem, os arquivos baixados e os eventos importados para o calendário. Em dispositivos compartilhados, use seu próprio perfil de navegador e saia da conta ao terminar.',
+  },
+} satisfies Record<Lang, {
+  heading: string;
+  intro: string;
+  bjj: string[];
+  nutrition: string[];
+  gym: string[];
+  games: string;
+  saves: string;
+  cleanup: string;
+  caution: string;
+}>;
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+const sections = [
+  { id: 'bjj-buddy', title: 'BJJ Buddy', paragraphs: copy.bjj },
+  { id: 'nutritrack', title: 'NutriTrack', paragraphs: copy.nutrition },
+  { id: 'open-gm', title: 'Open GM Web', paragraphs: copy.gym },
+  { id: 'games', title: copy.games, paragraphs: [copy.saves] },
+  { id: 'clear-data', title: copy.cleanup, paragraphs: [copy.caution] },
+];
+---
+
+<section id="apps" aria-labelledby="apps-title" class="scroll-mt-24 rounded-xl border border-neutral-800 bg-neutral-900/40 p-6 md:p-8">
+  <h2 id="apps-title" class="text-2xl font-bold text-white">5. {copy.heading}</h2>
+  <p class="mt-4">{copy.intro}</p>
+  <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+    {sections.map(({ id, title }) => (
+      <li>
+        <a href={`#${id}`} class="inline-block py-2 text-blue-400 underline underline-offset-4">{title}</a>
+      </li>
+    ))}
+  </ul>
+  {sections.map(({ id, title, paragraphs }) => (
+    <section class="mt-6 border-t border-neutral-800 pt-5">
+      <h3 id={id} class="scroll-mt-24 text-xl font-semibold text-white">{title}</h3>
+      {paragraphs.map(text => <p class="mt-3">{text}</p>)}
+    </section>
+  ))}
+</section>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -131,7 +131,8 @@ test('CLI isolates private input, atomically outputs a checkable summary, and ne
 
 
 test('the exact local DGX data-lake path is allowed only while untracked and without remotes', async t => {
-  const home = await mkdtemp(join(tmpdir(), 'whoop-home-tests-'));
+  // The guard requires the exact physical path. macOS can alias /private/var as /var.
+  const home = await realpath(await mkdtemp(join(tmpdir(), 'whoop-home-tests-')));
   t.after(() => rm(home, { recursive: true, force: true }));
   const lake = join(home, 'clawd/data');
   await mkdir(lake, { recursive: true });

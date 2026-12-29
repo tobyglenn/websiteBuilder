@@ -1,16 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import AppPrivacy from '../../components/localized/AppPrivacy.astro';
 
-const updated = '2026-10-14';
+const updated = '2026-12-29';
 
 const privacySchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  '@id': 'https://tobyonfitnesstech.com/privacy#webpage',
+  '@id': 'https://tobyonfitnesstech.com/hi/privacy/#webpage',
   name: 'गोपनीयता नीति | Toby on Fitness Tech',
   description:
-    'Toby on Fitness Tech की गोपनीयता नीति, जिसमें wearable डेटा स्रोत, automation workflows, और डेटा का उपयोग व संग्रहण कैसे किया जाता है, शामिल है।',
-  url: 'https://tobyonfitnesstech.com/privacy',
+    'जानें कि Toby On Fitness Tech पर BJJ Buddy, NutriTrack, Open GM Web और ब्राउज़र गेम में आपका डेटा कैसे संभाला जाता है। साइट के विश्लेषण और टोबी की फिटनेस रिपोर्ट की जानकारी भी यहाँ है।',
+  url: 'https://tobyonfitnesstech.com/hi/privacy/',
+  dateModified: updated,
   inLanguage: 'hi',
   isPartOf: {
     '@id': 'https://tobyonfitnesstech.com/#website',
@@ -26,7 +28,7 @@ const privacySchema = {
 
 <Layout
   title="गोपनीयता नीति | Toby on Fitness Tech"
-  description="जानें कि TobyOnFitnessTech WHOOP, Garmin, 8Sleep, Speediance, और AI workflows के डेटा को फिटनेस ट्रैकिंग और AI-संचालित रिपोर्टिंग के लिए कैसे संभालता है।"
+  description={privacySchema.description}
   jsonLd={privacySchema}
 >
   <section data-page-intro class="bg-neutral-950 text-white border-b border-neutral-800">
@@ -34,10 +36,12 @@ const privacySchema = {
       <p class="text-blue-400 font-semibold uppercase tracking-wider text-sm">कानूनी</p>
       <h1 data-page-title class="mt-3 text-4xl md:text-5xl font-bold">गोपनीयता नीति</h1>
       <p class="mt-4 text-neutral-400 max-w-3xl">
-        TobyOnFitnessTech वास्तविक दुनिया के फिटनेस प्रशिक्षण, wearable डेटा, और automation workflows का दस्तावेज़ीकरण करता है।
-        यह नीति बताती है कि कौन-सा डेटा उपयोग किया जाता है, उसे कैसे संसाधित किया जाता है, और उसकी सुरक्षा कैसे की जाती है।
+        जानें कि आपके डिवाइस पर क्या रहता है, डेटा कब किसी दूसरी सेवा को भेजा जाता है और आप अपने रिकॉर्ड कैसे संभाल सकते हैं।
       </p>
-      <p class="mt-3 text-sm text-neutral-500">अंतिम अपडेट: {updated}</p>
+      <p class="mt-3 text-sm text-neutral-400">अंतिम अपडेट: <time datetime={updated}>29 दिसंबर 2026</time></p>
+      <a class="mt-3 inline-block py-2 text-blue-400 underline underline-offset-4" href="#apps">
+        ऐप और ब्राउज़र गेम के बारे में पढ़ें
+      </a>
     </div>
   </section>
 
@@ -54,8 +58,8 @@ const privacySchema = {
       </section>
 
       <section class="rounded-xl border border-neutral-800 bg-neutral-900/40 p-6 md:p-8">
-        <h2 class="text-2xl font-bold text-white">2. हम कौन-सा डेटा एकत्र करते हैं</h2>
-        <p class="mt-4">डेटा में जुड़े हुए tools और services से निम्नलिखित श्रेणियाँ शामिल हो सकती हैं:</p>
+        <h2 class="text-2xl font-bold text-white">2. टोबी का फिटनेस डेटा</h2>
+        <p class="mt-4">टोबी अपनी ट्रेनिंग रिपोर्ट तैयार करने के लिए नीचे दिए गए स्रोतों का उपयोग करते हैं। इस साइट के वेब ऐप इस्तेमाल करने पर आपके रिकॉर्ड इन रिपोर्टों में शामिल नहीं होते।</p>
         <ul class="mt-4 space-y-3 list-disc pl-6 marker:text-blue-400">
           <li>
             <span class="font-semibold text-white">WHOOP:</span> recovery scores, strain, sleep metrics,
@@ -81,7 +85,7 @@ const privacySchema = {
       </section>
 
       <section class="rounded-xl border border-neutral-800 bg-neutral-900/40 p-6 md:p-8">
-        <h2 class="text-2xl font-bold text-white">3. डेटा का उपयोग कैसे किया जाता है</h2>
+        <h2 class="text-2xl font-bold text-white">3. टोबी अपने फिटनेस डेटा का उपयोग कैसे करते हैं</h2>
         <p class="mt-4">एकत्र किया गया डेटा निम्नलिखित उद्देश्यों के लिए उपयोग किया जाता है:</p>
         <ul class="mt-4 space-y-3 list-disc pl-6 marker:text-blue-400">
           <li>व्यक्तिगत फिटनेस ट्रैकिंग और दीर्घकालिक रुझान विश्लेषण।</li>
@@ -92,7 +96,7 @@ const privacySchema = {
       </section>
 
       <section class="rounded-xl border border-neutral-800 bg-neutral-900/40 p-6 md:p-8">
-        <h2 class="text-2xl font-bold text-white">4. डेटा संग्रहण और प्रतिधारण</h2>
+        <h2 class="text-2xl font-bold text-white">4. टोबी अपने फिटनेस रिकॉर्ड कैसे सहेजते हैं</h2>
         <p class="mt-4">
           डेटा स्थानीय प्रणालियों (जिसमें व्यक्तिगत logs और project files शामिल हैं) तथा चुनी हुई
           cloud services में संग्रहीत किया जा सकता है, जिनका उपयोग sync, backup, और automation execution के लिए किया जाता है। हम डेटा को केवल उतनी अवधि तक रखते हैं
@@ -100,8 +104,10 @@ const privacySchema = {
         </p>
       </section>
 
+      <AppPrivacy lang="hi" />
+
       <section class="rounded-xl border border-neutral-800 bg-neutral-900/40 p-6 md:p-8">
-        <h2 class="text-2xl font-bold text-white">5. Cookies और analytics</h2>
+        <h2 class="text-2xl font-bold text-white">6. मुख्य वेबसाइट पर कुकीज़ और उपयोग का विश्लेषण</h2>
         <p class="mt-4">
           TobyOnFitnessTech privacy-conscious website और product analytics के लिए PostHog का उपयोग कर सकता है। इससे हमें समझने में मदद मिलती है
           कि कौन से pages, videos, podcast links, searches, calculators, newsletter forms, और contact links उपयोगी हैं ताकि हम साइट को सुधार सकें।
@@ -113,10 +119,10 @@ const privacySchema = {
       </section>
 
       <section class="rounded-xl border border-neutral-800 bg-neutral-900/40 p-6 md:p-8">
-        <h2 class="text-2xl font-bold text-white">6. संपर्क</h2>
+        <h2 class="text-2xl font-bold text-white">7. संपर्क</h2>
         <p class="mt-4">
           गोपनीयता से जुड़े प्रश्नों, सुधारों, या अनुरोधों के लिए ईमेल करें
-          <a href="mailto:toby@tobyonfitness.tech" class="text-blue-400 hover:text-blue-300 underline-offset-4 hover:underline">toby@tobyonfitness.tech</a>.
+          <a href="mailto:toby@tobyonfitness.tech" class="text-blue-400 hover:text-blue-300 underline underline-offset-4">toby@tobyonfitness.tech</a>.
         </p>
       </section>
     </div>

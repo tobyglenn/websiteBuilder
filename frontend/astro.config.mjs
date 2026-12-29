@@ -18,7 +18,7 @@ const EXCLUDED_SITEMAP_PATHS = [
   /^\/(?:de\/|es\/|pt\/|hi\/)?podcasts\/openclaw\/?$/,  // redirect pages (deleted 2026-07-04) -> /{locale}/podcasts/
   /^\/gear\/openclaw-mac-studio\/?$/,  // redirect page (removed 2026-07-30) -> /gear/openclaw-m1-mac-mini/
   /^\/(?:mma-rpg|gridbound-realms|bjj-buddy|nutritrack)\/?$/,
-  /^\/(?:opengm|open-gm)\/?$/,  // short links -> /projects/open-gm/
+  /^\/(?:opengm|open-gm)\/?$/,  // Standalone account page and short alias. Index the public guide.
   /^\/(?:(?:de|es|pt|hi)\/)?blog\/(?:2025-09-09-discover-the-truth-behind-workout-tech-transparency|i-pulled-260-pounds-on-the-speediance-2s-did-it-break|speediance-2s-260-lb-lat-pulldown|speediance-broke-partner-mode-lost-free-lift-feature|the-submission-that-could-have-ended-everything|why-running-might-have-saved-my-life)\/$/,
   /^\/(?:(?:de|es|pt|hi)\/)?blog\/mflx3omqzw\/$/,  // slug renamed 2026-09-30; old URLs render redirect pages
   /^\/(?:(?:de|es|pt|hi)\/)?videos\/all\.json\/$/,  // data endpoint backing the /videos/ "Load more" grid
@@ -123,8 +123,10 @@ const LIVE_DATA_LASTMOD = [
 const sitemapLastmod = (item) => {
   const pathname = new URL(item.url).pathname;
   const base = pathname.replace(/^\/(?:es|de|pt|hi)(?=\/)/, '');
-  if (base === '/games/') return '2026-12-21T19:50:15.000Z';
-  if (/^\/(?:compare|games(?:\/journal(?:\/[^/]+)?)?|projects(?:\/(?:wild-rebellion|monstrum-world|ironvane-chronicle|lilly))?)\/$/.test(base)) {
+  if (/^\/(?:projects(?:\/[a-z0-9-]+)?|privacy|bjj|speediance|workout-hub|nutrition|markdown-shelf|games)\/$/.test(base)) {
+    return '2026-12-29T02:30:00.000Z';
+  }
+  if (/^\/(?:compare|games\/journal(?:\/[^/]+)?)\/$/.test(base)) {
     return '2026-10-13T18:00:00.000Z';
   }
 
@@ -196,12 +198,7 @@ export default defineConfig({
     '/es/affiliate': '/es/disclosure/',
     '/pt/affiliate': '/pt/disclosure/',
     '/hi/affiliate': '/hi/disclosure/',
-    '/mma-rpg': 'https://clawdassistant85-netizen.github.io/mma-rpg/',
-    '/gridbound-realms': 'https://clawdassistant85-netizen.github.io/gridbound-realms/',
-    '/bjj-buddy': 'https://bjj-buddy.pages.dev/',
-    '/nutritrack': 'https://tobyglenn.github.io/nutritrack/',
-    '/opengm': '/projects/open-gm/',
-    '/open-gm': '/projects/open-gm/',
+    '/opengm': '/open-gm/',
     // 404 fixes 2026-10-06: deleted OpenClaw podcast archive pages (2026-07-04)
     '/podcasts/openclaw': '/podcasts/',
     '/de/podcasts/openclaw': '/de/podcasts/',

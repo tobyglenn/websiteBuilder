@@ -3,7 +3,6 @@
   background: radial-gradient(ellipse at 25% 34%, var(--glow), transparent 55%), var(--paper);
   color: var(--ink);
   padding-top: 44px;
-  scroll-margin-top: 112px;
 }
 html[data-theme='light'] #games[data-home-panel] {
   --glow: #e0d2f6;

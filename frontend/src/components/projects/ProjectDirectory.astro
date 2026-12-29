@@ -1,0 +1,131 @@
+---
+import { ArrowRight, ArrowUpRight, CodeXml, Download, Search, X } from 'lucide-react';
+import Layout from '../../layouts/Layout.astro';
+import { projectGroups } from '../../data/projects';
+import releases from '../../data/projectReleases.json';
+import { imageVariants } from '../../lib/imageVariants.mjs';
+import { isAppPath, projectGuide, projectLaunch, publicProjects } from '../../lib/projectRoutes.mjs';
+import ScrollToHash from './ScrollToHash.astro';
+import '../../styles/projects.css';
+
+interface Props { lang: 'en' | 'es' | 'pt' | 'hi' | 'de'; }
+const { lang } = Astro.props;
+const base = 'https://tobyonfitnesstech.com';
+const prefix = lang === 'en' ? '' : '/' + lang;
+const title = 'Projects | Toby on Fitness Tech';
+const description = 'Open training apps, get the latest GitHub releases, play a game or follow Lilly’s drawings from sketchbook to Roblox.';
+const projectSchema = {
+  '@context':'https://schema.org',
+  '@type':'CollectionPage',
+  name:title, description, inLanguage:lang,
+  url:base + prefix + '/projects/',
+  hasPart:projectGroups.flatMap(group => group.projects.map(project => ({
+    '@type':'CreativeWork', name:project.title, url:base+projectGuide(project.slug, lang),
+    description:project.description,
+  }))),
+};
+const cover = (project:typeof projectGroups[number]['projects'][number]) => {
+  if (project.slug === 'pokemon-go-automation') return {src:'/images/blog/pogo-fleet-mac-98ce32a48e50.png',alt:'PoGO Fleet for Mac and Windows'};
+  if (project.slug === 'wild-rebellion') return {src:'/images/projects/wild-racing/race-your-friends.png',alt:'Wild Racing'};
+  return project.heroImage;
+};
+---
+<Layout title={title} description={description} jsonLd={projectSchema} lang={lang} translationBase="/projects/"
+  breadcrumbs={[{name:'Home',url:prefix+'/'},{name:'Projects',url:prefix+'/projects/'}]}>
+  <div class="project-directory" data-directory>
+    <div class="pd-width">
+      <header class="pd-intro">
+        <div><h1>Projects</h1><p>{description}</p></div>
+        <div class="pd-search" hidden>
+          <label><Search size={20} aria-hidden="true" /><input type="search" autocomplete="off" maxlength="100" aria-label="Search projects" placeholder="Search projects or GitHub" data-project-search /></label>
+          <button type="button" aria-label="Clear search" data-project-clear hidden><X size={17} /></button>
+        </div>
+      </header>
+      <div class="pd-body">
+        <nav class="pd-index" aria-label="Project categories">
+          {projectGroups.map(group =>
+            <a href={'#'+group.id} data-analytics-event="project_category_click" data-analytics-content-type="project_category"
+              data-analytics-content-slug={group.id} data-analytics-content-title={group.title}>
+              <span>{group.eyebrow}</span><small aria-hidden="true">{group.projects.length}</small>
+            </a>
+          )}
+          <a href="?q=github" data-source-filter data-analytics-event="project_category_click" data-analytics-content-type="project_category" data-analytics-content-slug="github" data-analytics-content-title="GitHub" hidden>
+            <span><CodeXml size={17} aria-hidden="true" /> GitHub</span>
+            <small aria-hidden="true">{Object.keys(publicProjects).length}</small>
+          </a>
+        </nav>
+        <div class="pd-collection">
+          <p data-project-count class="pd-count" role="status" hidden><b></b> <span data-project-single hidden>matching project</span><span data-project-plural>matching projects</span></p>
+          <div class="pd-empty" hidden>
+            <h2>No matching projects</h2>
+            <p>Try a name, platform or activity.</p>
+            <button type="button" data-project-reset>Show all projects</button>
+          </div>
+          {projectGroups.map(group => (
+            <section id={group.id} class="pd-group" data-project-group aria-labelledby={group.id+'-heading'}>
+              <h2 id={group.id+'-heading'}>{group.title}</h2>
+              <div class="pd-row">
+                {group.projects.map((project, i) => {
+                  const {title:name,slug,status,description:summary} = project;
+                  const art = cover(project);
+                  const guide = projectGuide(slug,lang);
+                  const app = projectLaunch(slug);
+                  const repo = publicProjects[slug as keyof typeof publicProjects];
+                  const release = releases[slug as keyof typeof releases];
+                  const github = repo ? 'https://github.com/'+repo : undefined;
+                  const isGame = group.id === 'opus-games';
+                  const action = slug === 'markdown-shelf' ? releases['markdown-shelf'].mac : app || guide;
+                  const label = slug === 'markdown-shelf' ? 'Download for Mac from GitHub'
+                    : isGame ? 'Play now' : app ? 'Open app' : slug === 'lilly' ? 'Watch Lilly’s stories'
+                    : slug === 'pokemon-go-automation' ? 'Get PoGO Fleet' : 'Explore project';
+                  const wide = group.projects.length === 1 || slug === 'lilly';
+                  const telemetry = {
+                    'data-analytics-event':'project_card_click','data-analytics-content-type':'project',
+                    'data-analytics-content-slug':slug,'data-analytics-content-title':name,
+                    'data-analytics-position':group.id,'data-analytics-item-position':i+1,
+                  };
+                  const destination = { ...telemetry, 'data-analytics-event': 'project_destination_click' };
+                  const aliases = {nutritrack:'nutratrack neutral track food diary calories macros nutrition', 'bjj-buddy':'bjjbuddy jiu jitsu brazilian grappling timer',
+                    'open-gm':'opengm login speediance workouts',lilly:'lily axolotl axi minecraft wild rebellion', 'wild-rebellion':'wild racing', 'pokemon-go-automation':'pogo fleet'}[slug];
+                  return <article id={slug} data-project-card={slug} data-repository={repo} data-analytics-content-title={name} data-analytics-position={group.id}
+                    class:list={['pd-card',{'pd-wide':wide}]} data-keywords={[group.id,slug,aliases,github && 'github open source '+repo,...project.tags].filter(Boolean).join(' ')}>
+                    {art && <a class="pd-art" href={guide} tabindex="-1" aria-hidden="true" {...telemetry}>
+                      <img src={art.src} {...imageVariants(art.src,wide?'(max-width: 740px) 92vw, 465px':'(max-width: 740px) 90vw, 350px')}
+                        width="800" height="450" alt={art.alt} loading={slug==='markdown-shelf'?'eager':'lazy'} decoding="async" />
+                    </a>}
+                    <div class="pd-copy">
+                      <div class="pd-meta">
+                        <span>{status}</span>
+                        {release && <a {...destination} href={github+'/releases/latest'} target="_blank" rel="noopener noreferrer">
+                          <Download size={13} aria-hidden="true" /> <span>GitHub v{release.version}</span>
+                          <time datetime={release.published}>{new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(release.published))}</time>
+                        </a>}
+                      </div>
+                      <h3><a href={guide} {...telemetry}>{name}</a></h3>
+                      <p>{summary}</p>
+                      <div class="pd-actions">
+                        <a class="pd-main-link" href={action} {...telemetry} data-astro-reload={isAppPath(action) || undefined}
+                          target={action.startsWith('https:')?'_blank':undefined} rel={action.startsWith('https:')?'noopener noreferrer':undefined}>
+                          {label} {action.startsWith('https:')?<ArrowUpRight size={15} />:<ArrowRight size={15} />}
+                        </a>
+                        {action!==guide && <a href={guide} {...telemetry}>Guide</a>}
+                        {github && <a href={github} {...destination} target="_blank" rel="noopener noreferrer">
+                          <CodeXml size={16} aria-hidden="true" /> GitHub
+                        </a>}
+                        {slug==='lilly' && <a href={projectGuide('wild-rebellion',lang)} {...telemetry}>Wild Racing <ArrowRight size={15} /></a>}
+                      </div>
+                    </div>
+                  </article>;
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <ScrollToHash />
+</Layout>
+<script>
+  import '../../scripts/projectDirectory.js';
+</script>

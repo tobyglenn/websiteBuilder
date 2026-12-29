@@ -127,6 +127,8 @@ for (const urlString of sitemapUrls) {
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
   const sourceRoute = routeForHtml(file);
+  const mainCount = (html.match(/<main\b/gi) || []).length;
+  if (mainCount > 1) failures.push(`${sourceRoute} has ${mainCount} main landmarks. Keep one per page.`);
   const routeLocale = sourceRoute.match(/^\/(de|es|hi|pt)(?:\/|$)/)?.[1];
   const documentLang = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1];
   const isRedirect = /<meta\b[^>]*http-equiv=["']refresh["']/i.test(html);

@@ -1,0 +1,6 @@
+# Preserve externally built app notices and scanner tables byte for byte.
+# The barcode decoder contains control characters and significant spaces.
+/frontend/public/nutritrack/scanner.js -text -whitespace
+/frontend/public/nutritrack/notices.txt -text -whitespace
+/frontend/public/bjj-buddy/*-license.txt -text -whitespace
+/frontend/public/open-gm/licenses.txt -text -whitespace
