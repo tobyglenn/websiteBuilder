@@ -12,6 +12,7 @@ test('all four game destinations work as direct, public pages with real topic an
   assert.ok(shell.includes("const home = '" + base + "'"));
   assert.ok(shell.includes('data-astro-reload'));
   assert.match(shell, /<Layout[^>]+gameHelp/);
+  assert.match(shell, /<!--email_off-->[\s\S]*?<slot\s*\/>[\s\S]*?<!--\/email_off-->/);
   const pages = ['index', 'support', 'privacy', 'delete-account'];
   for (const name of pages) {
     const page = section(name);

@@ -59,7 +59,12 @@ const schema = {
         <p>On this page</p>
         <ul>{topics.map(([id, label]) => <li><a href={'#' + id}>{label}</a></li>)}</ul>
       </nav>
-      <div class="prose"><slot /></div>
+      <div class="prose">
+        {/* Cloudflare must leave the public support mailbox readable without JavaScript. */}
+        <Fragment set:html="<!--email_off-->" />
+        <slot />
+        <Fragment set:html="<!--/email_off-->" />
+      </div>
     </div>
   </article>
 </Layout>
