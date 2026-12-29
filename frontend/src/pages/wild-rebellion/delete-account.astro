@@ -1,0 +1,48 @@
+---
+import Help from '../../components/games/WildRebellionHelp.astro';
+---
+
+<Help
+  heading="Delete your account"
+  title="Delete your Wild Rebellion account and game data"
+  description="Request deletion of your Wild Rebellion online account by email, or follow the in-game steps. See what stays on your device and what may remain online."
+  intro="You can request deletion by email, even if you’ve lost access to the game. If you still play, you can also start in Settings."
+  topics={[
+    ['request', 'Request by email'],
+    ['in-game', 'Delete in the game'],
+    ['scope', 'What gets deleted'],
+    ['remaining', 'What can remain'],
+    ['interrupted', 'Interrupted deletion'],
+  ]}
+>
+  <section id="request">
+    <h2>Request deletion by email</h2>
+    <p>Email Toby Glenn Peters, the developer of Wild Rebellion. No reinstall or sign-in is required to make a request.</p>
+    <p><a class="mail" href="mailto:toby@tobyonfitness.tech?subject=Wild%20Rebellion%20account%20deletion">toby@tobyonfitness.tech</a></p>
+    <p>Use the subject <strong>Wild Rebellion account deletion</strong>. Say whether you want your whole online account and its data deleted or only particular records, such as a score or a support email. You can also write as a parent or guardian.</p>
+    <p>Include the platform you played on. If you know the ending of your game account ID, you can include the last six characters to help locate it. A follow-up may be needed to verify ownership before deleting data. <strong>Never send a recovery key, password, sign-in token or a child’s personal details.</strong></p>
+  </section>
+  <section id="in-game">
+    <h2>Delete from inside the game</h2>
+    <ol>
+      <li>Finish your activity, leave any party and connect to the internet.</li>
+      <li>Open <strong>Settings → Cloud saves → Delete online account</strong>.</li>
+      <li>Check the account ending on screen. If you’re unsure, choose <strong>Cancel</strong>.</li>
+      <li>Choose <strong>Review permanent deletion</strong>. Read the warning and select <strong>Delete my online account forever</strong> only if you’re sure.</li>
+    </ol>
+    <p>Wait for the result on the Cloud saves screen. A completed deletion is permanent. The old recovery key will no longer restore that account.</p>
+  </section>
+  <section id="scope">
+    <h2>What gets deleted</h2>
+    <p>The in-game process removes public replay data and private game data from Cloud Save, including progress, submitted feedback and reports, then deletes the game’s online sign-in. It does not close your Apple, Google, Amazon, Microsoft or Roblox account.</p>
+  </section>
+  <section id="remaining">
+    <h2>What can remain</h2>
+    <p>Your adventure on this device stays in place, along with local photos, replays and any saved copies from sync conflicts. Device backups follow your platform’s settings. Other players may still have their own copies of shared content.</p>
+    <p>Scores, leaderboard archives and friend records can persist until separately removed or reset. Support email stays in the inbox until you ask for deletion. Service logs and backups can follow separate retention periods. <a href="/wild-rebellion/privacy/#retention">Read about retention</a> or <a href="#request">request removal of remaining records</a>.</p>
+  </section>
+  <section id="interrupted">
+    <h2>If deletion is interrupted</h2>
+    <p>Some records may already be gone. If the game warns that deletion may be incomplete, syncing is paused. There is no automatic retry. Check the existing account in Cloud saves or <a href="#request">email for help</a> with the message you saw. Keep private details out of screenshots.</p>
+  </section>
+</Help>

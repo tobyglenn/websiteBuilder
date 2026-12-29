@@ -1,0 +1,175 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { imageVariants } from '../../lib/imageVariants.mjs';
+
+interface Props {
+  heading: string;
+  title: string;
+  description: string;
+  intro: string;
+  topics: [string, string][];
+}
+
+const { heading, title, description, intro, topics } = Astro.props;
+const image = '/images/projects/game-room/axi.webp';
+const home = '/wild-rebellion/';
+const sections = [
+  [home, 'Player guide'],
+  [home + 'support/', 'Support'],
+  [home + 'privacy/', 'Privacy'],
+  [home + 'delete-account/', 'Delete account'],
+];
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const pageUrl = new URL(here, Astro.site || 'https://tobyonfitnesstech.com').href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': here.endsWith('/support/') ? 'ContactPage' : 'WebPage',
+  name: title,
+  description,
+  url: pageUrl,
+  dateModified: '2026-12-29',
+  inLanguage: 'en',
+  isPartOf: { '@id': 'https://tobyonfitnesstech.com/#website' },
+  author: { '@id': 'https://tobyonfitnesstech.com/#toby' },
+};
+---
+<Layout {title} {description} {image} jsonLd={schema} gameHelp
+  breadcrumbs={here === home ? [] : [{ name: 'Wild Rebellion', url: home }, { name: heading, url: here }]}>
+  <article class="rebellion">
+    <header class="panorama">
+      <div class="hero">
+        <div class="copy">
+          <a class="wordmark" href={home} data-astro-reload>Wild Rebellion</a>
+          <h1 data-page-title>{heading}</h1>
+          <p>{intro}</p>
+        </div>
+        <img {...{ src: image, ...imageVariants(image, '(min-width: 1100px) 650px, (min-width: 720px) 55vw, 100vw') }}
+          alt="Axi leaps across blue crystals inside a sunlit cave" width="1920" height="1080" fetchpriority="high" />
+      </div>
+    </header>
+    <div class="directory">
+      <nav aria-label="Wild Rebellion help">
+        {sections.map(([href, label]) => (
+          <a {href} data-astro-reload aria-current={here === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="reading">
+      <nav aria-label="On this page" class="topics">
+        <p>On this page</p>
+        <ul>{topics.map(([id, label]) => <li><a href={'#' + id}>{label}</a></li>)}</ul>
+      </nav>
+      <div class="prose"><slot /></div>
+    </div>
+  </article>
+</Layout>
+<style>
+  .rebellion {
+    --paper: #101320;
+    --heading: #fffafa;
+    --ink: #d9daec;
+    --sea: #75ebd7;
+    --rule: #333953;
+    --active: #ffd361;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: clamp(1rem, 1.25vw, 1.13rem);
+    line-height: 1.68;
+  }
+  :global(html[data-theme='light']) .rebellion {
+    --paper: #fbfbff;
+    --heading: #21173c;
+    --ink: #383753;
+    --sea: #006563;
+    --rule: #d4d4e6;
+    --active: #7c316b;
+  }
+  .panorama { background: #181333; overflow: hidden; }
+  .hero, .reading, .directory nav { max-width: 74rem; margin-inline: auto; padding-inline: clamp(1.15rem, 5vw, 4rem); }
+  .hero { display: grid; position: relative; isolation: isolate; grid-template-columns: 1fr 1fr; }
+  .hero img {
+    position: absolute;
+    height: 100%;
+    width: 57%;
+    top: 0;
+    right: 0;
+    object-fit: cover;
+    object-position: 59% 39%;
+    z-index: -1;
+    mask-image: linear-gradient(90deg, transparent, #000 28%, #000 91%, transparent);
+  }
+  .copy { padding-block: clamp(2rem, 4vw, 3.6rem); }
+  .wordmark {
+    display: inline-block;
+    font-weight: 850;
+    color: #ffd361;
+    font-size: 1.25rem;
+    text-decoration: none;
+    letter-spacing: -.035em;
+  }
+  .wordmark:hover { text-decoration: underline; }
+  .copy h1 {
+    margin: .55rem 0 1rem;
+    font: 850 clamp(2.35rem, 5vw, 4.25rem)/1.04 ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+    letter-spacing: -.049em;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .copy p { color: #e4e1f4; max-width: 40ch; line-height: 1.52; text-wrap: pretty; }
+  .directory { border-bottom: 1px solid var(--rule); }
+  .directory nav { display: flex; gap: clamp(1.2rem, 4.2vw, 3.5rem); }
+  .directory a {
+    padding-block: 1rem;
+    border-bottom: .21rem solid transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .directory a[aria-current], .directory a:hover {
+    border-color: currentColor;
+    color: var(--active);
+  }
+  .reading { display: grid; grid-template-columns: minmax(12em, .85fr) minmax(0, 2.55fr); align-items: start;
+    gap: clamp(1.25rem, 6vw, 5rem); padding-block: clamp(1.85rem, 5vw, 3.75rem) 5rem; }
+  .topics { position: sticky; top: 6rem; font-size: 1rem; line-height: 1.4; }
+  .topics p { color: var(--heading); font-weight: 750; margin-bottom: .65rem; }
+  .topics a { color: var(--sea); display: inline-block; padding-block: .55rem; }
+  .topics a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .prose { max-width: 65ch; overflow-wrap: anywhere; }
+  .prose :global(section) { scroll-margin-top: 6rem; }
+  .prose :global(section + section) { margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 2rem; }
+  .prose :global(h2) { color: var(--heading); font-size: clamp(1.45rem, 2.6vw, 1.9rem); font-weight: 760;
+    letter-spacing: -.025em; line-height: 1.25; text-wrap: balance; }
+  .prose :global(strong) { color: var(--heading); }
+  .prose :global(p), .prose :global(ol), .prose :global(ul) { margin-top: .85rem; }
+  .prose :global(ol) { list-style: decimal; padding-left: 1.4em; }
+  .prose :global(ul) { list-style: disc; padding-left: 1.35em; }
+  .prose :global(li) { padding-left: .3em; margin-bottom: .55em; }
+  .prose :global(li::marker) { color: var(--active); font-weight: bold; }
+  .prose :global(a) { color: var(--sea); text-decoration: underline; text-underline-offset: .18em; }
+  .prose :global(a:hover) { text-decoration-thickness: .14em; }
+  .prose :global(.mail) { display: inline-block; font-weight: 750; font-size: 1.13em; margin-block: .15em; }
+  .rebellion :global(a:focus-visible) { outline: 3px solid var(--sea); outline-offset: 3px; border-radius: .18rem; }
+  .hero .wordmark:focus-visible { outline-color: #ffd361; }
+  @media (max-width: 74rem) {
+    .hero img { mask-image: linear-gradient(90deg, transparent, #000 29%); }
+  }
+  @media (max-width: 47rem) {
+    .hero { display: flex; flex-direction: column-reverse; padding-inline: 0; }
+    .hero img { position: relative; width: 100%; height: clamp(8.5rem, 38vw, 14rem);
+      object-position: 50% 33%; mask-image: linear-gradient(#000 66%, transparent); }
+    .copy { padding: 0 1.2rem 1.65rem; margin-top: -1.2rem; }
+    .copy h1 { margin-top: .2rem; margin-bottom: .65rem; }
+    .copy p { max-width: 54ch; }
+    .reading { display: block; }
+    .topics { display: none; }
+    .directory nav { display: grid; grid-template-columns: auto auto auto auto; gap: .5rem; padding-inline: 1rem; }
+    .directory a { display: flex; align-items: center; justify-content: center; min-height: 3.2rem;
+      padding-block: .55rem; font-size: clamp(.85rem, 3.25vw, 1rem); line-height: 1.22; text-align: center; }
+  }
+  @media (max-width: 23.5rem) {
+    .directory nav { grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .directory a { font-size: .94rem; }
+  }
+</style>

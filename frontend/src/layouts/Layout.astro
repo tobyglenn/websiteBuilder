@@ -32,6 +32,7 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   author?: string;
+  gameHelp?: boolean;
 }
 
 const DEFAULT_PAGE_DESCRIPTION = "Independent reviews of fitness technology: Speediance, Tonal, Whoop, Garmin, and more. Real data from a real athlete.";
@@ -53,6 +54,7 @@ const {
   publishedTime,
   modifiedTime,
   author,
+  gameHelp = false,
 } = Astro.props;
 
 // Twitter handles
@@ -472,8 +474,8 @@ const allSchemas: object[] = [personSchema, websiteSchema, organizationSchema, .
     <meta name="generator" content={Astro.generator} />
     
     <!-- Most pages show YouTube thumbnails; embeds and social links are opened on demand. -->
-    <link rel="dns-prefetch" href="https://i.ytimg.com" />
-    <link rel="dns-prefetch" href="https://www.youtube.com" />
+    {!gameHelp && <link rel="dns-prefetch" href="https://i.ytimg.com" />}
+    {!gameHelp && <link rel="dns-prefetch" href="https://www.youtube.com" />}
     
     <SEO 
       title={seoTitle}
@@ -528,11 +530,11 @@ const allSchemas: object[] = [personSchema, websiteSchema, organizationSchema, .
       }}
     />
     
-    <LangDetect />
-    <PostHogAnalytics />
-    <MicrosoftClarity />
+    {!gameHelp && <LangDetect />}
+    {!gameHelp && <PostHogAnalytics />}
+    {!gameHelp && <MicrosoftClarity />}
     
-    <ClientRouter />
+    {!gameHelp && <ClientRouter />}
     <script>
       import { installViewTransitionGuard } from '../lib/viewTransitionGuard.js';
       import { captureEvent } from '../lib/analytics.js';
@@ -558,7 +560,7 @@ const allSchemas: object[] = [personSchema, websiteSchema, organizationSchema, .
       <slot />
     </main>
     <div data-pagefind-ignore>
-      <Footer showNewsletter={!isHomepage} />
+      <Footer showNewsletter={!isHomepage && !gameHelp} />
     </div>
   </body>
 </html>

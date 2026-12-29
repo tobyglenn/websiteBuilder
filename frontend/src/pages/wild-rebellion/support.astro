@@ -1,0 +1,48 @@
+---
+import Help from '../../components/games/WildRebellionHelp.astro';
+---
+
+<Help
+  heading="Game support"
+  title="Wild Rebellion support | Get help with the standalone game"
+  description="Contact Wild Rebellion support about a lost save, voice download, game problem or player safety concern. Get help without signing in."
+  intro="Stuck on a loading screen, missing a save or worried about another player? You can ask for help without signing in."
+  topics={[
+    ['contact', 'Contact support'],
+    ['safety', 'Player safety'],
+    ['saves', 'Saves and recovery'],
+    ['audio', 'Voices and loading'],
+    ['account', 'Account help'],
+  ]}
+>
+  <section id="contact">
+    <h2>Contact support</h2>
+    <p>Email Toby Glenn Peters, developer of the standalone Wild Rebellion game.</p>
+    <p><a class="mail" href="mailto:toby@tobyonfitness.tech?subject=Wild%20Rebellion%20support">toby@tobyonfitness.tech</a></p>
+    <p>Please include your device model, game version if known, what you tried and what happened. For a connection issue, give the approximate time and time zone.</p>
+    <p>If you’re a child, ask a parent or guardian to write. Leave out names of children, passwords, recovery keys, invite codes and personal details. Crop or cover private information in any screenshot.</p>
+  </section>
+  <section id="safety">
+    <h2>When another player crosses a line</h2>
+    <ol>
+      <li>Stop responding. Mute the player or leave the party. The mute lasts for that party only.</li>
+      <li>Tell an adult you trust. If someone is in immediate danger, contact local emergency services.</li>
+      <li>Have an adult <a href="mailto:toby@tobyonfitness.tech?subject=Wild%20Rebellion%20player%20safety">email a safety concern</a> with what happened, where in the game and roughly when. Avoid copying private chat or sending a child’s information.</li>
+    </ol>
+    <p><strong>In-game reports do not alert a moderator.</strong> Report and feedback entries are saved privately to your online account. Use the email above to reach support.</p>
+  </section>
+  <section id="saves">
+    <h2>Missing progress or a different save?</h2>
+    <p>Keep the original device and its app data intact. Reinstalling or clearing data can remove your only local copy. If you see two saves, compare the dates and progress. Cancel if you’re unsure which one to keep.</p>
+    <p>In <strong>Settings → Cloud saves</strong>, check the online account and sync status. If you changed devices, use your original recovery details in the game only. A new guest account will have different cloud data.</p>
+  </section>
+  <section id="audio">
+    <h2>Voices and loading</h2>
+    <p>If the text changes but the voices stay in English, check <strong>Settings → Language</strong>. Allow time for the voice pack to finish. Check free space and your connection, then select the language again. You can still play in English while offline.</p>
+    <p>For a loading problem, tell us the last screen or message you saw and whether it happens every time. Please keep your save in place while we look into it.</p>
+  </section>
+  <section id="account">
+    <h2>Account help</h2>
+    <p>Read the <a href="/wild-rebellion/privacy/">game privacy policy</a> or <a href="/wild-rebellion/delete-account/">request deletion of your game account and data</a>. For a Roblox login or purchase, contact <a href="https://www.roblox.com/support" rel="noreferrer">Roblox Support</a>.</p>
+  </section>
+</Help>
