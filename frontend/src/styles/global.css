@@ -78,22 +78,22 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #a3a3a3;
+  color: var(--color-neutral-400);
   margin-top: 2.5rem;
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #262626;
+  border-bottom: 1px solid var(--color-neutral-800);
 }
 .transcript-content p {
   margin-bottom: 1.25rem;
 }
 .transcript-content a {
-  color: #60a5fa;
+  color: var(--color-blue-400);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .transcript-content a:hover {
-  color: #93c5fd;
+  color: var(--color-blue-300);
 }
 
 /* ============================================================
@@ -104,17 +104,18 @@
   font-weight: 700;
   margin-top: 2rem;
   margin-bottom: 0.75rem;
-  color: #f5f5f5;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  color: var(--color-neutral-100);
+  border-bottom: 1px solid var(--color-neutral-800);
   padding-bottom: 0.4rem;
 }
+.show-notes-content > :first-child { margin-top: 0; }
 
 .show-notes-content h3 {
   font-size: 1rem;
   font-weight: 600;
   margin-top: 1.5rem;
   margin-bottom: 0.5rem;
-  color: #e0e0e0;
+  color: var(--color-neutral-200);
 }
 
 .show-notes-content ul {
@@ -127,23 +128,23 @@
 .show-notes-content li {
   margin-bottom: 0.4rem;
   line-height: 1.6;
-  color: #c0c0c0;
+  color: var(--color-neutral-300);
 }
 
 .show-notes-content p {
   margin-bottom: 0.75rem;
   line-height: 1.7;
-  color: #c0c0c0;
+  color: var(--color-neutral-300);
 }
 
 .show-notes-content a {
-  color: #818cf8;
+  color: var(--color-blue-400);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .show-notes-content strong {
-  color: #f0f0f0;
+  color: var(--color-neutral-100);
   font-weight: 600;
 }
 
@@ -157,14 +158,14 @@
 .show-notes-content th,
 .show-notes-content td {
   padding: 0.5rem 0.75rem;
-  border: 1px solid rgba(255,255,255,0.15);
+  border: 1px solid var(--color-neutral-700);
   text-align: left;
 }
 
 .show-notes-content th {
-  background: rgba(255,255,255,0.05);
+  background: var(--color-neutral-900);
   font-weight: 600;
-  color: #e0e0e0;
+  color: var(--color-neutral-200);
 }
 
 /* ============================================================

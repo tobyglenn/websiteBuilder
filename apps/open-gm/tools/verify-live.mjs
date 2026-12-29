@@ -53,4 +53,20 @@ export async function verifyRelease(transport) {
     verified: 'Published bytes, isolation headers, gateway readiness, origin rejection and anonymous access. No Speediance credentials or user records were used.' };
 }
 
-if (import.meta.main) console.log(JSON.stringify(await verifyRelease(fetch), null, 2));
+if (import.meta.main) {
+  const report = await verifyRelease(fetch);
+  // Cloudflare handles the exact index alias before the Worker. The final
+  // document and API responses must still pass all the checks above.
+  for (const method of ['GET', 'HEAD']) {
+    const path = 'index.html?from=projects';
+    const res = await fetch(base + path, {
+      method, redirect: 'manual', signal: AbortSignal.timeout(15000), cache: 'no-store',
+    });
+    assert.equal(res.status, 308);
+    assert.equal(res.headers.get('location'), base);
+    assert.equal(res.headers.get('set-cookie'), null);
+    await res.body?.cancel();
+    report.checks.push({ method, path, status: res.status });
+  }
+  console.log(JSON.stringify(report, null, 2));
+}

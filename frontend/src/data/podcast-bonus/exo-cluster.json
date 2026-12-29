@@ -1,0 +1,7 @@
+{
+  "guid": "openclaw-special-exo-cluster",
+  "special": true,
+  "source": "https://github.com/grayking-creator/openclaw-podcast/blob/c15e5fdb2ba44cf93e0acca9294bb764c89c9996/show_notes_exo_cluster.md",
+  "cover": "/images/podcast/exo_cluster_cover.png",
+  "showNotes": "## Should you run one model across two Macs?\n\nA second Mac gives you more memory to work with. It also introduces a delay every time the machines exchange data. In this special, Nova and Alloy look at both sides of that tradeoff using exo and Apple Silicon.\n\n## In this episode\n\n- **How a model gets split.** Follow the work as different layers run on different machines.\n- **Installing exo.** Compare the desktop app with a source installation and see what each lets you configure.\n- **Connecting the machines.** Learn why latency matters for inference and where Thunderbolt and remote direct memory access come in.\n- **Choosing a model.** Compare memory needs for Q4, Q8 and FP16, including the space needed for a longer conversation.\n- **Keeping the cluster running.** Hear how to recover from a crash or reboot, and when a rented GPU makes more sense.\n\n## Follow along\n\n- [exo source and installation guide](https://github.com/exo-explore/exo)\n- [Apple’s MLX guide to distributed communication](https://ml-explore.github.io/mlx/build/html/usage/distributed.html)"
+}

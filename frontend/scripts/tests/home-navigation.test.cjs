@@ -41,6 +41,35 @@ const checkFeature = async page => {
 };
 
 for (const engine of [chromium, webkit]) {
+  test(engine.name() + ' cycles the complete video selection without stale artwork, titles or destinations',
+    { skip: !base, timeout: 60000 }, async () => {
+      await onSite(engine, 390, 'reduce', async page => {
+        const choices = await page.locator('[data-features]').evaluate(el => JSON.parse(el.dataset.features));
+        assert.ok(choices.length > 1);
+        const seen = new Set();
+        let first;
+        for (let i = 0; i <= choices.length; i++) {
+          if (i) await page.reload({ waitUntil: 'domcontentloaded' });
+          await page.locator('#youtube[data-ready]').waitFor();
+          const id = await checkFeature(page);
+          const choice = choices.find(item => item.id === id);
+          assert.ok(choice);
+          assert.equal(await page.locator('.yt-title').textContent(), choice.title);
+          assert.equal(await page.locator('.yt-copy p').textContent(), choice.description);
+          assert.equal(await page.locator('.yt-cover .yt-time').textContent(), choice.duration);
+          assert.ok((await page.locator('.yt-cover img').getAttribute('src')).includes('/' + id + '/'));
+          assert.ok((await page.locator('.yt-cover').getAttribute('aria-label')).includes(choice.title));
+          if (i === choices.length) assert.equal(id, first);
+          else {
+            first ??= id;
+            assert.ok(!seen.has(id));
+            seen.add(id);
+          }
+        }
+        assert.equal(seen.size, choices.length);
+      });
+    });
+
   test(engine.name() + ' rotates only the small highlight, honors pause and changes the video on return',
     { skip: !base, timeout: 85000 }, async () => {
       await onSite(engine, 390, 'no-preference', async page => {
@@ -71,6 +100,47 @@ for (const engine of [chromium, webkit]) {
         assert.notEqual(await checkFeature(page), video);
         assert.notEqual(await slug(page), held);
         assert.equal(await pause.getAttribute('data-paused'), '');
+        await pause.click();
+        const resumed = await slug(page);
+        await page.waitForFunction(previous => {
+          const card = document.querySelector('[data-slide][aria-current="true"]');
+          return card && card.dataset.analyticsContentSlug !== previous;
+        }, resumed, { timeout: 18000 });
+      });
+    });
+
+  test(engine.name() + ' leaves a single shortcut row while reading and restores navigation on demand',
+    { skip: !base, timeout: 40000 }, async () => {
+      await onSite(engine, 390, 'no-preference', async page => {
+        const copy = await page.locator('.yt-copy').boundingBox();
+        const poster = await page.locator('.yt-cover').boundingBox();
+        assert.ok(copy.y + copy.height <= poster.y);
+        // The site works when all external thumbnails are unavailable.
+        await page.waitForFunction(() => document.querySelector('.yt-cover img').hidden);
+        const id = await checkFeature(page);
+        assert.match(await page.locator('.yt-cover img').getAttribute('src'),
+          new RegExp('/' + id + '/hqdefault\\.jpg'));
+        const shortcutsOnly = () => page.waitForFunction(() =>
+          document.querySelector('[data-site-header]').getBoundingClientRect().bottom <= 1 &&
+          Math.abs(document.querySelector('[data-home-tabs]').getBoundingClientRect().top) <= 1,
+        null, { timeout: 5000 });
+        const expanded = () => page.waitForFunction(() =>
+          Math.abs(document.querySelector('[data-site-header]').getBoundingClientRect().top) < 1 &&
+          Math.abs(document.querySelector('[data-home-tabs]').getBoundingClientRect().top - 65) < 1,
+        null, { timeout: 5000 });
+        await page.mouse.move(12, 640);
+        await page.mouse.wheel(0, 680);
+        await shortcutsOnly();
+        assert.equal(new URL(page.url()).hash, '');
+        await page.mouse.wheel(0, -85);
+        await expanded();
+        await page.mouse.wheel(0, 140);
+        await shortcutsOnly();
+        await page.keyboard.press('Tab');
+        await page.waitForFunction(() => !document.body.hasAttribute('data-reading-home'));
+        await page.locator('[data-home-link="tools"]').click();
+        await expanded();
+        assert.equal(new URL(page.url()).hash, '#tools');
       });
     });
 

@@ -20,6 +20,7 @@
   - `src/data/categories.js`: Data-driven category definitions (`speediance`, `bjj`, `wearables`, `transformation`, `training`, `coding`, `shorts`).
   - `src/data/projects.ts` defines the owner’s project and category order. Keep the directory and GitHub filtering consistent with this order.
   - `src/lib/projectRoutes.mjs` maps public repositories, project guides and standalone apps. Use `data-astro-reload` for independent apps and keep their path-scoped assets separate.
+  - After publishing, run `npm run verify:app-hosting` here and `npm run verify:live` in `apps/open-gm`. The Cloudflare **Keep standalone app and game HTML unchanged** Cache Response Rule adds only `no-transform` to the exact directory and `index.html` paths under `/bjj-buddy/`, `/nutritrack/`, `/gridbound-realms/` and `/mma-rpg/` on the apex host. This prevents injected analytics and email rewriting. Keep each app's CSP intact. Open GM sets its own headers in the Worker.
   - `src/data/gearItems.ts`: Hardware and wearable reviews with live metrics.
 
 ---

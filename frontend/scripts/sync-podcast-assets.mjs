@@ -11,9 +11,20 @@ const catalogPath = resolve(root, 'src/data/podcast-assets.json');
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
 export async function importPodcastCover({ filename, bytes, source, catalog, publicDir, fetchSource = fetch }) {
-  if (basename(filename) !== filename || !/^episode_\d{3,}_cover(?:_(?:de|es|hi|pt))?\.png$/.test(filename)) throw Error(`Invalid podcast cover filename: ${filename}`);
+  const special = filename === 'exo_cluster_cover.png';
+  const shortDate = filename.match(/^agent-stack-shorts-(\d{4}-\d{2}-\d{2})-cover\.png$/)?.[1];
+  if (basename(filename) !== filename || (!special && !shortDate && !/^episode_\d{3,}_cover(?:_(?:de|es|hi|pt))?\.png$/.test(filename))) throw Error(`Invalid podcast cover filename: ${filename}`);
   const url = new URL(source);
-  if (url.protocol !== 'https:' || url.hostname !== 'github.com' || !/^\/clawdassistant85-netizen\/openclaw-podcast-media-(?:en|de|es|hi|pt)\/releases\/download\/ep\d+\/episode_\d+_cover\.png$/.test(url.pathname)) throw Error('Cover source must be an existing public podcast release asset');
+  let publishedSource;
+  if (special) {
+    publishedSource = /^https:\/\/raw\.githubusercontent\.com\/grayking-creator\/openclaw-podcast\/[a-f0-9]{40}\/images\/exo_cluster_cover\.png$/.test(source);
+  } else if (shortDate) {
+    const tag = source.match(/^https:\/\/github\.com\/clawdassistant85-netizen\/openclaw-podcast-media-en\/releases\/download\/agent-stack-shorts-(\d{4}-\d{2}-\d{2})-v\d+\/([^/]+)$/);
+    publishedSource = tag?.[1] === shortDate && tag[2] === filename;
+  } else {
+    publishedSource = url.protocol === 'https:' && url.hostname === 'github.com' && /^\/clawdassistant85-netizen\/openclaw-podcast-media-(?:en|de|es|hi|pt)\/releases\/download\/ep\d+\/episode_\d+_cover\.png$/.test(url.pathname);
+  }
+  if (!publishedSource) throw Error('Cover source must be an existing public podcast release asset');
   const response = await fetchSource(source, { signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw Error(`Published cover is unavailable: HTTP ${response.status}`);
   const published = Buffer.from(await response.arrayBuffer());

@@ -12,6 +12,7 @@ export function mountSpotlight(root, signal) {
   let index = 0;
   let paused = reduced.matches;
   let hovering = false;
+  let resumed = false;
   let visible = false;
   let timer;
   let idle;
@@ -20,14 +21,17 @@ export function mountSpotlight(root, signal) {
     const previous = cards.findIndex(card => card.dataset.analyticsContentSlug === last);
     if (previous >= 0) index = (previous + 1) % cards.length;
     paused ||= localStorage.getItem(key + '-paused') === '1';
-  } catch { /* Storage is optional. */ }
+  } catch {
+    index = Math.floor(Date.now() / 86400000) % cards.length;
+  }
 
   function remember() {
     try { localStorage.setItem(key, cards[index].dataset.analyticsContentSlug); } catch {}
   }
   function schedule() {
     clearTimeout(timer);
-    if (paused || !visible || hovering || document.hidden || root.contains(document.activeElement)) return;
+    if (paused || !visible || document.hidden) return;
+    if (!resumed && (hovering || root.contains(document.activeElement))) return;
     timer = setTimeout(() => move(1), 10500);
   }
   function setPaused(value, persist = false) {
@@ -64,8 +68,9 @@ export function mountSpotlight(root, signal) {
   controls.querySelector('[data-prev]').addEventListener('click', () => move(-1), {signal});
   controls.querySelector('[data-next]').addEventListener('click', () => move(1), {signal});
   toggle.addEventListener('click', () => {
+    // Explicitly resuming must work even while the button retains focus.
+    resumed = paused;
     setPaused(!paused, true);
-    if (!paused) move(1);
   }, {signal});
   rail.addEventListener('scroll', () => {
     clearTimeout(timer);
@@ -78,9 +83,15 @@ export function mountSpotlight(root, signal) {
     move(event.key === 'ArrowRight' ? 1 : -1, true);
     cards[index].focus({preventScroll: true});
   }, {signal});
-  root.addEventListener('mouseenter', () => { hovering = true; schedule(); }, {signal});
-  root.addEventListener('mouseleave', () => { hovering = false; schedule(); }, {signal});
-  root.addEventListener('focusin', schedule, {signal});
+  root.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse') return;
+    hovering = true;
+    resumed = false;
+    schedule();
+  }, {signal});
+  root.addEventListener('pointerleave', () => { hovering = false; schedule(); }, {signal});
+  root.addEventListener('focusin', () => { resumed = false; schedule(); }, {signal});
+  root.addEventListener('pointerdown', () => { resumed = false; schedule(); }, {signal});
   root.addEventListener('focusout', () => queueMicrotask(schedule), {signal});
   document.addEventListener('visibilitychange', schedule, {signal});
   reduced.addEventListener('change', () => { if (reduced.matches) setPaused(true); }, {signal});

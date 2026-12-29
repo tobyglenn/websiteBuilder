@@ -102,9 +102,6 @@
 .site-content .game-world .gw-hero .gw-name { margin-bottom: .5rem; }
 .site-content .game-world .gw-hero h1 { white-space: normal; }
 .site-content #comparison-app .comparison-evidence { padding-block: 1rem; color: var(--muted); }
-.journal-index-link { max-width: 1248px; margin: 0 auto; padding: .6rem 1rem; border-bottom: 1px solid var(--color-neutral-800); }
-.journal-index-link > a { display: inline-flex; align-items: center; min-height: 32px; font-size: .875rem; }
-.journal-index-link > p { display: none; }
 .site-content .game-world .gw-hero { display: block; max-width: 900px; }
 .site-content .game-world .gw-overview-art { margin: 1.5rem 0; }
 .site-content .game-world .gw-overview-art img { max-height: 320px; object-fit: contain; }

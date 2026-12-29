@@ -9,29 +9,31 @@ const OPENCLAW_RSS      = 'https://tobyonfitnesstech.com/podcasts/feed.xml';
 
 export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNotes, transcript }) {
   const [activeTab, setActiveTab] = useState('shownotes');
+  const hasTranscript = episode.hasTranscript !== false;
 
   useEffect(() => {
+    if (!hasTranscript) return;
     const syncTabFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       const isTranscript = window.location.hash === '#transcript' || params.get('tab') === 'transcript';
       setActiveTab(isTranscript ? 'transcript' : 'shownotes');
 
       if (params.get('tab') === 'transcript') {
-        window.history.replaceState(null, '', `${window.location.pathname}#transcript`);
+        window.history.replaceState(window.history.state, '', `${window.location.pathname}#transcript`);
       }
     };
 
     syncTabFromUrl();
     window.addEventListener('hashchange', syncTabFromUrl);
     return () => window.removeEventListener('hashchange', syncTabFromUrl);
-  }, []);
+  }, [hasTranscript]);
 
   const selectTab = (tabId) => {
     setActiveTab(tabId);
     const nextUrl = tabId === 'transcript'
       ? `${window.location.pathname}#transcript`
       : window.location.pathname;
-    window.history.replaceState(null, '', nextUrl);
+    window.history.replaceState(window.history.state, '', nextUrl);
   };
 
   return (
@@ -55,7 +57,7 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
               sizes={episode.coverSrcset ? '176px' : undefined}
               alt={`${episode.title} cover art`}
               className="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover shrink-0 border border-neutral-700 shadow-xl shadow-black/40"
-              loading="lazy"
+              loading="eager"
               decoding="async"
               onError={(e) => { e.currentTarget.style.display = 'none'; }}
             />
@@ -64,7 +66,7 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
           {/* Meta + title */}
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-neutral-500 font-mono">
-              <span className="text-blue-400 font-bold tracking-widest uppercase">{episode.isBonus ? (episode.slug.startsWith('agent-stack-daily-') ? 'Agent Stack Daily' : 'Agent Stack Shorts · Bonus') : `Episode ${episode.number}`}</span>
+              <span className="text-blue-400 font-bold tracking-widest uppercase">{episode.special ? 'Special episode' : episode.isBonus ? (episode.slug.startsWith('agent-stack-daily-') ? 'Agent Stack Daily' : 'Agent Stack Shorts · Bonus') : `Episode ${episode.number}`}</span>
               <span>·</span>
               <span>{episode.date}</span>
               <span>·</span>
@@ -80,14 +82,19 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
         <p className="podcast-description text-neutral-300 text-base leading-relaxed mt-4 mb-4">
           {episode.description}
         </p>
-        <a
-          href={episode.audioUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 px-5 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-xl font-semibold text-white transition-colors"
-        >
-          <span>🎧</span> Listen to Episode
-        </a>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a
+            href={episode.audioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl font-semibold text-white transition-colors"
+          >
+            <span aria-hidden="true">🎧</span> Listen
+          </a>
+          <a href="#episode-subscribe" className="inline-flex min-h-11 items-center font-semibold text-blue-400 hover:underline">
+            Subscribe
+          </a>
+        </div>
       </header>
 
       {episode.videoId && (
@@ -96,8 +103,8 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
         </div>
       )}
 
-      {/* Sticky tab bar */}
-      <div className="sticky top-16 z-20 bg-neutral-950/90 backdrop-blur-md border-b border-neutral-800">
+      {/* The reading controls scroll away with the episode intro. */}
+      {hasTranscript && <div className="bg-neutral-950 border-b border-neutral-800">
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex">
             {[
@@ -106,6 +113,7 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
             ].map(tab => (
               <button
                 key={tab.id}
+                aria-pressed={activeTab === tab.id}
                 onClick={() => selectTab(tab.id)}
                 className={`px-5 py-4 text-sm font-medium border-b-2 transition-all duration-200 ${
                   activeTab === tab.id
@@ -118,22 +126,22 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
             ))}
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-4 py-10">
+      <div className="max-w-4xl mx-auto px-4 py-6">
         <div hidden={activeTab !== 'shownotes'}>
           <ShowNotes episode={episode} content={showNotes} />
         </div>
-        <div hidden={activeTab !== 'transcript'}>
+        {hasTranscript && <div hidden={activeTab !== 'transcript'}>
           <FullTranscript episode={episode} content={transcript} />
-        </div>
+        </div>}
       </div>
 
       {/* Subscribe footer */}
-      <div className="max-w-4xl mx-auto px-4 py-12 mt-4 border-t border-neutral-800">
+      <div id="episode-subscribe" className="max-w-4xl mx-auto px-4 py-10 mt-4 scroll-mt-20 border-t border-neutral-800">
         <p className="text-center text-sm font-semibold text-neutral-500 uppercase tracking-wider mb-5">
-          🎙 Never miss an episode — subscribe now
+          Subscribe to AgentStack Daily
         </p>
         <div className="flex justify-center">
           <PodcastSubscribeButtons
@@ -141,7 +149,7 @@ export default function EpisodeDetail({ episode, rssUrl = OPENCLAW_RSS, showNote
             appleUrl={OPENCLAW_APPLE}
             iheartUrl={OPENCLAW_IHEART}
             amazonUrl={OPENCLAW_AMAZON}
-                rssUrl={rssUrl}
+            rssUrl={rssUrl}
             youtubeUrl="https://www.youtube.com/@AgentStackDaily"
             className="justify-center"
           />

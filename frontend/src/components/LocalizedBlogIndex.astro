@@ -8,6 +8,7 @@ import { usesWildRacingAiReviewImage, wildRacingAiReviewImageStyle } from '../li
 import { usesWildRacingReviewImage, wildRacingReviewImageStyle } from '../lib/wildRacingBlogPresentation.mjs';
 import { pokemonFeatureImageStyle } from '../lib/pokemonBlogPresentation.mjs';
 import Layout from '../layouts/Layout.astro';
+import BlogTopics from './BlogTopics.astro';
 import {
   getLocalizedBlogPosts,
   type BlogTranslationLocale,
@@ -165,51 +166,41 @@ const schema = {
 
   <div class="min-h-screen bg-neutral-950 pb-24 pt-6 md:pt-8">
     <section data-page-intro class="border-b border-neutral-800">
-      <div class="container mx-auto max-w-6xl px-4 pb-12">
+      <div class="container mx-auto max-w-6xl px-4 pb-4">
         <p class="mb-3 text-xs font-bold uppercase text-blue-400">{ui.eyebrow}</p>
         <h1 data-page-title class="text-4xl font-black text-white md:text-6xl">{ui.title}</h1>
         <p class="mt-5 max-w-3xl text-lg leading-relaxed text-neutral-300">{ui.description}</p>
 
-        <div class="relative mt-8 max-w-xl">
-          <label for={`blog-search-${locale}`} class="sr-only">{ui.search}</label>
-          <input
-            id={`blog-search-${locale}`}
-            type="search"
-            autocomplete="off"
-            placeholder={ui.search}
-            class="w-full rounded-md border border-neutral-700 bg-neutral-900 pl-4 pr-12 py-3 [&::-webkit-search-cancel-button]:hidden text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-blue-500"
-            data-blog-search
-          />
-          <button
-            type="button"
-            data-blog-clear
-            hidden
-            aria-label={ui.clear}
-            class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-neutral-500 hover:text-white"
-          >
-            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        {categories.length > 0 && (
-          <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label={ui.title}>
-            <button class="category-filter rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white" data-category="" data-cat-btn="All" aria-pressed="true" type="button">
-              {ui.all}
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div class="relative grow max-w-xl">
+            <label for={`blog-search-${locale}`} class="sr-only">{ui.search}</label>
+            <input
+              id={`blog-search-${locale}`}
+              type="search"
+              autocomplete="off"
+              placeholder={ui.search}
+              class="w-full rounded-md border border-neutral-700 bg-neutral-900 pl-4 pr-12 py-3 [&::-webkit-search-cancel-button]:hidden text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-blue-500"
+              data-blog-search
+            />
+            <button
+              type="button"
+              data-blog-clear
+              hidden
+              aria-label={ui.clear}
+              class="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-neutral-500 hover:text-white"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
             </button>
-            {categories.map((category) => (
-              <button class="category-filter rounded-md border border-neutral-700 bg-neutral-900 px-3 py-2 text-sm font-semibold text-neutral-300 hover:border-neutral-500 hover:text-white" data-category={category.key} data-cat-btn={category.key} aria-pressed="false" type="button">
-                {category.label}
-              </button>
-            ))}
           </div>
-        )}
+          <a data-blog-journal href={`/${locale}/games/journal/`} class="inline-flex items-center min-h-11 text-sm font-semibold text-blue-400 hover:underline">Game development journal</a>
+        </div>
       </div>
     </section>
-<aside class="journal-index-link" aria-label="Game development journal"><a href="/games/journal/" class="text-lg font-bold text-blue-300">Building our games →</a><p class="mt-2 text-neutral-300">Wild Rebellion and Monstrum World: creation stories, gameplay, and published release updates.</p></aside>
+    {categories.length > 0 && <BlogTopics locale={locale} topics={[{key:'All', label:ui.all}, ...categories]} />}
 
-    <div class="container mx-auto max-w-6xl px-4 py-12" data-blog-index>
+    <div class="container mx-auto max-w-6xl px-4 pt-6 pb-12" data-blog-index>
       {featuredPost ? (
         <>
           <section class="grid gap-8 border-b border-neutral-800 pb-12 lg:grid-cols-[minmax(0,1.7fr)_minmax(260px,0.8fr)]" data-lead-section data-blog-group>

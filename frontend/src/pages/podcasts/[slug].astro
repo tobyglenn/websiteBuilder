@@ -3,7 +3,6 @@ import { imageVariants } from '../../lib/imageVariants.mjs';
 import { marked } from 'marked';
 import Layout from '../../layouts/Layout.astro';
 import PodcastEpisode from '../../components/PodcastEpisode.astro';
-import StickySubscribeBar from '../../components/StickySubscribeBar.jsx';
 import {
   getFitnessEpisodeNumber,
   getFitnessEpisodeSlug,
@@ -14,14 +13,13 @@ import { publicPreviewUrl } from '../../lib/podcastAssets.mjs';
 import { buildPodcastMetaDescription } from '../../lib/podcastMeta';
 import {
   englishShowNotesCandidates,
-  englishTranscriptCandidates,
+  englishTranscript,
   extractAttr,
   extractChannelItems,
   extractTag,
   fetchPinnedGitHubRawText,
   fetchFirstAvailableText,
   normalizeEpisodeTitle,
-  parseEpisodeNumber,
   podcastItemIdentity,
 } from '../../lib/openclawFeed';
 
@@ -57,7 +55,7 @@ export async function getStaticPaths() {
     const bonus = identity.isBonus ? bonusFiles[`../../data/podcast-bonus/${slug}.json`] as any : null;
     const audioUrl = extractAttr(item, 'enclosure', 'url');
     const title = normalizeEpisodeTitle(extractTag(item, 'title'));
-    const description = extractTag(item, 'description').split(/\n\s*Show notes:/i)[0];
+    const description = bonus?.summary || extractTag(item, 'description').split(/\n\s*Show notes:/i)[0];
     const pubDate = extractTag(item, 'pubDate');
     const duration = extractTag(item, 'itunes:duration');
     let transcriptSourceUrl = extractTag(item, 'link');
@@ -84,9 +82,9 @@ export async function getStaticPaths() {
     }
 
     // Step 2: Fetch transcript with filename fallbacks for legacy naming.
-    const transcriptResult = identity.isBonus
+    const transcriptResult = episodeNum === null
       ? (bonus?.transcript ? { text: bonus.transcript, url: `https://tobyonfitnesstech.com/podcast-transcripts/${slug}.txt` } : null)
-      : await fetchFirstAvailableText(englishTranscriptCandidates(episodeNum));
+      : await englishTranscript(episodeNum);
     if (transcriptResult) {
       rawMd = transcriptResult.text;
       transcriptSourceUrl = transcriptResult.url;
@@ -108,6 +106,12 @@ export async function getStaticPaths() {
 
       // Step 3: Process fetched markdown
       if (episodeNum === 0) {
+        if (transcriptSourceUrl.endsWith('/episode_000_raw_transcript.txt')) {
+          // The original text wraps mid-sentence. Keep its words intact and
+          // put paragraph breaks only after complete sentences.
+          rawMd = rawMd.trim().replace(/([.!?])\s*\n\s*/g, '$1\n\n');
+          topics = ['Context overflow', 'DGX Spark', 'Mac Studio M3 Ultra', 'Ryzen AI Max+ 395', 'AMD MI300X'];
+        }
         // Extract show notes section from episode_000.md
         if (!showNotesMd) {
           const snMatch = rawMd.match(/^## SHOW NOTES\s*\n([\s\S]*?)(?=^## Full Transcript)/m);
@@ -132,7 +136,7 @@ export async function getStaticPaths() {
       }
 
       // Step 4: Extract section headings as topics (always — fallback if no SHOW NOTES)
-      topics = [...rawMd.matchAll(/^## SECTION \d+:\s*(.+)$/gm)].map(m => m[1].trim());
+      if (!topics.length) topics = [...rawMd.matchAll(/^## SECTION \d+:\s*(.+)$/gm)].map(m => m[1].trim());
       if (!topics.length) {
         topics = [...rawMd.matchAll(/^## (.+)$/gm)]
           .map(m => m[1].trim())
@@ -166,8 +170,8 @@ export async function getStaticPaths() {
         .replace(/\*\*Alloy:\*\*/g, '<span class="speaker alloy">Alloy</span>');
 
       transcriptHtml = canonicalizeInternalPodcastUrls(html);
-    } catch (e) {
-      transcriptHtml = '<p class="text-neutral-500">Transcript unavailable.</p>';
+    } catch {
+      transcriptHtml = '';
     }
 
     const coverImage = identity.isBonus
@@ -186,6 +190,8 @@ export async function getStaticPaths() {
           slug,
           number: episodeNum,
           isBonus: identity.isBonus,
+          special: bonus?.special,
+          hasTranscript: Boolean(transcriptHtml),
           videoId: bonus?.videoId,
           title,
           description,
@@ -358,7 +364,6 @@ const metaDescription = episode.metaDescription || buildPodcastMetaDescription({
   ) : (
     <PodcastEpisode episode={episode} />
   )}
-  <StickySubscribeBar client:load />
 </Layout>
 
 <style is:global>
@@ -369,13 +374,13 @@ const metaDescription = episode.metaDescription || buildPodcastMetaDescription({
     letter-spacing: 0.1em;
     margin-right: 0.5rem;
   }
-  .speaker.nova { color: #60a5fa; } /* blue-400 */
-  .speaker.alloy { color: #c084fc; } /* purple-400 */
+  .speaker.nova { color: var(--color-blue-400); } /* blue-400 */
+  .speaker.alloy { color: var(--color-purple-400); } /* purple-400 */
 
   /* Make show notes links visibly clickable */
   .show-notes-content a,
   .prose.prose-invert a {
-    color: #60a5fa; /* blue-400 */
+    color: var(--color-blue-400);
     text-decoration: underline;
     text-decoration-color: rgba(96, 165, 250, 0.4);
     text-underline-offset: 2px;
@@ -383,7 +388,7 @@ const metaDescription = episode.metaDescription || buildPodcastMetaDescription({
   }
   .show-notes-content a:hover,
   .prose.prose-invert a:hover {
-    color: #93c5fd; /* blue-300 */
+    color: var(--color-blue-300);
     text-decoration-color: rgba(147, 197, 253, 0.7);
   }
 </style>

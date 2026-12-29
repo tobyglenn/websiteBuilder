@@ -16,8 +16,51 @@ function mountHome() {
   const render = mountTraining(panel, document.documentElement.lang, signal);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const sections = [...root.querySelectorAll('[data-home-panel]')];
+  const header = document.querySelector('[data-site-header]');
+  const sticky = matchMedia('(min-height: 600px)');
   let discipline;
   let current;
+
+  // Only direct reading gestures can tuck the masthead away. Anchor jumps,
+  // keyboard navigation and browser history keep both rows in their usual place.
+  let readingFrom = null;
+  let lastPosition = window.scrollY;
+  function showHeader() {
+    readingFrom = null;
+    document.body.removeAttribute('data-reading-home');
+  }
+  function beginReading(event) {
+    // Passive wheel events can arrive after the compositor has already
+    // moved the page. Use the preceding frame as the start of the gesture.
+    if (!event.ctrlKey && sticky.matches && !reduced.matches) readingFrom ??= lastPosition;
+  }
+  function followReader() {
+    if (readingFrom === null) return;
+    const bounds = root.getBoundingClientRect();
+    if (bounds.top >= 0 || bounds.bottom < 150 || header?.matches(':focus-within') ||
+        document.querySelector('dialog[open]')) {
+      showHeader();
+      return;
+    }
+    const y = window.scrollY;
+    // Small reversals in touch and trackpad momentum should not flash the bars.
+    if (document.body.hasAttribute('data-reading-home')) {
+      readingFrom = Math.max(readingFrom, y);
+      if (readingFrom - y > 12) showHeader();
+    } else {
+      readingFrom = Math.min(readingFrom, y);
+      if (y - readingFrom > 42) {
+        document.body.setAttribute('data-reading-home', '');
+        readingFrom = y;
+      }
+    }
+  }
+  window.addEventListener('wheel', beginReading, { passive: true, signal });
+  window.addEventListener('touchmove', beginReading, { passive: true, signal });
+  window.addEventListener('keydown', showHeader, { signal });
+  header?.addEventListener('focusin', showHeader, { signal });
+  sticky.addEventListener('change', showHeader, { signal });
+  reduced.addEventListener('change', showHeader, { signal });
 
   function selectTraining(mode) {
     if (mode === discipline) return;
@@ -57,6 +100,7 @@ function mountHome() {
     const isTraining = mode === 'running' || mode === 'lifting';
     const target = isTraining ? panel : sections.find(p => p.dataset.homePanel === mode);
     if (!target) return;
+    showHeader();
     if (isTraining) selectTraining(mode);
     mark(mode);
     target.scrollIntoView({behavior: direct || reduced.matches ? 'instant' : 'smooth', block:'start'});
@@ -97,6 +141,8 @@ function mountHome() {
   let frame = 0;
   function syncPosition() {
     frame = 0;
+    followReader();
+    lastPosition = window.scrollY;
     const line = Math.max(145, window.innerHeight * .32);
     const active = sections.findLast(section => section.getBoundingClientRect().top <= line);
     if (!active) mark('youtube');
@@ -108,6 +154,7 @@ function mountHome() {
   window.addEventListener('scroll', update, {passive:true,signal});
   window.addEventListener('resize', update, {passive:true,signal});
   document.addEventListener('astro:before-swap', () => {
+    showHeader();
     if (frame) cancelAnimationFrame(frame);
     size.disconnect();
     controller.abort();

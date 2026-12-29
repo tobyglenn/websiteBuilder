@@ -1,4 +1,5 @@
 import { captureEvent } from '../lib/analytics.js';
+import { selectHomeVideo } from '../lib/homeVideoRotation.mjs';
 
 // v2: v1 could hold an 'all' saved while All was the default, not picked by the visitor.
 const storageKey = 'toft-home-youtube-v2';
@@ -21,14 +22,11 @@ function chooseFeature(root) {
   if (!feature) return;
   const videos = JSON.parse(feature.dataset.features);
   if (videos.length < 2) return;
-  let item = videos[0];
-  try {
-    const key = 'toft-home-feature';
-    const previous = localStorage.getItem(key);
-    const next = videos.findIndex(v => v.id === previous) + 1;
-    item = videos[next % videos.length];
-    localStorage.setItem(key, item.id);
-  } catch { /* The latest feature works without storage. */ }
+  const key = 'toft-home-feature';
+  let previous;
+  try { previous = localStorage.getItem(key); } catch { /* Optional. */ }
+  const item = selectHomeVideo(videos, previous);
+  try { localStorage.setItem(key, item.id); } catch { /* Daily rotation still works. */ }
   const cover = feature.querySelector('.yt-cover');
   if (cover.dataset.analyticsContentSlug === item.id) return;
   feature.querySelector('.yt-title').textContent = item.title;
@@ -86,10 +84,14 @@ function mountYouTube() {
   }
 
   function fallback(img) {
-    if (img.closest('.yt-cover') && !img.dataset.fallback) {
-      img.dataset.fallback = 'true';
-      img.src = '/images/projects/game-room/activity-2.webp';
-    } else img.hidden = true;
+    // Some uploads only have a standard preview. Never substitute artwork
+    // from a different video when a thumbnail is missing or blocked.
+    const cover = img.closest('.yt-cover');
+    if (cover && img.src.includes('/maxresdefault.jpg')) {
+      img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(cover.dataset.analyticsContentSlug) + '/hqdefault.jpg';
+    } else {
+      img.hidden = true;
+    }
   }
   root.addEventListener(
     'error',
@@ -234,9 +236,10 @@ function mountYouTube() {
     { signal }
   );
   if (format !== defaultFormat || input.value) apply();
-  captureEvent('homepage_video_selection', {
+  const cover = get('.yt-cover');
+  if (cover) captureEvent('homepage_video_selection', {
     mode: 'featured',
-    video_id: get('.yt-cover').dataset.analyticsContentSlug,
+    video_id: cover.dataset.analyticsContentSlug,
   });
   document.addEventListener(
     'astro:before-swap',

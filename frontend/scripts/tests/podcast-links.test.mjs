@@ -26,6 +26,21 @@ test('each fitness archive links only to available episode transcripts', { skip:
   assert.ok([...available.values()].some(Boolean), 'expected at least one published transcript');
 });
 
+test('Agent Stack links lead to distinct episodes and available transcripts', { skip: !base }, async () => {
+  const archive = await page('/podcasts/agentstack/');
+  const paths = [...archive.matchAll(/href="(\/podcasts\/[\w-]+\/)"/g)]
+    .map(match => match[1]).filter(path => /\/(episode-\d+|agent-stack-[\w-]+|exo-cluster)\/$/.test(path));
+  assert.ok(paths.includes('/podcasts/exo-cluster/'));
+  assert.ok(paths.includes('/podcasts/episode-0/'));
+  assert.equal(new Set(paths).size, paths.length);
+  for (const path of paths) {
+    const html = await page(path);
+    const advertised = archive.includes('href="' + path + '#transcript"');
+    assert.equal(advertised, html.includes('id="transcript"'), path);
+    if (advertised) assert.ok(!html.includes('Transcript unavailable.'), path);
+  }
+});
+
 test('transcript downloads never point to a page or an empty href', { skip: !base }, async () => {
   for (const slug of ['episode-8', 'episode-9', 'episode-81']) {
     const html = await page('/podcasts/' + slug + '/');

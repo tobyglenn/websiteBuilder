@@ -1,0 +1,87 @@
+---
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+interface Props {
+  locale: 'en' | 'de' | 'es' | 'pt' | 'hi';
+  topics: { key: string; label: string }[];
+  selected?: string;
+}
+const { locale, topics, selected = 'All' } = Astro.props;
+const [label, previous, next] = {
+  en: ['Filter articles by topic', 'Previous topics', 'More topics'],
+  de: ['Artikel nach Thema filtern', 'Vorherige Themen', 'Weitere Themen'],
+  es: ['Filtrar artículos por tema', 'Temas anteriores', 'Más temas'],
+  pt: ['Filtrar artigos por assunto', 'Assuntos anteriores', 'Mais assuntos'],
+  hi: ['लेखों को विषय के अनुसार छाँटें', 'पिछले विषय', 'और विषय'],
+}[locale];
+---
+<div class="blog-topics">
+  <div data-topic-frame>
+    <button type="button" data-topic-step="-1" aria-label={previous} aria-controls="category-filters">
+      <ChevronLeft size={19} aria-hidden="true" />
+    </button>
+    <div id="category-filters" role="group" aria-label={label}>
+      {topics.map(({ key, label }) => (
+        <button type="button" data-cat-btn={key} aria-pressed={selected === key}>{label}</button>
+      ))}
+    </div>
+    <button type="button" data-topic-step="1" aria-label={next} aria-controls="category-filters">
+      <ChevronRight size={19} aria-hidden="true" />
+    </button>
+  </div>
+</div>
+<style>
+  .blog-topics {
+    background: var(--toft-ground);
+    color: var(--toft-muted);
+    border-bottom: 1px solid var(--toft-rule);
+    font-family: var(--toft-sans);
+    scroll-margin-top: 65px;
+  }
+  [data-topic-frame] {
+    width: min(100% - 1rem, 1280px);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+  }
+  #category-filters {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: safe center;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-margin-top: 65px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--toft-rule) transparent;
+  }
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 44px;
+    font-size: .94rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    flex: none;
+    padding-inline: .82rem;
+    color: inherit;
+  }
+  button:focus-visible { outline: 3px solid var(--toft-accent); outline-offset: -3px; }
+  button:enabled:hover, button[aria-pressed="true"] { color: var(--toft-ink); }
+  button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--toft-accent); }
+  [data-topic-step] { display: none; padding: 0; }
+  [data-topic-step]:disabled { opacity: .38; cursor: default; }
+  :global([data-blog-index]) { overflow-anchor: none; }
+  @media (pointer: fine) {
+    [data-overflow] [data-topic-step] { display: inline-flex; }
+    [data-overflow] #category-filters { scrollbar-width: none; }
+  }
+  @media (min-height: 600px) {
+    .blog-topics { position: sticky; top: 65px; z-index: 15; }
+    :global([data-blog-index]) { scroll-margin-top: 114px; }
+    :global([data-blog-index] a) { scroll-margin-top: 8rem; }
+  }
+</style>

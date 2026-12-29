@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { podcastItemIdentity } from '../../src/lib/openclawFeed.ts';
+import { hasEpisode, podcastItemIdentity } from '../../src/lib/openclawFeed.ts';
 import { readFileSync } from 'node:fs';
 const bonus = '<item><title>Agent Stack Shorts: Muse in Chrome</title><guid>agent-stack-shorts-2026-11-14-v2</guid><itunes:episodeType>bonus</itunes:episodeType></item>';
 test('unnumbered bonus has stable separate slug and no episode number', () => {
@@ -15,7 +15,16 @@ test('numbered episodes including zero retain their routes', () => {
 });
 test('bonus title digits cannot steal a numbered route', () => {
  assert.equal(podcastItemIdentity(bonus.replace('Muse in Chrome','Poppy 1.0')).number, null);
- assert.equal(podcastItemIdentity('<item><guid>openclaw-special-exo-cluster</guid><itunes:episodeType>bonus</itunes:episodeType></item>').slug, 'episode-0');
+});
+test('the exo special resolves to its feed URL and never replaces Episode 0', () => {
+ const special = '<item><guid>openclaw-special-exo-cluster</guid><itunes:episodeType>bonus</itunes:episodeType></item>';
+ const zero = '<item><itunes:episode>0</itunes:episode></item>';
+ assert.deepEqual(podcastItemIdentity(special), { slug: 'exo-cluster', number: null, isBonus: true });
+ assert.equal(hasEpisode([special, bonus], 0), false);
+ assert.equal(hasEpisode([special, zero], 0), true);
+ const record = JSON.parse(readFileSync(new URL('../../src/data/podcast-bonus/exo-cluster.json',import.meta.url)));
+ assert.match(record.showNotes, /https:\/\/github.com\/exo-explore\/exo/);
+ assert.equal(record.cover, '/images/podcast/exo_cluster_cover.png');
 });
 test('published bonus has rich notes, source links and original transcript', () => {
  const record=JSON.parse(readFileSync(new URL('../../src/data/podcast-bonus/agent-stack-shorts-2026-11-14-v2.json',import.meta.url)));

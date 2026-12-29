@@ -9,6 +9,7 @@ import { usesWildRacingReviewImage, wildRacingReviewImageStyle } from '../../lib
 import { pokemonFeatureImageStyle, usesPokemonFeatureImage } from '../../lib/pokemonBlogPresentation.mjs';
 import { BLOG_CATEGORIES } from '../../lib/blogEditorial.mjs';
 import Layout from '../../layouts/Layout.astro';
+import BlogTopics from '../../components/BlogTopics.astro';
 import { LISTING_BLOG_POSTS } from '../../lib/blogPosts';
 
 function readTime(content = '') {
@@ -73,8 +74,9 @@ const siteUrl = "https://tobyonfitnesstech.com";
 
 // Read category from URL and set activeCategory
 const urlCategory = Astro.url.searchParams.get('category');
-const CATEGORY_OPTIONS = ['All', ...BLOG_CATEGORIES];
-const activeCategory = CATEGORY_OPTIONS.includes(String(urlCategory || ''))
+const availableTopics = new Set(LISTING_BLOG_POSTS.map(post => post.category));
+const CATEGORIES = ['All', ...BLOG_CATEGORIES.filter(category => availableTopics.has(category))];
+const activeCategory = CATEGORIES.includes(String(urlCategory || ''))
   ? String(urlCategory)
   : 'All';
 
@@ -128,8 +130,6 @@ const itemListSchema = {
   }))
 };
 
-const CATEGORIES = CATEGORY_OPTIONS;
-
 const reviewedArtworkStyle = "object-fit: contain; object-position: center; transform: none";
 
 const featuredPost = filteredPosts[0];
@@ -144,35 +144,19 @@ const description = "Independent reviews, training data and buying advice.";
 <Layout title={title} description={description} jsonLd={[blogListSchema, itemListSchema]} breadcrumbs={[{ name: "Home", url: "/" }, { name: "Blog", url: "/blog" }]}>
 
 
-  <!-- ░░ HERO ░░ -->
   <section data-page-intro class="bg-neutral-950 border-b border-neutral-800">
-    <div class="container mx-auto px-4 py-6 md:py-8 text-center max-w-3xl">
-      <p class="text-blue-500 text-xs font-bold uppercase tracking-widest mb-5">
-        THE ANALYSIS LOG
-      </p>
-      <h1 data-page-title class="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">Fitness tech reviews</h1>
-      <p class="text-lg text-neutral-300 leading-relaxed mb-8">
-        Independent analysis of fitness technology. Real data. No paid placement.
-        One athlete's obsession with knowing what's actually working.
-      </p>
-
-    </div>
-  </section>
-<aside class="journal-index-link" aria-label="Game development journal"><a href="/games/journal/" class="text-lg font-bold text-blue-300">Building our games →</a><p class="mt-2 text-neutral-300">Wild Rebellion and Monstrum World: creation stories, gameplay, and published release updates.</p></aside>
-
-  <!-- ░░ SEARCH + CATEGORY FILTER ░░ -->
-  <section class="bg-neutral-950 border-b border-neutral-800 sticky top-16 z-40 backdrop-blur">
-    <div class="container mx-auto px-4 py-4">
-      <!-- Search Input -->
-      <div class="max-w-md mx-auto mb-4">
-        <div class="relative">
+    <div class="container mx-auto px-4 pt-6 pb-4 md:pt-8 max-w-3xl text-center">
+      <h1 data-page-title class="text-4xl font-black text-white leading-tight">Fitness tech reviews and field notes</h1>
+      <p class="text-neutral-300">What I learned from testing smart gyms and wearables, training for jiu-jitsu and building software.</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 justify-center items-center">
+        <div class="relative grow max-w-md">
           <input
             type="search"
             id="blog-search"
             data-blog-search
             aria-label="Search posts"
             autocomplete="off"
-            placeholder="Search posts..."
+            placeholder="Search articles"
             class="w-full bg-neutral-800 border border-neutral-700 text-white placeholder-gray-400 pl-4 pr-12 py-2.5 [&::-webkit-search-cancel-button]:hidden rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
           />
           <button
@@ -188,31 +172,13 @@ const description = "Independent reviews, training data and buying advice.";
             </svg>
           </button>
         </div>
-      </div>
-      <div class="flex flex-wrap gap-2 justify-center" id="category-filters" role="group" aria-label="Filter articles by category">
-        {CATEGORIES.map(cat => {
-          const isActive = activeCategory === cat;
-          return (
-            <button
-              type="button"
-              data-cat-btn={cat}
-              aria-pressed={isActive}
-              class={[
-                'px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap',
-                isActive
-                  ? 'bg-blue-600 text-white shadow-md shadow-blue-900/40'
-                  : 'bg-neutral-800 text-neutral-400 hover:bg-neutral-700 hover:text-white border border-neutral-700',
-              ].join(' ')}
-            >
-              {cat}
-            </button>
-          );
-        })}
+        <a data-blog-journal href="/games/journal/" class="inline-flex items-center min-h-11 text-sm font-semibold text-blue-400 hover:underline">Game development journal</a>
       </div>
     </div>
   </section>
+  <BlogTopics locale="en" topics={CATEGORIES.map(key => ({key, label:key}))} selected={activeCategory} />
 
-  <div class="container mx-auto px-4 py-12" data-blog-index>
+  <div class="container mx-auto px-4 pt-6 pb-12" data-blog-index>
 
     <!-- ░░ LEAD STORY LAYOUT ░░ -->
     {featuredPost ? (
@@ -260,21 +226,12 @@ const description = "Independent reviews, training data and buying advice.";
                 </div>
               </div>
             )}
-            <div class="absolute inset-0 bg-gradient-to-t from-neutral-900/60 to-transparent" />
-            <div class="absolute top-4 left-4">
-              <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg uppercase tracking-wide">
-                {featuredPost.category}
-              </span>
-            </div>
-            <div class="absolute top-4 right-4">
-              <span class="bg-neutral-900/80 text-neutral-300 text-xs font-medium px-3 py-1 rounded-full border border-neutral-700">
-                Featured
-              </span>
-            </div>
           </a>
 
-          <div class="p-8 flex flex-col flex-1">
-            <div class="flex items-center text-xs text-neutral-500 mb-4 space-x-2">
+          <div class="p-5 md:p-8 flex flex-col flex-1">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-400 mb-3">
+              <span class="text-blue-400 font-bold uppercase tracking-wide">{featuredPost.category}</span>
+              <span aria-hidden="true">·</span>
               <span>{formatPostDate(featuredPost.published_at)}</span>
               <span>·</span>
               <span>{readTime(featuredPost.content)}</span>
@@ -420,15 +377,12 @@ const description = "Independent reviews, training data and buying advice.";
                     </div>
                   </div>
                 )}
-                <div class="absolute top-4 left-4">
-                  <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                    {post.category}
-                  </span>
-                </div>
               </a>
 
-              <div class="p-6 flex flex-col flex-1">
-                <div class="flex items-center text-xs text-neutral-500 mb-3 space-x-2">
+              <div class="p-5 md:p-6 flex flex-col flex-1">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-400 mb-3">
+                  <span class="text-blue-400 font-bold uppercase tracking-wide">{post.category}</span>
+                  <span aria-hidden="true">·</span>
                   <span>{formatPostDate(post.published_at)}</span>
                   <span>·</span>
                   <span>{readTime(post.content)}</span>

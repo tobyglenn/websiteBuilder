@@ -52,6 +52,21 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
         const viewText = await grid.innerText();
         assert.ok(viewText.includes(originalViews));
         assert.doesNotMatch(viewText, /[\u0660-\u0669]/);
+        const topics = grid.getByRole('group', { name: 'Filter videos by topic' });
+        const duration = grid.getByRole('group', { name: 'Filter by duration' });
+        await grid.getByRole('status').filter({ hasText: 'Showing' }).waitFor();
+        if (width === 390) {
+          assert.ok(await topics.evaluate(row => row.clientHeight <= 60 && row.scrollWidth > row.clientWidth));
+          assert.ok(await duration.evaluate(row => row.clientHeight <= 50 && row.scrollWidth <= row.clientWidth + 1));
+          assert.ok((await grid.locator('a[data-analytics-content-type="video"]').first().boundingBox()).y < 720);
+          await topics.locator('button').first().press('End');
+          assert.ok(await topics.evaluate(row => {
+            const end = row.lastElementChild;
+            return end === document.activeElement && end.getBoundingClientRect().right <= row.getBoundingClientRect().right + 1;
+          }));
+          await topics.locator('button').last().press('Home');
+          assert.ok(await topics.evaluate(row => row.firstElementChild === document.activeElement && row.scrollLeft < 1));
+        }
         await page.getByRole('button', { name: /^BJJ/ }).click();
         await page.waitForURL(/cat=bjj/);
         assert.ok(await grid.locator('a[data-analytics-content-type="video"]').count());

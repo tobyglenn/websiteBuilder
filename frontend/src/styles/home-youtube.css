@@ -249,9 +249,6 @@
     font-size: clamp(30px, 7.4vw, 42px);
     margin: 13px 0;
   }
-  #youtube .yt-cover {
-    order: -1;
-  }
   #youtube .yt-copy p {
     max-width: 60ch;
   }
@@ -326,14 +323,19 @@
   color: var(--paper);
   background: var(--ink);
 }
-#youtube .yt-still:has(img[hidden]) {
+#youtube :is(.yt-still, .yt-cover):has(img[hidden]) {
   display: grid;
   place-items: center;
   color: #fff;
   font-size: 24px;
 }
-#youtube .yt-still:has(img[hidden])::before {
-  content: '▶';
+#youtube :is(.yt-still, .yt-cover):has(img[hidden])::before {
+  content: '';
+  display: block;
+  width: 2.5em;
+  height: 1.75em;
+  border-radius: .4em;
+  background: #b31727 center / 36% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='white' d='M5 2 18 10 5 18Z'/%3E%3C/svg%3E");
 }
 @media (prefers-reduced-motion: reduce) {
   #youtube img {

@@ -1,5 +1,6 @@
 ---
 import { isLongFormVideo } from '../../lib/videoMeta.js';
+import { selectHomeVideo } from '../../lib/homeVideoRotation.mjs';
 import { VIDEOS } from '../../data/mock.js';
 import '../../styles/home-youtube.css';
 
@@ -18,26 +19,67 @@ const videos = [...VIDEOS].sort((a, b) => b.published_at.localeCompare(a.publish
 // The library opens on full videos. homeYouTube.js reads the same default from data-default-format.
 const defaultFormat = 'full';
 const fullVideos = videos.filter(video => !video.is_short);
-// Start with the newest full video. On return visits, alternate topics
-// without changing the feature while someone is reading or watching.
-const feature = videos.find(video => isLongFormVideo(video) && Date.parse(video.published_at) <= Date.now()) ?? fullVideos[0] ?? videos[0];
-const alternateCopy = {
-  en: ['How to tell the Gym Monster 3S from the 2 and what to check before you buy.', 'What changed at my gym after I earned my BJJ black belt, and why I left.', 'How Lilly and I built a Roblox world together, from the first idea to Wild Racing.', 'What it felt like to get back to running while taking heart medication.'],
-  es: ['Cómo distinguir la Gym Monster 3S de la 2 y qué revisar antes de comprar.', 'Qué cambió en mi gimnasio después de conseguir el cinturón negro de BJJ y por qué me fui.', 'Cómo Lilly y yo creamos un mundo en Roblox, desde la primera idea hasta Wild Racing.', 'Cómo me sentí al volver a correr mientras tomaba medicación para el corazón.'],
-  de: ['So unterscheidest du den Gym Monster 3S vom 2 und weißt, worauf du beim Kauf achten solltest.', 'Was sich nach meinem schwarzen Gürtel im BJJ im Studio änderte und warum ich ging.', 'Wie Lilly und ich eine Welt in Roblox gebaut haben, von der ersten Idee bis zu Wild Racing.', 'Wie es war, mit Herzmedikamenten wieder zu laufen.'],
-  pt: ['Como diferenciar o Gym Monster 3S do 2 e o que conferir antes da compra.', 'O que mudou na minha academia depois que conquistei a faixa preta de jiu-jítsu e por que saí.', 'Como eu e Lilly criamos um mundo no Roblox, da primeira ideia ao Wild Racing.', 'Como foi voltar a correr tomando remédios para o coração.'],
-  hi: ['Gym Monster 3S और 2 में अंतर कैसे पहचानें और खरीदने से पहले क्या देखें।', 'BJJ में ब्लैक बेल्ट मिलने के बाद मेरे जिम में क्या बदला और मैंने जिम क्यों छोड़ा।', 'पहले विचार से Wild Racing तक, मैंने और लिली ने मिलकर Roblox की दुनिया कैसे बनाई।', 'दिल की दवा लेते हुए फिर से दौड़ना शुरू करना कैसा रहा।'],
+// Use only published full videos with an on-site watch page. The poster
+// stays still while someone is reading, including when the date changes.
+const now = Date.now();
+const published = fullVideos.filter(video => isLongFormVideo(video) && Date.parse(video.published_at) <= now);
+const newest = published[0];
+const topics = {
+  en: {
+    'eqrE6FytgYk': 'How to tell the Gym Monster 3S from the 2 and what to check before you buy.',
+    'xpnG25CZRkE': 'What changed at my gym after I earned my BJJ black belt, and why I left.',
+    'ig4M6ifI070': 'How Lilly and I built a Roblox world together, from the first idea to Wild Racing.',
+    'OAXu06SUMCM': 'What it felt like to get back to running while taking heart medication.',
+    'VRIcxx1GD-8': 'How I estimate my daily calories and choose foods I can stick with.',
+    'apsAL3x_V3k': 'Why I chose the lighter Garmin 265S and how the fit of WHOOP 5.0 changed.',
+  },
+  es: {
+    'eqrE6FytgYk': 'Cómo distinguir la Gym Monster 3S de la 2 y qué revisar antes de comprar.',
+    'xpnG25CZRkE': 'Qué cambió en mi gimnasio después de conseguir el cinturón negro de BJJ y por qué me fui.',
+    'ig4M6ifI070': 'Cómo Lilly y yo creamos un mundo en Roblox, desde la primera idea hasta Wild Racing.',
+    'OAXu06SUMCM': 'Cómo me sentí al volver a correr mientras tomaba medicación para el corazón.',
+    'VRIcxx1GD-8': 'Cómo calculo mis calorías diarias y elijo alimentos que puedo mantener en mi dieta.',
+    'apsAL3x_V3k': 'Por qué elegí el Garmin 265S más ligero y cómo cambió el ajuste de WHOOP 5.0.',
+  },
+  de: {
+    'eqrE6FytgYk': 'So unterscheidest du den Gym Monster 3S vom 2 und weißt, worauf du beim Kauf achten solltest.',
+    'xpnG25CZRkE': 'Was sich nach meinem schwarzen Gürtel im BJJ im Studio änderte und warum ich ging.',
+    'ig4M6ifI070': 'Wie Lilly und ich eine Welt in Roblox gebaut haben, von der ersten Idee bis zu Wild Racing.',
+    'OAXu06SUMCM': 'Wie es war, mit Herzmedikamenten wieder zu laufen.',
+    'VRIcxx1GD-8': 'Wie ich meinen Kalorienbedarf einschätze und Lebensmittel für den Alltag auswähle.',
+    'apsAL3x_V3k': 'Warum ich den leichteren Garmin 265S gewählt habe und wie sich die Passform von WHOOP 5.0 verändert hat.',
+  },
+  pt: {
+    'eqrE6FytgYk': 'Como diferenciar o Gym Monster 3S do 2 e o que conferir antes da compra.',
+    'xpnG25CZRkE': 'O que mudou na minha academia depois que conquistei a faixa preta de jiu-jítsu e por que saí.',
+    'ig4M6ifI070': 'Como eu e Lilly criamos um mundo no Roblox, da primeira ideia ao Wild Racing.',
+    'OAXu06SUMCM': 'Como foi voltar a correr tomando remédios para o coração.',
+    'VRIcxx1GD-8': 'Como calculo minhas calorias diárias e escolho alimentos que consigo manter na rotina.',
+    'apsAL3x_V3k': 'Por que escolhi o Garmin 265S mais leve e o que mudou no ajuste do WHOOP 5.0.',
+  },
+  hi: {
+    'eqrE6FytgYk': 'Gym Monster 3S और 2 में अंतर कैसे पहचानें और खरीदने से पहले क्या देखें।',
+    'xpnG25CZRkE': 'BJJ में ब्लैक बेल्ट मिलने के बाद मेरे जिम में क्या बदला और मैंने जिम क्यों छोड़ा।',
+    'ig4M6ifI070': 'पहले विचार से Wild Racing तक, मैंने और लिली ने मिलकर Roblox की दुनिया कैसे बनाई।',
+    'OAXu06SUMCM': 'दिल की दवा लेते हुए फिर से दौड़ना शुरू करना कैसा रहा।',
+    'VRIcxx1GD-8': 'मैं रोज़ की कैलोरी का अनुमान कैसे लगाता हूँ और खाने की चीज़ें कैसे चुनता हूँ।',
+    'apsAL3x_V3k': 'मैंने हल्का Garmin 265S क्यों चुना और WHOOP 5.0 की फ़िट कैसे बदली।',
+  },
 };
-const summaries = new Map(['_2CE47cyRMw','eqrE6FytgYk','xpnG25CZRkE','ig4M6ifI070','OAXu06SUMCM'].map((id, i) =>
-  [id, i ? (alternateCopy[lang as keyof typeof alternateCopy] || alternateCopy.en)[i - 1] : description] as const));
+const summaries = new Map<string, string>([
+  ['_2CE47cyRMw', description],
+  ...Object.entries(topics[lang as keyof typeof topics] ?? topics.en),
+]);
 const watchHere = ({en: 'Watch here', es: 'Ver aquí', de: 'Hier ansehen', pt: 'Assistir aqui', hi: 'यहाँ देखें'} as Record<string, string>)[lang];
 const date = new Intl.DateTimeFormat(lang, { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
-const features = [feature.id, ...[...summaries.keys()].filter(id => id !== feature.id)].flatMap(id => {
-  const item = fullVideos.find(v => v.id === id && Date.parse(v.published_at) <= Date.now());
-  return item ? [{ id, title:item.title, description:summaries.get(id) || date.format(new Date(item.published_at)),
+const features = [...new Set([newest?.id, ...summaries.keys()])].flatMap(id => {
+  const item = published.find(v => v.id === id);
+  return item ? [{ id, title:item.title, published:item.published_at, description:summaries.get(id) || date.format(new Date(item.published_at)),
     image:summaries.has(id) ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : item.thumbnail,
     duration:item.duration_formatted }] : [];
 });
+const pick = selectHomeVideo(features, null, now);
+const feature = published.find(video => video.id === pick?.id);
 const linkProps = (video: typeof videos[number]) => ({
   href: video.is_short ? `https://www.youtube.com/shorts/${video.id}` : `/video/${video.id}/`,
   target: video.is_short ? '_blank' : undefined,
@@ -53,14 +95,14 @@ const linkProps = (video: typeof videos[number]) => ({
   data-full={fullLabel} data-short={shorts} data-loading={loading}
   data-plural={plural} data-singular={singular} data-default-format={defaultFormat}>
   <div class="wrap">
-    <div class="yt-feature" data-video-location="homepage_featured" data-features={JSON.stringify(features)}>
+    {feature && pick && <div class="yt-feature" data-video-location="homepage_featured" data-features={JSON.stringify(features)}>
       <div class="yt-copy">
         <div class="yt-kicker">
           <span><svg viewBox="0 0 20 20" width="13" height="19" fill="currentColor" aria-hidden="true"><path d="M5 2 18 10 5 18Z"/></svg></span>
           {featured}
         </div>
         <h2 class="yt-title" lang="en">{feature.title}</h2>
-        <p>{features[0].description}</p>
+        <p>{pick.description}</p>
         <a class="yt-cta" {...linkProps(feature)}>
           <svg viewBox="0 0 20 20" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M5 2 18 10 5 18Z"/></svg>
           {watchHere}
@@ -68,10 +110,10 @@ const linkProps = (video: typeof videos[number]) => ({
         <a class="yt-source" {...{ ...linkProps(feature), href: `https://www.youtube.com/watch?v=${feature.id}`, target: '_blank', rel: 'noopener noreferrer' }}>{watch} <span aria-hidden="true">↗</span></a>
       </div>
       <a class="yt-cover" aria-label={`${watchHere} · ${feature.title} · ${feature.duration_formatted}`} data-watch-label={watchHere} {...linkProps(feature)}>
-        <img src={features[0].image} alt="" width="1280" height="720" loading="lazy" decoding="async" />
+        <img src={pick.image} alt="" width="1280" height="720" loading="lazy" decoding="async" />
         <span class="yt-time">{feature.duration_formatted}</span>
       </a>
-    </div>
+    </div>}
     <div class="yt-tools">
       <h2>{library}</h2>
       <div class="yt-formats" role="group" aria-label={format} hidden>

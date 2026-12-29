@@ -135,8 +135,13 @@ export function parseEpisodeNumber(itemXml: string): number {
 // Unnumbered bonuses must never collide with the real Episode 0 route.
 export function podcastItemIdentity(itemXml: string): { slug: string; number: number | null; isBonus: boolean } {
   const guid = extractTag(itemXml, 'guid');
-  const isBonus = extractTag(itemXml, 'itunes:episodeType').toLowerCase() === 'bonus'
-    && (guid.startsWith('agent-stack-shorts-') || guid.startsWith('agent-stack-daily-'));
+  const bonus = extractTag(itemXml, 'itunes:episodeType').toLowerCase() === 'bonus';
+  // This special predates the Agent Stack naming scheme. Its RSS description
+  // already points readers to /podcasts/exo-cluster/.
+  if (bonus && guid === 'openclaw-special-exo-cluster') {
+    return { slug: 'exo-cluster', number: null, isBonus: true };
+  }
+  const isBonus = bonus && (guid.startsWith('agent-stack-shorts-') || guid.startsWith('agent-stack-daily-'));
   if (!isBonus) {
     const number = parseEpisodeNumber(itemXml);
     return { slug: `episode-${number}`, number, isBonus: false };
@@ -147,7 +152,7 @@ export function podcastItemIdentity(itemXml: string): { slug: string; number: nu
 }
 
 export function hasEpisode(items: string[], episodeNum: number): boolean {
-  return items.some((item) => parseEpisodeNumber(item) === episodeNum);
+  return items.some((item) => podcastItemIdentity(item).number === episodeNum);
 }
 
 export async function ensureEpisodeFromFallbackFeed(
@@ -161,7 +166,7 @@ export async function ensureEpisodeFromFallbackFeed(
     const xml = await fetchPinnedGitHubRawText(fallbackFeedUrl);
     const fallbackItems = extractChannelItems(xml);
     const fallbackItem = fallbackItems.find(
-      (item) => parseEpisodeNumber(item) === episodeNum,
+      (item) => podcastItemIdentity(item).number === episodeNum,
     );
 
     if (!fallbackItem) return items;
@@ -216,8 +221,21 @@ export function englishTranscriptCandidates(episodeNum: number): string[] {
 
   // Fallback: some episodes have transcript embedded in episode_XXX.md
   paths.push(`episode_${ep}.md`);
+  if (episodeNum === 0) paths.push('episode_000_raw_transcript.txt');
 
   return [...new Set(paths)].map(normalizeRepoTextPath);
+}
+
+// The archive and detail route share each public source lookup during the
+// static build, so links lead only to available transcripts.
+const englishTranscripts = new Map<number, ReturnType<typeof fetchFirstAvailableText>>();
+export function englishTranscript(episodeNum: number) {
+  let request = englishTranscripts.get(episodeNum);
+  if (!request) {
+    request = fetchFirstAvailableText(englishTranscriptCandidates(episodeNum));
+    englishTranscripts.set(episodeNum, request);
+  }
+  return request;
 }
 
 export function englishShowNotesCandidates(episodeNum: number): string[] {

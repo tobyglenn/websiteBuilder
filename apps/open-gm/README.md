@@ -65,6 +65,8 @@ Read back the exact zone route, confirm that it fails closed, and run `npm run v
 
 ## Data and trust boundaries
 
+The website's Cloudflare Single Redirect **Open GM index bookmarks to the sign-in page** handles GET and HEAD at the exact apex path `/open-gm/index.html` before the Worker. It sends a 308 to `https://tobyonfitnesstech.com/open-gm/` and drops the query string. Keep the client sign-in guard on that canonical path. The live check includes these two redirects in addition to the 14 Worker checks. Never redirect request bodies or broaden the match to the API.
+
 - The Worker validates the exact host, method, path, Origin, request type, same-origin browser headers and request size. It rejects preflight, arbitrary URLs, unknown fields and unsupported operations.
 - Only the two upstream login operations use POST. All remaining Speediance reads are fixed HTTPS GET requests to the selected region. Requests never forward browser credentials or follow redirects. Private session and workout details require a current ownership check. Responses are projected into small typed records, without upstream account IDs, tokens or debug information.
 - The browser sends an encrypted, 30-minute, audience-bound JWE capability in the Authorization header. The key stays server-side. There is no cookie, localStorage, sessionStorage or completed-response API cache. Concurrent identical reads share one in-flight request within the active tab. Closing, reloading or signing out discards the tab's copy and aborts outstanding requests. Serverless sessions have no revocation database, so an already copied capability remains valid until its short expiry or a key rotation. Keep the whole origin free from untrusted scripts.

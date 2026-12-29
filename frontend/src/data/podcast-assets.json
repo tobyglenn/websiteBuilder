@@ -10353,6 +10353,22 @@
         }
       ]
     },
+    "/images/podcast/exo_cluster_cover.png": {
+      "source": "https://raw.githubusercontent.com/grayking-creator/openclaw-podcast/c15e5fdb2ba44cf93e0acca9294bb764c89c9996/images/exo_cluster_cover.png",
+      "sha256": "cf5cfc3e02cded45faef72a51d676fccd3e74770a1caa1fb2d908e7241891c8c",
+      "width": 1400,
+      "height": 1400,
+      "variants": [
+        {
+          "width": 320,
+          "src": "/images/podcast/exo_cluster_cover-320.webp"
+        },
+        {
+          "width": 640,
+          "src": "/images/podcast/exo_cluster_cover-640.webp"
+        }
+      ]
+    },
     "/images/podcast/show_art_de.png": {
       "source": "https://raw.githubusercontent.com/tobyglenn/websiteBuilder/228a329753f2a20745c937c2149404eb37b3130d/frontend/public/images/podcast/show_art_de.png",
       "sha256": "603f6f2b1d81b8d29acf60ed933ff1211930f889f14abc30862d939508696599",
@@ -10462,6 +10478,22 @@
         {
           "width": 640,
           "src": "/images/podcast/agent-stack-shorts-2026-11-18-cover-640.webp"
+        }
+      ]
+    },
+    "/images/podcast/agent-stack-shorts-2026-11-19-cover.png": {
+      "source": "https://github.com/clawdassistant85-netizen/openclaw-podcast-media-en/releases/download/agent-stack-shorts-2026-11-19-v1/agent-stack-shorts-2026-11-19-cover.png",
+      "sha256": "f5b7940517e3c4c128c3ed865fd06274d5e3956ddb29396fe60468c445899526",
+      "width": 1600,
+      "height": 1600,
+      "variants": [
+        {
+          "width": 320,
+          "src": "/images/podcast/agent-stack-shorts-2026-11-19-cover-320.webp"
+        },
+        {
+          "width": 640,
+          "src": "/images/podcast/agent-stack-shorts-2026-11-19-cover-640.webp"
         }
       ]
     }

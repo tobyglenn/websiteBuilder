@@ -49,6 +49,10 @@ test('import verifies published bytes before writing and never stores the origin
   await assert.rejects(importPodcastCover({ ...args, fetchSource: async () => new Response('', { status: 404 }) }), /HTTP 404/);
   await assert.rejects(importPodcastCover({ ...args, filename: '../escape.png' }), /Invalid/);
   await assert.rejects(importPodcastCover({ ...args, source: 'https://example.org/cover.png' }), /public podcast release/);
+  await assert.rejects(importPodcastCover({ ...args, filename: 'exo_cluster_cover.png',
+    source: 'https://raw.githubusercontent.com/grayking-creator/openclaw-podcast/main/images/exo_cluster_cover.png' }), /public podcast release/);
+  await assert.rejects(importPodcastCover({ ...args, filename: 'agent-stack-shorts-2026-11-19-cover.png',
+    source: 'https://github.com/clawdassistant85-netizen/openclaw-podcast-media-en/releases/download/agent-stack-shorts-2026-11-18-v2/agent-stack-shorts-2026-11-19-cover.png' }), /public podcast release/);
   const paths = await importPodcastCover({ ...args, fetchSource: async () => new Response(bytes) });
   assert.equal(paths.length, 2);
   assert.equal(existsSync(join(publicDir, 'images/podcast', filename)), false);

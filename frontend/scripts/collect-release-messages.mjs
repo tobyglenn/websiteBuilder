@@ -67,14 +67,29 @@ for(const route of routes){
  if(route === '/projects/wild-rebellion/') continue;
  collect(await readPage(route));
 }
-// Only today's additions on otherwise already translated landing pages.
+// Collect only the shared release features on editorial landing pages.
 const home=await readPage('/');
 collect(home.slice(home.indexOf('<section id="projects"'),home.indexOf('<div id="newsletter"')));
-const blog=await readPage('/blog/');const start=blog.indexOf('<aside');collect(blog.slice(start,blog.indexOf('</aside>',start)+8));
+// The first sidebar contains recent article titles, which have their own
+// translation pipeline. Audit the journal link and its actual destination.
+async function journalLink(prefix) {
+  const page = await readPage(`${prefix}/blog/`);
+  const link = page.match(/<a\b[^>]*\bdata-blog-journal\b[^>]*>[^<]+<\/a>/)?.[0];
+  if (!link?.includes(`href="${prefix}/games/journal/"`)) {
+    throw new Error(`Missing game journal link on ${prefix}/blog/`);
+  }
+  return link;
+}
+const journal = await journalLink('');
+collect(journal);
 const list=[...messages].filter(x=>x&&!/^https?:/.test(x)).sort();
 if(check){
  for(const locale of ['es','de','pt','hi']){
   const catalog=JSON.parse(readFileSync(`src/data/locales/release-${locale}.json`,'utf8'));
+  const localJournal = await journalLink('/' + locale);
+  if (!localJournal.includes(`>${catalog['Game development journal']}</a>`)) {
+    throw new Error(`${locale}: the blog journal link needs its localized label`);
+  }
   const missing=list.filter(key=>!Object.hasOwn(catalog,key));
   if(missing.length)throw Error(`${locale}: ${missing.length} missing release translations: ${JSON.stringify(missing.slice(0,8))}`);
   for(const key of list){if([...key.matchAll(/\{\{n\d+\}\}/g)].map(x=>x[0]).sort().join()!==[...catalog[key].matchAll(/\{\{n\d+\}\}/g)].map(x=>x[0]).sort().join())throw Error(`${locale}: numeric placeholder mismatch: ${key}`);}

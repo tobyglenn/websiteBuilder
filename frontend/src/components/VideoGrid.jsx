@@ -67,11 +67,36 @@ const SORT_OPTIONS = [
 ];
 
 const DURATION_FILTERS = [
-  { id: 'all', name: 'All' },
-  { id: 'short', name: 'Short (<5 min)' },
-  { id: 'medium', name: 'Medium (5-20 min)' },
-  { id: 'long', name: 'Long (20+ min)' },
+  { id: 'all', name: 'All', compact: 'All' },
+  { id: 'short', name: 'Short (<5 min)', compact: '<5 min' },
+  { id: 'medium', name: 'Medium (5-20 min)', compact: '5–20 min' },
+  { id: 'long', name: 'Long (20+ min)', compact: '20+ min' },
 ];
+
+// Scroll only the topics. Opening a category URL must not jump down the page.
+function revealTopic(row, button) {
+  if (!button || row.scrollWidth <= row.clientWidth) return;
+  const bounds = row.getBoundingClientRect();
+  const item = button.getBoundingClientRect();
+  if (item.left < bounds.left) row.scrollLeft += item.left - bounds.left - 8;
+  else if (item.right > bounds.right) row.scrollLeft += item.right - bounds.right + 8;
+}
+
+function moveTopicFocus(event) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const row = event.currentTarget;
+  const target = event.target;
+  const next = {
+    ArrowLeft: target.previousElementSibling,
+    ArrowRight: target.nextElementSibling,
+    Home: row.firstElementChild,
+    End: row.lastElementChild,
+  }[event.key];
+  if (!next) return;
+  event.preventDefault();
+  next.focus({ preventScroll: true });
+  revealTopic(row, next);
+}
 
 function useDebounce(value, delay) {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -178,6 +203,18 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
   const debouncedSearchQuery = useDebounce(searchQuery, 700);
   const [includeShorts, setIncludeShorts] = useState(!hideShortsByDefault);
   const lastSearchEvent = useRef('');
+  const topicRow = useRef(null);
+  const searchField = useRef(null);
+
+  useEffect(() => {
+    const row = topicRow.current;
+    if (!row) return;
+    const revealSelected = () => revealTopic(row, row.querySelector('[aria-pressed="true"]'));
+    revealSelected();
+    const observer = new ResizeObserver(revealSelected);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [selectedCategory, catalogReady, includeShorts, showFilters]);
 
   // The first page contains only full videos. Keep it usable while fetching the
   // complete catalog, but don't report counts or empty results from a partial list.
@@ -437,26 +474,33 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
   }, [catalogReady, debouncedSearchQuery, searchInput, searchQuery, filteredVideos.length]);
 
   return (
-    <div className="space-y-6" data-video-grid translate={hydrated ? undefined : 'no'}>
+    <div className="min-w-0 space-y-4 md:space-y-6" data-video-grid translate={hydrated ? undefined : 'no'}>
       {showFilters && (
-        <div className="flex flex-col gap-6 pb-6 border-b border-neutral-800">
-          {/* Top Row: Categories */}
-          <div className="flex flex-wrap gap-2">
-            {visibleCategories.map(cat => (
-              <button
-                key={cat.id}
-                type="button"
-                aria-pressed={selectedCategory === cat.id}
-                onClick={() => handleCategorySelect(cat.id)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                  selectedCategory === cat.id
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-neutral-800 text-neutral-400 border border-neutral-800 hover:border-neutral-600 hover:text-white'
-                }`}
-              >
-                {cat.name}{catalogReady ? ` (${categoryCounts[cat.id] ?? 0})` : ''}
-              </button>
-            ))}
+        <div className="flex min-w-0 flex-col gap-2 pb-3 md:gap-4 md:pb-5 border-b border-neutral-800">
+          <div className="flex min-w-0 items-start gap-2">
+            <div
+              ref={topicRow}
+              role="group"
+              aria-label="Filter videos by topic"
+              onKeyDown={moveTopicFocus}
+              className="flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain scroll-px-2 [scrollbar-width:thin]"
+            >
+              {visibleCategories.map(cat => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  aria-pressed={selectedCategory === cat.id}
+                  onClick={() => handleCategorySelect(cat.id)}
+                  className={`min-h-11 shrink-0 whitespace-nowrap px-3 py-2 rounded-full text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current ${
+                    selectedCategory === cat.id
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-neutral-800 text-neutral-400 border border-neutral-800 hover:border-neutral-600 hover:text-white'
+                  }`}
+                >
+                  {cat.name}{catalogReady ? ` (${categoryCounts[cat.id] ?? 0})` : ''}
+                </button>
+              ))}
+            </div>
             {hideShortsByDefault && (!catalogReady || shortsCount > 0 || includeShorts) && (
               <button
                 type="button"
@@ -469,29 +513,31 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                     filter_value: nextValue ? 'show' : 'hide',
                   });
                 }}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                className={`min-h-11 shrink-0 px-2.5 sm:px-3 py-2 rounded-full text-[13px] sm:text-sm font-medium transition-colors border ${
                   includeShorts
                     ? 'bg-blue-600 text-white border-blue-600'
                     : 'bg-neutral-900 text-neutral-300 border-neutral-700 hover:text-white hover:border-sky-500/60'
                 }`}
               >
-                {includeShorts ? 'Hide Shorts' : 'Show Shorts'}{catalogReady ? ` (${shortsCount})` : ''}
+                {includeShorts ? 'Hide Shorts' : 'Show Shorts'}
+                {catalogReady && <span className="max-sm:sr-only">{` (${shortsCount})`}</span>}
               </button>
             )}
           </div>
 
           {/* Bottom Row: Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-4 flex-wrap">
+          <div className="flex flex-wrap items-center justify-between gap-2 md:gap-3">
+            <div className="flex w-full min-w-0 items-center gap-2 lg:w-auto">
               {/* Search Input */}
-              <div className="relative">
+              <div className="relative min-w-0 flex-1 lg:flex-none">
                 <input
+                  ref={searchField}
                   type="text"
                   aria-label="Search video titles or descriptions"
                   value={searchInput}
                   onChange={e => setSearchInput(e.target.value)}
-                  placeholder="Search title or description..."
-                  className="w-72 max-w-[80vw] bg-neutral-900 border border-neutral-800 text-white placeholder:text-neutral-400 py-2 pl-4 pr-20 rounded-lg text-sm focus:outline-none focus:border-blue-500"
+                  placeholder="Search videos…"
+                  className={`min-h-11 w-full lg:w-72 bg-neutral-900 border border-neutral-800 text-white placeholder:text-neutral-400 py-2 pl-3 ${searchInput ? 'pr-14' : 'pr-2'} rounded-lg text-base md:text-sm focus:outline-none focus:border-blue-500`}
                 />
                 {searchInput && (
                   <button
@@ -499,11 +545,12 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                     onClick={() => {
                       setSearchInput('');
                       setSearchQuery('');
+                      searchField.current?.focus();
                       captureEvent('search_cleared', {
                         content_type: 'video',
                       });
                     }}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs rounded-md bg-neutral-800 border border-neutral-700 text-neutral-300 hover:text-white hover:border-neutral-600"
+                    className="absolute right-0 top-1/2 -translate-y-1/2 min-h-11 min-w-11 px-2 text-xs rounded-lg text-neutral-300 hover:text-white hover:bg-neutral-800"
                   >
                     Clear
                   </button>
@@ -511,7 +558,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
               </div>
 
               {/* Sort Dropdown */}
-              <div className="relative group">
+              <div className="relative shrink-0">
                 <select
                   aria-label="Sort videos"
                   value={sortBy}
@@ -522,7 +569,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                       filter_value: e.target.value,
                     });
                   }}
-                  className="appearance-none bg-neutral-900 border border-neutral-800 text-neutral-300 py-2 pl-4 pr-10 rounded-lg text-sm focus:outline-none focus:border-blue-500 cursor-pointer hover:text-white"
+                  className="min-h-11 appearance-none bg-neutral-900 border border-neutral-800 text-neutral-300 py-2 pl-2.5 pr-8 rounded-lg text-sm focus:outline-none focus:border-blue-500 cursor-pointer hover:text-white"
                 >
                   {SORT_OPTIONS.map(opt => (
                     <option key={opt.id} value={opt.id}>
@@ -536,7 +583,7 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div role="group" aria-label="Filter by duration" className="flex w-full items-center gap-1.5 sm:w-auto">
               {DURATION_FILTERS.map(filter => (
                 <button
                   key={filter.id}
@@ -549,19 +596,20 @@ export default function VideoGrid({ limit = null, showFilters = true, videos = [
                       filter_value: filter.id,
                     });
                   }}
-                  className={`px-3 py-2 rounded-lg text-sm border transition-colors ${
+                  className={`min-h-11 min-w-11 grow px-1 sm:px-3 py-2 rounded-lg text-[13px] sm:text-sm border transition-colors ${
                     durationFilter === filter.id
                       ? 'bg-blue-600 border-blue-600 text-white'
                       : 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600'
                   }`}
                 >
-                  {filter.name}
+                  <span className="sm:hidden">{filter.compact}</span>
+                  <span className="hidden sm:inline">{filter.name}</span>
                 </button>
               ))}
             </div>
 
             {catalogReady && (
-              <div role="status" className="min-w-0 text-sm text-neutral-400 text-right wrap-anywhere">
+              <div role="status" className="min-w-0 text-[13px] sm:text-sm text-neutral-400 sm:text-right wrap-anywhere">
                 {searchQuery ? (
                   <>
                     Searching for <span className="text-blue-400">“{searchQuery}”</span> • {filteredVideos.length} result{filteredVideos.length === 1 ? '' : 's'}

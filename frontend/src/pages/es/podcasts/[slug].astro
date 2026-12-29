@@ -3,7 +3,6 @@ import { resolvePublicAsset } from '../../../lib/publicAssets';
 import { marked } from 'marked';
 import Layout from '../../../layouts/Layout.astro';
 import PodcastEpisode from '../../../components/PodcastEpisode.astro';
-import StickySubscribeBar from '../../../components/StickySubscribeBar.jsx';
 import {
   ensureEpisodeFromFallbackFeed,
   extractAttr,
@@ -114,7 +113,6 @@ const { episode } = Astro.props;
   episodeSlug={episode.slug}
 >
   <PodcastEpisode episode={episode} rssUrl="https://tobyonfitnesstech.com/es/podcasts/feed.xml" />
-  <StickySubscribeBar client:load />
 </Layout>
 
 <style is:global>
@@ -125,6 +123,6 @@ const { episode } = Astro.props;
     letter-spacing: 0.1em;
     margin-right: 0.5rem;
   }
-  .speaker.nova { color: #60a5fa; }
-  .speaker.alloy { color: #c084fc; }
+  .speaker.nova { color: var(--color-blue-400); }
+  .speaker.alloy { color: var(--color-purple-400); }
 </style>

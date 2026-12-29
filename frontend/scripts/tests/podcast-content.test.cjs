@@ -61,6 +61,28 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         }));
         assert.equal(colors.background, 'rgb(255, 255, 255)');
         assert.equal(colors.title, 'rgb(15, 23, 42)');
+        const special = page.locator('.pa-card').filter({ hasText: 'Building a Distributed AI Cluster' });
+        assert.equal(await special.locator('.pa-badge').innerText(), 'SPECIAL');
+        assert.equal(await special.getByText('Transcript', { exact: false }).count(), 0);
+        assert.equal(await page.locator('.pa-card a[href="/podcasts/episode-0/"]').count(), 1);
+        await special.getByRole('link', { name: /Show Notes/ }).click();
+        await page.waitForURL(base + '/podcasts/exo-cluster/');
+        await page.locator('astro-island[component-url*="EpisodeDetail"]:not([ssr])').waitFor({ state: 'attached' });
+        assert.match(await page.locator('h1').innerText(), /Distributed AI Cluster/);
+        assert.equal(await page.locator('#shownotes a[href="https://github.com/exo-explore/exo"]').count(), 1);
+        assert.equal(await page.getByRole('button', { name: /Transcript/ }).count(), 0);
+        await page.locator('.podcast-intro img').evaluate(img => img.decode());
+        await page.locator('a[href="#episode-subscribe"]').click();
+        await page.waitForFunction(() => {
+          const rect = document.getElementById('episode-subscribe').getBoundingClientRect();
+          return rect.top >= 60 && rect.top < innerHeight;
+        });
+        assert.ok(await page.locator('#episode-subscribe a').count() >= 3);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        await page.goto(base + '/podcasts/episode-0/#transcript');
+        await page.locator('.transcript-content').waitFor({ state: 'visible' });
+        assert.match(await page.locator('h1').innerText(), /Hardware Deep Dive/);
+        assert.match(await page.locator('.transcript-content').innerText(), /Most AI coverage/);
         assert.deepEqual(errors, []);
       } finally {
         await browser.close();

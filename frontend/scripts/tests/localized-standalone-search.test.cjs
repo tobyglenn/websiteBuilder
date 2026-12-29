@@ -66,7 +66,7 @@ for (const [name, engine] of Object.entries({ chromium, webkit })) {
         await page.locator('.home-lab[data-ready]').waitFor();
         const sections = page.locator('[data-home-link]');
         assert.deepEqual(await sections.allTextContents().then(labels => labels.map(s => s.trim())),
-          ['YouTube', 'Projects', 'Games', 'Running', 'Strength']);
+          ['YouTube', 'Apps', 'Games', 'Running', 'Strength']);
         const theme = page.locator('[data-site-header] [data-theme-toggle]');
         assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
         await theme.click();

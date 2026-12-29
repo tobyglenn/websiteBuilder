@@ -11,7 +11,7 @@ import {
   extractTag,
   fetchPinnedGitHubRawText,
   normalizeEpisodeTitle,
-  parseEpisodeNumber,
+  englishTranscript,
   podcastItemIdentity,
 } from '../../lib/openclawFeed';
 import { resolvePublicAsset } from '../../lib/publicAssets';
@@ -30,6 +30,8 @@ interface Episode {
   episodeNum: number | null;
   slug: string;
   isBonus: boolean;
+  special: boolean;
+  hasTranscript: boolean;
   timestamp: number;
   title: string;
   description: string;
@@ -66,7 +68,7 @@ try {
 
   const items = extractChannelItems(xml);
 
-  for (const item of items) {
+  episodes = await Promise.all(items.map(async item => {
     const title = normalizeEpisodeTitle(extractTag(item, 'title'));
     const description = extractTag(item, 'description').split(/\n\s*Show notes:/i)[0];
     const pubDateRaw = extractTag(item, 'pubDate');
@@ -83,8 +85,13 @@ try {
       '/images/podcast/show_art_en.png',
     );
 
-    episodes.push({ episodeNum, slug: identity.slug, isBonus: identity.isBonus, timestamp: Date.parse(pubDateRaw) || 0, title, description, pubDate, audioUrl, duration, showNotesUrl, coverImage });
-  }
+    const hasTranscript = episodeNum === null
+      ? Boolean(bonus?.transcript?.trim())
+      : Boolean((await englishTranscript(episodeNum))?.text.trim());
+    return { episodeNum, slug: identity.slug, isBonus: identity.isBonus, special: Boolean(bonus?.special),
+      hasTranscript, timestamp: Date.parse(pubDateRaw) || 0, title, description: bonus?.summary || description,
+      pubDate, audioUrl, duration, showNotesUrl, coverImage };
+  }));
 
   episodes.sort((a, b) => b.timestamp - a.timestamp);
 } catch (err) {
@@ -172,7 +179,7 @@ try {
               />
               <div class="pa-title-wrap">
                 <span class="pa-badge bg-blue-400/10 text-blue-400">
-                  {ep.isBonus ? (ep.slug.startsWith('agent-stack-daily-') ? 'DAILY' : 'SHORT · BONUS') : `EP ${ep.episodeNum}`}
+                  {ep.special ? 'SPECIAL' : ep.isBonus ? (ep.slug.startsWith('agent-stack-daily-') ? 'DAILY' : 'SHORT · BONUS') : `EP ${ep.episodeNum}`}
                 </span>
                 <h2 class="pa-title text-white">
                   {ep.title}
@@ -205,12 +212,12 @@ try {
                 >
                   📄 Show Notes
                 </a>
-                <a
+                {ep.hasTranscript && <a
                   href={`/podcasts/${ep.slug}/#transcript`}
                   class="pa-link bg-neutral-800 border-neutral-700 text-neutral-400"
                 >
                   📝 Transcript
-                </a>
+                </a>}
               </div>
             </div>
           </article>

@@ -143,23 +143,23 @@ const videosCollectionSchema = {
 <Layout title={t.title} description={withCount(t.description)} breadcrumbs={[{ name: t.home, url: `${prefix}/` }, { name: t.videosCrumb, url: `${prefix}/videos` }]} jsonLd={videosCollectionSchema}>
   <!-- Hero -->
   <section data-page-intro class="bg-neutral-950 border-b border-neutral-800">
-    <div class="container mx-auto px-4 py-6 md:py-8 max-w-3xl text-center">
-      <p class="text-blue-500 text-xs font-bold uppercase tracking-widest mb-4">{t.eyebrow}</p>
-      <h1 data-page-title class="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+    <div class="container mx-auto px-4 py-4 md:py-8 max-w-3xl text-center">
+      <p class="text-blue-500 text-xs font-bold uppercase tracking-widest mb-2 md:mb-4">{t.eyebrow}</p>
+      <h1 data-page-title class="text-4xl md:text-5xl font-black text-white leading-tight mb-2 md:mb-4">
         {t.headline}{' '}
         <span class="text-neutral-400">{t.headlineMuted}</span>
       </h1>
-      <p class="text-neutral-400 text-base leading-relaxed max-w-2xl mx-auto">
+      <p class="text-neutral-400 text-sm leading-relaxed md:text-base md:leading-relaxed max-w-2xl mx-auto">
         {withCount(t.intro)}
       </p>
-      <a class="inline-block mt-4 font-semibold text-blue-400 underline underline-offset-4 hover:text-blue-300" href="/videos/archive/">
+      <a class="inline-flex min-h-11 items-center mt-1 md:mt-4 text-sm md:text-base font-semibold text-blue-400 underline underline-offset-4 hover:text-blue-300" href="/videos/archive/">
         {withCount(t.archive)} →
       </a>
     </div>
   </section>
 
   <!-- Grid -->
-  <div class="container mx-auto px-4 py-10">
+  <div class="container mx-auto px-4 pt-4 pb-10 md:pt-8">
     <VideoGrid client:load showFilters={true} videos={firstPage} pageSize={INITIAL_VIDEO_COUNT} videosJsonUrl="/videos/all.json" hideShortsByDefault={true} />
   </div>
 </Layout>
