@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="referrer" content="no-referrer">
+    <meta name="description" content="How BJJ Buddy handles your local training journal, optional account and sync, videos, backups, support and deletion on iPhone, iPad and Android.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Privacy policy | BJJ Buddy</title>
+    <link rel="icon" type="image/png" href="../buddy-help/icon.png">
+    <link rel="stylesheet" href="../buddy-help/site.css">
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="identity">
+        <img src="../buddy-help/icon.png" width="48" height="48" alt="">
+        BJJ Buddy
+      </div>
+      <nav aria-label="BJJ Buddy help">
+        <a href="../support/">Support</a>
+        <a href="../privacy/" aria-current="page">Privacy</a>
+        <a href="../delete-account/">Delete account</a>
+      </nav>
+    </header>
+    <div class="belt" aria-hidden="true"></div>
+    <!--email_off-->
+    <main id="main" tabindex="-1">
+      <div class="intro">
+        <h1>Privacy policy</h1>
+        <p>You can log every class in a guest journal without creating an account. You choose whether to sync training sessions or load videos.</p>
+        <p class="updated">Updated <time datetime="2026-12-29">December 29, 2026</time></p>
+        <div class="jump">
+          <a href="#sharing">What leaves my device?</a>
+          <a href="#retention">How long is data kept?</a>
+          <a href="../delete-account/">Delete my account</a>
+        </div>
+      </div>
+      <article aria-label="Privacy policy">
+        <section>
+          <h2>Your training journal</h2>
+          <p>This policy covers the BJJ Buddy mobile app from Toby Glenn Peters. The app uses your entries to show your training history, plans, progress and streaks.</p>
+          <p>Your guest journal and each signed-in journal have separate local storage. Your rank, goals, measurements, conditioning, reflections, partner feedback, saved lessons and study records stay on your device unless you export or share them. If you put any of this information in a session note, it travels with the session.</p>
+          <p>Protect your device with a passcode. Someone who has access to the app or its local files may be able to read your records.</p>
+        </section>
+        <section id="sharing">
+          <h2>What leaves your device</h2>
+          <h3>Sign-in and account recovery</h3>
+          <p>When you create an account or sign in, Google Firebase Authentication processes your email and password, assigns or retrieves your account ID and keeps you signed in. It also handles verification and password resets. BJJ Buddy uses HTTPS for account and sync requests. Authentication requests include network information such as your IP address.</p>
+          <h3>Optional training sync</h3>
+          <p>After you verify your email and choose <strong>Turn on sync</strong>, the app uses Google Cloud Firestore to store training sessions under your account ID and share changes with your signed-in devices. Each device has its own sync setting.</p>
+          <p>Sessions can include dates, duration, class type, gi or no-gi, intensity, techniques, rolls, submissions, partner names, notes, session IDs and timestamps. Use initials for partners and leave sensitive details out of notes.</p>
+          <p><strong>Import guest sessions</strong> copies guest sessions to your synced account after confirmation. Your guest originals stay on the device.</p>
+          <h3>YouTube lessons</h3>
+          <p>Lesson text works offline. If you load thumbnails or videos, YouTube receives requests that can include your IP address, the video ID, playback position, browser details and the BJJ Buddy app identifier. Opening YouTube separately uses that app or browser’s settings and signed-in account.</p>
+          <p>See the <a href="https://www.youtube.com/t/terms">YouTube terms of service</a>, <a href="https://policies.google.com/privacy">Google privacy policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a> for details about these services.</p>
+          <h3>Exports and support</h3>
+          <p>You choose where to save or share JSON backups. They can contain your whole journal, including measurements and names. Anyone with the file can read it. Exported journals exclude your password, account ID and sync settings.</p>
+          <p>If you email support, your email address and the details you include go to BJJ Buddy support to answer your request. Please leave out passwords, verification codes, private notes and backups.</p>
+        </section>
+        <section id="retention">
+          <h2>How long records are kept</h2>
+          <ul>
+            <li><strong>Local journals</strong> remain on your device until you remove those records or clear the app’s data. Signing out keeps local copies. A device backup may preserve a copy under your device’s backup settings.</li>
+            <li><strong>Synced sessions</strong> remain until you delete and sync them or delete the account. Pausing sync keeps existing cloud records. An individually deleted session leaves an empty record with an ID and timestamp to prevent old devices from bringing it back.</li>
+            <li><strong>Account details</strong> remain while you have an account. Account deletion removes your login, cloud sessions and empty session records.</li>
+            <li><strong>Protection after deletion.</strong> In-app deletion blocks uploads from old devices for 90 minutes after you confirm your password. A private record holds a one-way fingerprint of your account ID for that day and the time the block ends. It contains no email or training data. The block ends automatically. Once all blocks for the day have expired, a later sync by a verified mobile account can remove the group. Other users cannot read the fingerprints. If nobody syncs, the records can remain until the developer clears them. There is no fixed removal date.</li>
+            <li><strong>Temporary export files</strong> are removed after sharing on iOS. Android may keep a temporary copy so the receiving app can read it. BJJ Buddy checks for copies older than 24 hours when you launch it or export again. You control the files you save or send elsewhere.</li>
+          </ul>
+          <p>Google may retain security logs and backup copies under its <a href="https://firebase.google.com/support/privacy">Firebase data retention policies</a>. Support email and copies outside the app are separate from the account database. Contact support about correspondence or a privacy request.</p>
+        </section>
+        <section>
+          <h2>Your choices</h2>
+          <p>To correct or remove a session, open it in <strong>Log</strong>. If it was synced, keep sync on until you see <strong>Synced</strong>. Under <strong>Profile</strong>, you can pause sync, export a backup or <a href="../delete-account/">request account deletion</a>.</p>
+          <p>For privacy questions or help with your data, email <a class="address" href="mailto:toby@tobyonfitnesstech.com?subject=BJJ%20Buddy%20privacy">toby@tobyonfitnesstech.com</a>.</p>
+        </section>
+      </article>
+    </main>
+    <!--/email_off-->
+    <footer>
+      <span>BJJ Buddy for iPhone, iPad and Android</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </body>
+</html>
