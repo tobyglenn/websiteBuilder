@@ -70,3 +70,20 @@ test('every published invitation leads to the right store', () => {
   assert.match(guide, /Do not install it on your phone/);
   assert.doesNotMatch(guide, /You need a Mac or Windows PC/);
 });
+
+test('machine setup is independent of an optional shared Hub', () => {
+  const guide = read('components/projects/OpenGmApps.astro');
+  const setup = guide.split('id="machine-setup"')[1].split('</section>')[0];
+  assert.match(setup, /Pair an installed Helper/);
+  assert.match(setup, /Enter pairing details/);
+  assert.match(setup, /Choose Helper APK/);
+  assert.doesNotMatch(setup, /desktop|computer|API token|build (?:13|17)\b/i);
+  assert.match(guide, /Dashboard → Hub settings/);
+  assert.match(guide, /Connect → Shared Hub options/);
+  assert.match(guide, /Connect → Set up an M5 Stick/);
+  assert.match(guide, /USB host support/);
+  const policy = read('data/openGmPrivacy.md');
+  assert.match(policy, /StickS3 listening/);
+  assert.match(policy, /Forget shared Hub/);
+  assert.match(policy, /Remove shared Hub/);
+});

@@ -25,7 +25,7 @@ const rows: [string, (boolean | string)[]][] = [
   ['Auto Skip Rest', [true, true, true, true, false]],
   ['Stats and notes on the machine’s screen', [true, true, true, true, false]],
   ['Install the helper on a Gym Monster', [true, true, 'Wi-Fi', 'Wi-Fi', false]],
-  ['Set up an M5 StickS3 microphone', [true, false, false, true, false]],
+  ['Program a StickS3 over USB', [true, false, false, 'USB host', false]],
   ['Apple Health or Health Connect', [false, false, true, true, false]],
 ];
 ---
@@ -44,7 +44,7 @@ const rows: [string, (boolean | string)[]][] = [
     </div>}
     <div>
       <h3>iPhone, iPad and Android</h3>
-      <p>Open your training Hub on your device. A computer is optional, even for machine setup on supported models.</p>
+      <p>Run your training Hub on your phone or tablet. On compatible machines, the app also installs Open GM Helper over Wi-Fi.</p>
       <a class="gm-get" href="#beta">Phone and tablet beta <ArrowRight size={16} /></a>
     </div>
     <div>
@@ -60,6 +60,10 @@ const rows: [string, (boolean | string)[]][] = [
     <h2>Join the mobile beta</h2>
     <p>Tap <strong>Open my Hub</strong> for training tools or <strong>Try Demo Mode</strong> for a practice remote and sample workouts. Sign in to Speediance to use your own workout history.</p>
     <p>For the remote, <a href="#machine-setup">set up your Gym Monster</a> on the same private Wi-Fi network.</p>
+    <details>
+      <summary>Can I connect another Hub later?</summary>
+      <p>Yes. To use a shared library or an AI subscription on a computer, choose <strong>Dashboard → Hub settings</strong> on iPhone or iPad, or <strong>Connect → Shared Hub options</strong> on Android. The machine pairing stays in place. Local notes, meals and health imports stay in the Hub where you saved them. Pair only devices you trust, since they can share your Speediance sign-in.</p>
+    </details>
     {live.map(phone => <div class="gm-join">
       <a class="gm-get" href={phone.url} rel="noopener noreferrer" {...linkAttrs} data-analytics-position={'beta-' + phone.id}>
         Join on {phone.store} <ArrowRight size={16} />
@@ -99,7 +103,7 @@ const rows: [string, (boolean | string)[]][] = [
 <section class="gm-block gm-setup" id="machine-setup">
   <div>
     <h2>Set up your Gym Monster</h2>
-    <p>Use these steps with Open GM Voice 1.0.0 on iOS (build 13) or Android (build 17). You only need the Helper for machine controls. The Hub and demo work on their own.</p>
+    <p>In Open GM Voice 1.0.0, your Hub and Demo Mode work on their own. Follow these steps on your iPhone, iPad or Android device only if you want to control a Gym Monster.</p>
     <p>Gym Monster 1, 2 and 2S need Wireless debugging in Android settings. Depending on your firmware you may need a USB keyboard plugged into the machine. If Wireless debugging is missing, stop here.</p>
     <a class="gm-download" href={helper} data-astro-reload rel="noopener noreferrer" {...linkAttrs} data-analytics-position="gym-monster-helper">
       <Download size={18} /> Save Helper 1.0.0 (32)
@@ -113,7 +117,7 @@ const rows: [string, (boolean | string)[]][] = [
     </details>
     <details>
       <summary>Already have the Helper?</summary>
-      <p>Enter its address, port and code in the app’s connection settings. Keep encrypted Wi-Fi on. If you already use a desktop Hub, you can pair it later from the connection settings.</p>
+      <p>Open the Helper on your Gym Monster. Choose <strong>Pair an installed Helper</strong> on iPhone or iPad, or <strong>Enter pairing details</strong> on Android. Enter the address, port and code shown on the machine. Keep encrypted Wi-Fi on.</p>
     </details>
   </div>
   <div>
@@ -126,12 +130,13 @@ const rows: [string, (boolean | string)[]][] = [
       <li>Check the machine address on both screens. Enter the six-digit code only in Open GM, then tap <strong>Pair</strong>. Never share this code. Review the device name and permissions before confirming installation.</li>
       <li>On the machine, follow the Helper’s screen control, Bluetooth and audio prompts. Check the touch control status. Turn off debugging when setup is complete, return to Speediance and sign in.</li>
     </ol>
-    <p class="gm-small">The Helper can read and control the machine screen, display overlays and briefly reopen Wireless debugging to restore touch control on supported firmware. The mobile installer has been tested with simulated equipment. Check the status on your own machine and keep its physical off control in reach.</p>
+    <p class="gm-small">The Helper can read and control the machine screen, display overlays and briefly reopen Wireless debugging to restore touch control on supported firmware. Both mobile apps installed the Helper in tests on simulated equipment. Touch control and recovery after a restart depend on your firmware. Check both on the machine and keep its physical off control in reach.</p>
   </div>
 </section>
 
 <section class="gm-block" id="compare">
   <h2>What each app can do</h2>
+  <p class="gm-small">Your phone’s microphone works without a Stick. To program an optional M5 StickS3, connect it with a data cable to an Android device with USB host support and choose <strong>Connect → Set up an M5 Stick</strong>. The direct Mac download can also program it. Once programmed, plug it into the Gym Monster. On iPhone, iPad or Android 13 and later, use encrypted Wi-Fi, keep Remote open and choose the Stick microphone. On-device English speech recognition is required.</p>
   <div class="gm-table">
     <table role="table">
       <thead role="rowgroup"><tr role="row"><td role="cell"></td>{columns.map(name => <th scope="col" role="columnheader">{name}</th>)}</tr></thead>
@@ -160,14 +165,14 @@ const rows: [string, (boolean | string)[]][] = [
   .gm-get { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; margin-top:auto; padding-top:.5rem; font-size:.96rem; }
   .gm-join { margin-top:1.2rem; }
   .gm-setup { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); gap:clamp(1.5rem,5vw,5rem); }
-  .gm-setup p+p,.gm-setup details p { margin-top:.8rem; }
+  .gm-setup p+p,.gm-setup details p,.gm-beta details p { margin-top:.8rem; }
   .gm-setup ol { list-style:decimal; padding-left:1.35rem; margin:1.25rem 0; }
   .gm-setup li { padding-left:.35rem; color:var(--toft-muted); line-height:1.55; margin-bottom:.85rem; }
   .gm-setup li::marker { color:var(--tone); font-weight:700; }
   .gm-block strong { color:var(--toft-ink); font-weight:650; }
   .gm-download { display:inline-flex; align-items:center; gap:.5rem; min-height:48px; padding:.8rem 1.1rem; margin:1.25rem 0 .6rem; background:var(--button); color:#101922; border-radius:.6rem; }
-  .gm-setup details { border-top:1px solid var(--toft-rule); margin-top:1rem; padding-top:.6rem; }
-  .gm-setup summary { color:var(--tone); font-weight:650; cursor:pointer; padding-block:.6rem; }
+  .gm-setup details,.gm-beta details { border-top:1px solid var(--toft-rule); margin-top:1rem; padding-top:.6rem; }
+  .gm-setup summary,.gm-beta summary { color:var(--tone); font-weight:650; cursor:pointer; padding-block:.6rem; }
   .gm-setup code { display:block; margin-top:.2rem; font-size:.84rem; color:var(--toft-ink); overflow-wrap:anywhere; }
   @media (max-width: 760px) { .gm-setup { grid-template-columns:1fr; } }
   .gm-beta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); gap:clamp(1.5rem,5vw,5rem); align-items:start; }
