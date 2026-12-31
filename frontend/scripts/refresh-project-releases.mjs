@@ -33,6 +33,7 @@ for (const slug of ['markdown-shelf', 'pokemon-go-automation', 'open-gm']) {
     version, published: new Date(release.published_at).toISOString().slice(0, 10),
     mac: download(mac),
     ...(slug === 'pokemon-go-automation' ? { windows: download('PoGO-Fleet-Windows-x64.zip') } : {}),
+    ...(slug === 'open-gm' ? { windows: download(`OpenGM-Windows-x64-${version}.zip`) } : {}),
   };
 }
 await writeFile(new URL('../src/data/projectReleases.json', import.meta.url), JSON.stringify(releases, null, 2) + '\n');

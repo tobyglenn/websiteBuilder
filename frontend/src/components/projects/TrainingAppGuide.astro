@@ -1,8 +1,8 @@
 ---
-import { ArrowLeft, ArrowRight, ArrowUpRight, Download, LockKeyhole } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CodeXml, LockKeyhole } from 'lucide-react';
 import { imageVariants } from '../../lib/imageVariants.mjs';
 import { projectLaunch } from '../../lib/projectRoutes.mjs';
-import releases from '../../data/projectReleases.json';
+import OpenGmApps from './OpenGmApps.astro';
 import type { Project } from '../../data/projects';
 
 const { project } = Astro.props as {project:Project};
@@ -18,7 +18,6 @@ const linkAttrs = {
 };
 const context = gm ? 'Speediance companion' : bjj ? 'Jiu-jitsu journal' : 'Food diary';
 const related = gm ? ['/speediance/workouts/','Shared Speediance workouts'] : bjj ? ['/bjj/','My BJJ training'] : ['/nutrition/','My nutrition log'];
-const release = releases['open-gm'];
 ---
 <article class="training-guide" data-training-guide={slug}>
   <div class="tg-wrap">
@@ -29,14 +28,15 @@ const release = releases['open-gm'];
         <h1>{title}</h1>
         <p class="tg-summary">{project.description}</p>
         <div class="tg-actions">
-          <a class="tg-launch" href={launch} data-astro-reload {...linkAttrs}>
-            {gm ? 'Open GM on the web' : 'Open '+title} <ArrowRight size={19}/>
-          </a>
-          {gm && <a href={release.mac} rel="noopener noreferrer" {...linkAttrs}><Download size={16} /> Mac app {release.version}</a>}
+          {gm ? <>
+            <a class="tg-launch" href="#download">Get the apps <ArrowRight size={19}/></a>
+            <a href={launch} data-astro-reload {...linkAttrs}>Try it on the web <ArrowRight size={16}/></a>
+            <a href="https://github.com/tobyglenn/open-gm" target="_blank" rel="noopener noreferrer" {...linkAttrs}><CodeXml size={16} /> GitHub</a>
+          </> : <a class="tg-launch" href={launch} data-astro-reload {...linkAttrs}>Open {title} <ArrowRight size={19}/></a>}
           {bjj && <a href="/bjj-buddy/#timer" data-astro-reload {...linkAttrs}>Start the timer <ArrowRight size={16}/></a>}
           {!gm && !bjj && <a href="#transfer">Move my diary <ArrowRight size={16}/></a>}
         </div>
-        <div class="tg-note"><LockKeyhole size={16}/>{gm?'Explore sample data or sign in with Speediance.':bjj?'Start as a guest. Account sync is optional.':'Your diary stays on this device. No account needed.'}</div>
+        <div class="tg-note"><LockKeyhole size={16}/>{gm?'Independent project, not made by Speediance.':bjj?'Start as a guest. Account sync is optional.':'Your diary stays on this device. No account needed.'}</div>
       </div>
       {heroImage && <figure>
         <a href={launch} data-astro-reload {...linkAttrs}>
@@ -47,32 +47,19 @@ const release = releases['open-gm'];
     </header>
     <section id="overview" class="tg-overview">
       <div>
-        <h2>{gm?'What works in your browser':bjj?'From class to your next drill':'From the first bite to a weekly view'}</h2>
+        <h2>{gm?'Lift without touching the screen':bjj?'From class to your next drill':'From the first bite to a weekly view'}</h2>
         <p>{project.overview[0]}</p>
+        {gm && <p>{project.overview[1]}</p>}
       </div>
       <div class="tg-lines" id="capabilities">
         {project.features.map(feature => <div><h3>{feature.title}</h3><p>{feature.description}</p></div>)}
       </div>
     </section>
 
-    {gm && <section class="tg-platform" id="updates">
-      <div>
-        <p class="tg-label">Web</p>
-        <h2>Your account and plans</h2>
-        <p>Use the email and password for your Global or EU Speediance account. Check workouts and bookings, browse courses and programs, or copy a session into your own plan. Export it as a file or calendar event. The site never changes your Speediance records.</p>
-        <p>With no account, you can still start a blank plan or try the sample week. Save your plan before closing the tab.</p>
-        <a href="/open-gm/" data-astro-reload {...linkAttrs}>Sign in or try the sample <ArrowRight size={17}/></a>
-      </div>
-      <div>
-        <p class="tg-label">Mac · {release.version}</p>
-        <h2>Control your Gym Monster</h2>
-        <p>{project.overview[1]}</p>
-        <p>Check the release notes for hardware requirements and setup instructions before pairing.</p>
-        <a href={links[1].href} {...linkAttrs} target="_blank" rel="noopener noreferrer">Get the Mac release <ArrowUpRight size={17}/></a>
-      </div>
-    </section>}
+    {gm && <OpenGmApps linkAttrs={linkAttrs} />}
     <section id="getting-started" class="tg-overview">
-      <div><h2>Get started</h2><a class="tg-launch" href={launch} data-astro-reload {...linkAttrs}>Open {gm?'the web app':title} <ArrowRight size={17}/></a></div>
+      <div><h2>Get started</h2>{gm ? <a class="tg-launch" href="#download">Get the apps <ArrowRight size={17}/></a>
+        : <a class="tg-launch" href={launch} data-astro-reload {...linkAttrs}>Open {title} <ArrowRight size={17}/></a>}</div>
       <ol class="tg-lines">
         {project.steps.map((step,i) => <li><span>{i+1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}
       </ol>
@@ -98,7 +85,7 @@ const release = releases['open-gm'];
       <div>
         <h2>Related links</h2>
         <a href={related[0]} {...linkAttrs}>{related[1]} <ArrowRight size={16}/></a>
-        {links.slice(gm?2:1).map(link => <a href={link.href} {...linkAttrs}
+        {links.slice(1).map(link => <a href={link.href} {...linkAttrs}
           target={link.href.startsWith('https:')?'_blank':undefined} rel={link.href.startsWith('https:')?'noopener noreferrer':undefined}>
           {link.label} {link.href.startsWith('https:')?<ArrowUpRight size={16}/>:<ArrowRight size={16}/>}
         </a>)}
@@ -141,11 +128,8 @@ const release = releases['open-gm'];
   .tg-lines > :is(div,li):not(:first-child) { padding-top:1.4rem;border-top:1px solid var(--toft-rule); }
   .tg-lines li { display:flex; gap:1rem; }
   .tg-lines li>span { display:grid; place-items:center; border-radius:50%; font-weight:650; width:34px; height:34px; flex-shrink:0; color:var(--tone); background:var(--toft-raised); }
-  .tg-platform, .tg-transfer { border:1px solid var(--toft-rule); border-radius:1.15rem; background:var(--toft-raised); padding:clamp(1.25rem,3vw,2.7rem); margin-bottom:2rem; }
-  .tg-platform { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.65rem,5vw,4rem); }
-  .tg-platform h2 { font-size:clamp(1.4rem,2.25vw,2rem); margin:.65rem 0; }
-  .tg-platform p+p { margin-top:.6rem; }
-  .tg-platform a { margin-top:.6rem; }
+  .tg-transfer { border:1px solid var(--toft-rule); border-radius:1.15rem; background:var(--toft-raised); padding:clamp(1.25rem,3vw,2.7rem); margin-bottom:2rem; }
+  .tg-overview p+p { margin-top:.8rem; }
   .tg-transfer h2,footer h2 { font-size:1.55rem; }
   .tg-transfer p { max-width:77ch; }
   .tg-transfer .tg-actions { margin:.85rem 0 0; }
@@ -153,12 +137,11 @@ const release = releases['open-gm'];
   footer div { display:flex; flex-direction:column; align-items:start; }
   footer h2 { margin-bottom:.65rem; }
   @media(max-width:835px) {
-    header,.tg-overview,footer,.tg-platform {grid-template-columns:1fr;gap:1.55rem;}
+    header,.tg-overview,footer {grid-template-columns:1fr;gap:1.55rem;}
     header {padding-top:1rem;}
     p { font-size:1rem; }
     .tg-summary {font-size:1.05rem;}
     .tg-actions {margin:1.05rem 0 .55rem;}
-    .tg-platform>div+div {border-top:1px solid var(--toft-rule);padding-top:1.45rem;}
     .tg-overview { padding:2.15rem 0; }
   }
 </style>

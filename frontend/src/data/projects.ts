@@ -90,6 +90,109 @@ function gameProject(slug: string): Project {
 
 export const projectGroups: { id: string; eyebrow: string; title: string; description: string; projects: Project[] }[] = [
   {
+    id: 'apps', eyebrow: 'Apps', title: 'Training and nutrition tools',
+    description: 'Fitness utilities for remembering what happened in training and keeping everyday habits visible.',
+    projects: [
+      {
+        slug: 'open-gm', title: 'Open GM', status: 'Beta',
+        description: 'Control a Speediance Gym Monster by voice, plan and review your workouts, and skip the rests. Free and open source, for Mac, Windows, iPhone, Android and the web.',
+        tags: ['Speediance', 'Gym Monster', 'Voice control', 'Mac', 'Windows', 'iPhone', 'Android'],
+        heroImage: {
+          src: '/images/projects/open-gm/hero.png',
+          alt: 'Open GM workout history and progress dashboard',
+          caption: 'The web app with sample workouts. The Mac, Windows and phone apps have the same training pages.',
+        },
+        overview: [
+          'Open GM is an independent companion for Speediance Gym Monster owners. The apps talk to the machine over your own Wi-Fi, so you can change the weight without walking to the screen.',
+          'The web app is for your training records. It cannot reach the machine or change your Speediance account.',
+        ],
+        features: [
+          { title: 'Change the weight by voice', description: 'Say “add five”, “set the weight to 40” or “switch to chains”. Speech is understood on your own Mac or phone.' },
+          { title: 'Auto Skip Rest', description: 'When the rest screen appears, Open GM presses End rest and your workout moves on.' },
+          { title: 'Your training in one place', description: 'Calendar, workout builder, set-by-set history, progress charts, weekly plans, notes and food. Sign in once and your devices share it.' },
+          { title: 'On the machine’s own screen', description: 'Show a stats bar, your notes and your last weights over the Speediance app while you lift.' },
+          { title: 'A microphone that stays on the machine', description: 'An optional M5Stack StickS3 plugs into the Gym Monster and listens for you. Your Mac understands what it hears.' },
+        ],
+        steps: [
+          { title: 'Get the app', description: 'Download it for Mac or Windows, or ask for the iPhone or Android beta. You can look around the web app with sample data first.' },
+          { title: 'Connect your Gym Monster', description: 'The app walks you through it once: turn on Wireless debugging on the machine and type in the code it shows. Everything stays on your Wi-Fi.' },
+          { title: 'Try it with a light weight', description: 'Commands change real resistance. Keep the machine’s own off control within reach.' },
+        ],
+        updates: [
+          { date: releases['open-gm'].published, title: `Open GM ${releases['open-gm'].version} for Mac and Windows`, description: 'See the public release notes for installation instructions, system requirements and the latest changes.' },
+        ],
+        notes: 'Open GM is a community project, not a Speediance product. The installed apps keep your data on your own devices and sign in to Speediance directly. The website uses a separate account service that can only read your data and cannot reach the machine.',
+        links: [
+          { label: 'Open the web app', href: '/open-gm/' },
+          { label: 'Release notes and all downloads', href: 'https://github.com/tobyglenn/open-gm/releases/latest' },
+          { label: 'Source code on GitHub', href: 'https://github.com/tobyglenn/open-gm' },
+          { label: 'Everything you can say', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
+          { label: 'What works and what is unproven', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PARITY_MATRIX.md' },
+          { label: 'Report a problem', href: 'https://github.com/tobyglenn/open-gm/issues' },
+          { label: 'App privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
+        ],
+      },
+      {
+        slug: 'nutritrack', title: 'NutriTrack', status: 'Web app',
+        description: 'Log a meal by portion, save recipes and compare your calories, protein and hydration across the week.',
+        tags: ['Food diary', 'Recipes', 'Nutrition'],
+        heroImage: {
+          src: '/images/projects/nutritrack/hero.png',
+          alt: 'NutriTrack food diary with daily energy and nutrient totals',
+          caption: 'The food diary shows how each serving changes the day’s totals.',
+        },
+        overview: [
+          'Start with what you actually ate. Look up a food, choose a portion or enter grams, and see the calories and nutrients change before you save it.',
+          'For a batch of soup or a regular breakfast, save the ingredients as a recipe. Divide the batch into servings once, then log your portion next time.',
+        ],
+        features: [
+          { title: 'Search without a connection', description: 'Search 5,795 USDA foods offline. When online, search Open Food Facts for packaged products and compare the result with the label.' },
+          { title: 'Keep your usual meals close', description: 'Create recipes for the dishes you cook regularly and adjust the number of servings for each meal.' },
+          { title: 'Review a week', description: 'Check daily totals against the goals you set. A day you did not log is a gap in your records.' },
+        ],
+        steps: [
+          { title: 'Set your targets', description: 'Choose your daily goals. The targets are yours to change as your needs change.' },
+          { title: 'Add the first meal', description: 'Select the day and meal, find a food and check its portion size. Add the amount you ate.' },
+          { title: 'Keep a copy', description: 'Export a private backup before clearing storage or moving to another browser or phone. Import it on the new device.' },
+        ],
+        notes: 'NutriTrack stores your diary on this device. Online food searches contact the product database. Food composition values are estimates and may differ from the label on your package.',
+        links: [
+          { label: 'Open NutriTrack', href: '/nutritrack/' },
+          { label: 'USDA food database', href: 'https://fdc.nal.usda.gov/' },
+          { label: 'Open Food Facts', href: 'https://world.openfoodfacts.org/' },
+        ],
+      },
+      {
+        slug: 'bjj-buddy', title: 'BJJ Buddy', status: 'Web app',
+        description: 'Log rounds while the details are fresh. Pick a technique to drill, set the timer and review your time on the mat.',
+        tags: ['Jiu-jitsu', 'Training log', 'Drills'],
+        heroImage: {
+          src: '/images/projects/bjj-buddy/hero.png',
+          alt: 'BJJ Buddy training journal with mat time and recent sessions',
+          caption: 'A private training journal for classes, drills and sparring.',
+        },
+        overview: [
+          'Which sweep worked today? What kept going wrong in half guard? Write the answer before you leave the academy and turn it into a specific goal for the next round.',
+        ],
+        features: [
+          { title: 'A useful session log', description: 'Record time, partners, techniques and notes. Go back to a session to correct a detail or review what worked.' },
+          { title: 'A library for drilling', description: 'Browse 150 techniques by name or position. Revisit an instructional video, plan a drill and use the round timer on the mat.' },
+          { title: 'Optional session sync', description: 'Use a local guest journal or verify your email and switch on sync on each device. Only training sessions sync, including partner names and notes.' },
+        ],
+        steps: [
+          { title: 'Start as a guest', description: 'Log a class without creating an account. Keep a note of one position that gave you trouble.' },
+          { title: 'Choose your next drill', description: 'Search for that position in the library. Bring one technique into your next practice.' },
+          { title: 'Move an existing journal', description: 'Export your data from the old journal and import the file here. For cloud sessions, sign in to the same verified account and enable sync.' },
+        ],
+        notes: 'Guest journals stay in the browser. Keep a private export before clearing site data. Deleting a synced session affects the other devices using that account.',
+        links: [
+          { label: 'Open BJJ Buddy', href: '/bjj-buddy/' },
+          { label: 'Watch the build', href: '/video/MsdQU6uuHaE/' },
+        ],
+      },
+    ],
+  },
+  {
     id: 'writing', eyebrow: 'Writing', title: 'Writing and reading tools',
     description: 'Apps for writing documents on a Mac and reading them on other devices.',
     projects: [
@@ -686,105 +789,6 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
       notes: 'The trainer runs entirely in client-side JavaScript. All 24 units across 1 Peter are fully playable right now.',
       links: [{ label: 'Open the 1 Peter Trainer Live', href: '/one-peter-memory/' }],
     }],
-  },
-  {
-    id: 'apps', eyebrow: 'Apps', title: 'Training and nutrition tools',
-    description: 'Fitness utilities for remembering what happened in training and keeping everyday habits visible.',
-    projects: [
-      {
-        slug: 'nutritrack', title: 'NutriTrack', status: 'Web app',
-        description: 'Log a meal by portion, save recipes and compare your calories, protein and hydration across the week.',
-        tags: ['Food diary', 'Recipes', 'Nutrition'],
-        heroImage: {
-          src: '/images/projects/nutritrack/hero.png',
-          alt: 'NutriTrack food diary with daily energy and nutrient totals',
-          caption: 'The food diary shows how each serving changes the day’s totals.',
-        },
-        overview: [
-          'Start with what you actually ate. Look up a food, choose a portion or enter grams, and see the calories and nutrients change before you save it.',
-          'For a batch of soup or a regular breakfast, save the ingredients as a recipe. Divide the batch into servings once, then log your portion next time.',
-        ],
-        features: [
-          { title: 'Search without a connection', description: 'Search 5,795 USDA foods offline. When online, search Open Food Facts for packaged products and compare the result with the label.' },
-          { title: 'Keep your usual meals close', description: 'Create recipes for the dishes you cook regularly and adjust the number of servings for each meal.' },
-          { title: 'Review a week', description: 'Check daily totals against the goals you set. A day you did not log is a gap in your records.' },
-        ],
-        steps: [
-          { title: 'Set your targets', description: 'Choose your daily goals. The targets are yours to change as your needs change.' },
-          { title: 'Add the first meal', description: 'Select the day and meal, find a food and check its portion size. Add the amount you ate.' },
-          { title: 'Keep a copy', description: 'Export a private backup before clearing storage or moving to another browser or phone. Import it on the new device.' },
-        ],
-        notes: 'NutriTrack stores your diary on this device. Online food searches contact the product database. Food composition values are estimates and may differ from the label on your package.',
-        links: [
-          { label: 'Open NutriTrack', href: '/nutritrack/' },
-          { label: 'USDA food database', href: 'https://fdc.nal.usda.gov/' },
-          { label: 'Open Food Facts', href: 'https://world.openfoodfacts.org/' },
-        ],
-      },
-      {
-        slug: 'bjj-buddy', title: 'BJJ Buddy', status: 'Web app',
-        description: 'Log rounds while the details are fresh. Pick a technique to drill, set the timer and review your time on the mat.',
-        tags: ['Jiu-jitsu', 'Training log', 'Drills'],
-        heroImage: {
-          src: '/images/projects/bjj-buddy/hero.png',
-          alt: 'BJJ Buddy training journal with mat time and recent sessions',
-          caption: 'A private training journal for classes, drills and sparring.',
-        },
-        overview: [
-          'Which sweep worked today? What kept going wrong in half guard? Write the answer before you leave the academy and turn it into a specific goal for the next round.',
-        ],
-        features: [
-          { title: 'A useful session log', description: 'Record time, partners, techniques and notes. Go back to a session to correct a detail or review what worked.' },
-          { title: 'A library for drilling', description: 'Browse 150 techniques by name or position. Revisit an instructional video, plan a drill and use the round timer on the mat.' },
-          { title: 'Optional session sync', description: 'Use a local guest journal or verify your email and switch on sync on each device. Only training sessions sync, including partner names and notes.' },
-        ],
-        steps: [
-          { title: 'Start as a guest', description: 'Log a class without creating an account. Keep a note of one position that gave you trouble.' },
-          { title: 'Choose your next drill', description: 'Search for that position in the library. Bring one technique into your next practice.' },
-          { title: 'Move an existing journal', description: 'Export your data from the old journal and import the file here. For cloud sessions, sign in to the same verified account and enable sync.' },
-        ],
-        notes: 'Guest journals stay in the browser. Keep a private export before clearing site data. Deleting a synced session affects the other devices using that account.',
-        links: [
-          { label: 'Open BJJ Buddy', href: '/bjj-buddy/' },
-          { label: 'Watch the build', href: '/video/MsdQU6uuHaE/' },
-        ],
-      },
-      {
-        slug: 'open-gm', title: 'Open GM', status: 'Open source',
-        description: 'Sign in to review Speediance workouts, check your calendar and plan your next session. Machine controls stay in the installed apps.',
-        tags: ['Speediance', 'Gym Monster', 'Workout history'],
-        heroImage: {
-          src: '/images/projects/open-gm/hero.png',
-          alt: 'Open GM workout history and progress dashboard',
-          caption: 'Explore the dashboard with sample workouts before you sign in.',
-        },
-        overview: [
-          'Open GM is an independent companion for Speediance Gym Monster owners. The web edition brings your workout records together so you can check what you lifted last time and plan what to do next.',
-          'For voice commands, phone controls and Gym Monster pairing, install the Mac app and follow its local setup. No browser action on this site can engage the machine or change the resistance.',
-        ],
-        features: [
-          { title: 'Workout history', description: 'Review dates, exercises and individual sets. Check progress over time and look back at the details behind a busy week.' },
-          { title: 'Calendar and library', description: 'Look up a training day, browse saved workouts, courses and programs, then check which exercises to repeat.' },
-          { title: 'Plan before you lift', description: 'Put together a session in the browser. Web access to the Speediance account is read-only.' },
-        ],
-        steps: [
-          { title: 'Try the sample', description: 'Open the web app to explore a sample training history without using an account.' },
-          { title: 'Sign in for your data', description: 'Choose your region and use your Speediance credentials. Sign out when you finish, especially on a shared device.' },
-          { title: 'Install for machine control', description: 'For local control, choose the Mac download. The release notes cover setup and pairing on the same Wi-Fi network.' },
-        ],
-        updates: [
-          { date: releases['open-gm'].published, title: `Open GM ${releases['open-gm'].version} for Mac`, description: 'See the public release notes for installation instructions, system requirements and the latest changes.' },
-        ],
-        notes: 'The website uses a dedicated account service to request your data from Speediance. It has no access to the local Gym Monster controls. Open GM is an independent project.',
-        links: [
-          { label: 'Open the web app', href: '/open-gm/' },
-          { label: 'Download for Mac', href: 'https://github.com/tobyglenn/open-gm/releases/latest' },
-          { label: 'View the source code', href: 'https://github.com/tobyglenn/open-gm' },
-          { label: 'Installed voice commands', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
-          { label: 'App privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
-        ],
-      },
-    ],
   },
 ];
 
