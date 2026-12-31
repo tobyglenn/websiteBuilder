@@ -30,7 +30,7 @@
       <div class="intro">
         <h1>Delete your account</h1>
         <p>You can request deletion of your BJJ Buddy account and synced training data by email, even if you no longer have the app.</p>
-        <p>In BJJ Buddy 1.0.0 (10), accounts are optional for adults. For a device-only journal, see <a href="#local">local records</a>.</p>
+        <p>In BJJ Buddy 1.0.0 (11), accounts are optional for adults. For a device-only journal, see <a href="#local">local records</a>.</p>
         <p class="updated">Updated <time datetime="2026-12-31">December 31, 2026</time></p>
         <a class="contact" href="mailto:toby@tobyonfitnesstech.com?subject=BJJ%20Buddy%20account%20deletion&amp;body=Please%20delete%20my%20BJJ%20Buddy%20account%20and%20all%20associated%20synced%20training%20data%2C%20including%20deleted-session%20markers.%0D%0A%0D%0APlease%20let%20me%20know%20if%20you%20need%20to%20verify%20ownership.">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -72,6 +72,8 @@
           <h2>What gets removed</h2>
           <p>Account deletion removes the BJJ Buddy login, email association, synced sessions and empty session markers for that account. This closes the same account on the web and other devices. It leaves your Apple or Google account intact.</p>
           <p>In-app deletion also clears that account’s local journal, settings and temporary exports on the device you use. Guest journals, journals for ages 13–17 and any earlier beta archive remain separate.</p>
+          <p><a href="https://firebase.google.com/support/privacy">Firebase Authentication</a> keeps logged IP addresses for a few weeks. It removes other authentication data from live systems and backups within 180 days of starting account deletion.</p>
+          <p>BJJ Buddy holds YouTube lookup results in memory only. Deleting your account leaves activity Google keeps for YouTube separate. You can manage that history in <a href="https://myactivity.google.com/">Google activity</a>.</p>
           <p>To prevent old devices from uploading records again, a private record holds a one-way fingerprint of your account ID for that day and an expiry time. It contains no email or training data. The block ends automatically 90 minutes after you confirm your password. A later sync by a verified mobile account can clear the records once every block for that day has expired. If nobody syncs, they can remain until the developer clears them. There is no fixed removal date.</p>
         </section>
         <section id="local">
@@ -83,7 +85,7 @@
         </section>
         <section id="junior">
           <h2>Earlier beta records</h2>
-          <p>Build 10 keeps existing Junior records from build 9 in a separate read-only archive. On the original device, adults can choose <strong>Profile → Earlier journal</strong> and verify with the device screen lock. Deletion requires separate confirmation and permanently removes the archived classes, highlights and belt details. Other journals and accounts stay in place.</p>
+          <p>Build 11 keeps existing Junior records from build 9 in a separate read-only archive. On the original device, adults can choose <strong>Profile → Earlier journal</strong> and verify with the device screen lock. Deletion requires separate confirmation and permanently removes the archived classes, highlights and belt details. Other journals and accounts stay in place.</p>
           <p>If you still use build 9, open <strong>Grown-ups → Verify on this device</strong> in Junior. Complete the unlock prompt, enter your own adult age, then choose <strong>Clear Junior journal</strong> and confirm with <strong>Clear Junior</strong>.</p>
         </section>
         <section id="apple">
