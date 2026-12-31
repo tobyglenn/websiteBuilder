@@ -129,7 +129,7 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
           { label: 'Everything you can say', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/VOICE_COMMANDS.md' },
           { label: 'What works and what is unproven', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PARITY_MATRIX.md' },
           { label: 'Report a problem', href: 'https://github.com/tobyglenn/open-gm/issues' },
-          { label: 'App privacy policy', href: 'https://github.com/tobyglenn/open-gm/blob/main/docs/PRIVACY.md' },
+          { label: 'App privacy policy', href: '/projects/open-gm/privacy/' },
         ],
       },
       {

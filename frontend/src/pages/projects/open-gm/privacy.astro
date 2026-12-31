@@ -1,0 +1,57 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+// The same text as docs/PRIVACY.md in the open-gm repository. Change both together.
+import { Content } from '../../../data/openGmPrivacy.md';
+
+const title = 'Open GM privacy policy';
+const description = 'What the Open GM phone apps use, where your workouts, voice and health data go, and how to delete them.';
+const url = 'https://tobyonfitnesstech.com/projects/open-gm/privacy/';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url,
+  dateModified: '2026-12-31',
+  inLanguage: 'en',
+  isPartOf: { '@id': 'https://tobyonfitnesstech.com/#website' },
+  author: { '@id': 'https://tobyonfitnesstech.com/#toby' },
+};
+---
+
+<Layout
+  title={`${title} | Toby on Fitness Tech`}
+  description={description}
+  jsonLd={schema}
+  breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Projects', url: '/projects/' }, { name: 'Open GM', url: '/projects/open-gm/' }, { name: 'Privacy', url: '/projects/open-gm/privacy/' }]}
+>
+  <div class="gm-privacy">
+    <header data-page-intro>
+      <a href="/projects/open-gm/">← Open GM</a>
+      <h1 data-page-title>{title}</h1>
+    </header>
+    <div class="gm-policy"><Content /></div>
+  </div>
+</Layout>
+
+<style>
+  .gm-privacy { max-width: 48rem; margin: 0 auto; padding: 2rem 1rem 4rem; --text: #d4d4d4; --strong: #fff; --link: #60a5fa; --line: #404040; color: var(--text); line-height: 1.7; }
+  :global(html[data-theme='light']) .gm-privacy { --text: #334155; --strong: #0f172a; --link: #1d4ed8; --line: #cbd5e1; }
+  .gm-privacy a { color: var(--link); text-underline-offset: 4px; }
+  h1 { margin: 1rem 0 1.5rem; color: var(--strong); font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; line-height: 1.15; }
+  .gm-policy :global(h2) { margin: 2.75rem 0 1rem; color: var(--strong); font-size: 1.6rem; font-weight: 700; line-height: 1.25; }
+  .gm-policy :global(h3) { margin: 2rem 0 .75rem; color: var(--strong); font-size: 1.2rem; font-weight: 700; }
+  .gm-policy :global(p), .gm-policy :global(ul), .gm-policy :global(table) { margin: 0 0 1.1rem; }
+  .gm-policy :global(ul) { padding-left: 1.4rem; list-style: disc; }
+  .gm-policy :global(li) { margin-bottom: .6rem; }
+  .gm-policy :global(strong) { color: var(--strong); }
+  .gm-policy :global(a) { color: var(--link); text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .gm-policy :global(table) { width: 100%; border-collapse: collapse; }
+  .gm-policy :global(th), .gm-policy :global(td) { padding: .8rem .75rem .8rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .gm-policy :global(td:first-child) { width: 10rem; color: var(--strong); font-weight: 600; }
+  @media (max-width: 640px) {
+    .gm-policy :global(thead) { display: none; }
+    .gm-policy :global(td), .gm-policy :global(td:first-child) { display: block; width: auto; padding: 0; border: 0; }
+    .gm-policy :global(tr) { display: block; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  }
+</style>
