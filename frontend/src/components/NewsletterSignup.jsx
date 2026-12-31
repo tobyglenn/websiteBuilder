@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Mail, CheckCircle2 } from 'lucide-react';
 import { captureEvent } from '../lib/analytics.js';
+import { NEWSLETTER_FORM, subscribe } from '../lib/kit.js';
 
 export default function NewsletterSignup({
   formLocation = 'newsletter_signup_section',
@@ -31,13 +32,7 @@ export default function NewsletterSignup({
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch('https://app.kit.com/forms/cbadc25c13/subscriptions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email_address: email.trim() }),
-        signal: controller.signal,
-      });
-      if (!response.ok) throw new Error('response');
+      await subscribe(NEWSLETTER_FORM, email.trim(), controller.signal);
       setSubmitted(true);
       captureEvent('newsletter_signup', { form_location: formLocation });
       captureEvent('cta_conversion', { cta_name: 'newsletter_signup', form_location: formLocation });

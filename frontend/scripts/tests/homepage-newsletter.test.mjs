@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const source = readFileSync(new URL('../../src/scripts/homepageNewsletter.js', import.meta.url), 'utf8').replace(/^import[^\n]+\n/, '');
+const kit = readFileSync(new URL('../../src/lib/kit.js', import.meta.url), 'utf8').replace(/^export /gm, '');
+const source = kit + readFileSync(new URL('../../src/scripts/homepageNewsletter.js', import.meta.url), 'utf8').replace(/^import[^\n]+\n/gm, '');
+const accepted = { ok: true, json: async () => ({ status: 'success' }) };
 function fixture(fetch) {
   const listeners = {}, events = [], error = { hidden: true }, success = { hidden: true };
   const button = { disabled: false, textContent: 'Suscribirse' };
@@ -25,9 +27,10 @@ function fixture(fetch) {
   return { form, events, button, error, success, listeners, submit: () => listeners.submit({ target: form, preventDefault() {} }) };
 }
 test('native homepage signup preserves privacy, translations, and success analytics', async () => {
-  const f = fixture(async (_, options) => {
+  const f = fixture(async (url, options) => {
+    assert.match(url, /\/forms\/\d+\/subscriptions$/, 'Kit only finds a form by its number');
     assert.deepEqual(JSON.parse(options.body), { email_address: 'private@example.com' });
-    return { ok: true };
+    return accepted;
   });
   const event = { target: { closest: () => f.form } };
   f.listeners.focusin(event); f.listeners.focusin(event);
@@ -40,7 +43,7 @@ test('native homepage signup preserves privacy, translations, and success analyt
 });
 test('HTTP failure is retryable and does not emit signup', async () => {
   let count = 0;
-  const f = fixture(async () => ({ ok: ++count > 1 }));
+  const f = fixture(async () => ++count > 1 ? accepted : { ok: false });
   await f.submit();
   assert.equal(f.error.hidden, false);
   assert.equal(f.button.disabled, false);
@@ -48,6 +51,13 @@ test('HTTP failure is retryable and does not emit signup', async () => {
   assert.equal(f.events.at(-1)[1].error_type, 'response');
   await f.submit();
   assert.equal(f.success.hidden, false);
+});
+test('a refusal that Kit sends with status 200 is not a signup', async () => {
+  const f = fixture(async () => ({ ok: true, json: async () => ({ status: 'failed' }) }));
+  await f.submit();
+  assert.equal(f.error.hidden, false);
+  assert.equal(f.success.hidden, true);
+  assert.equal(f.events.at(-1)[1].error_type, 'response');
 });
 test('network failures and timeouts preserve retry and never claim success', async () => {
   for (const name of ['TypeError', 'AbortError']) {
@@ -63,12 +73,12 @@ test('duplicate submission sends one request', async () => {
   const f = fixture(() => { count++; return new Promise(r => { resolve = r; }); });
   const first = f.submit(); await f.submit();
   assert.equal(count, 1);
-  resolve({ ok: true }); await first;
+  resolve(accepted); await first;
 });
 
 test('footer signups use the same retry-safe form and preserve the footer attribution', async () => {
   let attempts = 0;
-  const f = fixture(async () => ({ok: ++attempts === 2}));
+  const f = fixture(async () => ++attempts === 2 ? accepted : { ok: false });
   f.form.dataset = {formLocation:'footer'};
   f.listeners.focusin({target:{closest:() => f.form}});
   await f.submit();

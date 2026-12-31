@@ -66,11 +66,17 @@ const rows: [string, (boolean | string)[]][] = [
     <label class="gm-email"><span>Email address</span>
       <input name="email_address" type="email" autocomplete="email" required aria-describedby="gm-beta-error" data-clarity-mask="true" />
     </label>
+    <label class="gm-news"><input type="checkbox" name="newsletter" /> <span>Also send me the weekly newsletter</span></label>
     <button type="submit">Ask to join</button>
     <p id="gm-beta-error" role="alert" class="gm-error" hidden></p>
-    <p class="gm-small">Your email is kept with Kit, my email service, and used only for this beta. <a href="/privacy/">Privacy</a></p>
+    <p class="gm-small">The newsletter covers Gym Monster news, my new YouTube videos and AI. Never any paid promotions, and you can unsubscribe anytime.</p>
+    <p class="gm-small">Your email is kept with Kit, my email service. Without the newsletter, I use it only for this beta. <a href="/privacy/">Privacy</a></p>
   </form>
-  <p data-beta-success role="status" class="gm-done" hidden>Thanks, your request is in. Check your inbox in case Kit asks you to confirm your address. Your invitation follows by email.</p>
+  <div role="status">
+    <p data-beta-success class="gm-done" hidden>Thanks, your request is in. Your invitation follows by email.</p>
+    <p data-beta-newsletter hidden>For the newsletter, look for an email asking you to confirm your address.</p>
+    <p data-beta-newsletter-failed hidden>The newsletter sign-up did not go through. You can try again with the form at the bottom of this page.</p>
+  </div>
 </section>}
 
 <section class="gm-block" id="compare">
@@ -109,6 +115,8 @@ const rows: [string, (boolean | string)[]][] = [
   fieldset label { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; cursor:pointer; color:var(--toft-ink); }
   fieldset input { width:1.15rem; height:1.15rem; accent-color:var(--tone); }
   .gm-email { display:grid; }
+  .gm-news { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; cursor:pointer; color:var(--toft-ink); }
+  .gm-news input { flex:none; width:1.15rem; height:1.15rem; accent-color:var(--tone); }
   .gm-email input { width:100%; min-height:48px; padding:.7rem .9rem; border:1px solid var(--toft-muted); border-radius:.6rem; background:var(--toft-ground); color:var(--toft-ink); font-size:1rem; }
   button { justify-self:start; min-height:48px; padding:.7rem 1.3rem; border-radius:.6rem; font-weight:700; color:#101922; background:var(--button); cursor:pointer; }
   button:hover { background:#c7edff; }

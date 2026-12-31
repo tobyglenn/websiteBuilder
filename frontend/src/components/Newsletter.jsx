@@ -10,7 +10,7 @@ export default function Newsletter() {
     e.preventDefault();
     captureEvent('newsletter_submit_attempt', { form_location: 'newsletter_section' });
     try {
-      const response = await fetch('https://app.kit.com/forms/cbadc25c13/subscriptions', {
+      const response = await fetch('https://app.kit.com/forms/9108201/subscriptions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -56,7 +56,7 @@ export default function Newsletter() {
             ✅ You're subscribed! Check your inbox.
           </p>
         ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 mb-6" action="https://app.kit.com/forms/cbadc25c13/subscriptions" method="POST">
+          <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 mb-6" action="https://app.kit.com/forms/9108201/subscriptions" method="POST">
             <input
               type="email"
               placeholder="Your email address"

@@ -1,3 +1,4 @@
+import { NEWSLETTER_FORM, subscribe } from '../lib/kit.js';
 import { captureEvent } from '../lib/analytics.js';
 
 const started = new WeakSet();
@@ -31,13 +32,7 @@ document.addEventListener('submit', async (event) => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch('https://app.kit.com/forms/cbadc25c13/subscriptions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email_address: email }),
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error('response');
+    await subscribe(NEWSLETTER_FORM, email, controller.signal);
     form.reset?.();
     form.hidden = true;
     form.closest('[data-native-newsletter]').querySelector('[data-newsletter-success]').hidden = false;
