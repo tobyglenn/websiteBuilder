@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="referrer" content="no-referrer">
-    <meta name="description" content="How BJJ Buddy handles age selection, Junior records on this device, adult accounts, sync, videos, backups and deletion on iPhone, iPad and Android.">
+    <meta name="description" content="How BJJ Buddy handles age checks, local training records, adult accounts, sync, optional videos, backups and deletion on iPhone, iPad and Android.">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
     <title>Privacy policy | BJJ Buddy</title>
     <link rel="icon" type="image/png" href="../buddy-help/icon.png">
@@ -29,45 +29,45 @@
     <main id="main" tabindex="-1">
       <div class="intro">
         <h1>Privacy policy</h1>
-        <p>Junior keeps classes on this device. Adults can use a guest journal or sign in. Sync and videos are optional.</p>
+        <p>The mobile app is for ages 13 and up where eligible. Journals for ages 13–17 stay on this device. Only adults can sign in, sync or play videos in the app.</p>
         <p class="updated">Updated <time datetime="2026-12-31">December 31, 2026</time></p>
         <div class="jump">
-          <a href="#junior">How does Junior work?</a>
+          <a href="#age">How does the age check work?</a>
           <a href="#sharing">What leaves my device?</a>
           <a href="#retention">How long is data kept?</a>
           <a href="../delete-account/">Delete my account</a>
         </div>
       </div>
       <article aria-label="Privacy policy">
-        <section id="junior">
-          <h2>Choosing a journal</h2>
-          <p>This policy covers the BJJ Buddy mobile app from Toby Glenn Peters. On first use or when upgrading to this version, the app asks your age in whole years. It checks your answer on the device and saves only the journal choice. It never saves or sends your age.</p>
-          <p>Junior opens if you’re under 18 or choose <strong>Prefer not to say</strong>. Adults can also select <strong>Profile → Switch to Junior</strong>. Sign out first if you’re signed in. Switching keeps existing journals separate.</p>
-          <h3>Junior on this device</h3>
-          <p>Junior saves class dates, minutes, optional highlights, belt and stripes on this device. Each class has a local ID. The app uses these entries to show progress. Everyone using Junior on this device sees the same journal.</p>
-          <p>Junior includes built-in practice cards. It has no name or free-text fields, sign-in, sync, sharing, external links or third-party online services. Practice answers are not saved.</p>
-          <p>To manage Junior, a grown-up selects <strong>Grown-ups → Verify on this device</strong>. The operating system checks the passcode or configured biometrics. BJJ Buddy receives only the result. It collects no passcode or biometric data. Anyone who can unlock the device may reach these controls.</p>
-          <p>The grown-up then enters their own age and chooses <strong>Open adult journal</strong> or <strong>Clear Junior journal</strong>. Clearing Junior requires separate confirmation and removes its classes and belt on this device. Adult account deletion leaves Junior in place.</p>
-        </section>
-        <section>
-          <h2>Adult journals</h2>
-          <p>Your guest journal and each signed-in journal have separate local storage. Your rank, goals, measurements, conditioning, reflections, partner feedback, saved lessons and study records stay on your device unless you export or share them. Information in a session note travels with the session.</p>
-          <p>Protect your device with a passcode. Someone who has access to the app or its local files may be able to read your records.</p>
+        <section id="age">
+          <h2>Age and access</h2>
+          <p>This policy covers BJJ Buddy 1.0.0 (10) for iPhone, iPad and Android from Toby Glenn Peters. The app checks your age in whole years on this device. The only age information it saves is your age band, which stays on this device. It never saves or sends your exact age or date of birth. It also remembers which journal to open and whether you’ve used an on-device training journal.</p>
+          <p>The app is for ages 13 and up where eligible. If you’re under 13 or leave your age blank, you cannot open a journal. BJJ Buddy is designed for a personal device. Adults should control access on shared devices. Protect your journals with a screen lock.</p>
+          <h3>Ages 13–17</h3>
+          <p>Your separate journal keeps sessions, notes, partner names, measurements, rank and plans on this device. Lesson text, the timer and training statistics work offline. This journal has no sign-in, cloud sync, sharing, imports, exports or support links.</p>
+          <p>For a built-in lesson, you can confirm that you want to open YouTube in its app or a browser. BJJ Buddy passes only the lesson’s video link. YouTube receives the link and request details such as your IP address and may show ads and recommendations. Use YouTube only if eligible and, if under 18, with a parent or guardian’s permission. This journal has no embedded videos, thumbnails or custom links.</p>
+          <p>Use <strong>Profile → Clear local journal</strong> and confirm to erase these records. At 18, use <strong>Profile → Review age</strong>. Changing the saved age band requires device verification.</p>
+          <h3>Ages 18 and up</h3>
+          <p>Adults can use a guest journal or sign in. Each account and the guest journal have separate local records. Rank, goals, measurements, conditioning, reflections, partner feedback, saved lessons and study records stay on this device unless you export or share them. Anything copied into a session note travels with that session.</p>
+          <p>After turning 18, you can revisit your separate training records in <strong>Profile → On-device journal</strong>. Opening it and choosing <strong>Return to adult journal</strong> each require device verification. The journals stay separate.</p>
+          <h3>Device verification</h3>
+          <p>The operating system checks the passcode or configured biometrics. BJJ Buddy receives only the result and collects no passcode or biometric data.</p>
         </section>
         <section id="sharing">
           <h2>What leaves your device in the adult journal</h2>
           <h3>Sign-in and account recovery</h3>
-          <p>When you create an account or sign in, Google Firebase Authentication processes your email and password, assigns or retrieves your account ID and keeps you signed in. It also handles verification and password resets. BJJ Buddy uses HTTPS for account and sync requests. Authentication requests include network information such as your IP address.</p>
+          <p>Google Firebase Authentication processes your email and password, assigns or retrieves an account ID and keeps you signed in. It also handles verification and password resets. Firebase uses IP addresses and software details to prevent abuse. Signed-in accounts can reconnect even when training sync is paused. BJJ Buddy uses HTTPS for account and sync requests.</p>
           <h3>Optional training sync</h3>
           <p>After you verify your email and choose <strong>Turn on sync</strong>, the app uses Google Cloud Firestore to store training sessions under your account ID and share changes with your signed-in devices. Each device has its own sync setting.</p>
           <p>Sessions can include dates, duration, class type, gi or no-gi, intensity, techniques, rolls, submissions, partner names, notes, session IDs and timestamps. Use initials for partners and leave sensitive details out of notes.</p>
           <p><strong>Import guest sessions</strong> copies guest sessions to your synced account after confirmation. Your guest originals stay on the device.</p>
           <h3>YouTube lessons</h3>
           <p>Lesson text works offline. Loading thumbnails or the player connects to YouTube before playback. Requests can include your IP address, video ID, playback position, browser details and the BJJ Buddy app identifier. Opening YouTube separately uses that app or browser’s settings and signed-in account.</p>
-          <p>BJJ Buddy selects the built-in lesson links. You can also save your own links. YouTube controls availability and may show ads and recommendations. Adults showing a lesson to a child should keep control of the device and return to Junior before handing it over.</p>
+          <p>BJJ Buddy selects the built-in lesson links. Adults can also add their own links. YouTube may show ads and recommendations. Availability varies. If playback fails, you can still read the lesson offline.</p>
+          <p>On supported Android devices, the embedded player sends YouTube the app’s package name, version, signing certificate and a device verification token to check app and device integrity.</p>
           <p>See the <a href="https://www.youtube.com/t/terms">YouTube terms of service</a>, <a href="https://policies.google.com/privacy">Google privacy policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a> for details about these services.</p>
           <h3>Exports and support</h3>
-          <p>You choose where to save or share JSON backups. They can contain the selected adult journal, including measurements and names. Anyone with the file can read it. Backups exclude Junior records, your password, account ID and sync settings.</p>
+          <p>You choose where to save or share JSON backups. They can contain the selected adult journal, including measurements and names. Anyone with the file can read it. Backups exclude other journals, your password, account ID and sync settings.</p>
           <p>If you email support, your email address and the details you include go to BJJ Buddy support to answer your request. Please leave out passwords, verification codes, private notes and backups.</p>
         </section>
         <section id="retention">
@@ -79,12 +79,17 @@
             <li><strong>Protection after deletion.</strong> In-app deletion blocks uploads from old devices for 90 minutes after you confirm your password. A private record holds a one-way fingerprint of your account ID for that day and the time the block ends. It contains no email or training data. The block ends automatically. Once all blocks for the day have expired, a later sync by a verified mobile account can remove the group. Other users cannot read the fingerprints. If nobody syncs, the records can remain until the developer clears them. There is no fixed removal date.</li>
             <li><strong>Temporary export files</strong> are removed after sharing on iOS. Android may keep a temporary copy so the receiving app can read it. BJJ Buddy checks for copies older than 24 hours when you open the adult journal or export again. You control the files you save or send elsewhere.</li>
           </ul>
-          <p>Google may retain security logs and backup copies under its <a href="https://firebase.google.com/support/privacy">Firebase data retention policies</a>. Support email and copies outside the app are separate from the account database. Contact support about correspondence or a privacy request.</p>
+          <p><a href="https://firebase.google.com/support/privacy">Firebase Authentication</a> keeps logged IP addresses for a few weeks. After account deletion starts, it removes other authentication data from live systems and backups within 180 days. Support email and copies outside the app are separate from the account database. Contact support about correspondence or a privacy request.</p>
         </section>
         <section>
           <h2>Your choices</h2>
-          <p>In Junior, open a class in <strong>Journal</strong> to edit or delete it. In the adult journal, open a session in <strong>Log</strong>. If it was synced, keep sync on until you see <strong>Synced</strong>. Under <strong>Profile</strong>, you can pause sync, export a backup or <a href="../delete-account/">request account deletion</a>.</p>
+          <p>To edit or delete a session, open it in <strong>Log</strong>. If it was synced, keep sync on until you see <strong>Synced</strong>. Adults can use <strong>Profile</strong> to pause sync, export a backup or <a href="../delete-account/">request account deletion</a>.</p>
           <p>For privacy questions or help with your data, email <a class="address" href="mailto:toby@tobyonfitnesstech.com?subject=BJJ%20Buddy%20privacy">toby@tobyonfitnesstech.com</a>.</p>
+        </section>
+        <section id="junior">
+          <h2>Earlier beta records</h2>
+          <p>In build 9, people under 18 or choosing <strong>Prefer not to say</strong> entered Junior. That mode kept only the journal choice, class dates, minutes, highlights and belt details on this device. It had no accounts, sharing or online services. Practice answers were not saved.</p>
+          <p>Build 10 keeps these records in a read-only archive on the original device. Leaving the earlier mode for an adult journal requires device verification. A fresh journal for ages 13–17 opens separately without that check. Adults can verify to view the archive in <strong>Profile → Earlier journal</strong> and confirm separately to delete it.</p>
         </section>
       </article>
     </main>

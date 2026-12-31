@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="referrer" content="no-referrer">
-    <meta name="description" content="Delete your BJJ Buddy account and synced training sessions in the app or by email. Learn how a grown-up can clear Junior on this device.">
+    <meta name="description" content="Delete your BJJ Buddy account and synced sessions in the app or by email. Learn how to remove local training records on the original device.">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
     <title>Delete your account | BJJ Buddy</title>
     <link rel="icon" type="image/png" href="../buddy-help/icon.png">
@@ -30,7 +30,7 @@
       <div class="intro">
         <h1>Delete your account</h1>
         <p>You can request deletion of your BJJ Buddy account and synced training data by email, even if you no longer have the app.</p>
-        <p>Junior has no account. A grown-up can <a href="#junior">clear Junior on the device</a>.</p>
+        <p>In BJJ Buddy 1.0.0 (10), accounts are optional for adults. For a device-only journal, see <a href="#local">local records</a>.</p>
         <p class="updated">Updated <time datetime="2026-12-31">December 31, 2026</time></p>
         <a class="contact" href="mailto:toby@tobyonfitnesstech.com?subject=BJJ%20Buddy%20account%20deletion&amp;body=Please%20delete%20my%20BJJ%20Buddy%20account%20and%20all%20associated%20synced%20training%20data%2C%20including%20deleted-session%20markers.%0D%0A%0D%0APlease%20let%20me%20know%20if%20you%20need%20to%20verify%20ownership.">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -71,19 +71,20 @@
         <section id="records">
           <h2>What gets removed</h2>
           <p>Account deletion removes the BJJ Buddy login, email association, synced sessions and empty session markers for that account. This closes the same account on the web and other devices. It leaves your Apple or Google account intact.</p>
-          <p>In-app deletion also clears that account’s local journal, settings and temporary exports on the device you use. Your guest and Junior journals remain separate.</p>
+          <p>In-app deletion also clears that account’s local journal, settings and temporary exports on the device you use. Guest journals, journals for ages 13–17 and any earlier beta archive remain separate.</p>
           <p>To prevent old devices from uploading records again, a private record holds a one-way fingerprint of your account ID for that day and an expiry time. It contains no email or training data. The block ends automatically 90 minutes after you confirm your password. A later sync by a verified mobile account can clear the records once every block for that day has expired. If nobody syncs, they can remain until the developer clears them. There is no fixed removal date.</p>
         </section>
+        <section id="local">
+          <h2>Local records</h2>
+          <p>Journals for ages 13–17 and adult guest journals stay on this device. There’s no account to close for these records. Support cannot remove them remotely. To remove an individual session, open it in <strong>Log</strong> and confirm deletion.</p>
+          <p>For ages 13–17, choose <strong>Profile → Clear local journal</strong> and confirm to remove that journal’s records from this device. This leaves adult journals and any earlier archive in place.</p>
+          <p>After turning 18, you can reopen these records through <strong>Profile → On-device journal</strong>. Both opening it and choosing <strong>Return to adult journal</strong> require device verification. These records stay separate from your adult account.</p>
+          <p>Deleting the app on iPhone or iPad or clearing its storage on Android can erase every local journal on that device. Save any adult backups you need first. Journals for ages 13–17 cannot be exported or restored from an adult backup.</p>
+        </section>
         <section id="junior">
-          <h2>Clear Junior on this device</h2>
-          <p>Junior records stay on the device. Support cannot delete them remotely. To remove one class, open it in <strong>Journal</strong> and choose <strong>Delete class</strong>.</p>
-          <ol>
-            <li>Open Junior. From the adult journal, sign out if signed in and choose <strong>Profile → Switch to Junior</strong>.</li>
-            <li>Tap <strong>Grown-ups → Verify on this device</strong>. Unlock with a passcode or configured biometrics. The operating system gives BJJ Buddy only the result.</li>
-            <li>Enter your own age as the grown-up and tap <strong>Continue</strong>.</li>
-            <li>Choose <strong>Clear Junior journal</strong> and confirm with <strong>Clear Junior</strong>. This permanently removes all Junior classes, highlights, belt and stripes on this device.</li>
-          </ol>
-          <p>Clearing Junior leaves adult journals and accounts in place. Junior has no sync or export, so you cannot restore those classes from an adult backup.</p>
+          <h2>Earlier beta records</h2>
+          <p>Build 10 keeps existing Junior records from build 9 in a separate read-only archive. On the original device, adults can choose <strong>Profile → Earlier journal</strong> and verify with the device screen lock. Deletion requires separate confirmation and permanently removes the archived classes, highlights and belt details. Other journals and accounts stay in place.</p>
+          <p>If you still use build 9, open <strong>Grown-ups → Verify on this device</strong> in Junior. Complete the unlock prompt, enter your own adult age, then choose <strong>Clear Junior journal</strong> and confirm with <strong>Clear Junior</strong>.</p>
         </section>
         <section id="apple">
           <h2>If you used Sign in with Apple</h2>
@@ -94,7 +95,6 @@
         <section>
           <h2>Copies you control</h2>
           <p>An email request cannot clear a phone, tablet or browser. Local copies on other devices, your guest journal and backups you saved or shared remain separate. Delete exported files where you saved them. Support correspondence is separate from your BJJ Buddy account.</p>
-          <p><strong>Adult guest only?</strong> You have no BJJ Buddy account to close. Deleting the app on iPhone or iPad or clearing its storage on Android can erase every local journal, including Junior. Save any adult backups you need first.</p>
           <p>Read the <a href="../privacy/">mobile privacy policy</a> for more about data storage.</p>
         </section>
       </article>
