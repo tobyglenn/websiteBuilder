@@ -54,3 +54,19 @@ test('a refused beta request is never thanked', async () => {
   assert.deepEqual(f.posts, ['222']);
   assert.ok(f.error && !f.shown('success') && !f.form.hidden);
 });
+
+test('every published invitation leads to the right store', () => {
+  const { join, iphone, android } = JSON.parse(read('data/openGmBeta.json'));
+  assert.match(iphone, /^\d+$/);
+  assert.match(android, /^\d+$/);
+  assert.notEqual(iphone, android);
+  assert.match(join.iphone, /^(?:https:\/\/testflight\.apple\.com\/join\/[a-zA-Z0-9]{8})?$/);
+  assert.ok(['', 'https://play.google.com/apps/testing/com.opengm.voice'].includes(join.android));
+  const guide = read('components/projects/OpenGmApps.astro');
+  assert.match(guide, /!phone\.url && phone\.form/);
+  assert.match(guide, /id="machine-setup"/);
+  assert.match(guide, /OpenGM-Helper-1\.0\.0-32\.apk/);
+  assert.match(guide, /64eb7dc33878a1ff52051531e1d74b84218d4dba24e248faffc2c817a6a0a90d/);
+  assert.match(guide, /Do not install it on your phone/);
+  assert.doesNotMatch(guide, /You need a Mac or Windows PC/);
+});

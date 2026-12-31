@@ -109,13 +109,13 @@ export const projectGroups: { id: string; eyebrow: string; title: string; descri
         features: [
           { title: 'Change the weight by voice', description: 'Say “add five”, “set the weight to 40” or “switch to chains”. Speech is understood on your own Mac or phone.' },
           { title: 'Auto Skip Rest', description: 'When the rest screen appears, Open GM presses End rest and your workout moves on.' },
-          { title: 'Your training in one place', description: 'Calendar, workout builder, set-by-set history, progress charts, weekly plans, notes and food. Sign in once and your devices share it.' },
+          { title: 'Your training in one place', description: 'Plan workouts, review sets, check progress and log meals from the Hub on your phone. Speediance syncs supported workouts and history. Local entries stay on the selected Hub.' },
           { title: 'On the machine’s own screen', description: 'Show a stats bar, your notes and your last weights over the Speediance app while you lift.' },
-          { title: 'A microphone that stays on the machine', description: 'An optional M5Stack StickS3 plugs into the Gym Monster and listens for you. Your Mac understands what it hears.' },
+          { title: 'A microphone that stays on the machine', description: 'Set up the optional M5Stack StickS3 with a USB host capable Android device or the direct Mac download. The mobile remote can use your phone’s microphone without a Stick.' },
         ],
         steps: [
-          { title: 'Get the app', description: 'Download it for Mac or Windows, or ask for the iPhone or Android beta. You can look around the web app with sample data first.' },
-          { title: 'Connect your Gym Monster', description: 'The app walks you through it once: turn on Wireless debugging on the machine and type in the code it shows. Everything stays on your Wi-Fi.' },
+          { title: 'Get the app', description: 'Choose a desktop download or the mobile beta. Open your Hub to plan a workout or try the demo with sample data.' },
+          { title: 'Connect your Gym Monster', description: 'Only machine control needs the Helper. Follow the setup guide on your device and check the machine address before pairing.' },
           { title: 'Try it with a light weight', description: 'Commands change real resistance. Keep the machine’s own off control within reach.' },
         ],
         updates: [

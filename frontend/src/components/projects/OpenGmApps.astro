@@ -6,14 +6,17 @@ import beta from '../../data/openGmBeta.json';
 const { linkAttrs } = Astro.props as { linkAttrs: Record<string, string> };
 const release = releases['open-gm'] as { version: string; mac: string; windows?: string };
 const github = 'https://github.com/tobyglenn/open-gm';
-const open = Boolean(beta.iphone || beta.android);
-const phones = [
-  { id: 'iphone', name: 'iPhone or iPad', form: beta.iphone },
-  { id: 'android', name: 'Android', form: beta.android },
-].filter(phone => phone.form);
+const helper = github + '/releases/download/v1.0.0/OpenGM-Helper-1.0.0-32.apk';
+const platforms = [
+  { id: 'iphone', name: 'iPhone or iPad', store: 'TestFlight', form: beta.iphone, url: beta.join.iphone, needs: 'iOS or iPadOS 17 or later' },
+  { id: 'android', name: 'Android', store: 'Google Play', form: beta.android, url: beta.join.android, needs: 'Android 8 or later on a 64-bit Arm device' },
+];
+const phones = platforms.filter(phone => !phone.url && phone.form);
+const open = phones.length > 0;
+const live = platforms.filter(phone => phone.url);
 
 // yes, no, or a few words when the answer needs them.
-const columns = ['Mac', 'Windows', 'iPhone', 'Android', 'Web'];
+const columns = ['Mac download', 'Windows', 'iPhone / iPad', 'Android', 'Web'];
 const rows: [string, (boolean | string)[]][] = [
   ['Calendar, history, progress and workout planning', [true, true, true, true, 'Read only']],
   ['Build workouts and save them to Speediance', [true, true, true, true, false]],
@@ -21,7 +24,7 @@ const rows: [string, (boolean | string)[]][] = [
   ['Control it by voice', [true, false, true, true, false]],
   ['Auto Skip Rest', [true, true, true, true, false]],
   ['Stats and notes on the machine’s screen', [true, true, true, true, false]],
-  ['Install the helper on a Gym Monster', [true, true, false, 'With the Mac or Windows download', false]],
+  ['Install the helper on a Gym Monster', [true, true, 'Wi-Fi', 'Wi-Fi', false]],
   ['Set up an M5 StickS3 microphone', [true, false, false, true, false]],
   ['Apple Health or Health Connect', [false, false, true, true, false]],
 ];
@@ -40,9 +43,9 @@ const rows: [string, (boolean | string)[]][] = [
       <a class="gm-get" href={release.windows} rel="noopener noreferrer" {...linkAttrs} data-analytics-position="windows"><Download size={16} /> Download {release.version} for Windows</a>
     </div>}
     <div>
-      <h3>iPhone and Android</h3>
-      <p>{open ? 'In beta. Leave your email and I’ll send you an invitation.' : 'The beta is being set up with Apple and Google. Sign-up opens here.'}</p>
-      {open && <a class="gm-get" href="#beta">Join the beta <ArrowRight size={16} /></a>}
+      <h3>iPhone, iPad and Android</h3>
+      <p>Open your training Hub on your device. A computer is optional, even for machine setup on supported models.</p>
+      <a class="gm-get" href="#beta">Phone and tablet beta <ArrowRight size={16} /></a>
     </div>
     <div>
       <h3>Source code</h3>
@@ -52,13 +55,23 @@ const rows: [string, (boolean | string)[]][] = [
   </div>
 </section>
 
-{open && <section class="gm-block gm-beta" id="beta" data-beta>
+<section class="gm-block gm-beta" id="beta" data-beta>
   <div>
-    <h2>Join the phone beta</h2>
-    <p>iPhone invitations come through Apple’s TestFlight app. Android invitations come through Google Play, so use the email of the Google account on your phone.</p>
-    <p>You need a Mac or Windows PC once, to put the helper on your Gym Monster.</p>
+    <h2>Join the mobile beta</h2>
+    <p>Tap <strong>Open my Hub</strong> for training tools or <strong>Try Demo Mode</strong> for a practice remote and sample workouts. Sign in to Speediance to use your own workout history.</p>
+    <p>For the remote, <a href="#machine-setup">set up your Gym Monster</a> on the same private Wi-Fi network.</p>
+    {live.map(phone => <div class="gm-join">
+      <a class="gm-get" href={phone.url} rel="noopener noreferrer" {...linkAttrs} data-analytics-position={'beta-' + phone.id}>
+        Join on {phone.store} <ArrowRight size={16} />
+      </a>
+      <p class="gm-small">{phone.name} · {phone.needs}. {phone.id === 'iphone'
+        ? 'Install Apple’s TestFlight app, open this invitation and tap Accept.'
+        : 'Use your Google Play account to join the test, then follow the install link. Unavailable in France.'}</p>
+    </div>)}
+    {open && <p class="gm-small">You can request an invitation for {phones.map(phone => phone.name).join(' or ')} while public testing is pending. Use the account you use with {phones.map(phone => phone.store).join(' or ')}.</p>}
   </div>
-  <form data-open-gm-beta data-astro-reload aria-busy="false" method="post" action={`https://app.kit.com/forms/${phones[0].form}/subscriptions`}>
+  {open ? <div>
+<form data-open-gm-beta data-astro-reload aria-busy="false" method="post" action={`https://app.kit.com/forms/${phones[0].form}/subscriptions`}>
     <fieldset>
       <legend>Your phone</legend>
       {phones.map((phone, i) => <label><input type="radio" name="phone" value={phone.id} data-form={phone.form} checked={i === 0} required /> <span>{phone.name}</span></label>)}
@@ -73,11 +86,49 @@ const rows: [string, (boolean | string)[]][] = [
     <p class="gm-small">Your email is kept with Kit, my email service. Without the newsletter, I use it only for this beta. <a href="/privacy/">Privacy</a></p>
   </form>
   <div role="status">
-    <p data-beta-success class="gm-done" hidden>Thanks, your request is in. Your invitation follows by email.</p>
+    <p data-beta-success class="gm-done" hidden>Thanks, your request is in. Watch your inbox for an invitation when testing opens.</p>
     <p data-beta-newsletter hidden>For the newsletter, look for an email asking you to confirm your address.</p>
     <p data-beta-newsletter-failed hidden>The newsletter sign-up did not go through. You can try again with the form at the bottom of this page.</p>
   </div>
-</section>}
+  </div> : <div>
+    <h3>How to send feedback</h3>
+    <p>Include your device model, software version and the step that failed. Use TestFlight or Google Play for private feedback. Leave out pairing codes, passwords and personal health records.</p>
+  </div>}
+</section>
+
+<section class="gm-block gm-setup" id="machine-setup">
+  <div>
+    <h2>Set up your Gym Monster</h2>
+    <p>Use these steps with Open GM Voice 1.0.0 on iOS (build 13) or Android (build 17). You only need the Helper for machine controls. The Hub and demo work on their own.</p>
+    <p>Gym Monster 1, 2 and 2S need Wireless debugging in Android settings. Depending on your firmware you may need a USB keyboard plugged into the machine. If Wireless debugging is missing, stop here.</p>
+    <a class="gm-download" href={helper} data-astro-reload rel="noopener noreferrer" {...linkAttrs} data-analytics-position="gym-monster-helper">
+      <Download size={18} /> Save Helper 1.0.0 (32)
+    </a>
+    <p class="gm-small">APK · 988 KB · For the Gym Monster only. Save it in Files or Downloads. Do not install it on your phone or tablet.</p>
+    <details>
+      <summary>Check the download</summary>
+      <p class="gm-small">Select <strong>OpenGM-Helper-1.0.0-32.apk</strong> in the app. Open GM checks the file before transfer. If the check fails, download it again from this page.</p>
+      <p class="gm-small">SHA-256</p>
+      <code>64eb7dc33878a1ff52051531e1d74b84218d4dba24e248faffc2c817a6a0a90d</code>
+    </details>
+    <details>
+      <summary>Already have the Helper?</summary>
+      <p>Enter its address, port and code in the app’s connection settings. Keep encrypted Wi-Fi on. If you already use a desktop Hub, you can pair it later from the connection settings.</p>
+    </details>
+  </div>
+  <div>
+    <h3>Before you pair</h3>
+    <p>Stand at your own machine with the weight off and the handles clear. Connect both devices to the same trusted Wi-Fi. Keep your Speediance sign-in handy.</p>
+    <ol>
+      <li>On your phone or tablet, open <strong>Set up a Gym Monster</strong> and select <strong>Choose Helper APK</strong>. Pick the file you saved. Allow local network access when prompted.</li>
+      <li>Sign out on the machine. For most models, plug a USB keyboard into the machine, press Windows + N or Command + N, swipe down and open the settings gear. On Gym Monster 1 before Speediance 3.17, use the older-model instructions inside Open GM. Avoid Factory Reset.</li>
+      <li>In About phone or About tablet, tap Build number seven times. Under System → Developer options, enable USB debugging if shown and Wireless debugging. Choose <strong>Pair device with pairing code</strong>.</li>
+      <li>Check the machine address on both screens. Enter the six-digit code only in Open GM, then tap <strong>Pair</strong>. Never share this code. Review the device name and permissions before confirming installation.</li>
+      <li>On the machine, follow the Helper’s screen control, Bluetooth and audio prompts. Check the touch control status. Turn off debugging when setup is complete, return to Speediance and sign in.</li>
+    </ol>
+    <p class="gm-small">The Helper can read and control the machine screen, display overlays and briefly reopen Wireless debugging to restore touch control on supported firmware. The mobile installer has been tested with simulated equipment. Check the status on your own machine and keep its physical off control in reach.</p>
+  </div>
+</section>
 
 <section class="gm-block" id="compare">
   <h2>What each app can do</h2>
@@ -107,6 +158,18 @@ const rows: [string, (boolean | string)[]][] = [
   .gm-apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.8rem clamp(1.4rem,3vw,2.6rem); }
   .gm-apps>div { display:flex; flex-direction:column; align-items:start; }
   .gm-get { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; margin-top:auto; padding-top:.5rem; font-size:.96rem; }
+  .gm-join { margin-top:1.2rem; }
+  .gm-setup { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); gap:clamp(1.5rem,5vw,5rem); }
+  .gm-setup p+p,.gm-setup details p { margin-top:.8rem; }
+  .gm-setup ol { list-style:decimal; padding-left:1.35rem; margin:1.25rem 0; }
+  .gm-setup li { padding-left:.35rem; color:var(--toft-muted); line-height:1.55; margin-bottom:.85rem; }
+  .gm-setup li::marker { color:var(--tone); font-weight:700; }
+  .gm-block strong { color:var(--toft-ink); font-weight:650; }
+  .gm-download { display:inline-flex; align-items:center; gap:.5rem; min-height:48px; padding:.8rem 1.1rem; margin:1.25rem 0 .6rem; background:var(--button); color:#101922; border-radius:.6rem; }
+  .gm-setup details { border-top:1px solid var(--toft-rule); margin-top:1rem; padding-top:.6rem; }
+  .gm-setup summary { color:var(--tone); font-weight:650; cursor:pointer; padding-block:.6rem; }
+  .gm-setup code { display:block; margin-top:.2rem; font-size:.84rem; color:var(--toft-ink); overflow-wrap:anywhere; }
+  @media (max-width: 760px) { .gm-setup { grid-template-columns:1fr; } }
   .gm-beta { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); gap:clamp(1.5rem,5vw,5rem); align-items:start; }
   .gm-beta div p+p { margin-top:.7rem; }
   form { display:grid; gap:1.1rem; }
